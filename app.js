@@ -222,9 +222,9 @@
       "nav.features": "Features",
       "nav.start": "Quick Start",
       "hero.badge": "AI-NATIVE 2D & 3D GAME ENGINE",
-      "hero.title": "AI Builds.<br />The Engine Verifies.",
+      "hero.title": "Turn AI speed<br />into game quality.",
       "hero.subtitle":
-        "AI writes code and data while the engine automatically verifies types, replays, pixel diffs, and frame budgets. Built for indie-scale 2D, HD-2D & Retro 3D across Desktop, Web & Mobile.",
+        "Flix_GE is a game engine that validates AI-assisted development with types, automated replays, pixel diffs, and recorded gameplay review. Build polished 2D, HD-2D, and 3D games—and ship them to the web.",
       "hero.ctaLoop": "See the AI Loop",
       "hero.ctaDemo": "Play in Browser",
       "hero.pill1": "Pure Functions × Immutable World",
