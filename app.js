@@ -7,9 +7,9 @@
       "nav.features": "機能",
       "nav.start": "始め方",
       "hero.badge": "AI-NATIVE 2D & 3D GAME ENGINE",
-      "hero.title": "AIが実装する。<br />エンジンが自動検証する。",
+      "hero.title": "AIの速さを、<br />ゲームの完成度へ。",
       "hero.subtitle":
-        "AIがコードと設定を書き、エンジンが型・リプレイ・画素差・性能予算を機械で検算。インディー規模の 2D・HD-2D・レトロ 3D を、PC と Web / スマホへそのまま届けます。",
+        "Flix_GE は、AI との実装を型・自動リプレイ・画素差・Tape 動画レビューで確かめながら進めるゲームエンジンです。2D・HD-2D・3D を、PC から Web まで高い品質で仕上げます。",
       "hero.ctaLoop": "AI 開発ループを見る",
       "hero.ctaDemo": "ブラウザで遊ぶ",
       "hero.pill1": "純粋関数 × 不変 World",
