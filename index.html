@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="ja" data-lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flix_GE — AI-Native 2D &amp; 3D Game Engine</title>
+  <meta name="description" content="AIが実装し、エンジンが型・リプレイ・画素差・性能を自動検証する次世代 2D / HD-2D / 3D ゲームエンジン。WebGPU・WebAssembly 書き出し標準対応。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Flix_GE — AI-Native 2D &amp; 3D Game Engine" />
+  <meta property="og:description" content="AIが実装し、エンジンが型・リプレイ・画素差・性能を自動検証する次世代ゲームエンジン。" />
+  <meta property="og:image" content="assets/games/hd2d_town.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Flix_GE — AI-Native 2D &amp; 3D Game Engine" />
+  <meta name="twitter:description" content="AI Builds. The Engine Verifies. 2D, HD-2D &amp; Retro 3D on WebGPU + WebAssembly." />
+  <meta name="twitter:image" content="assets/games/hd2d_town.png" />
+  <link rel="icon" type="image/png" href="assets/brand/flix_ge_icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Background Ambient Effects -->
+  <div class="bg-ambient" aria-hidden="true">
+    <div class="glow glow-cyan"></div>
+    <div class="glow glow-violet"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <!-- Floating Glass Navbar -->
+  <header class="navbar-wrap">
+    <nav class="navbar" aria-label="Primary">
+      <a href="#top" class="brand">
+        <img src="assets/brand/flix_ge_icon.png" alt="Flix_GE Logo" class="brand-icon" />
+        <span class="brand-name">Flix_GE</span>
+        <span class="version-pill">v0.117</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#ai-loop" data-i18n="nav.ai">AI検証ループ</a></li>
+        <li><a href="#showcase" data-i18n="nav.showcase">作品例</a></li>
+        <li><a href="#benchmarks" data-i18n="nav.benchmarks">ベンチマーク</a></li>
+        <li><a href="#capabilities" data-i18n="nav.features">機能</a></li>
+        <li><a href="#quickstart" data-i18n="nav.start">始め方</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <div class="lang-toggle" role="group" aria-label="Language switch">
+          <button type="button" class="lang-btn active" data-set-lang="ja" aria-pressed="true">JA</button>
+          <button type="button" class="lang-btn" data-set-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <a href="https://github.com/ababup1192/flix_game_engine" target="_blank" rel="noopener noreferrer" class="github-btn" aria-label="GitHub Repository">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+            <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.69-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.06 11.06 0 0 1 5.8 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.07.78 2.15 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/>
+          </svg>
+          <span class="github-label">GitHub</span>
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- Split Game Showcase Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="hero-badge">
+            <span class="pulse-dot"></span>
+            <span data-i18n="hero.badge">AI-NATIVE 2D &amp; 3D GAME ENGINE</span>
+          </div>
+
+          <h1 class="hero-title" data-i18n="hero.title">AIが実装する。<br />エンジンが自動検証する。</h1>
+          <p class="hero-subtitle" data-i18n="hero.subtitle">
+            AIがコードと設定を書き、エンジンが型・リプレイ・画素差・性能予算を機械で検算。インディー規模の 2D・HD-2D・レトロ 3D を、PC と Web / スマホへそのまま届けます。
+          </p>
+
+          <div class="hero-ctas">
+            <a href="#ai-loop" class="btn btn-primary" data-i18n="hero.ctaLoop">AI 開発ループを見る</a>
+            <a href="#showcase" class="btn btn-glass" data-i18n="hero.ctaDemo">ブラウザで遊ぶ</a>
+          </div>
+
+          <div class="hero-pills">
+            <span class="pill" data-i18n="hero.pill1">純粋関数 × 不変 World</span>
+            <span class="pill" data-i18n="hero.pill2">型・リプレイ・画素差ゲート</span>
+            <span class="pill" data-i18n="hero.pill3">2D / HD-2D / Retro 3D</span>
+            <span class="pill" data-i18n="hero.pill4">WebGPU + WebAssembly</span>
+          </div>
+        </div>
+
+        <div class="hero-showcase" aria-label="Engine live visual showcase">
+          <div class="showcase-tabs" role="tablist" aria-label="Hero showcase scenes">
+            <button type="button" role="tab" aria-selected="true" class="showcase-tab active" data-hero-scene="photoreal3d">3D PBR</button>
+            <button type="button" role="tab" aria-selected="false" class="showcase-tab" data-hero-scene="hd2d">HD-2D</button>
+            <button type="button" role="tab" aria-selected="false" class="showcase-tab" data-hero-scene="retro3d">Retro 3D</button>
+            <button type="button" role="tab" aria-selected="false" class="showcase-tab" data-hero-scene="rpg">Classic RPG</button>
+          </div>
+
+          <figure class="showcase-main">
+            <img id="hero-stage-img" src="assets/gallery/photoreal_3d.webp" alt="Amazon Lumberyard Bistro 3D street rendered in Flix_GE" loading="eager" />
+            <div class="showcase-caption" id="hero-stage-caption">Bistro 3D 街並み · WebGPU 87–100 fps</div>
+          </figure>
+
+          <div class="showcase-thumbs" aria-label="Select preview scene">
+            <button type="button" class="showcase-thumb active" data-hero-scene="photoreal3d" aria-label="Bistro 3D Street">
+              <img src="assets/gallery/photoreal_3d.webp" alt="" />
+              <span>3D PBR</span>
+            </button>
+            <button type="button" class="showcase-thumb" data-hero-scene="hd2d" aria-label="HD-2D Harbor Town">
+              <img src="assets/gallery/hd2d_town.webp" alt="" />
+              <span>HD-2D</span>
+            </button>
+            <button type="button" class="showcase-thumb" data-hero-scene="retro3d" aria-label="Retro 3D Horror">
+              <img src="assets/gallery/retro3d_horror.webp" class="is-pixel" alt="" />
+              <span>Retro 3D</span>
+            </button>
+            <button type="button" class="showcase-thumb" data-hero-scene="rpg" aria-label="Classic RPG">
+              <img src="assets/gallery/rpg_rune.webp" class="is-pixel" alt="" />
+              <span>RPG</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Visual AI Verification Workflow -->
+    <section id="ai-loop" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker" data-i18n="ai.kicker">MACHINE-VERIFIED AI WORKFLOW</p>
+            <h2 class="section-title" data-i18n="ai.title">AIに実装を任せても、壊れたら止められる理由</h2>
+            <p class="section-desc" data-i18n="ai.desc">
+              各ステップをクリックして、AI との協働ループを確認できます。
+            </p>
+          </div>
+        </div>
+
+        <!-- 4-Step Interactive Story Tabs -->
+        <div class="loop-flow reveal" role="tablist" aria-label="AI development loop steps">
+          <button type="button" role="tab" aria-selected="true" class="loop-step active" data-loop-step="1">
+            <div class="step-top">
+              <span class="step-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              </span>
+              <span class="step-num">01</span>
+            </div>
+            <h3 data-i18n="loop.1.title">AI に伝える</h3>
+            <p data-i18n="loop.1.desc">言葉か画面の囲みでサクッと依頼</p>
+          </button>
+          <div class="loop-arrow" aria-hidden="true">→</div>
+
+          <button type="button" role="tab" aria-selected="false" class="loop-step" data-loop-step="2">
+            <div class="step-top">
+              <span class="step-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+              </span>
+              <span class="step-num">02</span>
+            </div>
+            <h3 data-i18n="loop.2.title">すぐ変わる</h3>
+            <p data-i18n="loop.2.desc">再起動なしで手触りをその場調整</p>
+          </button>
+          <div class="loop-arrow" aria-hidden="true">→</div>
+
+          <button type="button" role="tab" aria-selected="false" class="loop-step" data-loop-step="3">
+            <div class="step-top">
+              <span class="step-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+              </span>
+              <span class="step-num">03</span>
+            </div>
+            <h3 data-i18n="loop.3.title">自動で安心チェック</h3>
+            <p data-i18n="loop.3.desc">崩れやバグを機械が先に見つける</p>
+          </button>
+          <div class="loop-arrow" aria-hidden="true">→</div>
+
+          <button type="button" role="tab" aria-selected="false" class="loop-step" data-loop-step="4">
+            <div class="step-top">
+              <span class="step-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+              </span>
+              <span class="step-num">04</span>
+            </div>
+            <h3 data-i18n="loop.4.title">どこでも遊べる</h3>
+            <p data-i18n="loop.4.desc">1回作れば PC・Web・スマホへ</p>
+          </button>
+        </div>
+
+        <!-- Pop, Distinct UI Story Panels -->
+        <div class="loop-panels reveal" id="loop-panels">
+          <!-- Step 1: Pop Chat Bubble UI -->
+          <div class="diagram-panel loop-panel" data-loop-panel="1">
+            <div class="pop-chat-stage">
+              <div class="chat-bubble is-human">
+                <span class="chat-avatar human">You</span>
+                <div class="chat-body">
+                  <p data-i18n="wf.p1.u1">「ボスの攻撃をもっと派手にして、ここの当たり判定を少し優しくして！」</p>
+                  <span class="chat-chip" data-i18n="wf.p1.chip">📍 プレイ画面の囲み ＆ 状態を自動添付</span>
+                </div>
+              </div>
+              <div class="chat-bubble is-ai">
+                <span class="chat-avatar ai">AI</span>
+                <div class="chat-body">
+                  <p data-i18n="wf.p1.a1">「了解！演出と判定データを更新して、壊れてないか自動チェックまで回しておきます」</p>
+                  <span class="chat-chip ok" data-i18n="wf.p1.chip2">✓ 難しい専門用語で説明しなくてOK</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 2: Pop Live Tuning Sliders UI -->
+          <div class="diagram-panel loop-panel" data-loop-panel="2" hidden>
+            <div class="pop-tune-stage">
+              <div class="tune-controls">
+                <div class="tune-row">
+                  <span data-i18n="wf.p2.s1">ジャンプの気持ちよさ</span>
+                  <div class="mock-track"><div class="mock-thumb" style="width: 74%"></div></div>
+                  <span class="tune-val">0.35s</span>
+                </div>
+                <div class="tune-row">
+                  <span data-i18n="wf.p2.s2">エフェクトの派手さ</span>
+                  <div class="mock-track"><div class="mock-thumb" style="width: 86%"></div></div>
+                  <span class="tune-val">High</span>
+                </div>
+                <div class="tune-row">
+                  <span data-i18n="wf.p2.s3">夜のランタンの明るさ</span>
+                  <div class="mock-track"><div class="mock-thumb" style="width: 62%"></div></div>
+                  <span class="tune-val">1.4x</span>
+                </div>
+              </div>
+              <div class="tune-result">
+                <span class="live-pill-big"><span class="status-dot"></span> <span data-i18n="wf.p2.badge">保存した瞬間に即反映</span></span>
+                <p data-i18n="wf.p2.desc">数値や見た目の設定がコードの外にあるから、ゲームを再起動せずにテンポよく手触りを追い込めます。</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 3: Pop 4 Meaningful Icon Cards -->
+          <div class="diagram-panel loop-panel" data-loop-panel="3" hidden>
+            <div class="pop-checks-grid">
+              <div class="pop-check-card">
+                <span class="pop-check-ico ico-cyan" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+                </span>
+                <strong data-i18n="wf.p3.c1.t">エラーなし</strong>
+                <span data-i18n="wf.p3.c1.d">動く前にミスを検出</span>
+              </div>
+              <div class="pop-check-card">
+                <span class="pop-check-ico ico-teal" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+                </span>
+                <strong data-i18n="wf.p3.c2.t">動きが壊れてない</strong>
+                <span data-i18n="wf.p3.c2.d">自動プレイで毎回テスト</span>
+              </div>
+              <div class="pop-check-card">
+                <span class="pop-check-ico ico-violet" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                </span>
+                <strong data-i18n="wf.p3.c3.t">画面が崩れてない</strong>
+                <span data-i18n="wf.p3.c3.d">1ピクセルのズレも検知</span>
+              </div>
+              <div class="pop-check-card">
+                <span class="pop-check-ico ico-amber" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4"/><path d="m16.24 7.76 2.83-2.83"/><path d="M22 12h-4"/><path d="M2 12h4"/><path d="m4.93 4.93 2.83 2.83"/><circle cx="12" cy="14" r="3"/><path d="m14.1 11.9 3.4-3.4"/></svg>
+                </span>
+                <strong data-i18n="wf.p3.c4.t">重くなってない</strong>
+                <span data-i18n="wf.p3.c4.d">描画の重さと起動を確認</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 4: Clean 1 Source -> 3 Targets -->
+          <div class="diagram-panel loop-panel" data-loop-panel="4" hidden>
+            <div class="icon-flow-diagram is-fanout">
+              <div class="diag-node is-accent">
+                <span class="diag-ico cyan">
+                  <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+                </span>
+                <strong data-i18n="wf.d4.src.t">1 つのプロジェクト</strong>
+                <span data-i18n="wf.d4.src.d">作り直しゼロでまとめて書き出し</span>
+              </div>
+              <div class="diag-connector" aria-hidden="true">
+                <span class="conn-label">Export</span>
+                <div class="conn-line"></div>
+              </div>
+              <div class="target-cards-grid">
+                <div class="target-card">
+                  <span class="diag-ico-sm cyan">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                  </span>
+                  <div>
+                    <strong data-i18n="wf.d4.t1.t">PC アプリ（Mac / Win / Linux）</strong>
+                    <span data-i18n="wf.d4.t1.d">JRE 同梱パッケージ。遊ぶ人の PC に環境構築はいりません</span>
+                  </div>
+                </div>
+                <div class="target-card">
+                  <span class="diag-ico-sm teal">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                  </span>
+                  <div>
+                    <strong data-i18n="wf.d4.t2.t">Web ブラウザ</strong>
+                    <span data-i18n="wf.d4.t2.d">URL を共有するだけで即プレイ（WebAssembly 出力）</span>
+                  </div>
+                </div>
+                <div class="target-card">
+                  <span class="diag-ico-sm violet">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+                  </span>
+                  <div>
+                    <strong data-i18n="wf.d4.t3.t">スマホブラウザ</strong>
+                    <span data-i18n="wf.d4.t3.d">仮想パッド・タッチ操作対応。ホーム画面追加で全画面プレイ</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Core Signature Tools: Tape & Visual Debug (With Bilingual Visual Images) -->
+        <div class="signature-tools reveal" id="devtools">
+          <div class="sig-card">
+            <div class="sig-media has-pin">
+              <img id="img-tape-feature" src="assets/features/tape_feature_ja.webp" data-src-ja="assets/features/tape_feature_ja.webp" data-src-en="assets/features/tape_feature.webp" alt="Flix_GE Tape video review and AI prompt generator" loading="lazy" />
+              <div class="tape-pin-box" aria-hidden="true">
+                <span data-i18n="sig.tape.pin">対象を囲んで指摘</span>
+              </div>
+            </div>
+            <div class="sig-body">
+              <span class="panel-badge">Tape 機能</span>
+              <h3 data-i18n="sig.tape.title">Tape 機能：動画にツッコミを入れて AI へ渡す</h3>
+              <p data-i18n="sig.tape.desc">
+                自動プレイ動画を生成し、スマホやブラウザで観ながらタイムライン上に注釈を付けるだけで<strong>AI 向けの修正プロンプトを自動生成</strong>。分岐ルートの比較や「その場で遊ぶ」ボタンも 1 ページにまとまります。
+              </p>
+            </div>
+          </div>
+
+          <div class="sig-card">
+            <div class="sig-media">
+              <img id="img-debug-feature" src="assets/features/debug_annotate_ja.webp" data-src-ja="assets/features/debug_annotate_ja.webp" data-src-en="assets/features/debug_annotate.webp" alt="Flix_GE F8 Annotate and Hitch Monitor" loading="lazy" />
+            </div>
+            <div class="sig-body">
+              <span class="panel-badge">F8 画面囲み ＆ 自動記録</span>
+              <h3 data-i18n="sig.debug.title">言葉がいらない AI デバッグ機能</h3>
+              <p data-i18n="sig.debug.desc">
+                プレイ中に F8 で気になる場所を囲むだけで、スクショ・座標・<strong>ゲームの状態を確実に再現できるデータ</strong>をまとめて AI へ渡せるため、AI が即座に原因を特定します。重いフレーム（処理落ち）も再現手順ごと自動記録します。
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Why Flix Note -->
+        <div class="why-flix-note reveal">
+          <h3 data-i18n="whyflix.title">なぜ Flix 言語なのか？（Flix を知らなくても大丈夫？）</h3>
+          <p data-i18n="whyflix.desc">
+            Flix は型と副作用（エフェクト）を厳格に検査できる関数型言語です。ゲームロジックに予期せぬ副作用が混ざるのをコンパイラが防ぐため、<strong>AI が書いたコードの安全性を機械で保証</strong>できます。日常の実装は Claude Code などの AI エージェントが担当するため、利用者が最初から Flix を熟知している必要はありません。
+          </p>
+        </div>
+
+        <!-- Expanded Tradeoffs Table (5 Columns, Horizontally Scrollable) -->
+        <div class="compare-wrap reveal" id="compare">
+          <div class="panel-head">
+            <h3 data-i18n="compare.title">他エンジンとの比較（良い点・弱い点）</h3>
+            <span class="panel-badge" data-i18n="compare.badge">トレードオフ</span>
+          </div>
+          <div class="table-scroll">
+            <table class="compare-table wide-compare">
+              <thead>
+                <tr>
+                  <th data-i18n="compare.col.axis">観点</th>
+                  <th class="is-flix">Flix_GE</th>
+                  <th>Unity / Godot</th>
+                  <th>Bevy (Rust)</th>
+                  <th data-i18n="compare.col.js">JS 系 (Three.js 等)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-i18n="compare.r1.axis">Tape 動画レビュー → AI プロンプト化</td>
+                  <td class="is-flix" data-i18n="compare.r1.f">標準内蔵（分岐・Web プレイ付き）</td>
+                  <td data-i18n="compare.r1.u">なし（外部ツール組合せ）</td>
+                  <td data-i18n="compare.r1.b">なし</td>
+                  <td data-i18n="compare.r1.j">なし</td>
+                </tr>
+                <tr>
+                  <td data-i18n="compare.r2.axis">画面囲み報告 ＆ AI からの自動操作</td>
+                  <td class="is-flix" data-i18n="compare.r2.f">標準内蔵（再現データ自動添付）</td>
+                  <td data-i18n="compare.r2.u">プラグイン・自前実装</td>
+                  <td data-i18n="compare.r2.b">自前実装</td>
+                  <td data-i18n="compare.r2.j">自前実装</td>
+                </tr>
+                <tr>
+                  <td data-i18n="compare.r3.axis">画面崩れの自動チェック（画素比較）</td>
+                  <td class="is-flix" data-i18n="compare.r3.f">標準内蔵（1px 単位で自動検知）</td>
+                  <td data-i18n="compare.r3.u">外部構築が必要</td>
+                  <td data-i18n="compare.r3.b">自前構築が必要</td>
+                  <td data-i18n="compare.r3.j">外部テスト構築が必要</td>
+                </tr>
+                <tr>
+                  <td data-i18n="compare.r4.axis">PC / Web 間の 2D 物理の一致</td>
+                  <td class="is-flix" data-i18n="compare.r4.f">完全一致を検証する仕組みあり</td>
+                  <td data-i18n="compare.r4.u">環境差が出やすい</td>
+                  <td data-i18n="compare.r4.b">設定次第</td>
+                  <td data-i18n="compare.r4.j">ライブラリ次第</td>
+                </tr>
+                <tr>
+                  <td data-i18n="compare.r5.axis">設定データの管理 ＆ 保存即反映</td>
+                  <td class="is-flix" data-i18n="compare.r5.f">JSON 仕様チェック付きで即反映</td>
+                  <td data-i18n="compare.r5.u">エディタ独自形式中心</td>
+                  <td data-i18n="compare.r5.b">任意構成</td>
+                  <td data-i18n="compare.r5.j">任意構成</td>
+                </tr>
+                <tr>
+                  <td data-i18n="compare.r6.axis">Web 公開前の自動チェック</td>
+                  <td class="is-flix" data-i18n="compare.r6.f">実ブラウザ起動・容量・文字欠けを確認</td>
+                  <td data-i18n="compare.r6.u">手動確認が基本</td>
+                  <td data-i18n="compare.r6.b">手動確認が基本</td>
+                  <td data-i18n="compare.r6.j">CI 等で自前構築</td>
+                </tr>
+                <tr>
+                  <td data-i18n="compare.r7.axis">Web 版の初回サイズ・起動の軽さ</td>
+                  <td class="is-tradeoff" data-i18n="compare.r7.f">やや重め（1.0–1.5MB）</td>
+                  <td data-i18n="compare.r7.u">かなり重め（十数MB〜）</td>
+                  <td data-i18n="compare.r7.b">やや重め〜重め（数MB〜）</td>
+                  <td class="is-flix" data-i18n="compare.r7.j">最軽量（数十〜数百KB）</td>
+                </tr>
+                <tr>
+                  <td data-i18n="compare.r8.axis">大規模 3D（広大な影・大量ライト等）</td>
+                  <td class="is-tradeoff" data-i18n="compare.r8.f">未対応 / 不得意（インディー規模向け）</td>
+                  <td data-i18n="compare.r8.u">非常に強力</td>
+                  <td data-i18n="compare.r8.b">拡張可能</td>
+                  <td data-i18n="compare.r8.j">非常に強力</td>
+                </tr>
+                <tr>
+                  <td data-i18n="compare.r9.axis">アセットストア ＆ 外部プラグイン</td>
+                  <td class="is-tradeoff" data-i18n="compare.r9.f">発展途上（公式部品と AI で補完）</td>
+                  <td data-i18n="compare.r9.u">非常に豊富</td>
+                  <td data-i18n="compare.r9.b">活発に成長中</td>
+                  <td data-i18n="compare.r9.j">npm 資産が膨大</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Showcase (Thumbnail-First + Direct Play Links + GIFs) -->
+    <section id="showcase" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker" data-i18n="showcase.kicker">MADE WITH FLIX_GE</p>
+            <h2 class="section-title" data-i18n="showcase.title">クリックで遊べる作品ショーケース</h2>
+            <p class="section-desc" data-i18n="showcase.desc">
+              各作品をクリックして、ブラウザ版プレイ画面または作品ページを開けます。
+            </p>
+          </div>
+          <div class="filter-bar" role="tablist" aria-label="Game genre filter">
+            <button type="button" role="tab" aria-selected="true" class="filter-btn active" data-filter="all" data-i18n="filter.all">すべて</button>
+            <button type="button" role="tab" aria-selected="false" class="filter-btn" data-filter="playable" data-i18n="filter.playable">▶ ブラウザで遊べる</button>
+            <button type="button" role="tab" aria-selected="false" class="filter-btn" data-filter="3d" data-i18n="filter.3d">3D / HD-2D</button>
+            <button type="button" role="tab" aria-selected="false" class="filter-btn" data-filter="2d" data-i18n="filter.2d">2D</button>
+          </div>
+        </div>
+
+        <div class="bento-gallery" id="gallery-grid">
+          <a href="https://github.com/ababup1192/bistro-lab" target="_blank" rel="noopener noreferrer" class="game-card card-wide reveal" data-category="3d">
+            <div class="card-thumb">
+              <img src="assets/gallery/photoreal_3d.webp" alt="Bistro 3D Street rendered in Flix_GE WebGPU" loading="lazy" />
+            </div>
+            <div class="card-meta">
+              <h3 data-i18n="game.photoreal3d.title">Bistro 3D 街並み</h3>
+              <span class="meta-tag tag-live">WebGPU 87–100 fps ↗</span>
+            </div>
+          </a>
+
+          <a href="https://ababup1192.github.io/internet-saihate-dungeon-lp/" target="_blank" rel="noopener noreferrer" class="game-card card-wide reveal" data-category="2d playable">
+            <div class="card-thumb">
+              <img src="assets/games/saihate_fight.webp" alt="インターネット・サイハテ・ダンジョン" loading="lazy" />
+            </div>
+            <div class="card-meta">
+              <h3 data-i18n="game.saihate.title">インターネット・サイハテ・ダンジョン</h3>
+              <span class="meta-tag tag-live">▶ Play / LP ↗</span>
+            </div>
+          </a>
+
+          <a href="https://ababup1192.github.io/stepdown/" target="_blank" rel="noopener noreferrer" class="game-card card-portrait reveal" data-category="2d playable">
+            <div class="card-thumb">
+              <img src="assets/gallery/stepdown.webp" class="is-portrait" alt="片手間迷宮" loading="lazy" />
+            </div>
+            <div class="card-meta">
+              <h3 data-i18n="game.stepdown.title">片手間迷宮</h3>
+              <span class="meta-tag tag-live">▶ Play ↗</span>
+            </div>
+          </a>
+
+          <a href="https://github.com/ababup1192/flix_game_engine/tree/main/templates/hd2d-starter" target="_blank" rel="noopener noreferrer" class="game-card reveal" data-category="3d">
+            <div class="card-thumb">
+              <img src="assets/gallery/hd2d_town.webp" alt="HD-2D Harbor Town" loading="lazy" />
+            </div>
+            <div class="card-meta">
+              <h3 data-i18n="game.hd2d.title">HD-2D 港町デモ</h3>
+              <span class="meta-tag" data-i18n="tag.detail">詳細 ↗</span>
+            </div>
+          </a>
+
+          <a href="https://ababup1192.github.io/home-tape-live/" target="_blank" rel="noopener noreferrer" class="game-card card-portrait reveal" data-category="2d playable">
+            <div class="card-thumb">
+              <img src="assets/gallery/hometape.webp" class="is-portrait" alt="よその子" loading="lazy" />
+            </div>
+            <div class="card-meta">
+              <h3 data-i18n="game.hometape.title">よその子</h3>
+              <span class="meta-tag tag-live">▶ Play ↗</span>
+            </div>
+          </a>
+
+          <a href="https://ababup1192.github.io/haioku-live/" target="_blank" rel="noopener noreferrer" class="game-card reveal" data-category="2d playable">
+            <div class="card-thumb">
+              <img src="assets/gallery/haioku.webp" alt="廃屋配信" loading="lazy" />
+            </div>
+            <div class="card-meta">
+              <h3 data-i18n="game.haioku.title">廃屋配信</h3>
+              <span class="meta-tag tag-live">▶ Play ↗</span>
+            </div>
+          </a>
+
+          <a href="https://github.com/ababup1192/flix_game_engine/tree/main/templates/retro3d-horror-starter" target="_blank" rel="noopener noreferrer" class="game-card card-wide reveal" data-category="3d">
+            <div class="card-thumb">
+              <img src="assets/gallery/retro3d_horror.webp" class="is-pixel" alt="レトロ 3D ホラー" loading="lazy" />
+            </div>
+            <div class="card-meta">
+              <h3 data-i18n="game.retro3d.title">レトロ 3D ホラー</h3>
+              <span class="meta-tag" data-i18n="tag.detail">詳細 ↗</span>
+            </div>
+          </a>
+
+          <a href="https://github.com/ababup1192/flix_game_engine/tree/main/templates/rpg-starter" target="_blank" rel="noopener noreferrer" class="game-card card-wide reveal" data-category="2d">
+            <div class="card-thumb">
+              <img src="assets/gallery/rpg_rune.webp" class="is-pixel" alt="ルーネの泉" loading="lazy" />
+            </div>
+            <div class="card-meta">
+              <h3 data-i18n="game.rpg.title">ルーネの泉</h3>
+              <span class="meta-tag" data-i18n="tag.detail">詳細 ↗</span>
+            </div>
+          </a>
+        </div>
+
+        <!-- Playable Tool Demo (Click-to-load iframe) -->
+        <div id="playable-demo" class="playable-demo-card reveal">
+          <div class="playable-info">
+            <span class="card-badge badge-live" data-i18n="playable.badge">PLAYABLE DEMO</span>
+            <h3 data-i18n="game.collision.title">当たり判定 ＆ JSON Doc インタラクティブ</h3>
+            <p data-i18n="playable.desc">
+              <code>fge export-web</code> で書き出した WebAssembly 版サンプルをこの場で起動できます。多角形・円・カプセルのコライダーと JSON Doc の連動をブラウザで体験してみてください。
+            </p>
+            <div class="playable-actions">
+              <button type="button" class="btn btn-primary" id="launch-demo-btn" data-i18n="playable.launch">この場でデモを起動</button>
+              <a href="https://ababup1192.github.io/fge-collision-sample/" target="_blank" rel="noopener noreferrer" class="btn btn-glass" data-i18n="playable.newtab">別タブで開く ↗</a>
+            </div>
+          </div>
+          <div class="playable-stage" id="playable-stage">
+            <img src="assets/games/collision_sample.webp" alt="FGE Collision Sample Preview" loading="lazy" />
+            <button type="button" class="stage-play-overlay" id="stage-play-btn" aria-label="Launch playable WebAssembly demo">
+              <span class="play-circle">▶</span>
+              <span data-i18n="playable.clickToPlay">クリックして WebAssembly を読み込み</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reliability & Honest Benchmarks Section -->
+    <section id="benchmarks" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker" data-i18n="bench.kicker">RELIABILITY &amp; HONEST BENCHMARKS</p>
+            <h2 class="section-title" data-i18n="bench.title">安定性・同一挙動と、正直な性能データ</h2>
+            <p class="section-desc" data-i18n="bench.desc">
+              絶対的な最高速よりも、<strong>Web でもスマホでも落ちずに動き、デスクトップと同じ挙動を保つこと</strong>を重視しています。得意な数値も不利な数値もそのまま公開します。
+            </p>
+          </div>
+        </div>
+
+        <!-- 3 Pillars of Reliability (Plain Language) -->
+        <div class="kpi-grid">
+          <div class="kpi-card reveal">
+            <div class="kpi-header">
+              <span class="pillar-ico cyan">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+              </span>
+              <span class="kpi-tag">Web &amp; Mobile</span>
+            </div>
+            <h3 class="kpi-title" data-i18n="rel.1.title">Web・スマホでしっかり動く自動テスト</h3>
+            <p class="kpi-desc" data-i18n="rel.1.desc">
+              公開前の自動テストが実際のブラウザで WebGPU / WebGL2 の両方を起動確認。エラー 0 件・容量の肥大化防止・4G 回線での起動時間を自動で守ります。
+            </p>
+          </div>
+
+          <div class="kpi-card reveal">
+            <div class="kpi-header">
+              <span class="pillar-ico teal">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+              </span>
+              <span class="kpi-tag">Parity</span>
+            </div>
+            <h3 class="kpi-title" data-i18n="rel.2.title">PC と Web で同じ動きを目指す</h3>
+            <p class="kpi-desc" data-i18n="rel.2.desc">
+              2D 物理は計算のブレを防ぐ設計で PC と Web の動きを完全一致させる仕組みを持ち、描画も実機と自動テストの絵を照合しています。
+            </p>
+          </div>
+
+          <div class="kpi-card reveal">
+            <div class="kpi-header">
+              <span class="pillar-ico violet">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+              </span>
+              <span class="kpi-tag">Crash-Safe</span>
+            </div>
+            <h3 class="kpi-title" data-i18n="rel.3.title">クラッシュさせない安全設計</h3>
+            <p class="kpi-desc" data-i18n="rel.3.desc">
+              壊れた設定は安全な既定値で継続し、WebGPU 非対応環境は自動で OpenGL / WebGL2 へ切替。書き出し前の文字欠けチェックや危険な書き方の自動ブロックで落ちる事故を防ぎます。
+            </p>
+          </div>
+        </div>
+
+        <!-- Plain-Language Game Scale Guide (Non-Engineer Friendly) -->
+        <div class="scale-guide-grid reveal">
+          <div class="scale-card is-great">
+            <div class="scale-head">
+              <span class="verdict v-good" data-i18n="scale.g1.tag">◎ 素直にサクサク動く</span>
+            </div>
+            <ul>
+              <li data-i18n="scale.g1.i1"><strong>2D インディー全般</strong>（RPG・ローグライク・カード・ノベル・弾幕 / ヴァンサバ系：5,000 スプライトや 1,000 体物理も余裕）</li>
+              <li data-i18n="scale.g1.i2"><strong>HD-2D・レトロ 3D・ローポリ探索 / FPS</strong>（港町や校舎、SF 迷路など PC でも Web でも軽快）</li>
+              <li data-i18n="scale.g1.i3"><strong>同じモーションの大量 3D 群衆</strong>（数千体規模の敵の群れも 60fps 維持）</li>
+            </ul>
+          </div>
+
+          <div class="scale-card is-ok">
+            <div class="scale-head">
+              <span class="verdict v-even" data-i18n="scale.g2.tag">○ 少し工夫すれば動く</span>
+            </div>
+            <ul>
+              <li data-i18n="scale.g2.i1"><strong>Web ブラウザでの初回起動</strong>（エンジン本体が 1.0〜1.5 MB あるため、0.3 秒即起動の超軽量広告ゲームより通常の Web 作品向け）</li>
+              <li data-i18n="scale.g2.i2"><strong>広めの 3D マップ</strong>（区画分けして見えない場所を間引けば 10 万オブジェクト級も軽快）</li>
+            </ul>
+          </div>
+
+          <div class="scale-card is-hard">
+            <div class="scale-head">
+              <span class="verdict v-weak" data-i18n="scale.g3.tag">△ 今はきつい・向かない</span>
+            </div>
+            <ul>
+              <li data-i18n="scale.g3.i1"><strong>フォトリアル AAA 級の 3D オープンワールド</strong>（カスケード影・33 灯以上の動的ライト・毎フレーム大量のモデル生成は未対応／重い）</li>
+              <li data-i18n="scale.g3.i2"><strong>100 万ポリゴン級の精密な 3D クリック判定</strong>（高速化構造 BVH が未実装）</li>
+              <li data-i18n="scale.g3.i3"><strong>アプリストア向けネイティブスマホアプリ</strong>（スマホはブラウザ／PWA 経由のみ対応）</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Collapsible Raw Numbers for Engineers -->
+        <details class="raw-bench-details reveal">
+          <summary data-i18n="bench.details.summary">エンジニア向け：M4 Pro / Chrome WebGPU 実測データ（参考値）を開く</summary>
+          <div class="table-scroll">
+            <table class="compare-table honest-table">
+              <thead>
+                <tr>
+                  <th data-i18n="bench.col.item">測定項目</th>
+                  <th class="is-flix">Flix_GE</th>
+                  <th data-i18n="bench.col.ref">比較 / 基準</th>
+                  <th data-i18n="bench.col.verdict">評価</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-i18n="bench.r1.item">2D 物理 1,000 体（CPU 4倍絞り含む）</td>
+                  <td class="is-flix">PC 1.55 ms / Web 8.8–9.1 ms</td>
+                  <td data-i18n="bench.r1.ref">予算 4 ms / 20 ms（ビット一致）</td>
+                  <td><span class="verdict v-good" data-i18n="v.good">良好</span></td>
+                </tr>
+                <tr>
+                  <td data-i18n="bench.r2.item">2D スプライト 5,000 体（Native）</td>
+                  <td class="is-flix">7.1 ms (140+ FPS)</td>
+                  <td data-i18n="bench.r2.ref">初期実装比 53 倍高速化</td>
+                  <td><span class="verdict v-good" data-i18n="v.good">良好</span></td>
+                </tr>
+                <tr>
+                  <td data-i18n="bench.r3.item">3D スキニング群衆 1 clip（最適化）</td>
+                  <td class="is-flix" data-i18n="bench.r3.f">~4.8k–6.0k 体 @ 60fps</td>
+                  <td data-i18n="bench.r3.ref">Three.js ~800 体</td>
+                  <td><span class="verdict v-good" data-i18n="v.strong">有利</span></td>
+                </tr>
+                <tr>
+                  <td data-i18n="bench.r4.item">3D 静的オブジェクト 10 万体（最適化）</td>
+                  <td class="is-flix">2.5–4.5 ms</td>
+                  <td>Three.js 5.0 ms / Babylon 7.4 ms</td>
+                  <td><span class="verdict v-even" data-i18n="v.even">同等</span></td>
+                </tr>
+                <tr>
+                  <td data-i18n="bench.r5.item">WebAssembly 初回サイズ（brotli）</td>
+                  <td class="is-tradeoff">2D 1.06 MB / 3D 1.45 MB</td>
+                  <td data-i18n="bench.r5.ref">JS 系エンジン 44–422 KB</td>
+                  <td><span class="verdict v-weak" data-i18n="v.weak">不利（重い）</span></td>
+                </tr>
+                <tr>
+                  <td data-i18n="bench.r6.item">初回表示 TTFF（K1 / Sponza）</td>
+                  <td class="is-tradeoff">511 ms / 1,340 ms</td>
+                  <td>Three.js 373 ms / 213 ms</td>
+                  <td><span class="verdict v-weak" data-i18n="v.weak2">不利</span></td>
+                </tr>
+                <tr>
+                  <td data-i18n="bench.r7.item">3D 動的入れ替え・Pick・大規模光源</td>
+                  <td class="is-tradeoff" data-i18n="bench.r7.f">K3 55 ms / K8 24.9 ms / 多灯影未対応</td>
+                  <td data-i18n="bench.r7.ref">BVH・カスケード影・33灯以上は未実装</td>
+                  <td><span class="verdict v-weak" data-i18n="v.weak3">不得意 / 未対応</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="bench-footnote" data-i18n="bench.footnote">
+            ※ 数値は Apple M4 Pro / macOS / Chrome WebGPU（1920×1080・MSAA 4x）1台での参考値です。スマホ実機や Safari / Android の描画一致は未測定。
+          </p>
+        </details>
+      </div>
+    </section>
+
+    <!-- Engine Capabilities -->
+    <section id="capabilities" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker" data-i18n="cap.kicker">BATTERIES INCLUDED</p>
+            <h2 class="section-title" data-i18n="cap.title">プラグイン不要。最初から全部入り。</h2>
+          </div>
+        </div>
+
+        <div class="cap-grid">
+          <div class="cap-card reveal">
+            <h3 data-i18n="cap.1.title">2D・地形・演出</h3>
+            <p data-i18n="cap.1.desc">チップ絵不要のデュアルグリッド地形、文字格子スプライト、宣言的シェーダー面、パーティクル、光と影、反射・グロー、トゥイーン、カメラリグ。</p>
+          </div>
+          <div class="cap-card reveal">
+            <h3 data-i18n="cap.2.title">3D・HD-2D・レトロ3D</h3>
+            <p data-i18n="cap.2.desc">glTF / glb 読み込み、スキニングアニメーション、PBR、点光源シャドウ、ライトマップ、SSAO、PS1 風ディザ・頂点ジッター、ビルボード。</p>
+          </div>
+          <div class="cap-card reveal">
+            <h3 data-i18n="cap.3.title">WebGPU &amp; ブラウザ書き出し</h3>
+            <p data-i18n="cap.3.desc"><code>fge export-web</code> で WebAssembly + WebGPU / WebGL2 の静的サイトを出力。スマホ用仮想パッド、タッチジェスチャー、Web Worker 展開対応。</p>
+          </div>
+          <div class="cap-card reveal">
+            <h3 data-i18n="cap.4.title">決定論的 2D 物理 ＆ UI</h3>
+            <p data-i18n="cap.4.desc">PC とブラウザで結果が一致する <code>PhysicsWorld2d</code>。JSON で見た目とクリック判定を一括定義する UI、Yarn 台本対応の会話窓・ルビ・文字送り。</p>
+          </div>
+          <div class="cap-card reveal">
+            <h3 data-i18n="cap.5.title">効果音シンセ ＆ オーディオ</h3>
+            <p data-i18n="cap.5.desc">OpenAL / Web Audio 対応。効果音シンセサイザー内蔵で素材ゼロから音作り可能。イントロ付きループ BGM・ミキサー・ダッキング標準装備。</p>
+          </div>
+          <div class="cap-card reveal">
+            <h3 data-i18n="cap.6.title">AI 開発ツールチェーン</h3>
+            <p data-i18n="cap.6.desc">常駐型検査 <code>checkd</code>、AST 検索 <code>fge refactor</code>、自動ヒッチ診断 <code>HitchDetector</code>、リプレイ検証 <code>flow</code>、描画予算ゲートを統合。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick Start CTA -->
+    <section id="quickstart" class="section">
+      <div class="container">
+        <div class="cta-box reveal">
+          <div class="cta-left">
+            <p class="section-kicker" data-i18n="qs.kicker">GET STARTED IN 2 COMMANDS</p>
+            <h2 class="cta-title" data-i18n="qs.title">2 コマンドで、AI とゲーム制作を始める</h2>
+            <p class="cta-desc" data-i18n="qs.desc">
+              macOS / Windows / Linux 対応。初回起動時にエンジン本体と JDK を自動取得し、Claude Code と連携するダッシュボードが立ち上がります。
+            </p>
+            <div class="cta-links">
+              <a href="https://github.com/ababup1192/flix_game_engine" target="_blank" rel="noopener noreferrer" class="btn btn-primary" data-i18n="qs.github">GitHub で詳しく見る</a>
+              <a href="https://github.com/ababup1192/flix_game_engine/tree/main/templates" target="_blank" rel="noopener noreferrer" class="btn btn-glass" data-i18n="qs.templates">公式テンプレート一覧</a>
+            </div>
+          </div>
+
+          <div class="cta-terminal">
+            <div class="term-bar">
+              <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+              <span class="term-title">zsh — quick start</span>
+              <button type="button" class="copy-btn small" data-copy-target="quickstart-code">
+                <span data-i18n="common.copy">コピー</span>
+              </button>
+            </div>
+            <pre id="quickstart-code"><code><span class="c-muted"># 1. Install fge CLI</span>
+curl -fsSL https://github.com/ababup1192/flix_game_engine/releases/latest/download/install.sh | sh
+
+<span class="c-muted"># 2. Open dashboard (auto-fetches engine &amp; JDK)</span>
+fge dashboard</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/brand/flix_ge_icon.png" alt="Flix_GE" class="brand-icon small" />
+        <span>Flix_GE — Flix Game Engine</span>
+      </div>
+      <div class="footer-meta">
+        <span>MIT License</span>
+        <span>·</span>
+        <a href="https://github.com/ababup1192/flix_game_engine" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <span>·</span>
+        <a href="https://flix.dev/" target="_blank" rel="noopener noreferrer">Flix Language</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
