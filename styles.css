@@ -362,6 +362,14 @@ code {
   text-align: left;
 }
 
+.hero-eyebrow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
 .hero-badge {
   display: inline-flex;
   align-items: center;
@@ -375,7 +383,54 @@ code {
   font-weight: 600;
   letter-spacing: 0.08em;
   color: var(--cyan);
-  margin-bottom: 20px;
+}
+
+.hero-star.star-cta {
+  display: inline-flex;
+  align-items: stretch;
+  min-height: 31px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.045);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.hero-star.star-cta:hover {
+  border-color: rgba(245, 200, 76, 0.4);
+  background: rgba(255, 255, 255, 0.085);
+  color: var(--text-primary);
+}
+
+.hero-star-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+}
+
+.hero-star-label::before {
+  content: "★";
+  color: #f5c84c;
+}
+
+.hero-star.star-cta .star-count {
+  align-self: stretch;
+  min-width: 36px;
+  padding: 1px 8px;
+  border-left: 1px solid var(--border-subtle);
+  border-radius: 0;
+  background: rgba(255, 255, 255, 0.045);
+  font-size: 0.7rem;
+}
+
+.hero-star.star-cta .star-count::before {
+  display: none;
 }
 
 .pulse-dot {
@@ -2951,7 +3006,7 @@ a.panel-badge:hover {
     padding-top: 94px;
     padding-bottom: 34px;
   }
-  .hero-badge {
+  .hero-eyebrow {
     margin-bottom: 10px;
   }
   .hero-title {
@@ -3027,6 +3082,10 @@ a.panel-badge:hover {
 @media (max-width: 640px) {
   .hero {
     padding: 98px 0 44px;
+  }
+  .hero-eyebrow {
+    align-items: flex-start;
+    margin-bottom: 16px;
   }
   .validation-card {
     position: static;

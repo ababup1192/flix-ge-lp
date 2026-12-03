@@ -7,6 +7,7 @@
       "nav.features": "機能",
       "nav.start": "始め方",
       "hero.badge": "AI-NATIVE 2D & 3D GAME ENGINE",
+      "hero.star": "GitHub で Star",
       "hero.title": "AIの速さを、<br />ゲームの完成度へ。",
       "hero.subtitle":
         "Flix_GE は、AI との実装を型・自動リプレイ・画素差・Tape 動画レビューで確かめながら進めるゲームエンジンです。2D・HD-2D・3D を、PC から Web まで高い品質で仕上げます。",
@@ -245,6 +246,7 @@
       "nav.features": "Features",
       "nav.start": "Quick Start",
       "hero.badge": "AI-NATIVE 2D & 3D GAME ENGINE",
+      "hero.star": "Star on GitHub",
       "hero.title": "Turn AI speed<br />into game quality.",
       "hero.subtitle":
         "Flix_GE is a game engine that validates AI-assisted development with types, automated replays, pixel diffs, and recorded gameplay review. Build polished 2D, HD-2D, and 3D games—and ship them to the web.",

@@ -70,7 +70,7 @@
       var target = el.getAttribute("data-copy-target") || "";
       track(/prompt/.test(target) ? "copy_prompt" : "copy_command", { target: target });
     } else if (el.classList.contains("github-btn") || el.classList.contains("star-cta")) {
-      track("star_click", { place: el.classList.contains("github-btn") ? "nav" : "quickstart" });
+      track("star_click", { place: el.getAttribute("data-star-place") || (el.classList.contains("github-btn") ? "nav" : "quickstart") });
     } else if (el.classList.contains("lang-btn")) {
       track("lang_switch", { to: el.getAttribute("data-set-lang") });
     } else {
