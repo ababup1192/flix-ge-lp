@@ -3010,3 +3010,10 @@ a.panel-badge:hover {
     word-break: break-word;
   }
 }
+
+.showcase-link {
+  display: contents;
+}
+.showcase-link[href] > img {
+  cursor: pointer;
+}

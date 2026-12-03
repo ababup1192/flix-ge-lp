@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=6" />
+  <link rel="stylesheet" href="styles.css?v=7" />
 </head>
 <body>
   <!-- Background Ambient Effects -->
@@ -113,21 +113,23 @@
 
         <div class="hero-showcase" aria-label="Engine live visual showcase">
           <div class="showcase-tabs" role="tablist" aria-label="Hero showcase scenes">
-            <button type="button" role="tab" aria-selected="true" class="showcase-tab active" data-hero-scene="photoreal3d">3D PBR</button>
+            <button type="button" role="tab" aria-selected="true" class="showcase-tab active" data-hero-scene="flyflyfly">Fly!Fly!Fly!</button>
             <button type="button" role="tab" aria-selected="false" class="showcase-tab" data-hero-scene="hd2d">HD-2D</button>
             <button type="button" role="tab" aria-selected="false" class="showcase-tab" data-hero-scene="retro3d">Retro 3D</button>
             <button type="button" role="tab" aria-selected="false" class="showcase-tab" data-hero-scene="rpg">Classic RPG</button>
           </div>
 
           <figure class="showcase-main">
-            <img id="hero-stage-img" src="assets/gallery/photoreal_3d.webp" alt="Amazon Lumberyard Bistro 3D street rendered in Flix_GE" loading="eager" />
-            <div class="showcase-caption" id="hero-stage-caption">Bistro 3D 街並み · WebGPU 87–100 fps</div>
+            <a id="hero-stage-link" class="showcase-link" href="https://ababup1192.itch.io/flyflyfly" target="_blank" rel="noopener noreferrer">
+              <img id="hero-stage-img" src="assets/gallery/flyflyfly.webp" alt="Fly!Fly!Fly! — one-button 3D game made with Flix_GE" loading="eager" />
+            </a>
+            <div class="showcase-caption" id="hero-stage-caption">Fly!Fly!Fly! · itch.io で遊べる ↗</div>
           </figure>
 
           <div class="showcase-thumbs" aria-label="Select preview scene">
-            <button type="button" class="showcase-thumb active" data-hero-scene="photoreal3d" aria-label="Bistro 3D Street">
-              <img src="assets/gallery/photoreal_3d.webp" alt="" />
-              <span>3D PBR</span>
+            <button type="button" class="showcase-thumb active" data-hero-scene="flyflyfly" aria-label="Fly!Fly!Fly!">
+              <img src="assets/gallery/flyflyfly.webp" alt="" />
+              <span>Fly!</span>
             </button>
             <button type="button" class="showcase-thumb" data-hero-scene="hd2d" aria-label="HD-2D Harbor Town">
               <img src="assets/gallery/hd2d_town.webp" alt="" />
@@ -871,6 +873,6 @@
     </div>
   </footer>
 
-  <script src="app.js?v=5"></script>
+  <script src="app.js?v=7"></script>
 </body>
 </html>

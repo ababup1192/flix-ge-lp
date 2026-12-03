@@ -513,11 +513,12 @@
 
   // Hero Showcase Console (Animated WebP + auto-advance, pause on hover)
   const HERO_SCENES = {
-    photoreal3d: {
-      img: "assets/gallery/photoreal_3d.webp",
+    flyflyfly: {
+      img: "assets/gallery/flyflyfly.webp",
       pixel: false,
-      captionJa: "Bistro 3D 街並み · WebGPU 87–100 fps",
-      captionEn: "Bistro 3D Street · WebGPU 87–100 fps",
+      url: "https://ababup1192.itch.io/flyflyfly",
+      captionJa: "Fly!Fly!Fly! · itch.io で遊べる ↗",
+      captionEn: "Fly!Fly!Fly! · Play on itch.io ↗",
     },
     hd2d: {
       img: "assets/gallery/hd2d_town.webp",
@@ -539,13 +540,14 @@
     },
   };
 
-  const heroOrder = ["photoreal3d", "hd2d", "retro3d", "rpg"];
-  let currentHeroScene = "photoreal3d";
+  const heroOrder = ["flyflyfly", "hd2d", "retro3d", "rpg"];
+  let currentHeroScene = "flyflyfly";
   let heroPaused = false;
   let heroTimer = null;
   const heroShowcaseEl = document.querySelector(".hero-showcase");
   const heroStageImg = document.getElementById("hero-stage-img");
   const heroStageCaption = document.getElementById("hero-stage-caption");
+  const heroStageLink = document.getElementById("hero-stage-link");
   const heroTabs = document.querySelectorAll(".showcase-tab");
   const heroThumbs = document.querySelectorAll(".showcase-thumb");
 
@@ -556,6 +558,10 @@
     if (heroStageImg) {
       heroStageImg.src = scene.img;
       heroStageImg.classList.toggle("is-pixel", Boolean(scene.pixel));
+    }
+    if (heroStageLink) {
+      if (scene.url) heroStageLink.setAttribute("href", scene.url);
+      else heroStageLink.removeAttribute("href");
     }
     if (heroStageCaption) {
       heroStageCaption.textContent = currentLang === "ja" ? scene.captionJa : scene.captionEn;
