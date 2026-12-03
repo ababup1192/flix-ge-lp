@@ -254,6 +254,38 @@ code {
   transition: border-color 0.2s ease, background 0.2s ease;
 }
 
+.star-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.star-count::before {
+  content: "★";
+  color: #f5c84c;
+}
+
+.star-count[hidden] {
+  display: none;
+}
+
+.star-cta {
+  gap: 10px;
+}
+
+.star-cta .star-count {
+  background: rgba(11, 13, 18, 0.18);
+}
+
+.star-cta .star-count::before {
+  color: inherit;
+}
+
 .github-btn:hover {
   border-color: var(--border-hover);
   background: rgba(255, 255, 255, 0.11);
@@ -3071,5 +3103,11 @@ a.panel-badge:hover {
   }
   .consent-actions {
     justify-content: flex-end;
+  }
+}
+
+@media (max-width: 420px) {
+  .github-btn .star-count {
+    display: none;
   }
 }

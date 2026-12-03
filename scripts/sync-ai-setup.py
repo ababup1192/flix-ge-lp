@@ -13,7 +13,7 @@ page = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<script src="../analytics.js?v=3"></script>
+<script src="../analytics.js?v=4"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Flix_GE setup — instructions for an AI agent</title>
 <link rel="canonical" href="https://flixge.dev/ai-setup/" />

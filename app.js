@@ -234,6 +234,8 @@
       "qs.terminal.dashboardLabel": "# ダッシュボードを開く",
       "qs.terminal.dashboard": "fge dashboard",
       "qs.github": "GitHub で詳しく見る",
+      "qs.star": "⭐ GitHub でスターする",
+      "nav.star": "Star",
       "qs.templates": "公式テンプレート一覧",
     },
     en: {
@@ -470,6 +472,8 @@
       "qs.terminal.dashboardLabel": "# Open the dashboard",
       "qs.terminal.dashboard": "fge dashboard",
       "qs.github": "View on GitHub",
+      "qs.star": "⭐ Star on GitHub",
+      "nav.star": "Star",
       "qs.templates": "Browse Templates",
     },
   };
@@ -796,6 +800,31 @@
       if (!j || !j.tag_name) return;
       sessionStorage.setItem(key, j.tag_name);
       show(j.tag_name);
+    })
+    .catch(() => {});
+})();
+
+// スター数は GitHub の API から取り、取れない時はボタンを数なしで出す。
+(function syncStarCount() {
+  const slots = document.querySelectorAll("[data-star-count]");
+  if (!slots.length) return;
+  const show = (n) => {
+    if (!Number.isFinite(n) || n <= 0) return;
+    const text = n >= 1000 ? `${(n / 1000).toFixed(1)}k` : String(n);
+    slots.forEach((el) => {
+      el.textContent = text;
+      el.hidden = false;
+    });
+  };
+  const key = "flixge.stars";
+  const cached = sessionStorage.getItem(key);
+  if (cached) return show(Number(cached));
+  fetch("https://api.github.com/repos/ababup1192/flix_game_engine")
+    .then((r) => (r.ok ? r.json() : null))
+    .then((j) => {
+      if (!j || typeof j.stargazers_count !== "number") return;
+      sessionStorage.setItem(key, String(j.stargazers_count));
+      show(j.stargazers_count);
     })
     .catch(() => {});
 })();
