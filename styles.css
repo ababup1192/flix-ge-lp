@@ -244,25 +244,51 @@ code {
 .github-btn {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  padding: 7px 14px;
-  border-radius: 999px;
+  min-height: 38px;
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 12px;
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid var(--border-subtle);
   font-size: 0.85rem;
   font-weight: 600;
-  transition: border-color 0.2s ease, background 0.2s ease;
+  white-space: nowrap;
+  transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.github-btn > svg {
+  flex: 0 0 auto;
+  margin-left: 11px;
+}
+
+.github-label {
+  padding: 0 11px 0 7px;
 }
 
 .star-count {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 3px;
-  padding: 1px 8px;
-  border-radius: 999px;
+  min-width: 44px;
+  padding: 1px 9px;
+  border-radius: 8px;
   background: rgba(255, 255, 255, 0.1);
+  font-family: var(--font-mono);
   font-size: 0.78rem;
   font-variant-numeric: tabular-nums;
+}
+
+.github-btn .star-count {
+  align-self: stretch;
+  border-left: 1px solid var(--border-subtle);
+  border-radius: 0;
+  background: rgba(255, 255, 255, 0.045);
+}
+
+.github-btn .star-count::before {
+  display: none;
 }
 
 .star-count::before {
@@ -274,12 +300,34 @@ code {
   display: none;
 }
 
-.star-cta {
-  gap: 10px;
+.btn.star-cta {
+  display: inline-grid;
+  grid-template-columns: auto auto auto;
+  align-items: stretch;
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
+  isolation: isolate;
+  white-space: nowrap;
+}
+
+.star-cta > svg {
+  align-self: center;
+  flex: 0 0 auto;
+  margin-left: 20px;
+}
+
+.star-cta > [data-i18n="qs.star"] {
+  display: inline-flex;
+  align-items: center;
+  padding: 13px 18px 13px 9px;
 }
 
 .star-cta .star-count {
-  background: rgba(11, 13, 18, 0.18);
+  align-self: stretch;
+  border-left: 1px solid rgba(8, 16, 24, 0.2);
+  border-radius: 0;
+  background: rgba(8, 16, 24, 0.13);
 }
 
 .star-cta .star-count::before {
@@ -289,6 +337,7 @@ code {
 .github-btn:hover {
   border-color: var(--border-hover);
   background: rgba(255, 255, 255, 0.11);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.24);
 }
 
 /* Split Game Showcase Hero */
@@ -3003,12 +3052,19 @@ a.panel-badge:hover {
   .github-label {
     display: none;
   }
+  .github-btn > svg {
+    margin-right: 10px;
+  }
   .version-pill,
   .cta-terminal .term-title {
     display: none;
   }
   .cta-box {
     padding: 24px;
+  }
+  .btn.star-cta {
+    grid-template-columns: auto 1fr auto;
+    width: 100%;
   }
   .prompt-card,
   .prompt-card-full {
