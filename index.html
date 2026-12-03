@@ -18,11 +18,11 @@
   <meta name="twitter:title" content="Flix_GE — Turn AI speed into game quality." />
   <meta name="twitter:description" content="AI-native 2D, HD-2D &amp; 3D game engine with built-in types, automated replays, pixel diffs, and WebGPU + WebAssembly export." />
   <meta name="twitter:image" content="https://flixge.dev/assets/ogp.png" />
-  <link rel="icon" type="image/png" href="assets/brand/flix_ge_icon.png" />
+  <link rel="icon" type="image/png" href="assets/brand/flix_ge_icon_64.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=14" />
+  <link rel="stylesheet" href="styles.css?v=15" />
 </head>
 <body>
   <!-- Background Ambient Effects -->
@@ -36,7 +36,7 @@
   <header class="navbar-wrap">
     <nav class="navbar" aria-label="Primary">
       <a href="#top" class="brand">
-        <img src="assets/brand/flix_ge_icon.png" alt="Flix_GE Logo" class="brand-icon" />
+        <img src="assets/brand/flix_ge_icon_128.webp" alt="Flix_GE Logo" class="brand-icon" width="32" height="32" />
         <span class="brand-name">Flix_GE</span>
         <span class="version-pill" id="version-pill">v0.125</span>
       </a>
@@ -129,26 +129,27 @@
 
           <figure class="showcase-main">
             <a id="hero-stage-link" class="showcase-link" href="https://ababup1192.itch.io/flyflyfly" target="_blank" rel="noopener noreferrer">
-              <img id="hero-stage-img" src="assets/gallery/flyflyfly.webp" alt="Fly!Fly!Fly! — one-button 3D game made with Flix_GE" loading="eager" />
+              <video id="hero-stage-video" src="assets/gallery/flyflyfly.mp4" poster="assets/gallery/flyflyfly_thumb.webp" autoplay muted loop playsinline preload="auto" aria-label="Fly!Fly!Fly! — one-button 3D game made with Flix_GE"></video>
+              <img id="hero-stage-img" alt="" hidden />
             </a>
             <div class="showcase-caption" id="hero-stage-caption">Fly!Fly!Fly! · itch.io で遊べる ↗</div>
           </figure>
 
           <div class="showcase-thumbs" aria-label="Select preview scene">
             <button type="button" class="showcase-thumb active" data-hero-scene="flyflyfly" aria-label="Fly!Fly!Fly!">
-              <img src="assets/gallery/flyflyfly.webp" alt="" />
+              <img src="assets/gallery/flyflyfly_thumb.webp" alt="" />
               <span>Fly!</span>
             </button>
             <button type="button" class="showcase-thumb" data-hero-scene="hd2d" aria-label="HD-2D Harbor Town">
-              <img src="assets/gallery/hd2d_town.webp" alt="" />
+              <img src="assets/gallery/hd2d_town_thumb.webp" alt="" />
               <span>HD-2D</span>
             </button>
             <button type="button" class="showcase-thumb" data-hero-scene="retro3d" aria-label="Retro 3D Horror">
-              <img src="assets/gallery/retro3d_horror.webp" class="is-pixel" alt="" />
+              <img src="assets/gallery/retro3d_horror_thumb.webp" class="is-pixel" alt="" />
               <span>Retro 3D</span>
             </button>
             <button type="button" class="showcase-thumb" data-hero-scene="rpg" aria-label="Classic RPG">
-              <img src="assets/gallery/rpg_rune.webp" class="is-pixel" alt="" />
+              <img src="assets/gallery/rpg_rune_thumb.webp" class="is-pixel" alt="" />
               <span>RPG</span>
             </button>
           </div>
@@ -353,7 +354,7 @@
         <div class="signature-tools reveal" id="devtools">
           <div class="sig-card">
             <div class="sig-media has-pin">
-              <img id="img-tape-feature" src="assets/features/tape_feature_ja.webp" data-src-ja="assets/features/tape_feature_ja.webp" data-src-en="assets/features/tape_feature.webp" alt="Flix_GE Tape video review and AI prompt generator" loading="lazy" />
+              <img id="img-tape-feature" loading="lazy" src="assets/features/tape_feature_ja.webp" data-src-ja="assets/features/tape_feature_ja.webp" data-src-en="assets/features/tape_feature.webp" alt="Flix_GE Tape video review and AI prompt generator" loading="lazy" />
               <div class="tape-pin-box" aria-hidden="true">
                 <span data-i18n="sig.tape.pin">対象を囲んで指摘</span>
               </div>
@@ -369,7 +370,7 @@
 
           <div class="sig-card">
             <div class="sig-media">
-              <img id="img-debug-feature" src="assets/features/debug_annotate_ja.webp" data-src-ja="assets/features/debug_annotate_ja.webp" data-src-en="assets/features/debug_annotate.webp" alt="Flix_GE F8 Annotate and Hitch Monitor" loading="lazy" />
+              <img id="img-debug-feature" loading="lazy" src="assets/features/debug_annotate_ja.webp" data-src-ja="assets/features/debug_annotate_ja.webp" data-src-en="assets/features/debug_annotate.webp" alt="Flix_GE F8 Annotate and Hitch Monitor" loading="lazy" />
             </div>
             <div class="sig-body">
               <span class="panel-badge">F8 画面囲み ＆ 自動記録</span>
@@ -880,7 +881,7 @@
   <footer class="footer">
     <div class="container footer-inner">
       <div class="footer-brand">
-        <img src="assets/brand/flix_ge_icon.png" alt="Flix_GE" class="brand-icon small" />
+        <img src="assets/brand/flix_ge_icon_128.webp" alt="Flix_GE" class="brand-icon small" width="24" height="24" loading="lazy" />
         <span>Flix_GE — Flix Game Engine</span>
       </div>
       <div class="footer-meta">
@@ -895,6 +896,6 @@
     </div>
   </footer>
 
-  <script src="app.js?v=16"></script>
+  <script src="app.js?v=17"></script>
 </body>
 </html>

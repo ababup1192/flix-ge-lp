@@ -58,7 +58,8 @@ img {
   max-width: 100%;
 }
 
-img.is-pixel {
+img.is-pixel,
+video.is-pixel {
   image-rendering: pixelated;
 }
 
@@ -721,6 +722,17 @@ code {
   box-shadow:
     0 28px 70px rgba(0, 0, 0, 0.48),
     0 0 54px rgba(56, 189, 248, 0.12);
+}
+
+.showcase-main [hidden] {
+  display: none !important;
+}
+
+/* 元の img と同じ並べ方: 絵の大きさのまま・枠より広ければ枠の幅に縮める（上を合わせて下を切る） */
+.showcase-main video {
+  display: block;
+  max-width: 100%;
+  height: auto;
 }
 
 .showcase-main > img {
@@ -3165,7 +3177,8 @@ a.panel-badge:hover {
 .showcase-link {
   display: contents;
 }
-.showcase-link[href] > img {
+.showcase-link[href] > img,
+.showcase-link[href] > video {
   cursor: pointer;
 }
 

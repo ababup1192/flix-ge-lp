@@ -521,10 +521,13 @@
     });
   }
 
-  // Hero Showcase Console (Animated WebP + auto-advance, pause on hover)
+  // Hero Showcase Console (mp4 / Animated WebP + auto-advance, pause on hover)
+  // video がある場面は mp4 を流す（アニメ webp の 3〜4 割の大きさ）。rpg は差分コマの webp なので img のまま。
   const HERO_SCENES = {
     flyflyfly: {
       img: "assets/gallery/flyflyfly.webp",
+      video: "assets/gallery/flyflyfly.mp4",
+      poster: "assets/gallery/flyflyfly_thumb.webp",
       pixel: false,
       url: "https://ababup1192.itch.io/flyflyfly",
       captionJa: "Fly!Fly!Fly! · itch.io で遊べる ↗",
@@ -532,12 +535,16 @@
     },
     hd2d: {
       img: "assets/gallery/hd2d_town.webp",
+      video: "assets/gallery/hd2d_town.mp4",
+      poster: "assets/gallery/hd2d_town_thumb.webp",
       pixel: false,
       captionJa: "HD-2D 港町デモ",
       captionEn: "HD-2D Harbor Town",
     },
     retro3d: {
       img: "assets/gallery/retro3d_horror.webp",
+      video: "assets/gallery/retro3d_horror.mp4",
+      poster: "assets/gallery/retro3d_horror_thumb.webp",
       pixel: true,
       captionJa: "レトロ 3D ホラー",
       captionEn: "Retro 3D Horror",
@@ -556,6 +563,7 @@
   let heroTimer = null;
   const heroShowcaseEl = document.querySelector(".hero-showcase");
   const heroStageImg = document.getElementById("hero-stage-img");
+  const heroStageVideo = document.getElementById("hero-stage-video");
   const heroStageCaption = document.getElementById("hero-stage-caption");
   const heroStageLink = document.getElementById("hero-stage-link");
   const heroTabs = document.querySelectorAll(".showcase-tab");
@@ -565,9 +573,27 @@
     const scene = HERO_SCENES[sceneId];
     if (!scene) return;
     currentHeroScene = sceneId;
-    if (heroStageImg) {
+    const label = currentLang === "ja" ? scene.captionJa : scene.captionEn;
+    if (scene.video && heroStageVideo) {
+      if (heroStageVideo.getAttribute("src") !== scene.video) {
+        heroStageVideo.poster = scene.poster || "";
+        heroStageVideo.src = scene.video;
+      }
+      heroStageVideo.classList.toggle("is-pixel", Boolean(scene.pixel));
+      heroStageVideo.setAttribute("aria-label", label);
+      heroStageVideo.hidden = false;
+      const playing = heroStageVideo.play();
+      if (playing && playing.catch) playing.catch(() => {});
+      if (heroStageImg) heroStageImg.hidden = true;
+    } else if (heroStageImg) {
       heroStageImg.src = scene.img;
+      heroStageImg.alt = label;
       heroStageImg.classList.toggle("is-pixel", Boolean(scene.pixel));
+      heroStageImg.hidden = false;
+      if (heroStageVideo) {
+        heroStageVideo.pause();
+        heroStageVideo.hidden = true;
+      }
     }
     if (heroStageLink) {
       if (scene.url) heroStageLink.setAttribute("href", scene.url);
