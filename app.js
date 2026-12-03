@@ -482,14 +482,14 @@
     if (q === "ja" || q === "en") return q;
     const saved = window.localStorage.getItem("flix_ge_lang");
     if (saved === "ja" || saved === "en") return saved;
-    return navigator.language && navigator.language.toLowerCase().startsWith("ja") ? "ja" : "en";
+    const langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""];
+    return String(langs[0]).toLowerCase().startsWith("ja") ? "ja" : "en";
   }
 
   function applyLanguage(lang) {
     currentLang = lang;
     document.documentElement.lang = lang;
     document.documentElement.dataset.lang = lang;
-    window.localStorage.setItem("flix_ge_lang", lang);
 
     const dict = I18N[lang] || I18N.ja;
     document.querySelectorAll("[data-i18n]").forEach((el) => {
@@ -686,6 +686,8 @@
     btn.addEventListener("click", () => {
       const lang = btn.getAttribute("data-set-lang");
       if (lang === "ja" || lang === "en") {
+        // WhyNot: 自動で決めた言語は控えない — 控えると、後でブラウザの言語を替えても最初の訪問の言語のままになる。
+        window.localStorage.setItem("flix_ge_lang", lang);
         applyLanguage(lang);
         selectHeroScene(currentHeroScene);
       }
