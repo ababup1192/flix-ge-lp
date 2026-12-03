@@ -78,8 +78,28 @@
             Flix_GE は、AI との実装を型・自動リプレイ・画素差・Tape 動画レビューで確かめながら進めるゲームエンジンです。2D・HD-2D・3D を、PC から Web まで高い品質で仕上げます。
           </p>
 
+          <div class="prompt-card prompt-card-compact">
+            <div class="prompt-card-head">
+              <span class="prompt-support" data-i18n="prompt.support">Claude / Codex 対応</span>
+              <div class="prompt-badges" aria-hidden="true">
+                <span class="prompt-badge" data-i18n="prompt.claude">Claude</span>
+                <span class="prompt-badge is-codex" data-i18n="prompt.codex">Codex</span>
+              </div>
+            </div>
+            <div class="prompt-composer">
+              <p id="hero-prompt-text" class="prompt-text" data-i18n="prompt.text">Flix Game Engine でゲームを作りたいです。https://ababup1192.github.io/flix-ge-lp/ai-setup/ の手順でセットアップして、作りたいゲームを私に聞いてから 1 本作り、動くところを見せてください。</p>
+              <span class="prompt-send" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
+              </span>
+            </div>
+            <button type="button" class="copy-btn prompt-copy-btn" data-copy-target="hero-prompt-text">
+              <span data-i18n="prompt.copy">この一文をコピー</span>
+            </button>
+            <p class="prompt-note" data-i18n="prompt.note">コマンドは不要。AI が必要な物を入れ、作りたいゲームを聞いて、作って見せます。</p>
+          </div>
+
           <div class="hero-ctas">
-            <a href="#ai-loop" class="btn btn-primary" data-i18n="hero.ctaLoop">AI 開発ループを見る</a>
+            <a href="#quickstart" class="btn btn-primary" data-i18n="hero.ctaLoop">一文で始める</a>
             <a href="#showcase" class="btn btn-glass" data-i18n="hero.ctaDemo">ブラウザで遊ぶ</a>
           </div>
 
@@ -772,30 +792,63 @@
       <div class="container">
         <div class="cta-box reveal">
           <div class="cta-left">
-            <p class="section-kicker" data-i18n="qs.kicker">GET STARTED IN 2 COMMANDS</p>
-            <h2 class="cta-title" data-i18n="qs.title">2 コマンドで、AI とゲーム制作を始める</h2>
+            <p class="section-kicker" data-i18n="qs.kicker">GET STARTED IN ONE SENTENCE</p>
+            <h2 class="cta-title" data-i18n="qs.title">一文で始める</h2>
             <p class="cta-desc" data-i18n="qs.desc">
-              macOS / Windows / Linux 対応。初回起動時にエンジン本体と JDK を自動取得し、Claude Code と連携するダッシュボードが立ち上がります。
+              Claude の Code タブ / Claude Code、または Codex アプリ / CLI に、この一文を貼り付けてください。
             </p>
-            <div class="cta-links">
-              <a href="https://github.com/ababup1192/flix_game_engine" target="_blank" rel="noopener noreferrer" class="btn btn-primary" data-i18n="qs.github">GitHub で詳しく見る</a>
-              <a href="https://github.com/ababup1192/flix_game_engine/tree/main/templates" target="_blank" rel="noopener noreferrer" class="btn btn-glass" data-i18n="qs.templates">公式テンプレート一覧</a>
-            </div>
           </div>
 
-          <div class="cta-terminal">
+          <div class="prompt-card prompt-card-full">
+            <div class="prompt-card-head">
+              <span class="prompt-support" data-i18n="prompt.support">Claude / Codex 対応</span>
+              <div class="prompt-badges" aria-hidden="true">
+                <span class="prompt-badge" data-i18n="prompt.claude">Claude</span>
+                <span class="prompt-badge is-codex" data-i18n="prompt.codex">Codex</span>
+              </div>
+            </div>
+            <div class="prompt-composer">
+              <p id="quickstart-prompt-text" class="prompt-text" data-i18n="prompt.text">Flix Game Engine でゲームを作りたいです。https://ababup1192.github.io/flix-ge-lp/ai-setup/ の手順でセットアップして、作りたいゲームを私に聞いてから 1 本作り、動くところを見せてください。</p>
+              <span class="prompt-send" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
+              </span>
+            </div>
+            <button type="button" class="copy-btn prompt-copy-btn" data-copy-target="quickstart-prompt-text">
+              <span data-i18n="prompt.copy">この一文をコピー</span>
+            </button>
+            <p class="prompt-note" data-i18n="prompt.note">コマンドは不要。AI が必要な物を入れ、作りたいゲームを聞いて、作って見せます。</p>
+          </div>
+
+          <div class="terminal-option">
+            <div class="terminal-option-head">
+              <div>
+                <span class="terminal-option-kicker" data-i18n="qs.terminal.kicker">MANUAL SETUP</span>
+                <h3 data-i18n="qs.terminal.title">手で入れる場合</h3>
+              </div>
+              <p data-i18n="qs.terminal.desc">ターミナル操作に慣れている方向けです。</p>
+            </div>
+            <div class="cta-terminal">
             <div class="term-bar">
               <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
-              <span class="term-title">zsh — quick start</span>
+              <span class="term-title" data-i18n="qs.terminal.bar">Terminal — manual install</span>
               <button type="button" class="copy-btn small" data-copy-target="quickstart-code">
                 <span data-i18n="common.copy">コピー</span>
               </button>
             </div>
-            <pre id="quickstart-code"><code><span class="c-muted"># 1. Install fge CLI</span>
-curl -fsSL https://github.com/ababup1192/flix_game_engine/releases/latest/download/install.sh | sh
+            <pre id="quickstart-code"><code><span class="c-muted" data-i18n="qs.terminal.unixLabel"># macOS / Linux</span>
+<span data-i18n="qs.terminal.unix">curl -fsSL https://github.com/ababup1192/flix_game_engine/releases/latest/download/install.sh | sh</span>
 
-<span class="c-muted"># 2. Open dashboard (auto-fetches engine &amp; JDK)</span>
-fge dashboard</code></pre>
+<span class="c-muted" data-i18n="qs.terminal.windowsLabel"># Windows PowerShell</span>
+<span data-i18n="qs.terminal.windows">irm https://github.com/ababup1192/flix_game_engine/releases/latest/download/install.ps1 | iex</span>
+
+<span class="c-muted" data-i18n="qs.terminal.dashboardLabel"># Open the dashboard</span>
+<span data-i18n="qs.terminal.dashboard">fge dashboard</span></code></pre>
+            </div>
+          </div>
+
+          <div class="cta-links">
+            <a href="https://github.com/ababup1192/flix_game_engine" target="_blank" rel="noopener noreferrer" class="btn btn-primary" data-i18n="qs.github">GitHub で詳しく見る</a>
+            <a href="https://github.com/ababup1192/flix_game_engine/tree/main/templates" target="_blank" rel="noopener noreferrer" class="btn btn-glass" data-i18n="qs.templates">公式テンプレート一覧</a>
           </div>
         </div>
       </div>

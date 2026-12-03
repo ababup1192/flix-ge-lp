@@ -10,7 +10,7 @@
       "hero.title": "AIの速さを、<br />ゲームの完成度へ。",
       "hero.subtitle":
         "Flix_GE は、AI との実装を型・自動リプレイ・画素差・Tape 動画レビューで確かめながら進めるゲームエンジンです。2D・HD-2D・3D を、PC から Web まで高い品質で仕上げます。",
-      "hero.ctaLoop": "AI 開発ループを見る",
+      "hero.ctaLoop": "一文で始める",
       "hero.ctaDemo": "ブラウザで遊ぶ",
       "hero.pill1": "純粋関数 × 不変 World",
       "hero.pill2": "型・リプレイ・画素差ゲート",
@@ -18,6 +18,17 @@
       "hero.pill4": "WebGPU + WebAssembly",
       "common.copy": "コピー",
       "common.copied": "コピー済み ✓",
+      "prompt.support": "Claude / Codex 対応",
+      "prompt.claude": "Claude",
+      "prompt.codex": "Codex",
+      "prompt.text":
+        "Flix Game Engine でゲームを作りたいです。https://ababup1192.github.io/flix-ge-lp/ai-setup/ の手順でセットアップして、作りたいゲームを私に聞いてから 1 本作り、動くところを見せてください。",
+      "prompt.copy": "この一文をコピー",
+      "prompt.note": "コマンドは不要。AI が必要な物を入れ、作りたいゲームを聞いて、作って見せます。",
+      "ogp.title": "Flix_GE OGP",
+      "ogp.brand": "Flix_GE",
+      "ogp.headline": "AIの速さを、ゲームの完成度へ。",
+      "ogp.eyebrow": "PASTE THIS INTO YOUR AI APP",
       "ai.kicker": "MACHINE-VERIFIED AI WORKFLOW",
       "ai.title": "AIに実装を任せても、壊れたら止められる理由",
       "ai.desc": "各ステップをクリックして、AI との協働ループを確認できます。",
@@ -208,10 +219,20 @@
       "cap.6.title": "AI 開発ツールチェーン",
       "cap.6.desc":
         "常駐型検査 <code>checkd</code>、AST 検索 <code>fge refactor</code>、自動ヒッチ診断 <code>HitchDetector</code>、リプレイ検証 <code>flow</code>、描画予算ゲートを統合。",
-      "qs.kicker": "GET STARTED IN 2 COMMANDS",
-      "qs.title": "2 コマンドで、AI とゲーム制作を始める",
+      "qs.kicker": "GET STARTED IN ONE SENTENCE",
+      "qs.title": "一文で始める",
       "qs.desc":
-        "macOS / Windows / Linux 対応。初回起動時にエンジン本体と JDK を自動取得し、Claude Code と連携するダッシュボードが立ち上がります。",
+        "Claude の Code タブ / Claude Code、または Codex アプリ / CLI に、この一文を貼り付けてください。",
+      "qs.terminal.kicker": "MANUAL SETUP",
+      "qs.terminal.title": "手で入れる場合",
+      "qs.terminal.desc": "ターミナル操作に慣れている方向けです。",
+      "qs.terminal.bar": "Terminal — manual install",
+      "qs.terminal.unixLabel": "# macOS / Linux",
+      "qs.terminal.unix": "curl -fsSL https://github.com/ababup1192/flix_game_engine/releases/latest/download/install.sh | sh",
+      "qs.terminal.windowsLabel": "# Windows PowerShell",
+      "qs.terminal.windows": "irm https://github.com/ababup1192/flix_game_engine/releases/latest/download/install.ps1 | iex",
+      "qs.terminal.dashboardLabel": "# ダッシュボードを開く",
+      "qs.terminal.dashboard": "fge dashboard",
       "qs.github": "GitHub で詳しく見る",
       "qs.templates": "公式テンプレート一覧",
     },
@@ -225,7 +246,7 @@
       "hero.title": "Turn AI speed<br />into game quality.",
       "hero.subtitle":
         "Flix_GE is a game engine that validates AI-assisted development with types, automated replays, pixel diffs, and recorded gameplay review. Build polished 2D, HD-2D, and 3D games—and ship them to the web.",
-      "hero.ctaLoop": "See the AI Loop",
+      "hero.ctaLoop": "Start with One Sentence",
       "hero.ctaDemo": "Play in Browser",
       "hero.pill1": "Pure Functions × Immutable World",
       "hero.pill2": "Type, Replay & Pixel-Diff Gates",
@@ -233,6 +254,17 @@
       "hero.pill4": "WebGPU + WebAssembly",
       "common.copy": "Copy",
       "common.copied": "Copied ✓",
+      "prompt.support": "Works with Claude & Codex",
+      "prompt.claude": "Claude",
+      "prompt.codex": "Codex",
+      "prompt.text":
+        "I want to make a game with Flix Game Engine. Follow https://ababup1192.github.io/flix-ge-lp/ai-setup/ to set it up, ask me what game I want, make it, and show it to me running.",
+      "prompt.copy": "Copy this sentence",
+      "prompt.note": "No commands. The AI installs what's needed, asks what you want, builds it and shows you.",
+      "ogp.title": "Flix_GE OGP",
+      "ogp.brand": "Flix_GE",
+      "ogp.headline": "Turn AI speed into game quality.",
+      "ogp.eyebrow": "PASTE THIS INTO YOUR AI APP",
       "ai.kicker": "MACHINE-VERIFIED AI WORKFLOW",
       "ai.title": "Why You Can Delegate to AI Without Breaking Your Game",
       "ai.desc": "Click any step below to explore how AI and the engine work together.",
@@ -335,6 +367,7 @@
       "filter.playable": "▶ Playable in Browser",
       "filter.3d": "3D / HD-2D",
       "filter.2d": "2D / GIF",
+      "tag.detail": "Details ↗",
       "game.photoreal3d.title": "Bistro 3D Street",
       "game.hd2d.title": "HD-2D Harbor Town",
       "game.saihate.title": "Internet Saihate Dungeon",
@@ -422,10 +455,20 @@
       "cap.6.title": "AI Developer Toolchain",
       "cap.6.desc":
         "Resident type-checker <code>checkd</code>, AST-aware <code>fge refactor</code>, <code>HitchDetector</code> frame diagnostics, <code>flow</code> replays, and render budget gates.",
-      "qs.kicker": "GET STARTED IN 2 COMMANDS",
-      "qs.title": "Start Building with AI in 2 Commands",
+      "qs.kicker": "GET STARTED IN ONE SENTENCE",
+      "qs.title": "Start with one sentence",
       "qs.desc":
-        "Supports macOS, Windows & Linux. Automatically fetches the engine and JDK on first launch and opens a Claude Code-ready dashboard.",
+        "Paste this sentence into Claude's Code tab / Claude Code, or the Codex app / CLI.",
+      "qs.terminal.kicker": "MANUAL SETUP",
+      "qs.terminal.title": "Prefer the terminal?",
+      "qs.terminal.desc": "For people who are comfortable installing from a terminal.",
+      "qs.terminal.bar": "Terminal — manual install",
+      "qs.terminal.unixLabel": "# macOS / Linux",
+      "qs.terminal.unix": "curl -fsSL https://github.com/ababup1192/flix_game_engine/releases/latest/download/install.sh | sh",
+      "qs.terminal.windowsLabel": "# Windows PowerShell",
+      "qs.terminal.windows": "irm https://github.com/ababup1192/flix_game_engine/releases/latest/download/install.ps1 | iex",
+      "qs.terminal.dashboardLabel": "# Open the dashboard",
+      "qs.terminal.dashboard": "fge dashboard",
       "qs.github": "View on GitHub",
       "qs.templates": "Browse Templates",
     },
@@ -691,11 +734,12 @@
       try {
         await navigator.clipboard.writeText(target.textContent.trim());
         const label = btn.querySelector("span");
+        const labelKey = label ? label.getAttribute("data-i18n") : "common.copy";
         btn.classList.add("copied");
         if (label) label.textContent = I18N[currentLang]["common.copied"];
         window.setTimeout(() => {
           btn.classList.remove("copied");
-          if (label) label.textContent = I18N[currentLang]["common.copy"];
+          if (label) label.textContent = I18N[currentLang][labelKey] || I18N[currentLang]["common.copy"];
         }, 1800);
       } catch (_) {
         // Clipboard permission unavailable

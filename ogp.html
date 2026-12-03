@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1200, initial-scale=1.0" />
+  <title data-i18n="ogp.title">Flix_GE OGP</title>
+  <style>
+    :root {
+      --bg: #121318;
+      --card: rgba(18, 21, 29, 0.94);
+      --text: #f1f5f9;
+      --muted: #a8b2c5;
+      --cyan: #38bdf8;
+      --cyan-bright: #22d3ee;
+      --violet: #8b5cf6;
+      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --sans: "Noto Sans JP", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      width: 1200px;
+      height: 630px;
+      margin: 0;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+    }
+    body {
+      position: relative;
+      padding: 42px 54px;
+      background:
+        radial-gradient(circle at 18% 0%, rgba(56, 189, 248, 0.2), transparent 38%),
+        radial-gradient(circle at 92% 90%, rgba(139, 92, 246, 0.22), transparent 42%),
+        #121318;
+    }
+    body::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      opacity: 0.24;
+      background-image:
+        linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px);
+      background-size: 48px 48px;
+      pointer-events: none;
+    }
+    .ogp-game {
+      position: absolute;
+      z-index: 0;
+      top: 0;
+      right: 0;
+      width: 510px;
+      height: 630px;
+      object-fit: cover;
+      object-position: center;
+      filter: saturate(.72) brightness(.42) contrast(1.12);
+      mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,.75) 24%, #000 58%);
+    }
+    .ogp-shell {
+      position: relative;
+      z-index: 1;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+    .ogp-brand {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      font: 700 24px/1 var(--mono);
+    }
+    .ogp-brand img {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      box-shadow: 0 0 30px rgba(34, 211, 238, .22);
+    }
+    .ogp-headline {
+      width: 740px;
+      margin: 22px 0 18px;
+      font-size: 48px;
+      line-height: 1.18;
+      letter-spacing: -.035em;
+      background: linear-gradient(180deg, #fff 24%, #cbd7e8 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .ogp-prompt {
+      width: 850px;
+      padding: 20px 22px;
+      border-radius: 22px;
+      border: 1px solid rgba(56, 189, 248, .38);
+      background: linear-gradient(145deg, rgba(24, 29, 40, .97), rgba(14, 17, 24, .95));
+      box-shadow: 0 24px 60px rgba(0,0,0,.46), 0 0 42px rgba(56,189,248,.08);
+    }
+    .ogp-prompt-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 12px;
+    }
+    .ogp-eyebrow {
+      color: var(--cyan);
+      font: 700 13px/1 var(--mono);
+      letter-spacing: .11em;
+    }
+    .ogp-badges { display: flex; align-items: center; gap: 8px; }
+    .ogp-support { margin-right: 5px; font-size: 14px; font-weight: 700; }
+    .ogp-badge {
+      padding: 5px 11px;
+      border-radius: 999px;
+      color: #d8ccff;
+      background: rgba(139, 92, 246, .13);
+      border: 1px solid rgba(167, 139, 250, .42);
+      font: 700 12px/1 var(--mono);
+    }
+    .ogp-badge.codex {
+      color: var(--cyan-bright);
+      background: rgba(56, 189, 248, .12);
+      border-color: rgba(56, 189, 248, .42);
+    }
+    .ogp-composer {
+      position: relative;
+      min-height: 150px;
+      padding: 18px 72px 18px 19px;
+      border-radius: 16px;
+      background: rgba(7, 9, 14, .86);
+      border: 1px solid rgba(255,255,255,.13);
+    }
+    .ogp-composer p {
+      margin: 0;
+      color: #e1e9f4;
+      font-size: 17px;
+      font-weight: 600;
+      line-height: 1.58;
+      overflow-wrap: normal;
+    }
+    .ogp-send {
+      position: absolute;
+      right: 16px;
+      bottom: 16px;
+      width: 43px;
+      height: 43px;
+      display: grid;
+      place-items: center;
+      border-radius: 13px;
+      color: #071018;
+      background: linear-gradient(135deg, var(--cyan-bright), #60a5fa);
+      font: 800 25px/1 var(--mono);
+    }
+    .ogp-accent {
+      position: absolute;
+      right: 26px;
+      top: 82px;
+      width: 242px;
+      height: 365px;
+      border-radius: 22px;
+      border: 1px solid rgba(255,255,255,.13);
+      box-shadow: inset 0 0 0 1px rgba(56,189,248,.08), 0 24px 60px rgba(0,0,0,.35);
+    }
+  </style>
+</head>
+<body>
+  <img class="ogp-game" src="assets/ogp_game.png" alt="" />
+  <div class="ogp-accent" aria-hidden="true"></div>
+  <main class="ogp-shell">
+    <div class="ogp-brand">
+      <img src="assets/brand/flix_ge_icon.png" alt="" />
+      <span data-i18n="ogp.brand">Flix_GE</span>
+    </div>
+    <h1 class="ogp-headline" data-i18n="ogp.headline">AIの速さを、ゲームの完成度へ。</h1>
+    <section class="ogp-prompt">
+      <div class="ogp-prompt-head">
+        <span class="ogp-eyebrow" data-i18n="ogp.eyebrow">PASTE THIS INTO YOUR AI APP</span>
+        <div class="ogp-badges">
+          <span class="ogp-support" data-i18n="prompt.support">Claude / Codex 対応</span>
+          <span class="ogp-badge" data-i18n="prompt.claude">Claude</span>
+          <span class="ogp-badge codex" data-i18n="prompt.codex">Codex</span>
+        </div>
+      </div>
+      <div class="ogp-composer">
+        <p data-i18n="prompt.text">Flix Game Engine でゲームを作りたいです。<span style="white-space:nowrap">https://ababup1192.github.io/flix-ge-lp/ai-setup/</span> の手順でセットアップして、作りたいゲームを私に聞いてから 1 本作り、動くところを見せてください。</p>
+        <span class="ogp-send" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
+        </span>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
