@@ -621,6 +621,8 @@
     if (reduced) return;
     heroTimer = window.setInterval(() => {
       if (heroPaused || document.hidden) return;
+      // 動画がまだ流せない（遅い回線で読み込み中）間は次へ進まない。src を替えると読みかけが捨てられ、いつまでも映らないため。
+      if (HERO_SCENES[currentHeroScene].video && heroStageVideo && !heroStageVideo.hidden && heroStageVideo.readyState < 3) return;
       const idx = heroOrder.indexOf(currentHeroScene);
       const next = heroOrder[(idx + 1) % heroOrder.length];
       selectHeroScene(next);
