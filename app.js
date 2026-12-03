@@ -769,3 +769,25 @@
   applyLanguage(resolveInitialLang());
   selectHeroScene(currentHeroScene);
 })();
+
+// バッジの版は最新リリースのタグから取る。
+// WhyNot: 頁に版を書き込むだけにしない — リリースのたびに LP を直し忘れて古い版が出たままになる。
+(function syncVersionPill() {
+  const pill = document.getElementById("version-pill");
+  if (!pill) return;
+  const show = (tag) => {
+    const m = /^v?(\d+)\.(\d+)/.exec(tag || "");
+    if (m) pill.textContent = `v${m[1]}.${m[2]}`;
+  };
+  const key = "flixge.latestTag";
+  const cached = sessionStorage.getItem(key);
+  if (cached) return show(cached);
+  fetch("https://api.github.com/repos/ababup1192/flix_game_engine/releases/latest")
+    .then((r) => (r.ok ? r.json() : null))
+    .then((j) => {
+      if (!j || !j.tag_name) return;
+      sessionStorage.setItem(key, j.tag_name);
+      show(j.tag_name);
+    })
+    .catch(() => {});
+})();
