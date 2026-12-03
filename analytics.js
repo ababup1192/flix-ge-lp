@@ -20,13 +20,15 @@
   if (saved === "granted") gtag("consent", "update", { analytics_storage: "granted" });
   if (saved === "denied") gtag("consent", "update", { analytics_storage: "denied" });
 
-  gtag("js", new Date());
-  gtag("config", ID);
-
-  var s = document.createElement("script");
-  s.async = true;
-  s.src = "https://www.googletagmanager.com/gtag/js?id=" + ID;
-  document.head.appendChild(s);
+  // WhyNot: 手元（localhost）と github.io の転送前の頁からは送らない — 確かめた回数が数に混ざる。
+  if (window.location.hostname === "flixge.dev") {
+    gtag("js", new Date());
+    gtag("config", ID);
+    var s = document.createElement("script");
+    s.async = true;
+    s.src = "https://www.googletagmanager.com/gtag/js?id=" + ID;
+    document.head.appendChild(s);
+  }
 
   function lang() { return document.documentElement.lang === "en" ? "en" : "ja"; }
 
