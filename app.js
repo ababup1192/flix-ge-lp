@@ -517,7 +517,6 @@
       img: "assets/gallery/flyflyfly.webp",
       pixel: false,
       url: "https://ababup1192.itch.io/flyflyfly",
-      ms: 12000,
       captionJa: "Fly!Fly!Fly! · itch.io で遊べる ↗",
       captionEn: "Fly!Fly!Fly! · Play on itch.io ↗",
     },
@@ -579,23 +578,17 @@
 
   function startHeroAutoAdvance() {
     if (heroTimer !== null) {
-      window.clearTimeout(heroTimer);
+      window.clearInterval(heroTimer);
       heroTimer = null;
     }
     const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduced) return;
-    // WhyNot: 一律の setInterval にしない — 場面を順に見せる動画（Fly!Fly!Fly! は 12 秒）が途中で切られる。
-    const schedule = () => {
-      const ms = (HERO_SCENES[currentHeroScene] && HERO_SCENES[currentHeroScene].ms) || 5000;
-      heroTimer = window.setTimeout(() => {
-        if (!(heroPaused || document.hidden)) {
-          const idx = heroOrder.indexOf(currentHeroScene);
-          selectHeroScene(heroOrder[(idx + 1) % heroOrder.length]);
-        }
-        schedule();
-      }, ms);
-    };
-    schedule();
+    heroTimer = window.setInterval(() => {
+      if (heroPaused || document.hidden) return;
+      const idx = heroOrder.indexOf(currentHeroScene);
+      const next = heroOrder[(idx + 1) % heroOrder.length];
+      selectHeroScene(next);
+    }, 5000);
   }
 
   heroTabs.forEach((tab) => {
