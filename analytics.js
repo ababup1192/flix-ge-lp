@@ -64,9 +64,11 @@
   function track(name, params) { gtag("event", name, Object.assign({ lang: lang() }, params || {})); }
 
   document.addEventListener("click", function (e) {
-    var el = e.target && e.target.closest ? e.target.closest(".copy-btn, a.game-card, #hero-stage-link, .lang-btn, .github-btn, .star-cta") : null;
+    var el = e.target && e.target.closest ? e.target.closest(".copy-btn, a.game-card, #hero-stage-link, .lang-btn, .github-btn, .star-cta, [data-discussions-place]") : null;
     if (!el || (el.tagName === "A" && !el.getAttribute("href"))) return;
-    if (el.classList.contains("copy-btn")) {
+    if (el.hasAttribute("data-discussions-place")) {
+      track("discussions_click", { place: el.getAttribute("data-discussions-place") });
+    } else if (el.classList.contains("copy-btn")) {
       var target = el.getAttribute("data-copy-target") || "";
       track(/prompt/.test(target) ? "copy_prompt" : "copy_command", { target: target });
     } else if (el.classList.contains("github-btn") || el.classList.contains("star-cta")) {

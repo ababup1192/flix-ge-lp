@@ -2887,6 +2887,7 @@ a.panel-badge:hover {
 
 .footer-meta {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 10px;
 }
@@ -3123,6 +3124,9 @@ a.panel-badge:hover {
   }
   .btn.star-cta {
     grid-template-columns: auto 1fr auto;
+    width: 100%;
+  }
+  .cta-links .btn {
     width: 100%;
   }
   .prompt-card,

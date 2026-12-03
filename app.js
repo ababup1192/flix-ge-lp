@@ -238,6 +238,8 @@
       "qs.star": "GitHub で Star",
       "nav.star": "Star",
       "qs.templates": "公式テンプレート一覧",
+      "qs.discussions": "質問・要望は Discussions へ",
+      "footer.discussions": "Discussions",
     },
     en: {
       "nav.ai": "AI Loop",
@@ -477,6 +479,8 @@
       "qs.star": "Star on GitHub",
       "nav.star": "Star",
       "qs.templates": "Browse Templates",
+      "qs.discussions": "Ask on Discussions",
+      "footer.discussions": "Discussions",
     },
   };
 
