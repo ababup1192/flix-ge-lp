@@ -1,0 +1,430 @@
+{
+ "id": "rpg-starter",
+ "title": "ルーネの泉",
+ "files": [
+  "assets/maps/chief_house.map.json",
+  "assets/maps/inn.map.json",
+  "assets/maps/mine_b1.map.json",
+  "assets/maps/mine_b2.map.json",
+  "assets/maps/mine_b3.map.json",
+  "assets/maps/shop.map.json",
+  "assets/maps/smithy.map.json",
+  "assets/maps/toto_cave.map.json",
+  "assets/maps/village.map.json",
+  "assets/maps/world.map.json",
+  "assets/rpg.battlefx.sprite.json",
+  "assets/rpg.chars.sprite.json",
+  "assets/rpg.foe_moves.json",
+  "assets/rpg.foes.json",
+  "assets/rpg.items.json",
+  "assets/rpg.keys.json",
+  "assets/rpg.mine.sprite.json",
+  "assets/rpg.mixer.json",
+  "assets/rpg.monsters.sprite.json",
+  "assets/rpg.palette.json",
+  "assets/rpg.party.json",
+  "assets/rpg.recolors.json",
+  "assets/rpg.rules.json",
+  "assets/rpg.shops.json",
+  "assets/rpg.spells.json",
+  "assets/rpg.text.json",
+  "assets/rpg.town.sprite.json",
+  "assets/rpg.ui.sprite.json",
+  "assets/rpg.world.sprite.json",
+  "assets/talk/dialogue.json",
+  "assets/talk/rune.yarn",
+  "assets/talk/vocab.json",
+  "font-atlas/default.fontatlas",
+  "project.json"
+ ],
+ "images": [],
+ "sounds": [
+  {
+   "name": "cursor",
+   "path": "assets/sfx/cursor.wav",
+   "looping": false,
+   "seconds": 0.03496598639455782
+  },
+  {
+   "name": "confirm",
+   "path": "assets/sfx/confirm.wav",
+   "looping": false,
+   "seconds": 0.11496598639455782
+  },
+  {
+   "name": "cancel",
+   "path": "assets/sfx/cancel.wav",
+   "looping": false,
+   "seconds": 0.12498866213151927
+  },
+  {
+   "name": "bump",
+   "path": "assets/sfx/bump.wav",
+   "looping": false,
+   "seconds": 0.06997732426303854
+  },
+  {
+   "name": "door",
+   "path": "assets/sfx/door.wav",
+   "looping": false,
+   "seconds": 0.20997732426303856
+  },
+  {
+   "name": "talk_open",
+   "path": "assets/sfx/talk_open.wav",
+   "looping": false,
+   "seconds": 0.10997732426303855
+  },
+  {
+   "name": "talk_next",
+   "path": "assets/sfx/talk_next.wav",
+   "looping": false,
+   "seconds": 0.02997732426303855
+  },
+  {
+   "name": "talk_low",
+   "path": "assets/sfx/talk_low.wav",
+   "looping": false,
+   "seconds": 0.024988662131519273
+  },
+  {
+   "name": "talk_mid",
+   "path": "assets/sfx/talk_mid.wav",
+   "looping": false,
+   "seconds": 0.024988662131519273
+  },
+  {
+   "name": "talk_high",
+   "path": "assets/sfx/talk_high.wav",
+   "looping": false,
+   "seconds": 0.02199546485260771
+  },
+  {
+   "name": "lever",
+   "path": "assets/sfx/lever.wav",
+   "looping": false,
+   "seconds": 0.14997732426303856
+  },
+  {
+   "name": "rock",
+   "path": "assets/sfx/rock.wav",
+   "looping": false,
+   "seconds": 0.18
+  },
+  {
+   "name": "cart",
+   "path": "assets/sfx/cart.wav",
+   "looping": false,
+   "seconds": 0.42
+  },
+  {
+   "name": "chime",
+   "path": "assets/sfx/chime.wav",
+   "looping": false,
+   "seconds": 0.22997732426303855
+  },
+  {
+   "name": "fizzle",
+   "path": "assets/sfx/fizzle.wav",
+   "looping": false,
+   "seconds": 0.24
+  },
+  {
+   "name": "attack",
+   "path": "assets/sfx/attack.wav",
+   "looping": false,
+   "seconds": 0.13995464852607709
+  },
+  {
+   "name": "boss",
+   "path": "assets/sfx/boss.wav",
+   "looping": false,
+   "seconds": 1
+  },
+  {
+   "name": "chest",
+   "path": "assets/sfx/chest.wav",
+   "looping": false,
+   "seconds": 0.36
+  },
+  {
+   "name": "critical",
+   "path": "assets/sfx/critical.wav",
+   "looping": false,
+   "seconds": 0.26
+  },
+  {
+   "name": "encounter",
+   "path": "assets/sfx/encounter.wav",
+   "looping": false,
+   "seconds": 0.44
+  },
+  {
+   "name": "fanfare",
+   "path": "assets/sfx/fanfare.wav",
+   "looping": false,
+   "seconds": 2.5179591836734696
+  },
+  {
+   "name": "flee",
+   "path": "assets/sfx/flee.wav",
+   "looping": false,
+   "seconds": 0.22997732426303855
+  },
+  {
+   "name": "foe_down",
+   "path": "assets/sfx/foe_down.wav",
+   "looping": false,
+   "seconds": 0.32
+  },
+  {
+   "name": "gold",
+   "path": "assets/sfx/gold.wav",
+   "looping": false,
+   "seconds": 0.24997732426303854
+  },
+  {
+   "name": "heal",
+   "path": "assets/sfx/heal.wav",
+   "looping": false,
+   "seconds": 0.46997732426303857
+  },
+  {
+   "name": "hurt",
+   "path": "assets/sfx/hurt.wav",
+   "looping": false,
+   "seconds": 0.16
+  },
+  {
+   "name": "inn",
+   "path": "assets/sfx/inn.wav",
+   "looping": false,
+   "seconds": 2.2
+  },
+  {
+   "name": "level_up",
+   "path": "assets/sfx/level_up.wav",
+   "looping": false,
+   "seconds": 0.92
+  },
+  {
+   "name": "plate",
+   "path": "assets/sfx/plate.wav",
+   "looping": false,
+   "seconds": 0.14997732426303856
+  },
+  {
+   "name": "sleep",
+   "path": "assets/sfx/sleep.wav",
+   "looping": false,
+   "seconds": 0.62
+  },
+  {
+   "name": "spell_fire",
+   "path": "assets/sfx/spell_fire.wav",
+   "looping": false,
+   "seconds": 0.44
+  },
+  {
+   "name": "spell_ice",
+   "path": "assets/sfx/spell_ice.wav",
+   "looping": false,
+   "seconds": 0.5
+  },
+  {
+   "name": "stairs",
+   "path": "assets/sfx/stairs.wav",
+   "looping": false,
+   "seconds": 0.22
+  },
+  {
+   "name": "wiped",
+   "path": "assets/sfx/wiped.wav",
+   "looping": false,
+   "seconds": 1.8
+  },
+  {
+   "name": "bgm_battle",
+   "path": "assets/bgm/bgm_battle.wav",
+   "looping": false,
+   "seconds": 14.4,
+   "loopStart": 1.6,
+   "loopEnd": 14.4
+  },
+  {
+   "name": "bgm_boss",
+   "path": "assets/bgm/bgm_boss.wav",
+   "looping": false,
+   "seconds": 15,
+   "loopStart": 3,
+   "loopEnd": 15
+  },
+  {
+   "name": "bgm_mine",
+   "path": "assets/bgm/bgm_mine.wav",
+   "looping": false,
+   "seconds": 25.263174603174605,
+   "loopEnd": 25.263174603174605
+  },
+  {
+   "name": "bgm_title",
+   "path": "assets/bgm/bgm_title.wav",
+   "looping": false,
+   "seconds": 21.6,
+   "loopStart": 2.4,
+   "loopEnd": 21.6
+  },
+  {
+   "name": "bgm_village",
+   "path": "assets/bgm/bgm_village.wav",
+   "looping": false,
+   "seconds": 21.818185941043083,
+   "loopEnd": 21.818185941043083
+  },
+  {
+   "name": "bgm_world",
+   "path": "assets/bgm/bgm_world.wav",
+   "looping": false,
+   "seconds": 16,
+   "loopEnd": 16
+  }
+ ],
+ "design": {
+  "w": 256,
+  "h": 240
+ },
+ "virtualPad": {
+  "dpad": {
+   "down": "ArrowDown",
+   "left": "ArrowLeft",
+   "right": "ArrowRight",
+   "up": "ArrowUp"
+  },
+  "buttons": [
+   {
+    "label": "A",
+    "code": "KeyZ"
+   },
+   {
+    "label": "B",
+    "code": "KeyX"
+   }
+  ]
+ },
+ "transcoded": {
+  "assets/bgm/bgm_battle.wav": "assets/bgm/bgm_battle.webm",
+  "assets/bgm/bgm_boss.wav": "assets/bgm/bgm_boss.webm",
+  "assets/bgm/bgm_mine.wav": "assets/bgm/bgm_mine.webm",
+  "assets/bgm/bgm_title.wav": "assets/bgm/bgm_title.webm",
+  "assets/bgm/bgm_village.wav": "assets/bgm/bgm_village.webm",
+  "assets/bgm/bgm_world.wav": "assets/bgm/bgm_world.webm",
+  "assets/sfx/attack.wav": "assets/sfx/attack.webm",
+  "assets/sfx/boss.wav": "assets/sfx/boss.webm",
+  "assets/sfx/bump.wav": "assets/sfx/bump.webm",
+  "assets/sfx/cancel.wav": "assets/sfx/cancel.webm",
+  "assets/sfx/cart.wav": "assets/sfx/cart.webm",
+  "assets/sfx/chest.wav": "assets/sfx/chest.webm",
+  "assets/sfx/chime.wav": "assets/sfx/chime.webm",
+  "assets/sfx/confirm.wav": "assets/sfx/confirm.webm",
+  "assets/sfx/critical.wav": "assets/sfx/critical.webm",
+  "assets/sfx/cursor.wav": "assets/sfx/cursor.webm",
+  "assets/sfx/door.wav": "assets/sfx/door.webm",
+  "assets/sfx/encounter.wav": "assets/sfx/encounter.webm",
+  "assets/sfx/fanfare.wav": "assets/sfx/fanfare.webm",
+  "assets/sfx/fizzle.wav": "assets/sfx/fizzle.webm",
+  "assets/sfx/flee.wav": "assets/sfx/flee.webm",
+  "assets/sfx/foe_down.wav": "assets/sfx/foe_down.webm",
+  "assets/sfx/gold.wav": "assets/sfx/gold.webm",
+  "assets/sfx/heal.wav": "assets/sfx/heal.webm",
+  "assets/sfx/hurt.wav": "assets/sfx/hurt.webm",
+  "assets/sfx/inn.wav": "assets/sfx/inn.webm",
+  "assets/sfx/level_up.wav": "assets/sfx/level_up.webm",
+  "assets/sfx/lever.wav": "assets/sfx/lever.webm",
+  "assets/sfx/plate.wav": "assets/sfx/plate.webm",
+  "assets/sfx/rock.wav": "assets/sfx/rock.webm",
+  "assets/sfx/sleep.wav": "assets/sfx/sleep.webm",
+  "assets/sfx/spell_fire.wav": "assets/sfx/spell_fire.webm",
+  "assets/sfx/spell_ice.wav": "assets/sfx/spell_ice.webm",
+  "assets/sfx/stairs.wav": "assets/sfx/stairs.webm",
+  "assets/sfx/talk_high.wav": "assets/sfx/talk_high.webm",
+  "assets/sfx/talk_low.wav": "assets/sfx/talk_low.webm",
+  "assets/sfx/talk_mid.wav": "assets/sfx/talk_mid.webm",
+  "assets/sfx/talk_next.wav": "assets/sfx/talk_next.webm",
+  "assets/sfx/talk_open.wav": "assets/sfx/talk_open.webm",
+  "assets/sfx/wiped.wav": "assets/sfx/wiped.webm",
+  "font-atlas/default.fontatlas": "font-atlas/default.fontatlas.gz"
+ },
+ "deferred": [
+  {
+   "path": "assets/bgm/bgm_village.wav",
+   "bytes": 168917,
+   "names": [
+    "bgm_village"
+   ],
+   "arrivalSeconds": 0.92
+  },
+  {
+   "path": "assets/bgm/bgm_world.wav",
+   "bytes": 127455,
+   "names": [
+    "bgm_world"
+   ],
+   "arrivalSeconds": 1.632
+  },
+  {
+   "path": "assets/bgm/bgm_battle.wav",
+   "bytes": 117042,
+   "names": [
+    "bgm_battle"
+   ],
+   "arrivalSeconds": 2.292
+  },
+  {
+   "path": "assets/bgm/bgm_mine.wav",
+   "bytes": 188981,
+   "names": [
+    "bgm_mine"
+   ],
+   "arrivalSeconds": 3.312
+  },
+  {
+   "path": "assets/bgm/bgm_boss.wav",
+   "bytes": 115464,
+   "names": [
+    "bgm_boss"
+   ],
+   "arrivalSeconds": 3.964
+  }
+ ],
+ "splash": {
+  "startPrompt": "Tap to start",
+  "logo": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAFRElEQVR42uRbXWgcVRT+ZrJNYrNp6MZVWpAWQ30TTNH6VMXG1q2UFgz44EOrUVEQWqg/GPClUKi0KlgQLGo0PhQUfBCKTdPUB/NmwRakL5aKUrBo6BZNUpM0ycoZe6d3Z+/M3J8zm+zmg6HLZtid7+eec+ZONwcD5LvuroAZlcUF7o/E9OQNT/dcv9nIA0BH51rta/WWgniW5E3T4NWbeD3J6wjhrwTyScvCXwnkBdpXd1YSBWhm8gsL80oR/Hp8+XIhn7gEGr3am5CXU+CvVOerBGikIYeLvEiBtxzJe36L0+foOJ/ZEuAgn+ssBIfnt4TvZ0GeXQAu8gLy6yzIswrAtebX9vTihTMXg3/l5ZAFeTYBOMhH3c/f/0CmzrMJwFntyfX1L30IANi07/XMyTsLwEleuL9l8xoAwIZia7gMsiLvJAAnebHO6xV7ZwE4yQv3ye0n3xisK3krAbjJp7kfbYWc5GE6CSaRv2fzDuzsLhlfQGtbB8qtQPdbu2r+dv3oKRTmgLnZ6ar3T18fwbXz3/Gkz4X8vu0fYCkQCF26I/bQyP5sBYiSD4lXgOGxg07xLz7Uh95DJ9AN4PeJuaD6C1zwf8bV8a9w6++J2OgPPHUcA6Xj1kL4tuSHzx50Ji/WtyCd/3zU+HOGzuwPiQsh2ARIIs8FKn7kvHDcFrYi+LrkV3UVWcmL1icmvrH3jiSmxUSE9sI6NwGi5AHguS2D+PLcmyzkVa1v6tdfas7THYdlkEF0rdYCJLU6rhkg6v6fV2eUIuiMw1E47QfEEeRsd6o4//HpAdy4cgGc0K0Fvq67nIWPXKXWp4IoiC4waYe+bbRf3nXCOv5y7C8Pv1/jflQE1c4QFbpX93wWHrbw08gnVWDRGUzjL+75SQRV8dPB81sP4+NvXwyOOORWtZkXwSj29h2rmfnpAIDdDx8IX5sUPxnk/vxk2XgpEHHhfvnfidoTKsDebcfcBQCAkz/e6dF71vcHBwAU7ioGr3WKpKr1UfFLAokgzm9pySlFoIOuI7oUTp4/omeKzkk0iwt8cuqVsAZ8Mf5O1d903F+z7bWq98l9l/a67pGnqxIhMFO+pl8EbaGKrm4d+ef7j8Li53KPL26LbQthzvaLRRJ0IW94Qhp6OIarpEKYaQJ03Y97wEEJSnNfTIs2T4kyTYApZPd7xn5Az8Z+5LtLNTtDUzHpmbh4rjEFULW+8d++Cda/XKhosNnddziYDe69r71evmS7BERsC48fRbT4qQooCQNpSmx4Ach9clUGZ/GrmwAm0x5ut7WkoqVT/KIpMH1SLOYDZwFoC9pku5uIiamN3L+04VEAwMzl2fC2V9d9l6Wws1DC6fKIuwB//TRqRF7gmScOJdYGulGRjyRs3djvNCSx1IC0eV+QJ/f7ad13FUP3VbUhelCnUD0dEimgGy/V/UDcVrkuPN3/WZ20Iyw7TzsxU50dQUWXq7+M9k1tRk5S5+hdfBD5yenUzQ5BnrbLWQWAwdYY3T32DJxNPMdEBKofV4a2/7/ZqXG1uuSNBYgTY2rxJr4efTuIKG2SUJzj3LdNwaXBx6qeED27413kvdVWpGVYT4JJUdR5zk+umooggwTngFUC4nq4SABuz++mUAknBqfo6MwFYwHSBhjR0kwHlzTQ8DR/a5ZfABj8xkZ340K3XXF+pw1mbk56HgDoiJDlhSwFiDx0B6FmIy/DBwAk/KioGckL91MT0MzOKwWQU9Cs5GX3Efe7QdWvq5qRfOwSUJ3YjOSh89PZRk9DmpnaTjeaELop9rk/sJHIA8B/AwBTpJ1ZVnsZCgAAAABJRU5ErkJggg==",
+  "font": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAAEUUlEQVR42uyc626kOhAGPUe8/ytztNKyQo67+2sbbJhU/ZmEgK/lCw2T/wr8alIC7Pu+nz/vwkp/Vv4IEHSE0inn3/e/9KR/Pvfz+XxKKeXP52oJeupXn7dXROlb12fP6x6Jrc62jh1YBfBGs9qYPTJeLUCrLazOUevnXavWKSqfNAP0NsJ5pB6fx889nXFO86A1CxzH6nPv6Pw6D6sNzmVT0rPKbw0iSw61DbZMxVsde2SmGtu61spnZEpulclKtyVSjxB1HRV5lAFRn1/3g1c3tVzSEmBZ6a1FynSt5KMeH91rZNvEEz+zFNXtEe0r1OVlaAmIjKlNtK49m9oqhJJPq2KtafgJG8SeZeNc19YIX1Zo9ZyWwdaMYV3bO/LurpsyE6kbO3WHrqz30d1DlMdScUbSndH5M+sFsAxCwQgAv16AKzYJyi1OfSyzsfFuMzPntTZjPbezSnlKInpqpVuS0Ua1Td0Mr+z8jCBq5a86FgmaaSv1AZYaMLNC6Ve0gbwEqLcndaTqTCmllOQDnNHZ6O5QcC9qiFYNfV/Blm1IKyypNH4r/KuEg5XQcs+M1crDCtbMDMooYd2r2EYStTpUFSaKz3sRMSUO3iu21+iKCJ7Udz+syg6MzauUF261KqV0qNLo5Uu5W4JsuptnTdT5aqWsv1kyKZWxni5aI9Wapa6Ybs8briOWr45Etb5e+ZRl99sHFoiSwS+WABGgpOIAbzA62o2PvJD61hGTqm8UPrTCpcqzfSt6lb3Wy0/prMwLqTMkUdPN1KmXH7eB1o6+PqcsCIpckV/r9fLoTmD27nlmntubprVslDESqnS+AFqEKKJ3LEovGvHKLW507MdUk3nl2PtZXQJK4hWx0Zc/Z38vYPSY8hQyuxy2jplLQBkMtXqjs/4sjQCKGi5eMWVnZcqM7LJg2dlWTdlv5I79z+o22iIre8KMV3e+Wp67R5AVHlbC0t43maK6jYSlwzq9eTRaDdf6foDyXOEpo1KdhWZcBw/q+N6YAyFg+L5Q8BtG6CXf0Z9RcLVCbyj309owOrb6v56YMwAbhvvxQu9LBFCfrEVfBM2+r65ECKPzVj6Y6iV6jW7q9JX9kkK24TIN3DO9zhDAy0spo3LNkhngSfeI1vvwdzbaOQ8ldOu9x6hO+48S4Kn/VOHcyCNltB4B159RHt8YTNlqk9U3gaPRVIJHkmqHWtG8Oh8vTNvTaV561mwFQif2/P3p5S9vjgMgQK5TAb4KQsEIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAP/4fwBnLGeVAc6dEAAAAABJRU5ErkJggg==",
+  "glyphs": "0020000000050500210050000505002200a0000505002300f00005050024014000050500250190000505002601e00005050027023000050500280280000505002902d0000505002a0320000505002b0370000505002c03c0000505002d0410000505002e0460000505002f04b00005050030050000050500310550000505003205a0000505003305f00005050034064000050500350690000505003606e00005050037073000050500380780000505003900000b0505003a00500b0505003b00a00b0505003c00f00b0505003d01400b0505003e01900b0505003f01e00b0505004002300b0505004102800b0505004202d00b0505004303200b0505004403700b0505004503c00b0505004604100b0505004704600b0505004804b00b0505004905000b0505004a05500b0505004b05a00b0505004c05f00b0505004d06400b0505004e06900b0505004f06e00b0505005007300b0505005107800b05050052000016050500530050160505005400a0160505005500f01605050056014016050500570190160505005801e016050500590230160505005a0280160505005b02d0160505005c0320160505005d0370160505005e03c0160505005f041016050500600460160505006104b01605050062050016050500630550160505006405a0160505006505f01605050066064016050500670690160505006806e016050500690730160505006a0780160505006b0000210505006c0050210505006d00a0210505006e00f0210505006f014021050500700190210505007101e02105050072023021050500730280210505007402d02105050075032021050500760370210505007703c02105050078041021050500790460210505007a04b0210505007b0500210505007c0550210505007d05a0210505007e05f0210505",
+  "fontSize": 10,
+  "ascent": 9,
+  "descent": 2,
+  "cellH": 11,
+  "afterTap": {
+   "mode": "engine",
+   "minSeconds": 1.2,
+   "maxSeconds": 3
+  }
+ },
+ "wasmBrotli": "classes.wasm.br",
+ "boot": {
+  "assets": 1011015,
+  "assetsWire": 480200,
+  "wasm": 1098225,
+  "wasmWire": 1166848
+ },
+ "serviceWorker": true,
+ "startupBudget": {
+  "seconds": 16,
+  "why": ""
+ },
+ "engineVersion": "0.125.0",
+ "checks": {
+  "title4g": "ok"
+ }
+}
