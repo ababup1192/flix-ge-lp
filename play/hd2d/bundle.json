@@ -135,15 +135,15 @@
  "boot": {
   "assets": 92776,
   "assetsWire": 70244,
-  "wasm": 1474986,
-  "wasmWire": 1543609
+  "wasm": 1479655,
+  "wasmWire": 1548278
  },
  "serviceWorker": true,
  "startupBudget": {
   "seconds": 16,
   "why": ""
  },
- "engineVersion": "0.125.0",
+ "engineVersion": "0.126.0",
  "checks": {
   "title4g": "skipped",
   "skippedWhy": "--no-browser-check"
