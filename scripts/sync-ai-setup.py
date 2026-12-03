@@ -15,7 +15,7 @@ page = f"""<!DOCTYPE html>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Flix_GE setup — instructions for an AI agent</title>
-<link rel="canonical" href="https://ababup1192.github.io/flix-ge-lp/ai-setup/" />
+<link rel="canonical" href="https://flixge.dev/ai-setup/" />
 <style>
 body {{ margin: 0; background: #121318; color: #e1e9f4; font: 15px/1.65 ui-monospace, SFMono-Regular, Menlo, monospace; }}
 main {{ max-width: 860px; margin: 0 auto; padding: 32px 20px 64px; }}

@@ -22,7 +22,7 @@
       "prompt.claude": "Claude",
       "prompt.codex": "Codex",
       "prompt.text":
-        "Flix Game Engine でゲームを作りたいです。https://ababup1192.github.io/flix-ge-lp/ai-setup/ の手順でセットアップして、作りたいゲームを私に聞いてから 1 本作り、動くところを見せてください。",
+        "Flix Game Engine でゲームを作りたいです。https://flixge.dev/ai-setup/ の手順でセットアップして、作りたいゲームを私に聞いてから 1 本作り、動くところを見せてください。",
       "prompt.copy": "この一文をコピー",
       "prompt.note": "コマンドは不要。AI が必要な物を入れ、作りたいゲームを聞いて、作って見せます。",
       "ogp.title": "Flix_GE OGP",
@@ -258,7 +258,7 @@
       "prompt.claude": "Claude",
       "prompt.codex": "Codex",
       "prompt.text":
-        "I want to make a game with Flix Game Engine. Follow https://ababup1192.github.io/flix-ge-lp/ai-setup/ to set it up, ask me what game I want, make it, and show it to me running.",
+        "I want to make a game with Flix Game Engine. Follow https://flixge.dev/ai-setup/ to set it up, ask me what game I want, make it, and show it to me running.",
       "prompt.copy": "Copy this sentence",
       "prompt.note": "No commands. The AI installs what's needed, asks what you want, builds it and shows you.",
       "ogp.title": "Flix_GE OGP",
