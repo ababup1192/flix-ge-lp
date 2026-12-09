@@ -1,5 +1,5 @@
 {
-  "gameUrl": "./game/index.html?fge=autostart",
+  "gameUrl": "./game/index.html?fge=autostart,portrait",
   "gameDir": "demo",
   "yarnFiles": [
     "assets/talk/01_start.yarn",
