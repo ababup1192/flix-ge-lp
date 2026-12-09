@@ -1,0 +1,22 @@
+title: Ending
+---
+<<fx off>>
+<<audio ambience off fade=2>>
+<<bg club_room grade=lamplight transition=black time=1.5>>
+<<audio se se_pop>>
+<<show chinatsu at=center>>
+chinatsu: ただいま部室！　ほら、ひとりだけ真ん中に立つと、監督って感じでしょ？
+<<hide chinatsu>>
+<<show minato at=center>>
+minato: おっ、先輩が引っ込んで僕がど真ん中に！　……あれ、これ本当に僕が主役なんですか？
+chinatsu: もちろん！　今から脚本家も兼任ね。右のライブエディタで、次の湊くんのセリフを書き換えてみて。
+minato: わかりました！　……じゃあ、次回の映画は宇宙旅行にしましょう！
+chinatsu: ね、読み直さなくてもすぐ画面に出るでしょ？　選ばなかった小道具の反応も気になるよね。
+minato: また校門から遊び直さないとダメですか？
+chinatsu: 行の左の再生ボタンを押せば、その行から始められるよ。条件の中の行でも、変数を合わせて飛んでくれるの。
+minato: テストプレイがめちゃくちゃ楽ですね……！　よし、さっそく台本をいじってみます！
+chinatsu: その意気！　それじゃあ、ここから先はキミの物語を作ってね。
+<<window off>>
+<<overlay 1.0 color=#000000 time=2.0>>
+<<wait 2>>
+===

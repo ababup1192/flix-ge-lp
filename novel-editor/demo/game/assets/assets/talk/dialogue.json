@@ -1,0 +1,649 @@
+{
+  "version": 2,
+  "note": "bin/fge yarn build が assets/talk/01_start.yarn assets/talk/02_walk.yarn assets/talk/03_ending.yarn から書いた木。手で直さない（.yarn を直して build する）",
+  "vocab": "assets/talk/vocab.json",
+  "files": [
+    "assets/talk/01_start.yarn",
+    "assets/talk/02_walk.yarn",
+    "assets/talk/03_ending.yarn"
+  ],
+  "variables": [
+    {
+      "name": "$trust",
+      "value": 0,
+      "file": "assets/talk/01_start.yarn",
+      "line": 3
+    },
+    {
+      "name": "$told",
+      "value": false,
+      "file": "assets/talk/01_start.yarn",
+      "line": 4
+    }
+  ],
+  "nodes": [
+    {
+      "title": "Start",
+      "file": "assets/talk/01_start.yarn",
+      "line": 1,
+      "headers": [],
+      "body": [
+        {
+          "kind": "command",
+          "line": 5,
+          "name": "bg",
+          "args": [
+            "school_gate",
+            "grade=evening",
+            "transition=black",
+            "time=1.5"
+          ]
+        },
+        {
+          "kind": "command",
+          "line": 6,
+          "name": "window",
+          "args": [
+            "bottom"
+          ]
+        },
+        {
+          "kind": "command",
+          "line": 7,
+          "name": "audio",
+          "args": [
+            "se",
+            "se_chime"
+          ]
+        },
+        {
+          "kind": "line",
+          "line": 8,
+          "text": "帰りの支度を終えて校門を出たところで、背後から肩をたたかれた。"
+        },
+        {
+          "kind": "command",
+          "line": 9,
+          "name": "show",
+          "args": [
+            "chinatsu",
+            "at=left",
+            "from=left",
+            "time=0.8"
+          ]
+        },
+        {
+          "kind": "line",
+          "line": 10,
+          "speaker": "chinatsu",
+          "text": "湊くん、ちょっと時間ある？　君に映画の主役を頼みたいんだけど。"
+        },
+        {
+          "kind": "command",
+          "line": 11,
+          "name": "show",
+          "args": [
+            "minato",
+            "at=right",
+            "from=right",
+            "time=0.8"
+          ]
+        },
+        {
+          "kind": "line",
+          "line": 12,
+          "speaker": "minato",
+          "text": "映画！？　先輩、うちパソコン部ですよね？　カメラも何もないじゃないですか。"
+        },
+        {
+          "kind": "line",
+          "line": 13,
+          "speaker": "chinatsu",
+          "text": "ふふ、もう回ってるよ。ほら、私が話してる間、湊くんだけ色が薄いでしょ？"
+        },
+        {
+          "kind": "line",
+          "line": 14,
+          "speaker": "minato",
+          "text": "えっ、本当だ！　あ、僕がしゃべったら濃くなって前に出て、今度は先輩が薄くなった！"
+        },
+        {
+          "kind": "line",
+          "line": 15,
+          "speaker": "chinatsu",
+          "text": "話している人が自動で目立つの。Flix Game Engineで作ってるノベルの中なんだよ。"
+        },
+        {
+          "kind": "command",
+          "line": 16,
+          "name": "audio",
+          "args": [
+            "bgm",
+            "bgm_cheerful"
+          ]
+        },
+        {
+          "kind": "line",
+          "line": 17,
+          "speaker": "minato",
+          "text": "うわっ、軽快な音楽まで鳴り出した！　断る間もなく物語が始まってますよ！"
+        },
+        {
+          "kind": "line",
+          "line": 18,
+          "speaker": "chinatsu",
+          "text": "曲があるとワクワクするでしょ？　よし、まずは街へロケハン出発！"
+        },
+        {
+          "kind": "command",
+          "line": 19,
+          "name": "audio",
+          "args": [
+            "se",
+            "se_whoosh"
+          ]
+        },
+        {
+          "kind": "command",
+          "line": 20,
+          "name": "bg",
+          "args": [
+            "shop_street",
+            "grade=evening",
+            "transition=pan",
+            "time=1.5"
+          ]
+        },
+        {
+          "kind": "line",
+          "line": 21,
+          "speaker": "minato",
+          "text": "景色が横に流れて、一瞬で商店街だ！　歩く手間ゼロですね。"
+        },
+        {
+          "kind": "line",
+          "line": 22,
+          "speaker": "chinatsu",
+          "text": "背景の切り替えひとつで一瞬だよ。ここで主役のセンスを試させて。小道具をひとつ買うなら、どっち？"
+        },
+        {
+          "kind": "options",
+          "line": 23,
+          "options": [
+            {
+              "line": 23,
+              "text": "レトロな懐中電灯",
+              "body": [
+                {
+                  "kind": "set",
+                  "line": 24,
+                  "name": "$trust",
+                  "expr": {
+                    "kind": "+",
+                    "args": [
+                      {
+                        "kind": "variable",
+                        "name": "$trust"
+                      },
+                      {
+                        "kind": "value",
+                        "value": 1
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "line": 25,
+              "text": "紙袋いっぱいの焼き芋",
+              "body": []
+            }
+          ]
+        },
+        {
+          "kind": "line",
+          "line": 26,
+          "speaker": "chinatsu",
+          "text": "ほほう、そっちを選ぶんだ。ちゃんとメモしたよ。次は夕日の見える高台へ行こう！"
+        },
+        {
+          "kind": "jump",
+          "line": 27,
+          "node": "Walk"
+        }
+      ]
+    },
+    {
+      "title": "Walk",
+      "file": "assets/talk/02_walk.yarn",
+      "line": 1,
+      "headers": [],
+      "body": [
+        {
+          "kind": "command",
+          "line": 3,
+          "name": "bg",
+          "args": [
+            "park_hill",
+            "grade=evening",
+            "transition=fade",
+            "time=2.0"
+          ]
+        },
+        {
+          "kind": "line",
+          "line": 4,
+          "speaker": "minato",
+          "text": "おっ、今度は景色がじんわり入れ替わって、見晴らしのいい公園ですね。"
+        },
+        {
+          "kind": "line",
+          "line": 5,
+          "speaker": "chinatsu",
+          "text": "暗転に横流し、クロスフェードまで選べるんだよ。実は裏で別の台本ファイルにも跳んでるの。"
+        },
+        {
+          "kind": "line",
+          "line": 6,
+          "speaker": "minato",
+          "text": "話が長くなってもファイルを分けられるんですね。……あ、向こうの街、夕日がきれいだなあ。"
+        },
+        {
+          "kind": "line",
+          "line": 7,
+          "speaker": "chinatsu",
+          "text": "いいところに目をつけたね。もっと近くで見てみる？"
+        },
+        {
+          "kind": "command",
+          "line": 8,
+          "name": "camera",
+          "args": [
+            "zoom=1.3",
+            "x=-0.1",
+            "y=0.15",
+            "time=1.2"
+          ]
+        },
+        {
+          "kind": "line",
+          "line": 9,
+          "speaker": "minato",
+          "text": "おおっ、視界がぐぐっと近づいた！　映画のアップみたいです！"
+        },
+        {
+          "kind": "line",
+          "line": 10,
+          "speaker": "chinatsu",
+          "text": "注目させたい場所へカメラを寄せられるんだよ。……よし、引いて戻すね。"
+        },
+        {
+          "kind": "command",
+          "line": 11,
+          "name": "camera",
+          "args": [
+            "zoom=1.0",
+            "x=0",
+            "y=0",
+            "time=0.8"
+          ]
+        },
+        {
+          "kind": "if",
+          "line": 12,
+          "clauses": [
+            {
+              "line": 12,
+              "condition": {
+                "kind": ">",
+                "args": [
+                  {
+                    "kind": "variable",
+                    "name": "$trust"
+                  },
+                  {
+                    "kind": "value",
+                    "value": 0
+                  }
+                ]
+              },
+              "body": [
+                {
+                  "kind": "line",
+                  "line": 13,
+                  "speaker": "chinatsu",
+                  "text": "さっき選んだ懐中電灯、実は大正解。暗くなっても安心だね。センス点、{$trust}ポイント進呈！",
+                  "parts": [
+                    {
+                      "text": "さっき選んだ懐中電灯、実は大正解。暗くなっても安心だね。センス点、"
+                    },
+                    {
+                      "expr": {
+                        "kind": "variable",
+                        "name": "$trust"
+                      }
+                    },
+                    {
+                      "text": "ポイント進呈！"
+                    }
+                  ]
+                },
+                {
+                  "kind": "set",
+                  "line": 14,
+                  "name": "$told",
+                  "expr": {
+                    "kind": "value",
+                    "value": true
+                  }
+                }
+              ]
+            },
+            {
+              "line": 15,
+              "body": [
+                {
+                  "kind": "line",
+                  "line": 16,
+                  "speaker": "chinatsu",
+                  "text": "さっき選んだ焼き芋、夕暮れにぴったりだね。お腹が空く名シーンになりそう！"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "line",
+          "line": 18,
+          "speaker": "minato",
+          "text": "さっきの答えでほんとに反応が変わるんだ！　もう片方を選んでたら、別のセリフだったんですよね？"
+        },
+        {
+          "kind": "line",
+          "line": 19,
+          "speaker": "chinatsu",
+          "text": "そう、選んだことを変数に覚えておけるからね。……おっと、そろそろクライマックスの演出いくよ！"
+        },
+        {
+          "kind": "command",
+          "line": 20,
+          "name": "audio",
+          "args": [
+            "bgm",
+            "off"
+          ]
+        },
+        {
+          "kind": "command",
+          "line": 21,
+          "name": "bg",
+          "args": [
+            "park_hill",
+            "grade=night",
+            "transition=fade",
+            "time=2.0"
+          ]
+        },
+        {
+          "kind": "line",
+          "line": 22,
+          "speaker": "minato",
+          "text": "ええっ、急に真っ暗な夜！？　でも手すりも木も、さっきの公園とまったく同じ場所ですよね。"
+        },
+        {
+          "kind": "line",
+          "line": 23,
+          "speaker": "chinatsu",
+          "text": "元の写真は昼の一枚だけ。シェーダーで光と色を変えて、夕方から夜まで作ってるの。"
+        },
+        {
+          "kind": "command",
+          "line": 24,
+          "name": "fx",
+          "args": [
+            "snow"
+          ]
+        },
+        {
+          "kind": "command",
+          "line": 25,
+          "name": "audio",
+          "args": [
+            "ambience",
+            "amb_winter_wind",
+            "fade=2"
+          ]
+        },
+        {
+          "kind": "line",
+          "line": 26,
+          "speaker": "minato",
+          "text": "うわっ、雪まで舞ってきた！　風の音もリアルすぎて、本当に肌寒く感じますよ！"
+        },
+        {
+          "kind": "line",
+          "line": 27,
+          "speaker": "chinatsu",
+          "text": "雪の粒と風の音を重ねると別世界になるでしょ？　……それと、静かな夜にはこれも。せーの！"
+        },
+        {
+          "kind": "command",
+          "line": 28,
+          "name": "audio",
+          "args": [
+            "se",
+            "se_impact"
+          ]
+        },
+        {
+          "kind": "command",
+          "line": 29,
+          "name": "shake",
+          "args": [
+            "strong"
+          ]
+        },
+        {
+          "kind": "command",
+          "line": 30,
+          "name": "text",
+          "args": [
+            "size=huge"
+          ]
+        },
+        {
+          "kind": "line",
+          "line": 31,
+          "speaker": "chinatsu",
+          "text": "わっ！！"
+        },
+        {
+          "kind": "command",
+          "line": 32,
+          "name": "text",
+          "args": [
+            "size=normal"
+          ]
+        },
+        {
+          "kind": "line",
+          "line": 33,
+          "speaker": "minato",
+          "text": "うわああっ！！　画面がグラグラ揺れて字まで特大に！　心臓に悪いですよ先輩！"
+        },
+        {
+          "kind": "line",
+          "line": 34,
+          "speaker": "chinatsu",
+          "text": "あはは、大成功！　揺れと大きな字を合わせると迫力が出るでしょ？　よし、打ち上げに部室へ戻ろう！"
+        },
+        {
+          "kind": "command",
+          "line": 35,
+          "name": "hide",
+          "args": [
+            "all"
+          ]
+        },
+        {
+          "kind": "jump",
+          "line": 36,
+          "node": "Ending"
+        }
+      ]
+    },
+    {
+      "title": "Ending",
+      "file": "assets/talk/03_ending.yarn",
+      "line": 1,
+      "headers": [],
+      "body": [
+        {
+          "kind": "command",
+          "line": 3,
+          "name": "fx",
+          "args": [
+            "off"
+          ]
+        },
+        {
+          "kind": "command",
+          "line": 4,
+          "name": "audio",
+          "args": [
+            "ambience",
+            "off",
+            "fade=2"
+          ]
+        },
+        {
+          "kind": "command",
+          "line": 5,
+          "name": "bg",
+          "args": [
+            "club_room",
+            "grade=lamplight",
+            "transition=black",
+            "time=1.5"
+          ]
+        },
+        {
+          "kind": "command",
+          "line": 6,
+          "name": "audio",
+          "args": [
+            "se",
+            "se_pop"
+          ]
+        },
+        {
+          "kind": "command",
+          "line": 7,
+          "name": "show",
+          "args": [
+            "chinatsu",
+            "at=center"
+          ]
+        },
+        {
+          "kind": "line",
+          "line": 8,
+          "speaker": "chinatsu",
+          "text": "ただいま部室！　ほら、ひとりだけ真ん中に立つと、監督って感じでしょ？"
+        },
+        {
+          "kind": "command",
+          "line": 9,
+          "name": "hide",
+          "args": [
+            "chinatsu"
+          ]
+        },
+        {
+          "kind": "command",
+          "line": 10,
+          "name": "show",
+          "args": [
+            "minato",
+            "at=center"
+          ]
+        },
+        {
+          "kind": "line",
+          "line": 11,
+          "speaker": "minato",
+          "text": "おっ、先輩が引っ込んで僕がど真ん中に！　……あれ、これ本当に僕が主役なんですか？"
+        },
+        {
+          "kind": "line",
+          "line": 12,
+          "speaker": "chinatsu",
+          "text": "もちろん！　今から脚本家も兼任ね。右のライブエディタで、次の湊くんのセリフを書き換えてみて。"
+        },
+        {
+          "kind": "line",
+          "line": 13,
+          "speaker": "minato",
+          "text": "わかりました！　……じゃあ、次回の映画は宇宙旅行にしましょう！"
+        },
+        {
+          "kind": "line",
+          "line": 14,
+          "speaker": "chinatsu",
+          "text": "ね、読み直さなくてもすぐ画面に出るでしょ？　選ばなかった小道具の反応も気になるよね。"
+        },
+        {
+          "kind": "line",
+          "line": 15,
+          "speaker": "minato",
+          "text": "また校門から遊び直さないとダメですか？"
+        },
+        {
+          "kind": "line",
+          "line": 16,
+          "speaker": "chinatsu",
+          "text": "行の左の再生ボタンを押せば、その行から始められるよ。条件の中の行でも、変数を合わせて飛んでくれるの。"
+        },
+        {
+          "kind": "line",
+          "line": 17,
+          "speaker": "minato",
+          "text": "テストプレイがめちゃくちゃ楽ですね……！　よし、さっそく台本をいじってみます！"
+        },
+        {
+          "kind": "line",
+          "line": 18,
+          "speaker": "chinatsu",
+          "text": "その意気！　それじゃあ、ここから先はキミの物語を作ってね。"
+        },
+        {
+          "kind": "command",
+          "line": 19,
+          "name": "window",
+          "args": [
+            "off"
+          ]
+        },
+        {
+          "kind": "command",
+          "line": 20,
+          "name": "overlay",
+          "args": [
+            "1.0",
+            "color=#000000",
+            "time=2.0"
+          ]
+        },
+        {
+          "kind": "command",
+          "line": 21,
+          "name": "wait",
+          "args": [
+            "2"
+          ]
+        }
+      ]
+    }
+  ]
+}

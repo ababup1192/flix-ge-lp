@@ -1,0 +1,10 @@
+{
+  "gameUrl": "./game/index.html?fge=autostart",
+  "gameDir": "demo",
+  "yarnFiles": [
+    "assets/talk/01_start.yarn",
+    "assets/talk/02_walk.yarn",
+    "assets/talk/03_ending.yarn"
+  ],
+  "aspect": 0.5625
+}

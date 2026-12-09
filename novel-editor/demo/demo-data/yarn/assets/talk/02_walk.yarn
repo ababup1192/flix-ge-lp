@@ -1,0 +1,37 @@
+title: Walk
+---
+<<bg park_hill grade=evening transition=fade time=2.0>>
+minato: おっ、今度は景色がじんわり入れ替わって、見晴らしのいい公園ですね。
+chinatsu: 暗転に横流し、クロスフェードまで選べるんだよ。実は裏で別の台本ファイルにも跳んでるの。
+minato: 話が長くなってもファイルを分けられるんですね。……あ、向こうの街、夕日がきれいだなあ。
+chinatsu: いいところに目をつけたね。もっと近くで見てみる？
+<<camera zoom=1.3 x=-0.1 y=0.15 time=1.2>>
+minato: おおっ、視界がぐぐっと近づいた！　映画のアップみたいです！
+chinatsu: 注目させたい場所へカメラを寄せられるんだよ。……よし、引いて戻すね。
+<<camera zoom=1.0 x=0 y=0 time=0.8>>
+<<if $trust > 0>>
+chinatsu: さっき選んだ懐中電灯、実は大正解。暗くなっても安心だね。センス点、{$trust}ポイント進呈！
+<<set $told = true>>
+<<else>>
+chinatsu: さっき選んだ焼き芋、夕暮れにぴったりだね。お腹が空く名シーンになりそう！
+<<endif>>
+minato: さっきの答えでほんとに反応が変わるんだ！　もう片方を選んでたら、別のセリフだったんですよね？
+chinatsu: そう、選んだことを変数に覚えておけるからね。……おっと、そろそろクライマックスの演出いくよ！
+<<audio bgm off>>
+<<bg park_hill grade=night transition=fade time=2.0>>
+minato: ええっ、急に真っ暗な夜！？　でも手すりも木も、さっきの公園とまったく同じ場所ですよね。
+chinatsu: 元の写真は昼の一枚だけ。シェーダーで光と色を変えて、夕方から夜まで作ってるの。
+<<fx snow>>
+<<audio ambience amb_winter_wind fade=2>>
+minato: うわっ、雪まで舞ってきた！　風の音もリアルすぎて、本当に肌寒く感じますよ！
+chinatsu: 雪の粒と風の音を重ねると別世界になるでしょ？　……それと、静かな夜にはこれも。せーの！
+<<audio se se_impact>>
+<<shake strong>>
+<<text size=huge>>
+chinatsu: わっ！！
+<<text size=normal>>
+minato: うわああっ！！　画面がグラグラ揺れて字まで特大に！　心臓に悪いですよ先輩！
+chinatsu: あはは、大成功！　揺れと大きな字を合わせると迫力が出るでしょ？　よし、打ち上げに部室へ戻ろう！
+<<hide all>>
+<<jump Ending>>
+===

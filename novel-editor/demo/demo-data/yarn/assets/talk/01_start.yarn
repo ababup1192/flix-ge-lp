@@ -1,0 +1,28 @@
+title: Start
+---
+<<declare $trust = 0>>
+<<declare $told = false>>
+<<bg school_gate grade=evening transition=black time=1.5>>
+<<window bottom>>
+<<audio se se_chime>>// @ai
+帰りの支度を終えて校門を出たところで、背後から肩をたたかれた。
+<<show chinatsu at=left from=left time=0.8>>
+chinatsu: 湊くん、ちょっと時間ある？　君に映画の主役を頼みたいんだけど。
+<<show minato at=right from=right time=0.8>>
+minato: 映画！？　先輩、うちパソコン部ですよね？　カメラも何もないじゃないですか。
+chinatsu: ふふ、もう回ってるよ。ほら、私が話してる間、湊くんだけ色が薄いでしょ？
+minato: えっ、本当だ！　あ、僕がしゃべったら濃くなって前に出て、今度は先輩が薄くなった！
+chinatsu: 話している人が自動で目立つの。Flix Game Engineで作ってるノベルの中なんだよ。
+<<audio bgm bgm_cheerful>>
+minato: うわっ、軽快な音楽まで鳴り出した！　断る間もなく物語が始まってますよ！
+chinatsu: 曲があるとワクワクするでしょ？　よし、まずは街へロケハン出発！
+<<audio se se_whoosh>>
+<<bg shop_street grade=evening transition=pan time=1.5>>
+minato: 景色が横に流れて、一瞬で商店街だ！　歩く手間ゼロですね。
+chinatsu: 背景の切り替えひとつで一瞬だよ。ここで主役のセンスを試させて。小道具をひとつ買うなら、どっち？
+-> レトロな懐中電灯
+    <<set $trust = $trust + 1>>
+-> 紙袋いっぱいの焼き芋
+chinatsu: ほほう、そっちを選ぶんだ。ちゃんとメモしたよ。次は夕日の見える高台へ行こう！
+<<jump Walk>>
+===
