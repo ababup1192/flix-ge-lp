@@ -364,6 +364,47 @@ function fgePageSwitches() {
 </div>
 <div id="fge-error" style="display: none"></div>
 <script>
+// 静的デモ用: 親ウィンドウ（エディタ）からの postMessage で rd 命令とメモリ上の dialogue.json を直接受け取る
+(function () {
+  if (window.parent === window) return;
+  var origFetch = window.fetch.bind(window);
+  window.fetch = function (input, init) {
+    var url = typeof input === "string" ? input : (input && input.url ? input.url : String(input));
+    if (url.indexOf("dialogue.json") >= 0) {
+      try {
+        var mem = window.parent.__demoDialogueJson;
+        if (typeof mem === "string" && mem.length > 0) {
+          return Promise.resolve(new Response(mem, { status: 200, headers: { "Content-Type": "application/json; charset=utf-8" } }));
+        }
+      } catch (e) {}
+    }
+    return origFetch(input, init);
+  };
+  var reqs = [], current = null;
+  window.addEventListener("message", function (ev) {
+    var d = ev.data;
+    if (!d || d.type !== "fge:demo-rd") return;
+    reqs.push({ id: d.id, raw: String(d.raw || "") });
+  });
+  window.fgeTelemetry = {
+    take: function () {
+      var it = reqs.shift();
+      if (!it) return null;
+      current = it;
+      return it.raw;
+    },
+    reply: function (text) {
+      var it = current;
+      current = null;
+      if (!it) return;
+      try {
+        window.parent.postMessage({ type: "fge:demo-rd-reply", id: it.id, text: String(text) }, "*");
+      } catch (e) {}
+    },
+    due: function () { return false; },
+    frame: function () {}
+  };
+})();
 fgeBootVersion.then(function (v) {
   ["wasm-gc-runtime.js", "fge-web.js", "fge-telemetry.js"].forEach(function (name) {
     var s = document.createElement("script");
