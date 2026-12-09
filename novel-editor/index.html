@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ja" data-lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <script src="../analytics.js?v=6"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flix_GE ノベルライブエディタ — 書くだけで動く、次世代ノベル制作環境</title>
+  <meta name="description" content="Yarn テキスト台本の一覧性と、2D カメラファインダー・立ち絵ドラッグ配置・DAW 風オーディオ波形・リアルタイム追従を 1 画面に統合したノベルライブエディタ。先行案内・ウィッシュリスト登録受付中。" />
+  <link rel="canonical" href="https://flixge.dev/novel-editor/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Flix_GE" />
+  <meta property="og:url" content="https://flixge.dev/novel-editor/" />
+  <meta property="og:title" content="Flix_GE ノベルライブエディタ — 書くだけで動く、次世代ノベル制作環境" />
+  <meta property="og:description" content="テキスト台本を書きながら、カメラ・立ち絵・BGM・エフェクトをリアルタイムに演出。Flix Game Engine が支える次世代ノベルライブエディタ。" />
+  <meta property="og:image" content="https://flixge.dev/assets/ogp.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Flix_GE ノベルライブエディタ" />
+  <meta name="twitter:description" content="テキスト台本×リアルタイム実行×DAW/Figma級ビジュアル操作を 1 画面に。先行案内登録受付中。" />
+  <meta name="twitter:image" content="https://flixge.dev/assets/ogp.png" />
+  <link rel="icon" type="image/png" href="../assets/brand/flix_ge_icon_64.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css?v=15" />
+  <link rel="stylesheet" href="novel-editor.css?v=1" />
+</head>
+<body class="ne-page">
+  <!-- Background Ambient Effects -->
+  <div class="bg-ambient" aria-hidden="true">
+    <div class="glow glow-cyan"></div>
+    <div class="glow glow-violet"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <!-- Floating Glass Navbar -->
+  <header class="navbar-wrap">
+    <nav class="navbar" aria-label="Primary">
+      <div class="ne-brand-group">
+        <a href="../" class="brand" title="汎用ゲームエンジン Flix_GE トップへ">
+          <img src="../assets/brand/flix_ge_icon_128.webp" alt="Flix_GE Logo" class="brand-icon" width="32" height="32" />
+          <span class="brand-name">Flix_GE</span>
+        </a>
+        <span class="ne-brand-sep" aria-hidden="true">/</span>
+        <a href="#top" class="ne-sub-brand">Novel Editor</a>
+      </div>
+
+      <ul class="nav-links">
+        <li><a href="#features">特徴</a></li>
+        <li><a href="#compare">従来との違い</a></li>
+        <li><a href="#wishlist">ウィッシュリスト</a></li>
+        <li><a href="../" class="ne-parent-nav-link">汎用エンジンへ →</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="#wishlist" class="btn btn-primary ne-nav-cta">先行案内を登録</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="ne-hero">
+      <div class="container ne-hero-inner">
+        <div class="ne-eyebrow-row">
+          <div class="hero-badge">
+            <span class="pulse-dot"></span>
+            <span>POWERED BY FLIX_GE · NOVEL LIVE EDITOR</span>
+          </div>
+          <a href="../" class="ne-parent-chip">
+            <span>← 汎用ゲームエンジン Flix_GE 本体を見る</span>
+          </a>
+        </div>
+
+        <h1 class="hero-title ne-hero-title">
+          書くだけで動く、<br />次世代ノベルライブエディタ。
+        </h1>
+        <p class="hero-subtitle ne-hero-subtitle">
+          テキスト台本（Yarn）の圧倒的な執筆スピードと、DAW・Figma 級の直感的なビジュアル演出を 1 画面に。
+          左で実際のゲームを動かしながら、カメラ・立ち絵・BGM・エフェクトをリアルタイムに仕上げられます。
+        </p>
+
+        <div class="hero-ctas ne-hero-ctas">
+          <a href="#wishlist" class="btn btn-primary">ウィッシュリストに登録（無料）</a>
+          <a href="#features" class="btn btn-glass">機能を見る</a>
+          <a href="../" class="btn btn-glass">汎用エンジン Flix_GE へ</a>
+        </div>
+
+        <div class="hero-pills ne-hero-pills">
+          <span class="pill">Yarn テキスト台本が単一ソース</span>
+          <span class="pill">リアルタイム追従・即テスト再生</span>
+          <span class="pill">2D カメラ＆立ち絵ドラッグ配置</span>
+          <span class="pill">DAW 風オーディオ波形フェード</span>
+          <span class="pill">WebAssembly 書き出し・AI 共同編集</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="ne-section">
+      <div class="container">
+        <div class="ne-section-head">
+          <span class="ne-kicker">FEATURES</span>
+          <h2>ノベル制作の「数字手打ち」と「毎回リロード」をなくす。</h2>
+          <p>コード派の一覧性も、GUI 派の直感操作も妥協しない 6 つの設計です。</p>
+        </div>
+
+        <div class="ne-feature-grid">
+          <article class="ne-card">
+            <div class="ne-card-icon is-cyan" aria-hidden="true">▶</div>
+            <h3>リアルタイム追従＆行単位テスト再生</h3>
+            <p>
+              左のゲーム画面を読み進めるだけで、台本の該当行が自動スクロール＆ファイル自動切替で追従。
+              任意のセリフや演出行の <code>▶</code> を押せば、その場から即座に流れを確認できます。
+            </p>
+          </article>
+
+          <article class="ne-card">
+            <div class="ne-card-icon is-violet" aria-hidden="true">⌖</div>
+            <h3>2D カメラビューファインダー</h3>
+            <p>
+              ゲーム画面と同じ縦横比・背景・立ち絵の上にカメラ枠を表示。
+              ドラッグでパン、四隅のハンドルでズーム倍率を直感的にリサイズでき、イージング付きの動きも即プレビューできます。
+            </p>
+          </article>
+
+          <article class="ne-card">
+            <div class="ne-card-icon is-teal" aria-hidden="true">✦</div>
+            <h3>立ち絵ドラッグ配置＆表情即時プレビュー</h3>
+            <p>
+              すでにステージに立っている他キャラとの位置関係を見ながら、立ち絵を直接ドラッグ移動・拡大縮小。
+              表情やスロットを切り替えた瞬間に実画面へ反映されます。
+            </p>
+          </article>
+
+          <article class="ne-card">
+            <div class="ne-card-icon is-cyan" aria-hidden="true">♫</div>
+            <h3>DAW 風波形フェード＆試聴ミキサー</h3>
+            <p>
+              BGM・環境音・効果音をトラックリストから即試聴。
+              波形ビジュアル上でフェード秒数と音量を別々にドラッグ調整でき、プレビュー専用のモニター音量バーも備えています。
+            </p>
+          </article>
+
+          <article class="ne-card">
+            <div class="ne-card-icon is-violet" aria-hidden="true">▤</div>
+            <h3>Notion 風サイドピーク＆演出プリセット</h3>
+            <p>
+              執筆中は台本に集中し、演出を触るときだけ右からプロパティを展開。
+              「驚きアップ＋揺れ＋衝撃音」のような複数行の演出を名前付きプリセットで保存し、<code>+</code> メニューから一括挿入できます。
+            </p>
+          </article>
+
+          <article class="ne-card">
+            <div class="ne-card-icon is-teal" aria-hidden="true">&lt;/&gt;</div>
+            <h3>型付き変数・条件分岐＆ AI 親和性</h3>
+            <p>
+              数値・フラグ・文字列ごとに最適化された変数／条件ビルダーを搭載。
+              実体はクリーンな Yarn テキストなので、Git での差分管理や Claude / Codex による共同執筆とも相性抜群です。
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Comparison Section -->
+    <section id="compare" class="ne-section ne-section-alt">
+      <div class="container">
+        <div class="ne-section-head">
+          <span class="ne-kicker">WHY FLIX_GE NOVEL EDITOR</span>
+          <h2>コード派と GUI 派の「いいとこ取り」を 1 画面で。</h2>
+        </div>
+
+        <div class="ne-compare-grid">
+          <article class="ne-compare-card">
+            <span class="ne-compare-tag">従来のテキスト／コード型</span>
+            <h3>一覧性は高いが、演出調整がつらい</h3>
+            <ul>
+              <li>カメラ座標やズーム倍率を数値で手打ち</li>
+              <li>直すたびに保存→再起動で確認</li>
+              <li>BGM フェードや揺れの強さが感覚で掴みにくい</li>
+            </ul>
+          </article>
+
+          <article class="ne-compare-card">
+            <span class="ne-compare-tag">従来のブロック／GUI 型</span>
+            <h3>触りやすいが、長編執筆や AI 連携が重い</h3>
+            <ul>
+              <li>セリフが増えると一覧性が落ちて編集が遅くなる</li>
+              <li>独自バイナリ／巨大 JSON で Git 管理しづらい</li>
+              <li>AI エージェントに台本レビューや一括修正を頼みにくい</li>
+            </ul>
+          </article>
+
+          <article class="ne-compare-card is-highlight">
+            <span class="ne-compare-tag is-accent">Flix_GE ノベルライブエディタ</span>
+            <h3>テキストが正のまま、制作体験だけモダンに</h3>
+            <ul>
+              <li>Yarn テキスト台本をそのまま編集・Git 管理・AI 連携</li>
+              <li>カメラ・立ち絵・波形・エフェクト・文字送りをライブプレビュー</li>
+              <li>Flix_GE 本体で PC からブラウザ（WASM）までそのまま書き出し</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Wishlist / Waitlist Section -->
+    <section id="wishlist" class="ne-section">
+      <div class="container">
+        <div class="ne-wishlist-shell">
+          <div class="ne-wishlist-copy">
+            <span class="ne-kicker">WISHLIST / EARLY ACCESS</span>
+            <h2>先行公開・β版の案内を受け取る</h2>
+            <p>
+              一般公開や先行テスト版の準備ができ次第、メールでお知らせします。
+              登録は無料・メールアドレスのみで完了します。「こういう機能が欲しい」という要望も大歓迎です。
+            </p>
+            <ul class="ne-wishlist-points">
+              <li>公開・先行βテストの開始をいち早くご案内</li>
+              <li>登録は無料・不要になったらいつでも解除可能</li>
+              <li>いただいた要望は優先開発の参考にします</li>
+            </ul>
+          </div>
+
+          <div class="ne-wishlist-form-card">
+            <iframe
+              data-tally-src="https://tally.so/embed/Kp6EMk?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1"
+              loading="lazy"
+              width="100%"
+              height="420"
+              frameborder="0"
+              marginheight="0"
+              marginwidth="0"
+              title="ノベルエンジンウィッシュリスト"
+            ></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Parent Engine Bridge Section -->
+    <section id="engine" class="ne-section ne-engine-section">
+      <div class="container">
+        <div class="ne-engine-banner">
+          <div class="ne-engine-copy">
+            <span class="ne-kicker">POWERED BY FLIX_GE</span>
+            <h2>土台は、汎用ゲームエンジン Flix_GE。</h2>
+            <p>
+              このノベルライブエディタは、関数型言語 Flix で作られたオープンソースの汎用ゲームエンジン
+              <strong>Flix_GE</strong> の上で動いています。
+              2D・HD-2D・3D・自動リプレイ検証・WebGPU / WebAssembly 書き出しまで、エンジン本体も今すぐ試せます。
+            </p>
+          </div>
+          <div class="ne-engine-actions">
+            <a href="../" class="btn btn-primary">汎用エンジン Flix_GE を見る →</a>
+            <a href="https://github.com/ababup1192/flix_game_engine" target="_blank" rel="noopener noreferrer" class="btn btn-glass">GitHub リポジトリ</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="../" class="ne-footer-home">
+          <img src="../assets/brand/flix_ge_icon_128.webp" alt="Flix_GE" class="brand-icon small" width="24" height="24" loading="lazy" />
+          <span>Flix_GE — Flix Game Engine</span>
+        </a>
+      </div>
+      <div class="footer-meta">
+        <a href="../">汎用エンジン トップ</a>
+        <span>·</span>
+        <a href="#wishlist">ウィッシュリスト</a>
+        <span>·</span>
+        <a href="https://github.com/ababup1192/flix_game_engine" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <span>·</span>
+        <a href="https://github.com/ababup1192/flix_game_engine/discussions" target="_blank" rel="noopener noreferrer">Discussions</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    var d = document,
+      w = "https://tally.so/widgets/embed.js",
+      v = function () {
+        "undefined" != typeof Tally
+          ? Tally.loadEmbeds()
+          : d.querySelectorAll("iframe[data-tally-src]:not([src])").forEach(function (e) {
+              try {
+                /^https?:$/.test(new URL(e.dataset.tallySrc, d.baseURI).protocol) && (e.src = e.dataset.tallySrc);
+              } catch (r) {}
+            });
+      };
+    if ("undefined" != typeof Tally) v();
+    else if (d.querySelector('script[src="' + w + '"]') == null) {
+      var s = d.createElement("script");
+      (s.src = w), (s.onload = v), (s.onerror = v), d.body.appendChild(s);
+    }
+  </script>
+</body>
+</html>
