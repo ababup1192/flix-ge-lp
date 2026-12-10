@@ -71,8 +71,8 @@
  "boot": {
   "assets": 142647,
   "assetsWire": 127958,
-  "wasm": 990350,
-  "wasmWire": 1058973
+  "wasm": 992173,
+  "wasmWire": 1060796
  },
  "startupBudget": {
   "seconds": 16,
