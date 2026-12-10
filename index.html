@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=16" />
+  <link rel="stylesheet" href="styles.css?v=17" />
 </head>
 <body>
   <!-- Background Ambient Effects -->
@@ -42,6 +42,7 @@
       </a>
 
       <ul class="nav-links">
+        <li><a href="#live-editors">ライブエディタ</a></li>
         <li><a href="#ai-loop" data-i18n="nav.ai">AI検証ループ</a></li>
         <li><a href="#showcase" data-i18n="nav.showcase">作品例</a></li>
         <li><a href="#benchmarks" data-i18n="nav.benchmarks">ベンチマーク</a></li>
@@ -157,6 +158,86 @@
               <span>RPG</span>
             </button>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Editors Interactive Try-Now Section -->
+    <section id="live-editors" class="section live-editors-section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">INTERACTIVE LIVE EDITORS</p>
+            <h2 class="section-title">ブラウザで今すぐ触れる 2 つのライブエディタ</h2>
+            <p class="section-desc">
+              インストール不要。遊んで・止めて・その場で調整して AI メモを残す制作体験を、ブラウザのまま試せます。
+            </p>
+          </div>
+        </div>
+
+        <div class="live-editors-grid">
+          <article class="le-card is-game">
+            <div class="le-card-head">
+              <span class="le-badge is-emerald">ゲーム用 · ライブ・リプレイ</span>
+              <span class="le-tag">ブロック崩しデモ</span>
+            </div>
+            <h3 class="le-title">Flix_GE ゲーム ライブエディタ</h3>
+            <p class="le-desc">
+              遊んだ直後に止めて、区間ループ再生しながら速度やパドル幅をリアルタイム調整。オブジェクトをクリックして AI メモを直接貼れます。
+            </p>
+            <div class="le-media">
+              <video
+                src="assets/gallery/live_editor_breakout.webm"
+                poster="assets/gallery/live_editor_breakout_thumb.webp"
+                autoplay
+                muted
+                loop
+                playsinline
+                preload="metadata"
+                aria-label="Flix_GE ゲーム ライブエディタ — 遊ぶ・止める・ループ再生・プロパティ調整・AIメモの実機録画"
+              ></video>
+            </div>
+            <ul class="le-points">
+              <li>🎮 遊ぶだけでタイムラインにインプット＆イベントを自動記録</li>
+              <li>🔁 止めた区間のループ再生＆スライダー調整で軌道が即時変化</li>
+              <li>✨ ボールやブロックを選んでその場に AI メモをピン留め</li>
+            </ul>
+            <div class="le-actions">
+              <a href="live-editor/demo/" class="btn btn-primary" data-track-event="game_live_demo_click">▶ ブラウザで触ってみる</a>
+            </div>
+          </article>
+
+          <article class="le-card is-novel">
+            <div class="le-card-head">
+              <span class="le-badge is-violet">ノベル用 · ライブプレビュー</span>
+              <span class="le-tag">千夏先輩のノベル教室</span>
+            </div>
+            <h3 class="le-title">Flix_GE ノベル ライブエディタ</h3>
+            <p class="le-desc">
+              台本・立ち絵・カメラ・BGM を触った瞬間に左のゲーム画面へ反映。プロットから動く台本づくりや演出の追加も AI メモで完結します。
+            </p>
+            <div class="le-media">
+              <video
+                src="novel-editor/assets/live_preview.webm"
+                poster="novel-editor/assets/shot_overview.jpg"
+                autoplay
+                muted
+                loop
+                playsinline
+                preload="metadata"
+                aria-label="Flix_GE ノベル ライブエディタ — 台本編集とライブプレビューの実機録画"
+              ></video>
+            </div>
+            <ul class="le-points">
+              <li>📝 台本や演出を編集するとゲーム画面がその場で即アップデート</li>
+              <li>🎥 カメラ寄り引き・立ち絵位置・音の波形を直感的に調整</li>
+              <li>✨ 「AIメモ」でひとこと頼むだけで演出や台本を自動追加</li>
+            </ul>
+            <div class="le-actions">
+              <a href="novel-editor/demo/" class="btn btn-primary" data-track-event="novel_demo_click">▶ ブラウザで触ってみる</a>
+              <a href="novel-editor/" class="btn btn-glass" data-track-event="novel_editor_click">詳細を見る ↗</a>
+            </div>
+          </article>
         </div>
       </div>
     </section>
