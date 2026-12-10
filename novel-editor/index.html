@@ -4,25 +4,25 @@
   <meta charset="UTF-8" />
   <script src="../analytics.js?v=6"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Flix_GE ノベルライブエディタ — 書くだけで動く、次世代ノベル制作環境</title>
-  <meta name="description" content="Yarn テキスト台本の一覧性と、2D カメラファインダー・立ち絵ドラッグ配置・DAW 風オーディオ波形・リアルタイム追従を 1 画面に統合したノベルライブエディタ。先行案内・ウィッシュリスト登録受付中。" />
+  <title>Flix_GE ノベルライブエディタ — 書くだけで動く、ノベルゲーム制作ライブエディタ</title>
+  <meta name="description" content="左でゲームを動かしながら、右でYarn台本と演出をリアルタイム編集。2Dカメラ枠・立ち絵ドラッグ配置・DAW風オーディオ波形を1画面に統合したノベルゲーム制作ライブエディタ。ブラウザで今すぐお試し可能。" />
   <link rel="canonical" href="https://flixge.dev/novel-editor/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Flix_GE" />
   <meta property="og:url" content="https://flixge.dev/novel-editor/" />
-  <meta property="og:title" content="Flix_GE ノベルライブエディタ — 書くだけで動く、次世代ノベル制作環境" />
-  <meta property="og:description" content="テキスト台本を書きながら、カメラ・立ち絵・BGM・エフェクトをリアルタイムに演出。Flix Game Engine が支える次世代ノベルライブエディタ。" />
-  <meta property="og:image" content="https://flixge.dev/assets/ogp.png" />
+  <meta property="og:title" content="Flix_GE ノベルライブエディタ — 書くだけで動く、ノベルゲーム制作ライブエディタ" />
+  <meta property="og:description" content="左でゲームを動かしながら、右で台本と演出をリアルタイム編集。カメラ・立ち絵・BGM波形まで1画面で完結。インストール不要のブラウザお試し版公開中。" />
+  <meta property="og:image" content="https://flixge.dev/novel-editor/assets/shot_overview.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Flix_GE ノベルライブエディタ" />
-  <meta name="twitter:description" content="テキスト台本×リアルタイム実行×DAW/Figma級ビジュアル操作を 1 画面に。先行案内登録受付中。" />
-  <meta name="twitter:image" content="https://flixge.dev/assets/ogp.png" />
+  <meta name="twitter:description" content="書くだけで動く、ノベルゲーム制作ライブエディタ。ブラウザでそのまま試せるお試し版公開中。" />
+  <meta name="twitter:image" content="https://flixge.dev/novel-editor/assets/shot_overview.jpg" />
   <link rel="icon" type="image/png" href="../assets/brand/flix_ge_icon_64.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../styles.css?v=15" />
-  <link rel="stylesheet" href="novel-editor.css?v=1" />
+  <link rel="stylesheet" href="novel-editor.css?v=2" />
 </head>
 <body class="ne-page">
   <!-- Background Ambient Effects -->
@@ -45,103 +45,238 @@
       </div>
 
       <ul class="nav-links">
-        <li><a href="#features">特徴</a></li>
+        <li><a href="#workflow">制作の流れ</a></li>
+        <li><a href="#features">機能</a></li>
         <li><a href="#compare">従来との違い</a></li>
         <li><a href="#wishlist">ウィッシュリスト</a></li>
         <li><a href="../" class="ne-parent-nav-link">汎用エンジンへ →</a></li>
       </ul>
 
       <div class="nav-actions">
-        <a href="demo/" class="btn btn-glass ne-nav-cta">ブラウザでお試し</a>
-        <a href="#wishlist" class="btn btn-primary ne-nav-cta">先行案内を登録</a>
+        <a href="demo/" class="btn btn-primary ne-nav-cta">▶ ブラウザでお試し</a>
+        <a href="#wishlist" class="btn btn-glass ne-nav-cta">先行案内</a>
       </div>
     </nav>
   </header>
 
   <main id="top">
-    <!-- Hero Section -->
+    <!-- Split Hero Section with Interactive Real-UI Showcase -->
     <section class="ne-hero">
-      <div class="container ne-hero-inner">
-        <div class="ne-eyebrow-row">
-          <div class="hero-badge">
-            <span class="pulse-dot"></span>
-            <span>POWERED BY FLIX_GE · NOVEL LIVE EDITOR</span>
+      <div class="container ne-hero-grid">
+        <div class="ne-hero-copy">
+          <div class="ne-eyebrow-row">
+            <div class="hero-badge">
+              <span class="pulse-dot"></span>
+              <span>NOVEL GAME LIVE EDITOR</span>
+            </div>
+            <a href="../" class="ne-parent-chip">
+              <span>← Flix_GE 本体へ</span>
+            </a>
           </div>
-          <a href="../" class="ne-parent-chip">
-            <span>← 汎用ゲームエンジン Flix_GE 本体を見る</span>
-          </a>
+
+          <h1 class="hero-title ne-hero-title">
+            書くだけで動く、<br />ノベルゲーム制作<br />ライブエディタ。
+          </h1>
+
+          <p class="hero-subtitle ne-hero-subtitle">
+            左でノベルゲームを動かしながら、右で台本（Yarn）と演出をリアルタイム編集。
+            カメラワーク・立ち絵配置・BGM波形まで、数字の手打ちや再起動なしで仕上げられます。
+          </p>
+
+          <div class="hero-ctas ne-hero-ctas">
+            <a href="demo/" class="btn btn-primary ne-cta-main">▶ ブラウザで今すぐ試す（無料）</a>
+            <a href="#wishlist" class="btn btn-glass">ウィッシュリストに登録</a>
+          </div>
+
+          <p class="ne-hero-note">
+            インストール不要・登録不要。サンプルシナリオをその場で編集して即座に動かせます。
+          </p>
+
+          <div class="ne-spec-strip" aria-label="対応環境・特徴">
+            <span class="ne-spec-item"><strong>16ms</strong> 即時反映</span>
+            <span class="ne-spec-item"><strong>Web / PC</strong> 書き出し</span>
+            <span class="ne-spec-item"><strong>Yarn</strong> テキスト単一ソース</span>
+            <span class="ne-spec-item"><strong>Git / AI</strong> 共同編集</span>
+          </div>
         </div>
 
-        <h1 class="hero-title ne-hero-title">
-          書くだけで動く、<br />次世代ノベルライブエディタ。
-        </h1>
-        <p class="hero-subtitle ne-hero-subtitle">
-          テキスト台本（Yarn）の圧倒的な執筆スピードと、DAW・Figma 級の直感的なビジュアル演出を 1 画面に。
-          左で実際のゲームを動かしながら、カメラ・立ち絵・BGM・エフェクトをリアルタイムに仕上げられます。
-        </p>
+        <!-- Real Editor Screenshot Showcase -->
+        <div class="ne-showcase" aria-label="エディタ実画面プレビュー">
+          <div class="ne-showcase-tabs" role="tablist" aria-label="画面の切り替え">
+            <button type="button" role="tab" aria-selected="true" class="ne-tab active" data-shot="overview">全体画面</button>
+            <button type="button" role="tab" aria-selected="false" class="ne-tab" data-shot="camera">2D カメラ枠</button>
+            <button type="button" role="tab" aria-selected="false" class="ne-tab" data-shot="portrait">立ち絵配置</button>
+            <button type="button" role="tab" aria-selected="false" class="ne-tab" data-shot="audio">波形オーディオ</button>
+          </div>
 
-        <div class="hero-ctas ne-hero-ctas">
-          <a href="demo/" class="btn btn-primary">まずはブラウザでお試し →</a>
-          <a href="#wishlist" class="btn btn-glass">ウィッシュリストに登録（無料）</a>
-          <a href="../" class="btn btn-glass">汎用エンジン Flix_GE へ</a>
-        </div>
+          <figure class="ne-window-frame">
+            <div class="ne-window-bar" aria-hidden="true">
+              <span class="ne-dot is-red"></span>
+              <span class="ne-dot is-yellow"></span>
+              <span class="ne-dot is-green"></span>
+              <span class="ne-window-title" id="ne-window-title">Flix_GE Novel Live Editor — 01_start.yarn</span>
+              <a href="demo/" class="ne-window-try">デモで触る ↗</a>
+            </div>
+            <a href="demo/" class="ne-stage-link" aria-label="ブラウザでお試しデモを開く">
+              <img
+                id="ne-stage-img"
+                src="assets/shot_overview.jpg"
+                alt="左にノベルゲーム実画面、右にYarn台本とリアルタイム追従ハイライトが並んだエディタ全体画面"
+                width="1024"
+                height="608"
+              />
+            </a>
+            <figcaption class="ne-stage-caption" id="ne-stage-caption">
+              左のゲーム進行に合わせて台本が自動追従。任意の行の <code>▶</code> から即テスト再生できます。
+            </figcaption>
+          </figure>
 
-        <div class="hero-pills ne-hero-pills">
-          <span class="pill">Yarn テキスト台本が単一ソース</span>
-          <span class="pill">リアルタイム追従・即テスト再生</span>
-          <span class="pill">2D カメラ＆立ち絵ドラッグ配置</span>
-          <span class="pill">DAW 風オーディオ波形フェード</span>
-          <span class="pill">WebAssembly 書き出し・AI 共同編集</span>
+          <div class="ne-thumbs" aria-label="プレビューサムネイル">
+            <button type="button" class="ne-thumb active" data-shot="overview">
+              <img src="assets/shot_overview.jpg" alt="" loading="lazy" />
+              <span>全体画面</span>
+            </button>
+            <button type="button" class="ne-thumb" data-shot="camera">
+              <img src="assets/shot_camera.jpg" alt="" loading="lazy" />
+              <span>カメラ枠</span>
+            </button>
+            <button type="button" class="ne-thumb" data-shot="portrait">
+              <img src="assets/shot_portrait.jpg" alt="" loading="lazy" />
+              <span>立ち絵配置</span>
+            </button>
+            <button type="button" class="ne-thumb" data-shot="audio">
+              <img src="assets/shot_audio.jpg" alt="" loading="lazy" />
+              <span>波形BGM</span>
+            </button>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Features Section -->
+    <!-- 3-Step Workflow: How Script Becomes Live Scene -->
+    <section id="workflow" class="ne-section ne-section-alt">
+      <div class="container">
+        <div class="ne-section-head">
+          <span class="ne-kicker">HOW IT WORKS</span>
+          <h2>数行の台本が、その場で動くノベルゲームに。</h2>
+          <p>シナリオは読みやすいテキストのまま。細かい演出だけビジュアルで調整できます。</p>
+        </div>
+
+        <div class="ne-workflow-grid">
+          <div class="ne-code-panel">
+            <div class="ne-code-head">
+              <span class="ne-code-filename">01_start.yarn</span>
+              <span class="ne-code-badge">テキスト単一ソース</span>
+            </div>
+            <pre class="ne-code-body"><code><span class="tok-cmd">&lt;&lt;bg school_gate dusk fade 1.5&gt;&gt;</span>
+<span class="tok-cmd">&lt;&lt;show chinatsu left&gt;&gt;</span>
+<span class="tok-spk">千夏:</span> 湊くん、ちょっと時間ある？
+<span class="tok-cmd">&lt;&lt;show minato right&gt;&gt;</span>
+<span class="tok-spk">湊:</span> 映画！？ うちパソコン部ですよね？
+<span class="tok-cmd">&lt;&lt;camera 1.3 -0.1 0.15 1.2&gt;&gt;</span>
+<span class="tok-cmd">&lt;&lt;bgm bgm_cheerful 0.5 0.4&gt;&gt;</span>
+<span class="tok-spk">千夏:</span> ふふ、もう回ってるよ。</code></pre>
+            <p class="ne-code-foot">
+              裏側のファイルは標準的な Yarn テキスト。Git の差分レビューや AI（Claude / Codex）による共同執筆もそのまま通ります。
+            </p>
+          </div>
+
+          <ol class="ne-steps">
+            <li class="ne-step-card">
+              <span class="ne-step-num">01</span>
+              <div>
+                <h3>台本をテキストで書く</h3>
+                <p>セリフや地の文、選択肢をエディタ上でテンポよく執筆。コマンドも <code>+</code> メニューから 1 クリックで挿入できます。</p>
+              </div>
+            </li>
+            <li class="ne-step-card">
+              <span class="ne-step-num">02</span>
+              <div>
+                <h3>演出だけ右パネルで直感調整</h3>
+                <p>カメラ・立ち絵・BGM の行をクリックすると Notion 風のサイドピークが開き、ドラッグやスライダーで見た目を詰められます。</p>
+              </div>
+            </li>
+            <li class="ne-step-card">
+              <span class="ne-step-num">03</span>
+              <div>
+                <h3>左のゲームへ即反映・そのまま書き出し</h3>
+                <p>変更はリロードなしで左のゲーム画面へ即座に反映。完成したら PC アプリからブラウザ版（WebAssembly）まで書き出せます。</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- Visual Feature Showcase -->
     <section id="features" class="ne-section">
       <div class="container">
         <div class="ne-section-head">
           <span class="ne-kicker">FEATURES</span>
           <h2>ノベル制作の「数字手打ち」と「毎回リロード」をなくす。</h2>
-          <p>コード派の一覧性も、GUI 派の直感操作も妥協しない 6 つの設計です。</p>
+          <p>コード派の一覧性も、GUI 派の直感操作も妥協しない設計です。</p>
         </div>
 
-        <div class="ne-feature-grid">
-          <article class="ne-card">
-            <div class="ne-card-icon is-cyan" aria-hidden="true">▶</div>
-            <h3>リアルタイム追従＆行単位テスト再生</h3>
-            <p>
-              左のゲーム画面を読み進めるだけで、台本の該当行が自動スクロール＆ファイル自動切替で追従。
-              任意のセリフや演出行の <code>▶</code> を押せば、その場から即座に流れを確認できます。
-            </p>
+        <div class="ne-visual-features">
+          <article class="ne-vfeat">
+            <div class="ne-vfeat-media">
+              <img src="assets/shot_overview.jpg" alt="リアルタイム追従と行単位再生の画面" width="1024" height="608" loading="lazy" />
+            </div>
+            <div class="ne-vfeat-body">
+              <span class="ne-vfeat-tag is-cyan">01 · LIVE FOLLOW</span>
+              <h3>リアルタイム追従＆行単位テスト再生</h3>
+              <p>
+                左のゲーム画面を読み進めるだけで、台本の該当行が自動スクロール＆ファイル自動切替で追従します。
+                任意のセリフや演出行の <code>▶</code> を押せば、リロードなしでその場面から即座に流れを確認できます。
+              </p>
+            </div>
           </article>
 
-          <article class="ne-card">
-            <div class="ne-card-icon is-violet" aria-hidden="true">⌖</div>
-            <h3>2D カメラビューファインダー</h3>
-            <p>
-              ゲーム画面と同じ縦横比・背景・立ち絵の上にカメラ枠を表示。
-              ドラッグでパン、四隅のハンドルでズーム倍率を直感的にリサイズでき、イージング付きの動きも即プレビューできます。
-            </p>
+          <article class="ne-vfeat is-reverse">
+            <div class="ne-vfeat-media">
+              <img src="assets/shot_camera.jpg" alt="2D カメラビューファインダーの操作画面" width="1024" height="608" loading="lazy" />
+            </div>
+            <div class="ne-vfeat-body">
+              <span class="ne-vfeat-tag is-violet">02 · 2D CAMERA</span>
+              <h3>2D カメラビューファインダー</h3>
+              <p>
+                実際の背景・立ち絵の上にカメラ枠を重ねて表示。
+                ドラッグでパン、四隅のハンドルでズーム倍率を直感的にリサイズでき、左の実画面にも最終画角がリアルタイムに反映されます。
+              </p>
+            </div>
           </article>
 
-          <article class="ne-card">
-            <div class="ne-card-icon is-teal" aria-hidden="true">✦</div>
-            <h3>立ち絵ドラッグ配置＆表情即時プレビュー</h3>
-            <p>
-              すでにステージに立っている他キャラとの位置関係を見ながら、立ち絵を直接ドラッグ移動・拡大縮小。
-              表情やスロットを切り替えた瞬間に実画面へ反映されます。
-            </p>
+          <article class="ne-vfeat">
+            <div class="ne-vfeat-media">
+              <img src="assets/shot_portrait.jpg" alt="立ち絵ドラッグ配置ステージの画面" width="1024" height="608" loading="lazy" />
+            </div>
+            <div class="ne-vfeat-body">
+              <span class="ne-vfeat-tag is-teal">03 · PORTRAIT STAGE</span>
+              <h3>立ち絵ドラッグ配置＆表情即時プレビュー</h3>
+              <p>
+                ステージ上の背景・他キャラとのバランスを見ながら、立ち絵を直接ドラッグ移動・拡大縮小。
+                キャラクターや表情差分を切り替えた瞬間にプレビューへ反映されるため、座標の手打ちは不要です。
+              </p>
+            </div>
           </article>
 
-          <article class="ne-card">
-            <div class="ne-card-icon is-cyan" aria-hidden="true">♫</div>
-            <h3>DAW 風波形フェード＆試聴ミキサー</h3>
-            <p>
-              BGM・環境音・効果音をトラックリストから即試聴。
-              波形ビジュアル上でフェード秒数と音量を別々にドラッグ調整でき、プレビュー専用のモニター音量バーも備えています。
-            </p>
+          <article class="ne-vfeat is-reverse">
+            <div class="ne-vfeat-media">
+              <img src="assets/shot_audio.jpg" alt="DAW 風オーディオ波形とフェード調整の画面" width="1024" height="608" loading="lazy" />
+            </div>
+            <div class="ne-vfeat-body">
+              <span class="ne-vfeat-tag is-cyan">04 · DAW AUDIO</span>
+              <h3>DAW 風波形フェード＆試聴ミキサー</h3>
+              <p>
+                BGM・環境音・効果音を波形ビジュアル付きで即試聴。
+                波形の上でフェード秒数と音量を視覚的に確認しながら調整でき、エディタ専用のモニター音量スライダーも備えています。
+              </p>
+            </div>
           </article>
+        </div>
 
+        <!-- Secondary Capabilities -->
+        <div class="ne-mini-grid">
           <article class="ne-card">
             <div class="ne-card-icon is-violet" aria-hidden="true">▤</div>
             <h3>Notion 風サイドピーク＆演出プリセット</h3>
@@ -153,12 +288,17 @@
 
           <article class="ne-card">
             <div class="ne-card-icon is-teal" aria-hidden="true">&lt;/&gt;</div>
-            <h3>型付き変数・条件分岐＆ AI 親和性</h3>
+            <h3>型付き変数・条件分岐＆ AI 共同編集</h3>
             <p>
               数値・フラグ・文字列ごとに最適化された変数／条件ビルダーを搭載。
-              実体はクリーンな Yarn テキストなので、Git での差分管理や Claude / Codex による共同執筆とも相性抜群です。
+              実体はクリーンな Yarn テキストなので、Git のバージョン管理や Claude / Codex との共同制作とも相性抜群です。
             </p>
           </article>
+        </div>
+
+        <div class="ne-inline-cta">
+          <p>百聞は一見にしかず。まずはサンプルシナリオをブラウザで触ってみてください。</p>
+          <a href="demo/" class="btn btn-primary">▶ お試しデモを開く（無料・登録不要）</a>
         </div>
       </div>
     </section>
@@ -284,6 +424,64 @@
   </footer>
 
   <script>
+    // Hero interactive screenshot switcher
+    (function () {
+      var shots = {
+        overview: {
+          src: "assets/shot_overview.jpg",
+          alt: "左にノベルゲーム実画面、右にYarn台本とリアルタイム追従ハイライトが並んだエディタ全体画面",
+          title: "Flix_GE Novel Live Editor — 01_start.yarn",
+          caption: "左のゲーム進行に合わせて台本が自動追従。任意の行の <code>▶</code> から即テスト再生できます。"
+        },
+        camera: {
+          src: "assets/shot_camera.jpg",
+          alt: "2D カメラビューファインダーでズーム枠をドラッグ調整し、左のゲーム画面へ即反映している画面",
+          title: "Flix_GE Novel Live Editor — 2D カメラビューファインダー",
+          caption: "背景と立ち絵の上でカメラ枠を直接ドラッグ＆リサイズ。左の実画面に最終画角が即反映されます。"
+        },
+        portrait: {
+          src: "assets/shot_portrait.jpg",
+          alt: "立ち絵ドラッグ配置ステージでキャラクターの位置とサイズを調整している画面",
+          title: "Flix_GE Novel Live Editor — 立ち絵ドラッグ配置",
+          caption: "ステージ上でキャラを直接ドラッグ配置・拡大縮小。表情やキャラ切り替えもその場で確認できます。"
+        },
+        audio: {
+          src: "assets/shot_audio.jpg",
+          alt: "DAW 風のオーディオ波形ビジュアルとフェード・音量調整パネルの画面",
+          title: "Flix_GE Novel Live Editor — DAW 風オーディオ波形",
+          caption: "BGM・効果音を波形で見ながらフェード秒数と音量を調整。その場で試聴してバランスを決められます。"
+        }
+      };
+
+      var img = document.getElementById("ne-stage-img");
+      var titleEl = document.getElementById("ne-window-title");
+      var captionEl = document.getElementById("ne-stage-caption");
+      var tabs = document.querySelectorAll("[data-shot]");
+
+      function selectShot(key) {
+        var s = shots[key];
+        if (!s || !img) return;
+        img.src = s.src;
+        img.alt = s.alt;
+        if (titleEl) titleEl.textContent = s.title;
+        if (captionEl) captionEl.innerHTML = s.caption;
+        tabs.forEach(function (el) {
+          var isMatch = el.getAttribute("data-shot") === key;
+          el.classList.toggle("active", isMatch);
+          if (el.getAttribute("role") === "tab") {
+            el.setAttribute("aria-selected", isMatch ? "true" : "false");
+          }
+        });
+      }
+
+      tabs.forEach(function (el) {
+        el.addEventListener("click", function () {
+          selectShot(el.getAttribute("data-shot"));
+        });
+      });
+    })();
+
+    // Tally embed loader
     var d = document,
       w = "https://tally.so/widgets/embed.js",
       v = function () {
