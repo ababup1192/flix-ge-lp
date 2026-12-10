@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../styles.css?v=15" />
-  <link rel="stylesheet" href="novel-editor.css?v=3" />
+  <link rel="stylesheet" href="novel-editor.css?v=4" />
 </head>
 <body class="ne-page">
   <!-- Background Ambient Effects -->
@@ -83,7 +83,7 @@
             むずかしいコードを書かずに、こだわりのノベルゲームを形にできます。
           </p>
 
-          <!-- Tyrano-style instant clarity badges -->
+          <!-- Instant clarity platform badges -->
           <div class="ne-platform-bar" aria-label="対応出力と画面サイズ">
             <span class="ne-plat-pill"><span class="ne-plat-ico" aria-hidden="true">💻</span>PC（Windows / Mac）対応</span>
             <span class="ne-plat-pill"><span class="ne-plat-ico" aria-hidden="true">🌐</span>ブラウザ・スマホで公開</span>
@@ -100,7 +100,7 @@
           </p>
         </div>
 
-        <!-- Interactive Video & Screenshot Showcase -->
+        <!-- Auto-advancing Video & Screenshot Showcase -->
         <div class="ne-showcase" aria-label="エディタ実画面プレビュー">
           <div class="ne-showcase-tabs" role="tablist" aria-label="画面の切り替え">
             <button type="button" role="tab" aria-selected="true" class="ne-tab active" data-shot="live">▶ ライブプレビュー</button>
@@ -124,7 +124,6 @@
                 poster="assets/shot_overview.jpg"
                 autoplay
                 muted
-                loop
                 playsinline
                 preload="auto"
                 aria-label="左のゲーム画面と右の台本が連動し、セリフの編集がその場で反映される様子"
@@ -146,7 +145,7 @@
       </div>
     </section>
 
-    <!-- Priority 1: AI Memo & Plot-to-Playable Script (Visual Diagram) -->
+    <!-- Priority 1: AI Memo & Plot-to-Playable Script (Horizontal Left -> Right Visual Diagrams) -->
     <section id="ai-assist" class="ne-section ne-section-alt">
       <div class="container">
         <div class="ne-section-head">
@@ -158,71 +157,140 @@
           </p>
         </div>
 
-        <div class="ne-ai-diagrams">
-          <!-- Diagram 1: Plot -> Playable Script -->
-          <article class="ne-diagram-card">
-            <div class="ne-diagram-badge is-cyan">使い方 ① · ゼロから最初の 1 シーンを作る</div>
-            <h3>あらすじ（プロット）を渡すだけで、最初の動く台本が完成</h3>
-            <p class="ne-diagram-lead">
-              頭の中のメモ書きをそのまま渡すと、背景・立ち絵・セリフ・BGM が入った動くシーンを AI が組み上げます。
-            </p>
+        <div class="ne-hflows">
+          <!-- Horizontal Diagram 1: Plot -> AI -> Playable Script + Live Scene -->
+          <article class="ne-hflow-card">
+            <div class="ne-hflow-head">
+              <span class="ne-diagram-badge is-cyan">FLOW 01 · ゼロから最初の 1 シーンを作る</span>
+              <h3>プロット（あらすじ）を投げるだけで、動く台本とゲーム画面が完成</h3>
+            </div>
 
-            <div class="ne-flow-visual" aria-label="プロットから動く台本ができる流れ">
-              <div class="ne-flow-box is-input">
-                <div class="ne-flow-label">📝 あなたのプロット（メモ書き）</div>
+            <div class="ne-hflow-rail" aria-label="プロットから動く台本ができる流れ">
+              <!-- Step 1: Left (Input) -->
+              <div class="ne-hflow-node is-input">
+                <div class="ne-hflow-step-tag">STEP 1 · あなたが書く</div>
+                <div class="ne-flow-label">📝 プロット（メモ書き）</div>
                 <p class="ne-flow-quote">
-                  「放課後の校門で千夏先輩に呼び止められ、映画の主役に誘われる。明るいBGMが流れて、そのまま商店街へ移動するシーンにしたい」
+                  「放課後の校門で千夏先輩に呼び止められ、映画の主役に誘われる。明るいBGMが流れて商店街へ移動するシーンにしたい」
                 </p>
               </div>
 
-              <div class="ne-flow-arrow" aria-hidden="true">
-                <span class="ne-flow-arrow-pill">✨ AI が動く台本へ変換</span>
+              <!-- Connector 1 -> 2 -->
+              <div class="ne-hflow-connector" aria-hidden="true">
+                <svg class="ne-arrow-svg" viewBox="0 0 64 28" fill="none">
+                  <path d="M2 14H56M56 14L46 6M56 14L46 22" stroke="url(#grad-cyan)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                  <defs>
+                    <linearGradient id="grad-cyan" x1="2" y1="14" x2="56" y2="14" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#38bdf8" stop-opacity="0.35"/>
+                      <stop offset="1" stop-color="#a78bfa"/>
+                    </linearGradient>
+                  </defs>
+                </svg>
+                <span class="ne-connector-label">✨ AI が台本化</span>
               </div>
 
-              <div class="ne-flow-box is-output">
-                <div class="ne-flow-label">🎬 すぐに動かせる台本が完成</div>
+              <!-- Step 2: Center (Generated Script) -->
+              <div class="ne-hflow-node is-middle">
+                <div class="ne-hflow-step-tag is-ai">STEP 2 · AI が組み立て</div>
+                <div class="ne-flow-label">🎬 動く台本を自動生成</div>
                 <ul class="ne-script-preview">
                   <li><span class="ne-chip is-purple">背景</span> 放課後の校門・夕方</li>
                   <li><span class="ne-chip is-blue">立ち絵</span> 千夏（左）・湊（右）</li>
-                  <li><span class="ne-chip is-talk">千夏</span>「湊くん、ちょっと時間ある？」</li>
-                  <li><span class="ne-chip is-teal">BGM</span> 明るい曲（フェードイン）</li>
-                  <li><span class="ne-chip is-purple">背景</span> 商店街・夕方へ移動</li>
+                  <li><span class="ne-chip is-talk">千夏</span>「湊くん、時間ある？」</li>
+                  <li><span class="ne-chip is-teal">BGM</span> 明るい曲（フェード）</li>
                 </ul>
+              </div>
+
+              <!-- Connector 2 -> 3 -->
+              <div class="ne-hflow-connector" aria-hidden="true">
+                <svg class="ne-arrow-svg" viewBox="0 0 64 28" fill="none">
+                  <path d="M2 14H56M56 14L46 6M56 14L46 22" stroke="url(#grad-teal)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                  <defs>
+                    <linearGradient id="grad-teal" x1="2" y1="14" x2="56" y2="14" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#a78bfa" stop-opacity="0.45"/>
+                      <stop offset="1" stop-color="#34d399"/>
+                    </linearGradient>
+                  </defs>
+                </svg>
+                <span class="ne-connector-label">▶ すぐ再生OK</span>
+              </div>
+
+              <!-- Step 3: Right (Playable Scene Preview) -->
+              <div class="ne-hflow-node is-result">
+                <div class="ne-hflow-step-tag is-done">STEP 3 · そのまま動く</div>
+                <div class="ne-flow-label">🎮 エディタ上で即プレイ</div>
+                <div class="ne-mini-shot">
+                  <img src="assets/shot_overview.jpg" alt="生成された台本がゲーム画面でそのまま動いている様子" width="1024" height="608" loading="lazy" />
+                </div>
               </div>
             </div>
           </article>
 
-          <!-- Diagram 2: AI Memo inside Script -> Add Directing -->
-          <article class="ne-diagram-card">
-            <div class="ne-diagram-badge is-violet">使い方 ② · 書いている途中で演出を頼む</div>
-            <h3>台本に「AIメモ」を書くだけで、カメラや効果音をまとめて追加</h3>
-            <p class="ne-diagram-lead">
-              「ここ、もっと盛り上げたいな」と思った行にメモを残すだけ。AI がカメラズーム・画面揺れ・効果音などを自然な位置へ入れてくれます。
-            </p>
+          <!-- Horizontal Diagram 2: AI Memo -> AI Directing -> Camera + Shake + SE -->
+          <article class="ne-hflow-card">
+            <div class="ne-hflow-head">
+              <span class="ne-diagram-badge is-violet">FLOW 02 · 書いている途中で演出を足す</span>
+              <h3>台本に「AIメモ」を 1 行置くだけで、カメラや効果音をまとめて追加</h3>
+            </div>
 
-            <div class="ne-flow-visual" aria-label="AIメモから演出が追加される流れ">
-              <div class="ne-flow-box is-input">
-                <div class="ne-flow-label">✨ 台本の中に「AIメモ」を置く</div>
+            <div class="ne-hflow-rail" aria-label="AIメモから演出が追加される流れ">
+              <!-- Step 1: Left (AI Memo) -->
+              <div class="ne-hflow-node is-input">
+                <div class="ne-hflow-step-tag">STEP 1 · メモを置く</div>
+                <div class="ne-flow-label">✨ 台本の中に「AIメモ」</div>
                 <ul class="ne-script-preview">
                   <li><span class="ne-chip is-talk">千夏</span>「ふふ、もう回ってるよ。」</li>
-                  <li class="is-memo"><span class="ne-chip is-amber">✨ AIメモ</span> ここで驚いた感じにズームして、少し揺らして効果音を入れて</li>
+                  <li class="is-memo"><span class="ne-chip is-amber">✨ AIメモ</span> ここで驚いた感じにズームして、揺らして効果音を入れて</li>
                   <li><span class="ne-chip is-talk">湊</span>「えっ、本当だ！」</li>
                 </ul>
               </div>
 
-              <div class="ne-flow-arrow" aria-hidden="true">
-                <span class="ne-flow-arrow-pill">✨ AI が演出を自動で挿入</span>
+              <!-- Connector 1 -> 2 -->
+              <div class="ne-hflow-connector" aria-hidden="true">
+                <svg class="ne-arrow-svg" viewBox="0 0 64 28" fill="none">
+                  <path d="M2 14H56M56 14L46 6M56 14L46 22" stroke="url(#grad-violet)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                  <defs>
+                    <linearGradient id="grad-violet" x1="2" y1="14" x2="56" y2="14" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#f59e0b" stop-opacity="0.6"/>
+                      <stop offset="1" stop-color="#a78bfa"/>
+                    </linearGradient>
+                  </defs>
+                </svg>
+                <span class="ne-connector-label">✨ 演出を挿入</span>
               </div>
 
-              <div class="ne-flow-box is-output">
-                <div class="ne-flow-label">🎥 演出が入って、すぐゲームで確認</div>
+              <!-- Step 2: Center (Inserted Directing) -->
+              <div class="ne-hflow-node is-middle">
+                <div class="ne-hflow-step-tag is-ai">STEP 2 · AI が演出追加</div>
+                <div class="ne-flow-label">🎥 カメラ・揺れ・音を配置</div>
                 <ul class="ne-script-preview">
-                  <li><span class="ne-chip is-talk">千夏</span>「ふふ、もう回ってるよ。」</li>
-                  <li class="is-added"><span class="ne-chip is-violet">カメラ</span> 千夏へアップ（1.5倍）</li>
+                  <li class="is-added"><span class="ne-chip is-violet">カメラ</span> 千夏へアップ（1.8倍）</li>
                   <li class="is-added"><span class="ne-chip is-violet">画面揺れ</span> 軽めの衝撃</li>
                   <li class="is-added"><span class="ne-chip is-teal">効果音</span> シュッ（素早い動き）</li>
-                  <li><span class="ne-chip is-talk">湊</span>「えっ、本当だ！」</li>
                 </ul>
+              </div>
+
+              <!-- Connector 2 -> 3 -->
+              <div class="ne-hflow-connector" aria-hidden="true">
+                <svg class="ne-arrow-svg" viewBox="0 0 64 28" fill="none">
+                  <path d="M2 14H56M56 14L46 6M56 14L46 22" stroke="url(#grad-teal2)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                  <defs>
+                    <linearGradient id="grad-teal2" x1="2" y1="14" x2="56" y2="14" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#a78bfa" stop-opacity="0.45"/>
+                      <stop offset="1" stop-color="#34d399"/>
+                    </linearGradient>
+                  </defs>
+                </svg>
+                <span class="ne-connector-label">🎛 微調整もOK</span>
+              </div>
+
+              <!-- Step 3: Right (Visual Result) -->
+              <div class="ne-hflow-node is-result">
+                <div class="ne-hflow-step-tag is-done">STEP 3 · 見た目で仕上げ</div>
+                <div class="ne-flow-label">📷 あとから手動で微調整も</div>
+                <div class="ne-mini-shot">
+                  <img src="assets/shot_camera.jpg" alt="AI が追加したカメラ演出を画面で確認・微調整している様子" width="1024" height="608" loading="lazy" />
+                </div>
               </div>
             </div>
           </article>
@@ -230,7 +298,7 @@
       </div>
     </section>
 
-    <!-- Priority 2: Live Preview (WebM Video) -->
+    <!-- Priority 2: Live Preview (Real-Time WebM Video) -->
     <section id="live-preview" class="ne-section">
       <div class="container">
         <div class="ne-vfeat ne-vfeat-featured">
@@ -265,7 +333,7 @@
       </div>
     </section>
 
-    <!-- Priority 3: Visual Directing — Camera (WebM) + Portrait + Audio -->
+    <!-- Priority 3: Visual Directing — Camera (Real-Time WebM) + Portrait + Audio -->
     <section id="visual-edit" class="ne-section ne-section-alt">
       <div class="container">
         <div class="ne-section-head">
@@ -445,8 +513,9 @@
   </footer>
 
   <script>
-    // Hero interactive video/screenshot switcher
+    // Hero interactive video/screenshot switcher (auto-advances when video ends)
     (function () {
+      var order = ["live", "camera", "portrait", "audio"];
       var shots = {
         live: {
           type: "video",
@@ -483,18 +552,34 @@
       var titleEl = document.getElementById("ne-window-title");
       var captionEl = document.getElementById("ne-stage-caption");
       var tabs = document.querySelectorAll("[data-shot]");
+      var currentKey = "live";
+      var imgTimer = null;
+
+      function clearImgTimer() {
+        if (imgTimer) {
+          clearTimeout(imgTimer);
+          imgTimer = null;
+        }
+      }
+
+      function nextKey(key) {
+        var idx = order.indexOf(key);
+        return order[(idx + 1) % order.length];
+      }
 
       function selectShot(key) {
         var s = shots[key];
         if (!s || !videoEl || !imgEl) return;
+        currentKey = key;
+        clearImgTimer();
+
         if (s.type === "video") {
           imgEl.hidden = true;
           videoEl.hidden = false;
-          if (videoEl.getAttribute("src") !== s.src) {
-            videoEl.poster = s.poster;
-            videoEl.src = s.src;
-            videoEl.load();
-          }
+          videoEl.poster = s.poster;
+          videoEl.src = s.src;
+          videoEl.currentTime = 0;
+          videoEl.load();
           videoEl.play().catch(function () {});
         } else {
           videoEl.pause();
@@ -502,7 +587,11 @@
           imgEl.src = s.src;
           imgEl.alt = s.alt || "";
           imgEl.hidden = false;
+          imgTimer = setTimeout(function () {
+            selectShot(nextKey(currentKey));
+          }, 4200);
         }
+
         if (titleEl) titleEl.textContent = s.title;
         if (captionEl) captionEl.textContent = s.caption;
         tabs.forEach(function (el) {
@@ -510,6 +599,14 @@
           el.classList.toggle("active", isMatch);
           if (el.getAttribute("role") === "tab") {
             el.setAttribute("aria-selected", isMatch ? "true" : "false");
+          }
+        });
+      }
+
+      if (videoEl) {
+        videoEl.addEventListener("ended", function () {
+          if (shots[currentKey] && shots[currentKey].type === "video") {
+            selectShot(nextKey(currentKey));
           }
         });
       }
