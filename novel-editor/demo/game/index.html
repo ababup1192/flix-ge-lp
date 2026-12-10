@@ -135,8 +135,8 @@
   }
 </style>
 <meta name="apple-mobile-web-app-title" content="千夏先輩のノベル教室">
-<link rel="manifest" href="manifest.webmanifest?v=38a044d40a93">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=38a044d40a93">
+<link rel="manifest" href="manifest.webmanifest?v=e5f01c4d791a">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=e5f01c4d791a">
 <script>
 // fge-switches.js — 頁の旗の読み手。URL の ?fge=<語>,<語>,… と、道具が頁より先に入れる window.fgeDev と、前の鍵（?fps=1 など）を 1 つの形にする。
 // 書き出し（bin/fge export-web）が index.html の頭と sw.js に中身を埋める。字の決まりは docs/web-export.md の「頁の旗」。
@@ -284,7 +284,7 @@ function fgePageSwitches() {
 </script>
 <script>
 (function () {
-  var baked = "38a044d40a93";
+  var baked = "e5f01c4d791a";
   var preload = [["bundle.json", "fetch"], ["classes.wasm.br", "fetch"], ["brotli-decode.js", "script"], ["wasm-gc-runtime.js", "script"], ["fge-web.js", "script"], ["fge-telemetry.js", "script"]];
   var warmed = "";
   function warm(v) {
@@ -364,7 +364,7 @@ function fgePageSwitches() {
 </div>
 <div id="fge-error" style="display: none"></div>
 <script>
-// 静的デモ用: 親ウィンドウ（エディタ）からの postMessage で rd 命令とメモリ上の dialogue.json を直接受け取る
+// 静的デモ用: リロード時にも親ウィンドウのメモリ上の dialogue.json を優先して読む
 (function () {
   if (window.parent === window) return;
   var origFetch = window.fetch.bind(window);
@@ -379,30 +379,6 @@ function fgePageSwitches() {
       } catch (e) {}
     }
     return origFetch(input, init);
-  };
-  var reqs = [], current = null;
-  window.addEventListener("message", function (ev) {
-    var d = ev.data;
-    if (!d || d.type !== "fge:demo-rd") return;
-    reqs.push({ id: d.id, raw: String(d.raw || "") });
-  });
-  window.fgeTelemetry = {
-    take: function () {
-      var it = reqs.shift();
-      if (!it) return null;
-      current = it;
-      return it.raw;
-    },
-    reply: function (text) {
-      var it = current;
-      current = null;
-      if (!it) return;
-      try {
-        window.parent.postMessage({ type: "fge:demo-rd-reply", id: it.id, text: String(text) }, "*");
-      } catch (e) {}
-    },
-    due: function () { return false; },
-    frame: function () {}
   };
 })();
 fgeBootVersion.then(function (v) {
