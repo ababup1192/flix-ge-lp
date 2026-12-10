@@ -9,7 +9,9 @@
 .ne-brand-group {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 
 .ne-brand-sep {
@@ -24,15 +26,33 @@
   font-weight: 700;
   color: var(--violet-soft);
   letter-spacing: -0.01em;
+  white-space: nowrap;
 }
 
 .ne-sub-brand:hover {
   color: var(--text-primary);
 }
 
+.ne-page .nav-links {
+  gap: 18px;
+}
+
+.ne-page .nav-links a {
+  white-space: nowrap;
+  font-size: 0.86rem;
+}
+
 .ne-nav-cta {
-  padding: 8px 14px;
+  padding: 8px 15px;
   font-size: 0.84rem;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+@media (max-width: 980px) {
+  .ne-page .nav-links {
+    display: none;
+  }
 }
 
 /* Split Hero */
