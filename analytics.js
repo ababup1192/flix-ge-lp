@@ -63,9 +63,23 @@
 
   function track(name, params) { gtag("event", name, Object.assign({ lang: lang() }, params || {})); }
 
+  function inferPlace(el) {
+    if (el.hasAttribute("data-ga-place")) return el.getAttribute("data-ga-place");
+    if (el.closest("header, nav")) return "nav";
+    if (el.closest("footer")) return "footer";
+    if (el.closest(".ne-hero, .hero")) return "hero";
+    if (el.closest(".demo-banner")) return "demo_banner";
+    return "body";
+  }
+
   document.addEventListener("click", function (e) {
-    var el = e.target && e.target.closest ? e.target.closest(".copy-btn, a.game-card, #hero-stage-link, .lang-btn, .github-btn, .star-cta, [data-discussions-place]") : null;
+    var el = e.target && e.target.closest ? e.target.closest(
+      ".copy-btn, a.game-card, #hero-stage-link, .lang-btn, .github-btn, .star-cta, [data-discussions-place], " +
+      "a[href='novel-editor/'], a[href$='/novel-editor/'], a[href='demo/'], a[href$='/novel-editor/demo/'], " +
+      "a[href='#wishlist'], a[href*='#wishlist'], a[href='../']"
+    ) : null;
     if (!el || (el.tagName === "A" && !el.getAttribute("href"))) return;
+    var href = el.getAttribute("href") || "";
     if (el.hasAttribute("data-discussions-place")) {
       track("discussions_click", { place: el.getAttribute("data-discussions-place") });
     } else if (el.classList.contains("copy-btn")) {
@@ -75,6 +89,14 @@
       track("star_click", { place: el.getAttribute("data-star-place") || (el.classList.contains("github-btn") ? "nav" : "quickstart") });
     } else if (el.classList.contains("lang-btn")) {
       track("lang_switch", { to: el.getAttribute("data-set-lang") });
+    } else if (href === "demo/" || /\/novel-editor\/demo\/?$/.test(href)) {
+      track("novel_demo_click", { place: inferPlace(el), link_url: el.href });
+    } else if (href === "novel-editor/" || /\/novel-editor\/?$/.test(href)) {
+      track("novel_editor_click", { place: inferPlace(el), link_url: el.href });
+    } else if (href.indexOf("#wishlist") !== -1) {
+      track("novel_wishlist_click", { place: inferPlace(el), link_url: el.href });
+    } else if (href === "../") {
+      track("novel_parent_click", { place: inferPlace(el), link_url: el.href });
     } else {
       var title = el.querySelector("h3");
       track("play_click", {
