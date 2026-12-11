@@ -526,11 +526,11 @@
   },
   {
    "path": "assets/sfx/bgm_cheerful.ogg",
-   "bytes": 1597730,
+   "bytes": 872640,
    "names": [
     "bgm_cheerful"
    ],
-   "arrivalSeconds": 13.108
+   "arrivalSeconds": 9.483
   },
   {
    "path": "assets/sfx/se_whoosh.ogg",
@@ -538,7 +538,7 @@
    "names": [
     "se_whoosh"
    ],
-   "arrivalSeconds": 13.248
+   "arrivalSeconds": 9.623
   },
   {
    "path": "assets/bg/shop_street.jpg",
@@ -546,7 +546,7 @@
    "names": [
     "bg_shop_street"
    ],
-   "arrivalSeconds": 14.299
+   "arrivalSeconds": 10.674
   },
   {
    "path": "assets/bg/park_hill.jpg",
@@ -554,7 +554,7 @@
    "names": [
     "bg_park_hill"
    ],
-   "arrivalSeconds": 15.478
+   "arrivalSeconds": 11.852
   },
   {
    "path": "assets/bg/club_room.jpg",
@@ -562,7 +562,7 @@
    "names": [
     "bg_club_room"
    ],
-   "arrivalSeconds": 15.905
+   "arrivalSeconds": 12.279
   },
   {
    "path": "assets/sfx/se_pop.ogg",
@@ -570,7 +570,7 @@
    "names": [
     "se_pop"
    ],
-   "arrivalSeconds": 16.019
+   "arrivalSeconds": 12.394
   },
   {
    "path": "assets/sfx/se_impact.ogg",
@@ -578,7 +578,7 @@
    "names": [
     "se_impact"
    ],
-   "arrivalSeconds": 16.225
+   "arrivalSeconds": 12.599
   },
   {
    "path": "assets/sfx/ui_open.wav",
@@ -586,7 +586,7 @@
    "names": [
     "ui_open"
    ],
-   "arrivalSeconds": 16.377
+   "arrivalSeconds": 12.752
   },
   {
    "path": "assets/sfx/ui_save.wav",
@@ -594,7 +594,7 @@
    "names": [
     "ui_save"
    ],
-   "arrivalSeconds": 16.67
+   "arrivalSeconds": 13.044
   },
   {
    "path": "assets/cast/_sample_plain.png",
@@ -602,7 +602,7 @@
    "names": [
     "cast__sample_plain"
    ],
-   "arrivalSeconds": 16.772
+   "arrivalSeconds": 13.146
   },
   {
    "path": "assets/sfx/amb_winter_wind.wav",
@@ -610,7 +610,7 @@
    "names": [
     "amb_winter_wind"
    ],
-   "arrivalSeconds": 17.7
+   "arrivalSeconds": 14.074
   }
  ],
  "splash": {
@@ -637,8 +637,8 @@
  "boot": {
   "assets": 957046,
   "assetsWire": 770644,
-  "wasm": 1477187,
-  "wasmWire": 1545810
+  "wasm": 1475772,
+  "wasmWire": 1544395
  },
  "startupBudget": {
   "seconds": 16,
