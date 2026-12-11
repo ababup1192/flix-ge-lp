@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<script src="../../analytics.js?v=7"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Flix_GE Novel &amp; Live Editor setup — instructions for an AI agent</title>
+<link rel="canonical" href="https://flixge.dev/novel-editor/ai-setup/" />
+<style>
+body { margin: 0; background: #121318; color: #e1e9f4; font: 15px/1.65 ui-monospace, SFMono-Regular, Menlo, monospace; }
+main { max-width: 860px; margin: 0 auto; padding: 32px 20px 64px; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; margin: 0; font: inherit; }
+a { color: #38bdf8; }
+</style>
+</head>
+<body>
+<main>
+<pre># Flix_GE Novel &amp; Live Editor setup — instructions for an AI agent
+
+You are an AI agent (Claude Code, the Code tab of the Claude desktop app, Codex, or similar) that can run
+commands on the user's computer. The user asked you to set up Flix Game Engine, create a visual novel using
+the novel plugins, and launch the browser Live Editor.
+The user may not be an engineer: do every step yourself, explain in one plain sentence what you are about
+to do, and talk to them in their own language.
+
+## 1. Check git
+
+The engine needs `git`. Check with `git --version`.
+
+- **macOS**: if git is missing, run `xcode-select --install`. A system dialog opens; ask the user to press
+  "Install" and tell you when it has finished (it takes several minutes). Then check again.
+- **Windows**: if git is missing, run `winget install --id Git.Git -e`. Windows may ask the user to allow it.
+  Open a new shell afterwards so the new PATH is seen.
+- **Linux**: install git with the distribution's package manager (ask the user before using `sudo`).
+
+Nothing else is needed: `make`, `perl`, Java, Go, Node.js, devbox and the Flix compiler are **not** required.
+The JDK, engine, and live editor bundle are downloaded automatically.
+
+## 2. Install the `fge` command
+
+- macOS / Linux:
+
+  ```sh
+  curl -fsSL https://github.com/ababup1192/flix_game_engine/releases/latest/download/install.sh | sh
+  ```
+
+- Windows (PowerShell):
+
+  ```powershell
+  irm https://github.com/ababup1192/flix_game_engine/releases/latest/download/install.ps1 | iex
+  ```
+
+It puts one binary at `~/.flix_ge/bin/fge` (Windows: `%USERPROFILE%\.flix_ge\bin\fge.exe`) and does not
+change the user's shell settings. **Call it by that absolute path** for the rest of this session.
+Ask the user before adding it to their PATH.
+
+## 3. Create the novel project with plugins
+
+1. Ask the user briefly what kind of story / visual novel they want (setting, characters, mood), unless they already told you. One short question is enough.
+2. Create the project base in `~/flix-games` (create the folder if missing) using `game-starter` (there is no separate novel starter template — visual novels are built by adding the official novel plugins):
+
+   ```sh
+   mkdir -p ~/flix-games
+   cd ~/flix-games
+   ~/.flix_ge/bin/fge new &lt;folder-name&gt; --template game-starter
+   ```
+
+   **This is slow on first run**: it downloads the engine and JDK (~300 MB) and takes several minutes.
+   Use a long timeout (10 minutes) or run in the background and wait.
+
+3. Move into `~/flix-games/&lt;folder-name&gt;` and **read its `AGENTS.md`**, then install the novel stage plugin bundle (which automatically adds `conversation`, `backlog`, `auto-skip`, `portraits`, `backdrop`, `message-page`, and `novel-stage` + live editor integration):
+
+   ```sh
+   cd ~/flix-games/&lt;folder-name&gt;
+   bin/fge plugin add novel-stage
+   ```
+
+   - If the user wants animated 2D rigged portraits (breathing, blinking, lip-sync, hair sway without Live2D SDK), also run:
+     ```sh
+     bin/fge plugin add rig2d
+     ```
+   - Inspect the exact plugin API before editing code:
+     ```sh
+     bin/fge api Plugin.NovelStage
+     bin/fge refactor outline src/Plugin/NovelStage.flix
+     ```
+
+4. Wire `Plugin.NovelStage` into the game:
+   - Store `novel = NovelStage.empty(cfg)` in `World`, build `NovelStage.driver(prog, cfg, fits)` on demand, render `NovelStage.viewModel(...)` in `View`, and attach **`Plugin.NovelStage.attachLive(...)`** in `Game.app` so `bin/fge live` connects automatically.
+   - Write an initial playable Yarn script (`assets/talk/*.yarn`, compiled via `bin/fge yarn build`) matching the user's story idea, with at least a few lines and a choice.
+   - Verify with `bin/fge check` and `bin/fge test`.
+
+## 4. Launch the Novel Live Editor &amp; show it to the user
+
+Run the live editor in the background (Node.js is **not** required — `bin/fge live` automatically downloads the pre-built editor bundle from GitHub Releases on first run):
+
+```sh
+bin/fge live --kind novel
+```
+
+(Or omit `--kind novel` to use the unified live editor.)
+
+1. Wait until it prints the local URL (e.g. `http://127.0.0.1:4173/`).
+2. Share the URL with the user so they can play the novel on the left while editing the Yarn script, camera, portraits, and BGM live on the right.
+3. Also mention they can open the desktop window anytime with `bin/fge run`, and drop AI memos in the editor then tell you "AIメモを見て" to apply edits.
+
+## 5. Tell the user how to continue next time
+
+The game folder has its own agent settings (rules, checks, skills) that load only when the agent is
+**started in that folder**. Tell the user to open their AI app in `~/flix-games/&lt;folder-name&gt;` next time
+(Claude desktop: Code tab → choose that folder. Codex: open that folder as the project).
+</pre>
+<p>Source: <a href="../">Flix_GE Novel Editor</a> · <a href="../../ai-setup/">General Flix_GE AI Setup</a> · <a href="../../">Flix_GE</a></p>
+</main>
+</body>
+</html>

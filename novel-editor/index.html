@@ -51,7 +51,7 @@
         <li><a href="#live-preview">ライブプレビュー</a></li>
         <li><a href="#visual-edit">カメラ・立ち絵</a></li>
         <li><a href="#beyond-novel">拡張性</a></li>
-        <li><a href="#wishlist">先行案内</a></li>
+        <li><a href="#quickstart">始め方</a></li>
       </ul>
 
       <div class="nav-actions">
@@ -93,7 +93,7 @@
 
           <div class="hero-ctas ne-hero-ctas">
             <a href="demo/" class="btn btn-primary ne-cta-main">▶ ブラウザで今すぐ試す（無料）</a>
-            <a href="#wishlist" class="btn btn-glass">先行案内を登録する</a>
+            <a href="#quickstart" class="btn btn-glass">一文で始める</a>
           </div>
 
           <p class="ne-hero-note">
@@ -454,38 +454,70 @@
       </div>
     </section>
 
-    <!-- Priority 5: Wishlist / Early Access -->
-    <section id="wishlist" class="ne-section ne-section-alt">
+    <!-- Priority 5: Quick Start CTA (same style as top LP) -->
+    <section id="quickstart" class="ne-section ne-section-alt">
       <div class="container">
-        <div class="ne-wishlist-shell">
-          <div class="ne-wishlist-copy">
-            <span class="ne-kicker">WISHLIST / EARLY ACCESS</span>
-            <h2>先行公開・β版の案内を受け取る</h2>
-            <p>
-              一般公開や先行テスト版の準備ができ次第、メールでお知らせします。
-              登録は無料・メールアドレスのみで完了します。「こういう機能が欲しい」「こんなゲームを作りたい」という声も大歓迎です。
+        <div class="cta-box">
+          <div class="cta-left">
+            <p class="section-kicker">GET STARTED IN ONE SENTENCE</p>
+            <h2 class="cta-title">一文で始める</h2>
+            <p class="cta-desc">
+              Claude の Code タブ / Claude Code、または Codex アプリ / CLI に、この一文を貼り付けてください。
             </p>
-            <ul class="ne-wishlist-points">
-              <li>公開・先行テスト版の開始をいち早くご案内</li>
-              <li>登録は無料・不要になったらいつでも解除可能</li>
-              <li>いただいた要望は優先開発の参考にします</li>
-            </ul>
-            <div class="ne-wishlist-try">
-              <a href="demo/" class="btn btn-primary" data-ga-place="wishlist">▶ まずはブラウザでお試しデモを触る</a>
+          </div>
+
+          <div class="prompt-card prompt-card-full">
+            <div class="prompt-card-head">
+              <span class="prompt-support">Claude / Codex 対応</span>
+              <div class="prompt-badges" aria-hidden="true">
+                <span class="prompt-badge">Claude</span>
+                <span class="prompt-badge is-codex">Codex</span>
+              </div>
+            </div>
+            <div class="prompt-composer">
+              <p id="novel-quickstart-prompt-text" class="prompt-text">Flix Game Engine でノベルゲームを作りたいです。https://flixge.dev/novel-editor/ai-setup/ の手順でセットアップし、作りたい物語を私に聞いてから 1 本作り、ライブエディタを起動して見せてください。</p>
+              <span class="prompt-send" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
+              </span>
+            </div>
+            <button type="button" class="copy-btn prompt-copy-btn" data-copy-target="novel-quickstart-prompt-text">
+              <span>この一文をコピー</span>
+            </button>
+            <p class="prompt-note">Node.js やコマンド操作は不要。AI がノベル用プラグインを組み込み、ブラウザのライブエディタまで自動で起動します。</p>
+          </div>
+
+          <div class="terminal-option">
+            <div class="terminal-option-head">
+              <div>
+                <span class="terminal-option-kicker">MANUAL SETUP</span>
+                <h3>手で入れる場合</h3>
+              </div>
+              <p>ターミナル操作に慣れている方向けです。</p>
+            </div>
+            <div class="cta-terminal">
+              <div class="term-bar">
+                <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+                <span class="term-title">Terminal — novel + live editor</span>
+                <button type="button" class="copy-btn small" data-copy-target="novel-quickstart-code">
+                  <span>コピー</span>
+                </button>
+              </div>
+              <pre id="novel-quickstart-code"><code><span class="c-muted"># 1. fge をインストール（macOS / Linux）</span>
+curl -fsSL https://github.com/ababup1192/flix_game_engine/releases/latest/download/install.sh | sh
+
+<span class="c-muted"># 2. プロジェクトを作ってノベル用プラグインを追加</span>
+~/.flix_ge/bin/fge new my-novel --template game-starter
+cd my-novel &amp;&amp; bin/fge plugin add novel-stage
+
+<span class="c-muted"># 3. ブラウザのライブエディタを起動（Node.js 不要）</span>
+bin/fge live --kind novel</code></pre>
             </div>
           </div>
 
-          <div class="ne-wishlist-form-card">
-            <iframe
-              data-tally-src="https://tally.so/embed/Kp6EMk?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1"
-              loading="lazy"
-              width="100%"
-              height="420"
-              frameborder="0"
-              marginheight="0"
-              marginwidth="0"
-              title="ノベルエンジンウィッシュリスト"
-            ></iframe>
+          <div class="cta-links">
+            <a href="demo/" class="btn btn-primary" data-ga-place="quickstart">▶ まずはブラウザでお試しデモを触る</a>
+            <a href="https://github.com/ababup1192/flix_game_engine" target="_blank" rel="noopener noreferrer" class="btn btn-glass">GitHub で見る ↗</a>
+            <a href="https://github.com/ababup1192/flix_game_engine/discussions" target="_blank" rel="noopener noreferrer" class="btn btn-glass">質問・要望は Discussions へ</a>
           </div>
         </div>
       </div>
@@ -505,7 +537,7 @@
         <span>·</span>
         <a href="../">汎用エンジン トップ</a>
         <span>·</span>
-        <a href="#wishlist">ウィッシュリスト</a>
+        <a href="#quickstart">始め方</a>
         <span>·</span>
         <a href="https://github.com/ababup1192/flix_game_engine" target="_blank" rel="noopener noreferrer">GitHub</a>
         <span>·</span>
@@ -627,23 +659,46 @@
       });
     })();
 
-    // Tally embed loader
-    var d = document,
-      w = "https://tally.so/widgets/embed.js",
-      v = function () {
-        "undefined" != typeof Tally
-          ? Tally.loadEmbeds()
-          : d.querySelectorAll("iframe[data-tally-src]:not([src])").forEach(function (e) {
-              try {
-                /^https?:$/.test(new URL(e.dataset.tallySrc, d.baseURI).protocol) && (e.src = e.dataset.tallySrc);
-              } catch (r) {}
+    // Copy button handler (same UX as top LP)
+    (function () {
+      document.querySelectorAll("[data-copy-target]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var targetId = btn.getAttribute("data-copy-target");
+          var target = targetId ? document.getElementById(targetId) : null;
+          if (!target) return;
+          var text = (target.textContent || "").trim();
+          var span = btn.querySelector("span") || btn;
+          var orig = span.textContent;
+          function done() {
+            span.textContent = "コピーしました ✓";
+            btn.classList.add("copied");
+            setTimeout(function () {
+              span.textContent = orig;
+              btn.classList.remove("copied");
+            }, 1800);
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(done).catch(function () {
+              var ta = document.createElement("textarea");
+              ta.value = text;
+              document.body.appendChild(ta);
+              ta.select();
+              try { document.execCommand("copy"); } catch (e) {}
+              document.body.removeChild(ta);
+              done();
             });
-      };
-    if ("undefined" != typeof Tally) v();
-    else if (d.querySelector('script[src="' + w + '"]') == null) {
-      var s = d.createElement("script");
-      (s.src = w), (s.onload = v), (s.onerror = v), d.body.appendChild(s);
-    }
+          } else {
+            var ta = document.createElement("textarea");
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand("copy"); } catch (e) {}
+            document.body.removeChild(ta);
+            done();
+          }
+        });
+      });
+    })();
   </script>
 </body>
 </html>
