@@ -332,12 +332,24 @@
     ],
     "// deferred": "押して始めた後に裏で取る素材（シナリオで出てくる順）。タイトルの写真（school_gate）と環境音（winter_wind）、タイトルで鳴る返事の音は起動時に取る。届く前の背景・立ち絵を描くコマは engine が出さずに待つ（押した所まで戻して待ち、届いたら押した入力を渡し直す。20 秒で諦めて進む）。一発の音は待たずに鳴らさず進む。扱いを替えるなら deferredPolicy（engine の docs/startup.md）。メニュー（地図・持ち物）で使う絵は頭へ（4G で押してから 10 秒より後に届く待つ物は書き出しが知らせる）。",
     "deferred": [
-      "assets/sfx/ui_page.wav",
       "assets/sfx/ui_choice.wav",
+      "assets/sfx/se_chime.ogg",
+      "assets/sfx/ui_page.wav",
       "assets/cast/chinatsu_plain.png",
-      "assets/cast/minato_plain.png",
       "assets/rig2d/chinatsu/*.png",
-      "assets/rig2d/minato/*.png"
+      "assets/cast/minato_plain.png",
+      "assets/rig2d/minato/*.png",
+      "assets/sfx/bgm_cheerful.ogg",
+      "assets/sfx/se_whoosh.ogg",
+      "assets/bg/shop_street.jpg",
+      "assets/bg/park_hill.jpg",
+      "assets/bg/club_room.jpg",
+      "assets/sfx/se_pop.ogg",
+      "assets/sfx/se_impact.ogg",
+      "assets/sfx/ui_open.wav",
+      "assets/sfx/ui_save.wav",
+      "assets/cast/_sample_plain.png",
+      "assets/sfx/amb_winter_wind.wav"
     ],
     "keysDoc": "assets/novel.keys.json",
     "touchGestures": {
