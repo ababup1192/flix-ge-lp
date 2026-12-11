@@ -135,8 +135,8 @@
   }
 </style>
 <meta name="apple-mobile-web-app-title" content="千夏先輩のノベル教室">
-<link rel="manifest" href="manifest.webmanifest?v=e5f01c4d791a">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=e5f01c4d791a">
+<link rel="manifest" href="manifest.webmanifest?v=68cd47049946">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=68cd47049946">
 <script>
 // fge-switches.js — 頁の旗の読み手。URL の ?fge=<語>,<語>,… と、道具が頁より先に入れる window.fgeDev と、前の鍵（?fps=1 など）を 1 つの形にする。
 // 書き出し（bin/fge export-web）が index.html の頭と sw.js に中身を埋める。字の決まりは docs/web-export.md の「頁の旗」。
@@ -284,7 +284,7 @@ function fgePageSwitches() {
 </script>
 <script>
 (function () {
-  var baked = "e5f01c4d791a";
+  var baked = "68cd47049946";
   var preload = [["bundle.json", "fetch"], ["classes.wasm.br", "fetch"], ["brotli-decode.js", "script"], ["wasm-gc-runtime.js", "script"], ["fge-web.js", "script"], ["fge-telemetry.js", "script"]];
   var warmed = "";
   function warm(v) {
@@ -364,23 +364,6 @@ function fgePageSwitches() {
 </div>
 <div id="fge-error" style="display: none"></div>
 <script>
-// 静的デモ用: リロード時にも親ウィンドウのメモリ上の dialogue.json を優先して読む
-(function () {
-  if (window.parent === window) return;
-  var origFetch = window.fetch.bind(window);
-  window.fetch = function (input, init) {
-    var url = typeof input === "string" ? input : (input && input.url ? input.url : String(input));
-    if (url.indexOf("dialogue.json") >= 0) {
-      try {
-        var mem = window.parent.__demoDialogueJson;
-        if (typeof mem === "string" && mem.length > 0) {
-          return Promise.resolve(new Response(mem, { status: 200, headers: { "Content-Type": "application/json; charset=utf-8" } }));
-        }
-      } catch (e) {}
-    }
-    return origFetch(input, init);
-  };
-})();
 fgeBootVersion.then(function (v) {
   ["wasm-gc-runtime.js", "fge-web.js", "fge-telemetry.js"].forEach(function (name) {
     var s = document.createElement("script");
