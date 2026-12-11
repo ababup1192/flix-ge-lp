@@ -227,6 +227,294 @@
     "cast_minato_plain"
    ],
    "arrivalSeconds": 0.765
+  },
+  {
+   "path": "assets/rig2d/chinatsu/eyes_closed.png",
+   "bytes": 8078,
+   "names": [
+    "chinatsu_eyes_closed"
+   ],
+   "arrivalSeconds": 0.881
+  },
+  {
+   "path": "assets/rig2d/chinatsu/eyes_half.png",
+   "bytes": 7082,
+   "names": [
+    "chinatsu_eyes_half"
+   ],
+   "arrivalSeconds": 0.991
+  },
+  {
+   "path": "assets/rig2d/chinatsu/eyes_open_frame.png",
+   "bytes": 7870,
+   "names": [
+    "chinatsu_eyes_open_frame"
+   ],
+   "arrivalSeconds": 1.106
+  },
+  {
+   "path": "assets/rig2d/chinatsu/eyes_open_pupils.png",
+   "bytes": 1910,
+   "names": [
+    "chinatsu_eyes_open_pupils"
+   ],
+   "arrivalSeconds": 1.19
+  },
+  {
+   "path": "assets/rig2d/chinatsu/eyes_open_sclera.png",
+   "bytes": 6718,
+   "names": [
+    "chinatsu_eyes_open_sclera"
+   ],
+   "arrivalSeconds": 1.299
+  },
+  {
+   "path": "assets/rig2d/chinatsu/eyes_smile.png",
+   "bytes": 8376,
+   "names": [
+    "chinatsu_eyes_smile"
+   ],
+   "arrivalSeconds": 1.416
+  },
+  {
+   "path": "assets/rig2d/chinatsu/eyes_think.png",
+   "bytes": 8870,
+   "names": [
+    "chinatsu_eyes_think"
+   ],
+   "arrivalSeconds": 1.535
+  },
+  {
+   "path": "assets/rig2d/chinatsu/eyes_wide.png",
+   "bytes": 9224,
+   "names": [
+    "chinatsu_eyes_wide"
+   ],
+   "arrivalSeconds": 1.656
+  },
+  {
+   "path": "assets/rig2d/chinatsu/layer_arm_l.png",
+   "bytes": 9092,
+   "names": [
+    "chinatsu_arm_l"
+   ],
+   "arrivalSeconds": 1.777
+  },
+  {
+   "path": "assets/rig2d/chinatsu/layer_arm_r.png",
+   "bytes": 9092,
+   "names": [
+    "chinatsu_arm_r"
+   ],
+   "arrivalSeconds": 1.897
+  },
+  {
+   "path": "assets/rig2d/chinatsu/layer_arms_chest.png",
+   "bytes": 13606,
+   "names": [
+    "chinatsu_arms_chest"
+   ],
+   "arrivalSeconds": 2.04
+  },
+  {
+   "path": "assets/rig2d/chinatsu/layer_face_skin.png",
+   "bytes": 7418,
+   "names": [
+    "chinatsu_face_skin"
+   ],
+   "arrivalSeconds": 2.152
+  },
+  {
+   "path": "assets/rig2d/chinatsu/layer_hair_back.png",
+   "bytes": 7196,
+   "names": [
+    "chinatsu_hair_back"
+   ],
+   "arrivalSeconds": 2.263
+  },
+  {
+   "path": "assets/rig2d/chinatsu/layer_hair_front.png",
+   "bytes": 11654,
+   "names": [
+    "chinatsu_hair_front"
+   ],
+   "arrivalSeconds": 2.396
+  },
+  {
+   "path": "assets/rig2d/chinatsu/layer_ponytail.png",
+   "bytes": 5530,
+   "names": [
+    "chinatsu_ponytail"
+   ],
+   "arrivalSeconds": 2.499
+  },
+  {
+   "path": "assets/rig2d/chinatsu/layer_torso.png",
+   "bytes": 20372,
+   "names": [
+    "chinatsu_torso"
+   ],
+   "arrivalSeconds": 2.676
+  },
+  {
+   "path": "assets/rig2d/chinatsu/mouth_closed.png",
+   "bytes": 2192,
+   "names": [
+    "chinatsu_mouth_closed"
+   ],
+   "arrivalSeconds": 2.762
+  },
+  {
+   "path": "assets/rig2d/chinatsu/mouth_smile.png",
+   "bytes": 2436,
+   "names": [
+    "chinatsu_mouth_smile"
+   ],
+   "arrivalSeconds": 2.849
+  },
+  {
+   "path": "assets/rig2d/chinatsu/mouth_surprise.png",
+   "bytes": 2366,
+   "names": [
+    "chinatsu_mouth_surprise"
+   ],
+   "arrivalSeconds": 2.936
+  },
+  {
+   "path": "assets/rig2d/chinatsu/mouth_talk.png",
+   "bytes": 2434,
+   "names": [
+    "chinatsu_mouth_talk"
+   ],
+   "arrivalSeconds": 3.023
+  },
+  {
+   "path": "assets/rig2d/chinatsu/mouth_think.png",
+   "bytes": 2144,
+   "names": [
+    "chinatsu_mouth_think"
+   ],
+   "arrivalSeconds": 3.109
+  },
+  {
+   "path": "assets/rig2d/minato/eyes_closed.png",
+   "bytes": 6168,
+   "names": [
+    "minato_eyes_closed"
+   ],
+   "arrivalSeconds": 3.215
+  },
+  {
+   "path": "assets/rig2d/minato/eyes_half.png",
+   "bytes": 6780,
+   "names": [
+    "minato_eyes_half"
+   ],
+   "arrivalSeconds": 3.324
+  },
+  {
+   "path": "assets/rig2d/minato/eyes_open_frame.png",
+   "bytes": 7628,
+   "names": [
+    "minato_eyes_open_frame"
+   ],
+   "arrivalSeconds": 3.437
+  },
+  {
+   "path": "assets/rig2d/minato/eyes_open_pupils.png",
+   "bytes": 1272,
+   "names": [
+    "minato_eyes_open_pupils"
+   ],
+   "arrivalSeconds": 3.518
+  },
+  {
+   "path": "assets/rig2d/minato/eyes_open_sclera.png",
+   "bytes": 6750,
+   "names": [
+    "minato_eyes_open_sclera"
+   ],
+   "arrivalSeconds": 3.627
+  },
+  {
+   "path": "assets/rig2d/minato/eyes_smile.png",
+   "bytes": 6450,
+   "names": [
+    "minato_eyes_smile"
+   ],
+   "arrivalSeconds": 3.734
+  },
+  {
+   "path": "assets/rig2d/minato/eyes_wide.png",
+   "bytes": 7080,
+   "names": [
+    "minato_eyes_wide"
+   ],
+   "arrivalSeconds": 3.844
+  },
+  {
+   "path": "assets/rig2d/minato/layer_body.png",
+   "bytes": 27434,
+   "names": [
+    "minato_body"
+   ],
+   "arrivalSeconds": 4.057
+  },
+  {
+   "path": "assets/rig2d/minato/layer_face_skin.png",
+   "bytes": 7032,
+   "names": [
+    "minato_face_skin"
+   ],
+   "arrivalSeconds": 4.167
+  },
+  {
+   "path": "assets/rig2d/minato/layer_hair_back.png",
+   "bytes": 8902,
+   "names": [
+    "minato_hair_back"
+   ],
+   "arrivalSeconds": 4.286
+  },
+  {
+   "path": "assets/rig2d/minato/layer_hair_front.png",
+   "bytes": 9804,
+   "names": [
+    "minato_hair_front"
+   ],
+   "arrivalSeconds": 4.41
+  },
+  {
+   "path": "assets/rig2d/minato/mouth_closed.png",
+   "bytes": 1840,
+   "names": [
+    "minato_mouth_closed"
+   ],
+   "arrivalSeconds": 4.494
+  },
+  {
+   "path": "assets/rig2d/minato/mouth_smile.png",
+   "bytes": 2072,
+   "names": [
+    "minato_mouth_smile"
+   ],
+   "arrivalSeconds": 4.58
+  },
+  {
+   "path": "assets/rig2d/minato/mouth_surprise.png",
+   "bytes": 1980,
+   "names": [
+    "minato_mouth_surprise"
+   ],
+   "arrivalSeconds": 4.665
+  },
+  {
+   "path": "assets/rig2d/minato/mouth_talk.png",
+   "bytes": 2064,
+   "names": [
+    "minato_mouth_talk"
+   ],
+   "arrivalSeconds": 4.75
   }
  ],
  "splash": {
@@ -251,10 +539,10 @@
  },
  "wasmBrotli": "classes.wasm.br",
  "boot": {
-  "assets": 4251781,
-  "assetsWire": 4038327,
-  "wasm": 1475681,
-  "wasmWire": 1544304
+  "assets": 3366552,
+  "assetsWire": 3180523,
+  "wasm": 1475839,
+  "wasmWire": 1544462
  },
  "startupBudget": {
   "seconds": 16,
@@ -268,7 +556,7 @@
  },
  "draft": true,
  "draftReasons": [
-  "遊べるまで（すぐ押した時・4G）約 29.8 秒が予算 16 秒を超えた（起動 29.8 秒＋押した後 0.0 秒・測っていない）",
+  "遊べるまで（すぐ押した時・4G）約 25.5 秒が予算 16 秒を超えた（起動 25.5 秒＋押した後 0.0 秒・測っていない）",
   "telemetry の書き出し"
  ],
  "telemetry": true

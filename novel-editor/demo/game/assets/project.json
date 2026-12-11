@@ -319,6 +319,10 @@
         {
           "glob": "assets/bg/*.jpg",
           "quality": 85
+        },
+        {
+          "glob": "assets/rig2d/*/*.png",
+          "quality": 85
         }
       ]
     },
@@ -331,7 +335,9 @@
       "assets/sfx/ui_page.wav",
       "assets/sfx/ui_choice.wav",
       "assets/cast/chinatsu_plain.png",
-      "assets/cast/minato_plain.png"
+      "assets/cast/minato_plain.png",
+      "assets/rig2d/chinatsu/*.png",
+      "assets/rig2d/minato/*.png"
     ],
     "keysDoc": "assets/novel.keys.json",
     "touchGestures": {
