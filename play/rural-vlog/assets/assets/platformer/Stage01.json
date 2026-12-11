@@ -1,0 +1,3101 @@
+{
+  "schema": "WindwardTerraces.PlatformerStage",
+  "version": 2,
+  "title": "風渡る棚田",
+  "units": "pixels unless key ends in Tiles or tileSpan",
+  "tileSizePx": 32,
+  "boundsPx": {
+    "widthPx": 4864,
+    "heightPx": 672
+  },
+  "cameraViewportPx": [
+    640,
+    360
+  ],
+  "origin": "top_left_x_right_y_down",
+  "spawn": {
+    "actor": "hero",
+    "pivotPx": [
+      112,
+      512
+    ],
+    "facing": "right"
+  },
+  "recommendedController": {
+    "runMaxPxPerSecond": 280,
+    "dashMaxPxPerSecond": 420,
+    "gravityPxPerSecond2": 1120,
+    "jumpVelocityYPxPerSecond": -520,
+    "coyoteTimeMs": 90,
+    "jumpBufferMs": 100,
+    "reverseBrakeDecelerationPxPerSecond2": 2400,
+    "reverseBrakeMinEntrySpeedPxPerSecond": 110,
+    "coastDecelerationPxPerSecond2": 1700,
+    "reverseBrakeFacing": "input_at_entry",
+    "reverseBrakeMomentum": "approach_zero_in_old_direction_then_accelerate"
+  },
+  "cameraLayers": [
+    {
+      "asset": "backgrounds/sky.png",
+      "parallaxX": 0,
+      "parallaxY": 0
+    },
+    {
+      "asset": "backgrounds/far_hills.png",
+      "parallaxX": 0.12,
+      "parallaxY": 0,
+      "repeatX": true
+    },
+    {
+      "asset": "backgrounds/near_terraces.png",
+      "parallaxX": 0.34,
+      "parallaxY": 0,
+      "repeatX": true
+    }
+  ],
+  "clouds": [
+    {
+      "region": 0,
+      "positionPx": [
+        14,
+        18
+      ],
+      "parallaxX": 0.17
+    },
+    {
+      "region": 1,
+      "positionPx": [
+        196,
+        41
+      ],
+      "parallaxX": 0.17
+    },
+    {
+      "region": 0,
+      "positionPx": [
+        378,
+        64
+      ],
+      "parallaxX": 0.17
+    },
+    {
+      "region": 1,
+      "positionPx": [
+        560,
+        25
+      ],
+      "parallaxX": 0.17
+    },
+    {
+      "region": 0,
+      "positionPx": [
+        742,
+        48
+      ],
+      "parallaxX": 0.17
+    },
+    {
+      "region": 1,
+      "positionPx": [
+        924,
+        71
+      ],
+      "parallaxX": 0.17
+    },
+    {
+      "region": 0,
+      "positionPx": [
+        1106,
+        32
+      ],
+      "parallaxX": 0.17
+    },
+    {
+      "region": 1,
+      "positionPx": [
+        1288,
+        55
+      ],
+      "parallaxX": 0.17
+    },
+    {
+      "region": 0,
+      "positionPx": [
+        1470,
+        78
+      ],
+      "parallaxX": 0.17
+    },
+    {
+      "region": 1,
+      "positionPx": [
+        1652,
+        39
+      ],
+      "parallaxX": 0.17
+    }
+  ],
+  "solidRuns": [
+    {
+      "id": "ground_0",
+      "tileSpan": [
+        0,
+        16,
+        19,
+        5
+      ],
+      "colliderPx": [
+        0,
+        512,
+        608,
+        160
+      ],
+      "topTiles": [
+        "ground_left",
+        "ground_top",
+        "ground_right"
+      ],
+      "fillTiles": [
+        "earth_0",
+        "earth_1",
+        "earth_2"
+      ]
+    },
+    {
+      "id": "ground_1",
+      "tileSpan": [
+        22,
+        15,
+        15,
+        6
+      ],
+      "colliderPx": [
+        704,
+        480,
+        480,
+        192
+      ],
+      "topTiles": [
+        "ground_left",
+        "ground_top",
+        "ground_right"
+      ],
+      "fillTiles": [
+        "earth_0",
+        "earth_1",
+        "earth_2"
+      ]
+    },
+    {
+      "id": "ground_2",
+      "tileSpan": [
+        42,
+        13,
+        13,
+        8
+      ],
+      "colliderPx": [
+        1344,
+        416,
+        416,
+        256
+      ],
+      "topTiles": [
+        "ground_left",
+        "ground_top",
+        "ground_right"
+      ],
+      "fillTiles": [
+        "earth_0",
+        "earth_1",
+        "earth_2"
+      ]
+    },
+    {
+      "id": "ground_3",
+      "tileSpan": [
+        60,
+        16,
+        13,
+        5
+      ],
+      "colliderPx": [
+        1920,
+        512,
+        416,
+        160
+      ],
+      "topTiles": [
+        "ground_left",
+        "ground_top",
+        "ground_right"
+      ],
+      "fillTiles": [
+        "earth_0",
+        "earth_1",
+        "earth_2"
+      ]
+    },
+    {
+      "id": "ground_4",
+      "tileSpan": [
+        77,
+        14,
+        13,
+        7
+      ],
+      "colliderPx": [
+        2464,
+        448,
+        416,
+        224
+      ],
+      "topTiles": [
+        "ground_left",
+        "ground_top",
+        "ground_right"
+      ],
+      "fillTiles": [
+        "earth_0",
+        "earth_1",
+        "earth_2"
+      ]
+    },
+    {
+      "id": "ground_5",
+      "tileSpan": [
+        95,
+        12,
+        12,
+        9
+      ],
+      "colliderPx": [
+        3040,
+        384,
+        384,
+        288
+      ],
+      "topTiles": [
+        "ground_left",
+        "ground_top",
+        "ground_right"
+      ],
+      "fillTiles": [
+        "earth_0",
+        "earth_1",
+        "earth_2"
+      ]
+    },
+    {
+      "id": "ground_6",
+      "tileSpan": [
+        112,
+        10,
+        11,
+        11
+      ],
+      "colliderPx": [
+        3584,
+        320,
+        352,
+        352
+      ],
+      "topTiles": [
+        "ground_left",
+        "ground_top",
+        "ground_right"
+      ],
+      "fillTiles": [
+        "earth_0",
+        "earth_1",
+        "earth_2"
+      ]
+    },
+    {
+      "id": "ground_7",
+      "tileSpan": [
+        128,
+        14,
+        10,
+        7
+      ],
+      "colliderPx": [
+        4096,
+        448,
+        320,
+        224
+      ],
+      "topTiles": [
+        "ground_left",
+        "ground_top",
+        "ground_right"
+      ],
+      "fillTiles": [
+        "earth_0",
+        "earth_1",
+        "earth_2"
+      ]
+    },
+    {
+      "id": "ground_8",
+      "tileSpan": [
+        142,
+        11,
+        10,
+        10
+      ],
+      "colliderPx": [
+        4544,
+        352,
+        320,
+        320
+      ],
+      "topTiles": [
+        "ground_left",
+        "ground_top",
+        "ground_right"
+      ],
+      "fillTiles": [
+        "earth_0",
+        "earth_1",
+        "earth_2"
+      ]
+    }
+  ],
+  "oneWay": [
+    {
+      "id": "bridge_00",
+      "tileSpan": [
+        7,
+        14,
+        4,
+        1
+      ],
+      "colliderPx": [
+        224,
+        448,
+        128,
+        8
+      ],
+      "tiles": [
+        "oneway_left",
+        "oneway_middle",
+        "oneway_right"
+      ],
+      "collider": "one_way",
+      "landingRule": "previousBottom <= top and nextBottom >= top and vY >= 0",
+      "dropThroughMs": 180
+    },
+    {
+      "id": "bridge_01",
+      "tileSpan": [
+        14,
+        13,
+        4,
+        1
+      ],
+      "colliderPx": [
+        448,
+        416,
+        128,
+        8
+      ],
+      "tiles": [
+        "oneway_left",
+        "oneway_middle",
+        "oneway_right"
+      ],
+      "collider": "one_way",
+      "landingRule": "previousBottom <= top and nextBottom >= top and vY >= 0",
+      "dropThroughMs": 180
+    },
+    {
+      "id": "bridge_02",
+      "tileSpan": [
+        24,
+        13,
+        4,
+        1
+      ],
+      "colliderPx": [
+        768,
+        416,
+        128,
+        8
+      ],
+      "tiles": [
+        "oneway_left",
+        "oneway_middle",
+        "oneway_right"
+      ],
+      "collider": "one_way",
+      "landingRule": "previousBottom <= top and nextBottom >= top and vY >= 0",
+      "dropThroughMs": 180
+    },
+    {
+      "id": "bridge_03",
+      "tileSpan": [
+        30,
+        12,
+        4,
+        1
+      ],
+      "colliderPx": [
+        960,
+        384,
+        128,
+        8
+      ],
+      "tiles": [
+        "oneway_left",
+        "oneway_middle",
+        "oneway_right"
+      ],
+      "collider": "one_way",
+      "landingRule": "previousBottom <= top and nextBottom >= top and vY >= 0",
+      "dropThroughMs": 180
+    },
+    {
+      "id": "bridge_04",
+      "tileSpan": [
+        43,
+        11,
+        4,
+        1
+      ],
+      "colliderPx": [
+        1376,
+        352,
+        128,
+        8
+      ],
+      "tiles": [
+        "oneway_left",
+        "oneway_middle",
+        "oneway_right"
+      ],
+      "collider": "one_way",
+      "landingRule": "previousBottom <= top and nextBottom >= top and vY >= 0",
+      "dropThroughMs": 180
+    },
+    {
+      "id": "bridge_05",
+      "tileSpan": [
+        48,
+        9,
+        4,
+        1
+      ],
+      "colliderPx": [
+        1536,
+        288,
+        128,
+        8
+      ],
+      "tiles": [
+        "oneway_left",
+        "oneway_middle",
+        "oneway_right"
+      ],
+      "collider": "one_way",
+      "landingRule": "previousBottom <= top and nextBottom >= top and vY >= 0",
+      "dropThroughMs": 180
+    },
+    {
+      "id": "bridge_06",
+      "tileSpan": [
+        53,
+        8,
+        3,
+        1
+      ],
+      "colliderPx": [
+        1696,
+        256,
+        96,
+        8
+      ],
+      "tiles": [
+        "oneway_left",
+        "oneway_middle",
+        "oneway_right"
+      ],
+      "collider": "one_way",
+      "landingRule": "previousBottom <= top and nextBottom >= top and vY >= 0",
+      "dropThroughMs": 180
+    },
+    {
+      "id": "bridge_07",
+      "tileSpan": [
+        57,
+        10,
+        3,
+        1
+      ],
+      "colliderPx": [
+        1824,
+        320,
+        96,
+        8
+      ],
+      "tiles": [
+        "oneway_left",
+        "oneway_middle",
+        "oneway_right"
+      ],
+      "collider": "one_way",
+      "landingRule": "previousBottom <= top and nextBottom >= top and vY >= 0",
+      "dropThroughMs": 180
+    },
+    {
+      "id": "bridge_08",
+      "tileSpan": [
+        62,
+        14,
+        4,
+        1
+      ],
+      "colliderPx": [
+        1984,
+        448,
+        128,
+        8
+      ],
+      "tiles": [
+        "oneway_left",
+        "oneway_middle",
+        "oneway_right"
+      ],
+      "collider": "one_way",
+      "landingRule": "previousBottom <= top and nextBottom >= top and vY >= 0",
+      "dropThroughMs": 180
+    },
+    {
+      "id": "bridge_09",
+      "tileSpan": [
+        67,
+        12,
+        4,
+        1
+      ],
+      "colliderPx": [
+        2144,
+        384,
+        128,
+        8
+      ],
+      "tiles": [
+        "oneway_left",
+        "oneway_middle",
+        "oneway_right"
+      ],
+      "collider": "one_way",
+      "landingRule": "previousBottom <= top and nextBottom >= top and vY >= 0",
+      "dropThroughMs": 180
+    },
+    {
+      "id": "bridge_10",
+      "tileSpan": [
+        71,
+        11,
+        3,
+        1
+      ],
+      "colliderPx": [
+        2272,
+        352,
+        96,
+        8
+      ],
+      "tiles": [
+        "oneway_left",
+        "oneway_middle",
+        "oneway_right"
+      ],
+      "collider": "one_way",
+      "landingRule": "previousBottom <= top and nextBottom >= top and vY >= 0",
+      "dropThroughMs": 180
+    },
+    {
+      "id": "bridge_11",
+      "tileSpan": [
+        76,
+        12,
+        3,
+        1
+      ],
+      "colliderPx": [
+        2432,
+        384,
+        96,
+        8
+      ],
+      "tiles": [
+        "oneway_left",
+        "oneway_middle",
+        "oneway_right"
+      ],
+      "collider": "one_way",
+      "landingRule": "previousBottom <= top and nextBottom >= top and vY >= 0",
+      "dropThroughMs": 180
+    },
+    {
+      "id": "bridge_12",
+      "tileSpan": [
+        81,
+        12,
+        4,
+        1
+      ],
+      "colliderPx": [
+        2592,
+        384,
+        128,
+        8
+      ],
+      "tiles": [
+        "oneway_left",
+        "oneway_middle",
+        "oneway_right"
+      ],
+      "collider": "one_way",
+      "landingRule": "previousBottom <= top and nextBottom >= top and vY >= 0",
+      "dropThroughMs": 180
+    },
+    {
+      "id": "bridge_13",
+      "tileSpan": [
+        85,
+        10,
+        4,
+        1
+      ],
+      "colliderPx": [
+        2720,
+        320,
+        128,
+        8
+      ],
+      "tiles": [
+        "oneway_left",
+        "oneway_middle",
+        "oneway_right"
+      ],
+      "collider": "one_way",
+      "landingRule": "previousBottom <= top and nextBottom >= top and vY >= 0",
+      "dropThroughMs": 180
+    },
+    {
+      "id": "bridge_14",
+      "tileSpan": [
+        89,
+        9,
+        3,
+        1
+      ],
+      "colliderPx": [
+        2848,
+        288,
+        96,
+        8
+      ],
+      "tiles": [
+        "oneway_left",
+        "oneway_middle",
+        "oneway_right"
+      ],
+      "collider": "one_way",
+      "landingRule": "previousBottom <= top and nextBottom >= top and vY >= 0",
+      "dropThroughMs": 180
+    },
+    {
+      "id": "bridge_15",
+      "tileSpan": [
+        94,
+        10,
+        4,
+        1
+      ],
+      "colliderPx": [
+        3008,
+        320,
+        128,
+        8
+      ],
+      "tiles": [
+        "oneway_left",
+        "oneway_middle",
+        "oneway_right"
+      ],
+      "collider": "one_way",
+      "landingRule": "previousBottom <= top and nextBottom >= top and vY >= 0",
+      "dropThroughMs": 180
+    },
+    {
+      "id": "bridge_16",
+      "tileSpan": [
+        100,
+        8,
+        4,
+        1
+      ],
+      "colliderPx": [
+        3200,
+        256,
+        128,
+        8
+      ],
+      "tiles": [
+        "oneway_left",
+        "oneway_middle",
+        "oneway_right"
+      ],
+      "collider": "one_way",
+      "landingRule": "previousBottom <= top and nextBottom >= top and vY >= 0",
+      "dropThroughMs": 180
+    },
+    {
+      "id": "bridge_17",
+      "tileSpan": [
+        106,
+        8,
+        4,
+        1
+      ],
+      "colliderPx": [
+        3392,
+        256,
+        128,
+        8
+      ],
+      "tiles": [
+        "oneway_left",
+        "oneway_middle",
+        "oneway_right"
+      ],
+      "collider": "one_way",
+      "landingRule": "previousBottom <= top and nextBottom >= top and vY >= 0",
+      "dropThroughMs": 180
+    },
+    {
+      "id": "bridge_18",
+      "tileSpan": [
+        111,
+        8,
+        4,
+        1
+      ],
+      "colliderPx": [
+        3552,
+        256,
+        128,
+        8
+      ],
+      "tiles": [
+        "oneway_left",
+        "oneway_middle",
+        "oneway_right"
+      ],
+      "collider": "one_way",
+      "landingRule": "previousBottom <= top and nextBottom >= top and vY >= 0",
+      "dropThroughMs": 180
+    },
+    {
+      "id": "bridge_19",
+      "tileSpan": [
+        117,
+        7,
+        4,
+        1
+      ],
+      "colliderPx": [
+        3744,
+        224,
+        128,
+        8
+      ],
+      "tiles": [
+        "oneway_left",
+        "oneway_middle",
+        "oneway_right"
+      ],
+      "collider": "one_way",
+      "landingRule": "previousBottom <= top and nextBottom >= top and vY >= 0",
+      "dropThroughMs": 180
+    },
+    {
+      "id": "bridge_20",
+      "tileSpan": [
+        122,
+        6,
+        4,
+        1
+      ],
+      "colliderPx": [
+        3904,
+        192,
+        128,
+        8
+      ],
+      "tiles": [
+        "oneway_left",
+        "oneway_middle",
+        "oneway_right"
+      ],
+      "collider": "one_way",
+      "landingRule": "previousBottom <= top and nextBottom >= top and vY >= 0",
+      "dropThroughMs": 180
+    },
+    {
+      "id": "bridge_21",
+      "tileSpan": [
+        127,
+        9,
+        3,
+        1
+      ],
+      "colliderPx": [
+        4064,
+        288,
+        96,
+        8
+      ],
+      "tiles": [
+        "oneway_left",
+        "oneway_middle",
+        "oneway_right"
+      ],
+      "collider": "one_way",
+      "landingRule": "previousBottom <= top and nextBottom >= top and vY >= 0",
+      "dropThroughMs": 180
+    },
+    {
+      "id": "bridge_22",
+      "tileSpan": [
+        131,
+        11,
+        4,
+        1
+      ],
+      "colliderPx": [
+        4192,
+        352,
+        128,
+        8
+      ],
+      "tiles": [
+        "oneway_left",
+        "oneway_middle",
+        "oneway_right"
+      ],
+      "collider": "one_way",
+      "landingRule": "previousBottom <= top and nextBottom >= top and vY >= 0",
+      "dropThroughMs": 180
+    },
+    {
+      "id": "bridge_23",
+      "tileSpan": [
+        136,
+        9,
+        4,
+        1
+      ],
+      "colliderPx": [
+        4352,
+        288,
+        128,
+        8
+      ],
+      "tiles": [
+        "oneway_left",
+        "oneway_middle",
+        "oneway_right"
+      ],
+      "collider": "one_way",
+      "landingRule": "previousBottom <= top and nextBottom >= top and vY >= 0",
+      "dropThroughMs": 180
+    },
+    {
+      "id": "bridge_24",
+      "tileSpan": [
+        140,
+        10,
+        3,
+        1
+      ],
+      "colliderPx": [
+        4480,
+        320,
+        96,
+        8
+      ],
+      "tiles": [
+        "oneway_left",
+        "oneway_middle",
+        "oneway_right"
+      ],
+      "collider": "one_way",
+      "landingRule": "previousBottom <= top and nextBottom >= top and vY >= 0",
+      "dropThroughMs": 180
+    },
+    {
+      "id": "bridge_25",
+      "tileSpan": [
+        144,
+        9,
+        3,
+        1
+      ],
+      "colliderPx": [
+        4608,
+        288,
+        96,
+        8
+      ],
+      "tiles": [
+        "oneway_left",
+        "oneway_middle",
+        "oneway_right"
+      ],
+      "collider": "one_way",
+      "landingRule": "previousBottom <= top and nextBottom >= top and vY >= 0",
+      "dropThroughMs": 180
+    }
+  ],
+  "movingPlatforms": [
+    {
+      "id": "valley_shuttle",
+      "widthPx": 96,
+      "heightPx": 16,
+      "collider": "one_way_moving",
+      "tiles": [
+        "moving_left",
+        "moving_middle",
+        "moving_right"
+      ],
+      "fromTopLeftPx": [
+        576,
+        480
+      ],
+      "toTopLeftPx": [
+        672,
+        480
+      ],
+      "motion": "ping_pong_smoothstep",
+      "periodMs": 2300,
+      "phaseMs": 550,
+      "carryRider": true
+    },
+    {
+      "id": "edge_lift",
+      "widthPx": 96,
+      "heightPx": 16,
+      "collider": "one_way_moving",
+      "tiles": [
+        "moving_left",
+        "moving_middle",
+        "moving_right"
+      ],
+      "fromTopLeftPx": [
+        1216,
+        480
+      ],
+      "toTopLeftPx": [
+        1248,
+        384
+      ],
+      "motion": "ping_pong_smoothstep",
+      "periodMs": 3200,
+      "phaseMs": 400,
+      "carryRider": true
+    },
+    {
+      "id": "upper_ridge_lift",
+      "widthPx": 96,
+      "heightPx": 16,
+      "collider": "one_way_moving",
+      "tiles": [
+        "moving_left",
+        "moving_middle",
+        "moving_right"
+      ],
+      "fromTopLeftPx": [
+        1792,
+        448
+      ],
+      "toTopLeftPx": [
+        1792,
+        320
+      ],
+      "motion": "ping_pong_smoothstep",
+      "periodMs": 2900,
+      "phaseMs": 0,
+      "carryRider": true
+    },
+    {
+      "id": "gorge_elevator",
+      "widthPx": 96,
+      "heightPx": 16,
+      "collider": "one_way_moving",
+      "tiles": [
+        "moving_left",
+        "moving_middle",
+        "moving_right"
+      ],
+      "fromTopLeftPx": [
+        2336,
+        480
+      ],
+      "toTopLeftPx": [
+        2336,
+        352
+      ],
+      "motion": "ping_pong_smoothstep",
+      "periodMs": 3400,
+      "phaseMs": 500,
+      "carryRider": true
+    },
+    {
+      "id": "summit_shuttle",
+      "widthPx": 96,
+      "heightPx": 16,
+      "collider": "one_way_moving",
+      "tiles": [
+        "moving_left",
+        "moving_middle",
+        "moving_right"
+      ],
+      "fromTopLeftPx": [
+        3424,
+        352
+      ],
+      "toTopLeftPx": [
+        3552,
+        352
+      ],
+      "motion": "ping_pong_smoothstep",
+      "periodMs": 2700,
+      "phaseMs": 0,
+      "carryRider": true
+    },
+    {
+      "id": "final_hoist",
+      "widthPx": 96,
+      "heightPx": 16,
+      "collider": "one_way_moving",
+      "tiles": [
+        "moving_left",
+        "moving_middle",
+        "moving_right"
+      ],
+      "fromTopLeftPx": [
+        4448,
+        448
+      ],
+      "toTopLeftPx": [
+        4448,
+        320
+      ],
+      "motion": "ping_pong_smoothstep",
+      "periodMs": 2900,
+      "phaseMs": 800,
+      "carryRider": true
+    }
+  ],
+  "spikes": [
+    {
+      "id": "spike_0",
+      "tileSpan": [
+        12,
+        15,
+        2,
+        1
+      ],
+      "hurtboxPx": [
+        388,
+        487,
+        56,
+        24
+      ],
+      "damage": 1,
+      "sprite": "spikes"
+    },
+    {
+      "id": "spike_1",
+      "tileSpan": [
+        28,
+        14,
+        2,
+        1
+      ],
+      "hurtboxPx": [
+        900,
+        455,
+        56,
+        24
+      ],
+      "damage": 1,
+      "sprite": "spikes"
+    },
+    {
+      "id": "spike_2",
+      "tileSpan": [
+        49,
+        12,
+        2,
+        1
+      ],
+      "hurtboxPx": [
+        1572,
+        391,
+        56,
+        24
+      ],
+      "damage": 1,
+      "sprite": "spikes"
+    },
+    {
+      "id": "spike_3",
+      "tileSpan": [
+        69,
+        15,
+        2,
+        1
+      ],
+      "hurtboxPx": [
+        2212,
+        487,
+        56,
+        24
+      ],
+      "damage": 1,
+      "sprite": "spikes"
+    },
+    {
+      "id": "spike_4",
+      "tileSpan": [
+        82,
+        13,
+        2,
+        1
+      ],
+      "hurtboxPx": [
+        2628,
+        423,
+        56,
+        24
+      ],
+      "damage": 1,
+      "sprite": "spikes"
+    },
+    {
+      "id": "spike_5",
+      "tileSpan": [
+        101,
+        11,
+        2,
+        1
+      ],
+      "hurtboxPx": [
+        3236,
+        359,
+        56,
+        24
+      ],
+      "damage": 1,
+      "sprite": "spikes"
+    },
+    {
+      "id": "spike_6",
+      "tileSpan": [
+        147,
+        10,
+        2,
+        1
+      ],
+      "hurtboxPx": [
+        4708,
+        327,
+        56,
+        24
+      ],
+      "damage": 1,
+      "sprite": "spikes"
+    }
+  ],
+  "pits": [
+    {
+      "xPx": [
+        608,
+        704
+      ],
+      "killBelowYpx": 696
+    },
+    {
+      "xPx": [
+        1184,
+        1344
+      ],
+      "killBelowYpx": 696
+    },
+    {
+      "xPx": [
+        1760,
+        1920
+      ],
+      "killBelowYpx": 696
+    },
+    {
+      "xPx": [
+        2336,
+        2464
+      ],
+      "killBelowYpx": 696
+    },
+    {
+      "xPx": [
+        2880,
+        3040
+      ],
+      "killBelowYpx": 696
+    },
+    {
+      "xPx": [
+        3424,
+        3584
+      ],
+      "killBelowYpx": 696
+    },
+    {
+      "xPx": [
+        3936,
+        4096
+      ],
+      "killBelowYpx": 696
+    },
+    {
+      "xPx": [
+        4416,
+        4544
+      ],
+      "killBelowYpx": 696
+    }
+  ],
+  "globalKillYPx": 696,
+  "gimmicks": {
+    "crumblingPlatforms": [
+      {
+        "id": "crumble_0",
+        "tileSpan": [
+          37,
+          13,
+          4,
+          1
+        ],
+        "colliderPx": [
+          1184,
+          416,
+          128,
+          8
+        ],
+        "initialCollider": "one_way",
+        "startWhen": "first_landing",
+        "crackDelayMs": 140,
+        "collapseAfterMs": 520,
+        "resetAfterMs": 2350,
+        "resetTimerStart": "collapse",
+        "disableColliderState": "collapsed",
+        "visuals": {
+          "idle": "crumble_idle",
+          "cracking": "crumble_crack",
+          "collapsedFx": "crumble_break"
+        }
+      },
+      {
+        "id": "crumble_1",
+        "tileSpan": [
+          55,
+          13,
+          4,
+          1
+        ],
+        "colliderPx": [
+          1760,
+          416,
+          128,
+          8
+        ],
+        "initialCollider": "one_way",
+        "startWhen": "first_landing",
+        "crackDelayMs": 140,
+        "collapseAfterMs": 520,
+        "resetAfterMs": 2350,
+        "resetTimerStart": "collapse",
+        "disableColliderState": "collapsed",
+        "visuals": {
+          "idle": "crumble_idle",
+          "cracking": "crumble_crack",
+          "collapsedFx": "crumble_break"
+        }
+      },
+      {
+        "id": "crumble_2",
+        "tileSpan": [
+          90,
+          11,
+          4,
+          1
+        ],
+        "colliderPx": [
+          2880,
+          352,
+          128,
+          8
+        ],
+        "initialCollider": "one_way",
+        "startWhen": "first_landing",
+        "crackDelayMs": 140,
+        "collapseAfterMs": 520,
+        "resetAfterMs": 2350,
+        "resetTimerStart": "collapse",
+        "disableColliderState": "collapsed",
+        "visuals": {
+          "idle": "crumble_idle",
+          "cracking": "crumble_crack",
+          "collapsedFx": "crumble_break"
+        }
+      },
+      {
+        "id": "crumble_3",
+        "tileSpan": [
+          123,
+          8,
+          4,
+          1
+        ],
+        "colliderPx": [
+          3936,
+          256,
+          128,
+          8
+        ],
+        "initialCollider": "one_way",
+        "startWhen": "first_landing",
+        "crackDelayMs": 140,
+        "collapseAfterMs": 520,
+        "resetAfterMs": 2350,
+        "resetTimerStart": "collapse",
+        "disableColliderState": "collapsed",
+        "visuals": {
+          "idle": "crumble_idle",
+          "cracking": "crumble_crack",
+          "collapsedFx": "crumble_break"
+        }
+      },
+      {
+        "id": "crumble_4",
+        "tileSpan": [
+          137,
+          12,
+          3,
+          1
+        ],
+        "colliderPx": [
+          4384,
+          384,
+          96,
+          8
+        ],
+        "initialCollider": "one_way",
+        "startWhen": "first_landing",
+        "crackDelayMs": 140,
+        "collapseAfterMs": 520,
+        "resetAfterMs": 2350,
+        "resetTimerStart": "collapse",
+        "disableColliderState": "collapsed",
+        "visuals": {
+          "idle": "crumble_idle",
+          "cracking": "crumble_crack",
+          "collapsedFx": "crumble_break"
+        }
+      }
+    ],
+    "springs": [
+      {
+        "id": "spring_0",
+        "pivotPx": [
+          1456,
+          416
+        ],
+        "topSensorPx": [
+          1443,
+          401,
+          26,
+          15
+        ],
+        "startWhen": "downward_contact",
+        "launchVelocityYPxPerSecond": -680,
+        "cooldownMs": 180,
+        "visuals": [
+          "spring_idle",
+          "spring_down",
+          "spring_rebound"
+        ]
+      },
+      {
+        "id": "spring_1",
+        "pivotPx": [
+          2064,
+          512
+        ],
+        "topSensorPx": [
+          2051,
+          497,
+          26,
+          15
+        ],
+        "startWhen": "downward_contact",
+        "launchVelocityYPxPerSecond": -680,
+        "cooldownMs": 180,
+        "visuals": [
+          "spring_idle",
+          "spring_down",
+          "spring_rebound"
+        ]
+      },
+      {
+        "id": "spring_2",
+        "pivotPx": [
+          4112,
+          448
+        ],
+        "topSensorPx": [
+          4099,
+          433,
+          26,
+          15
+        ],
+        "startWhen": "downward_contact",
+        "launchVelocityYPxPerSecond": -680,
+        "cooldownMs": 180,
+        "visuals": [
+          "spring_idle",
+          "spring_down",
+          "spring_rebound"
+        ]
+      }
+    ],
+    "windZones": [
+      {
+        "id": "wind_0",
+        "rectPx": [
+          2176,
+          288,
+          256,
+          224
+        ],
+        "direction": "up",
+        "airAccelerationPxPerSecond2": [
+          0,
+          -570
+        ],
+        "onlyWhileAirborne": true,
+        "particles": [
+          "wind_0",
+          "wind_1"
+        ]
+      },
+      {
+        "id": "wind_1",
+        "rectPx": [
+          3328,
+          224,
+          256,
+          160
+        ],
+        "direction": "right",
+        "airAccelerationPxPerSecond2": [
+          160,
+          0
+        ],
+        "onlyWhileAirborne": true,
+        "particles": [
+          "wind_0",
+          "wind_1"
+        ]
+      },
+      {
+        "id": "wind_2",
+        "rectPx": [
+          4416,
+          256,
+          160,
+          160
+        ],
+        "direction": "up",
+        "airAccelerationPxPerSecond2": [
+          0,
+          -570
+        ],
+        "onlyWhileAirborne": true,
+        "particles": [
+          "wind_0",
+          "wind_1"
+        ]
+      }
+    ],
+    "timedSpikes": [
+      {
+        "id": "timed_spikes_0",
+        "tileSpan": [
+          32,
+          14,
+          2,
+          1
+        ],
+        "damageRectPx": [
+          1028,
+          456,
+          56,
+          24
+        ],
+        "damage": 1,
+        "phaseOffsetMs": 0,
+        "sequence": [
+          {
+            "state": "retracted",
+            "durationMs": 850,
+            "sprite": "spike_retracted",
+            "damageEnabled": false
+          },
+          {
+            "state": "warning",
+            "durationMs": 340,
+            "sprite": "spike_warning",
+            "damageEnabled": false
+          },
+          {
+            "state": "extended",
+            "durationMs": 690,
+            "sprite": "spike_extended",
+            "damageEnabled": true
+          }
+        ]
+      },
+      {
+        "id": "timed_spikes_1",
+        "tileSpan": [
+          63,
+          15,
+          1,
+          1
+        ],
+        "damageRectPx": [
+          2020,
+          488,
+          24,
+          24
+        ],
+        "damage": 1,
+        "phaseOffsetMs": 280,
+        "sequence": [
+          {
+            "state": "retracted",
+            "durationMs": 850,
+            "sprite": "spike_retracted",
+            "damageEnabled": false
+          },
+          {
+            "state": "warning",
+            "durationMs": 340,
+            "sprite": "spike_warning",
+            "damageEnabled": false
+          },
+          {
+            "state": "extended",
+            "durationMs": 690,
+            "sprite": "spike_extended",
+            "damageEnabled": true
+          }
+        ]
+      },
+      {
+        "id": "timed_spikes_2",
+        "tileSpan": [
+          87,
+          13,
+          2,
+          1
+        ],
+        "damageRectPx": [
+          2788,
+          424,
+          56,
+          24
+        ],
+        "damage": 1,
+        "phaseOffsetMs": 560,
+        "sequence": [
+          {
+            "state": "retracted",
+            "durationMs": 850,
+            "sprite": "spike_retracted",
+            "damageEnabled": false
+          },
+          {
+            "state": "warning",
+            "durationMs": 340,
+            "sprite": "spike_warning",
+            "damageEnabled": false
+          },
+          {
+            "state": "extended",
+            "durationMs": 690,
+            "sprite": "spike_extended",
+            "damageEnabled": true
+          }
+        ]
+      },
+      {
+        "id": "timed_spikes_3",
+        "tileSpan": [
+          116,
+          9,
+          2,
+          1
+        ],
+        "damageRectPx": [
+          3716,
+          296,
+          56,
+          24
+        ],
+        "damage": 1,
+        "phaseOffsetMs": 840,
+        "sequence": [
+          {
+            "state": "retracted",
+            "durationMs": 850,
+            "sprite": "spike_retracted",
+            "damageEnabled": false
+          },
+          {
+            "state": "warning",
+            "durationMs": 340,
+            "sprite": "spike_warning",
+            "damageEnabled": false
+          },
+          {
+            "state": "extended",
+            "durationMs": 690,
+            "sprite": "spike_extended",
+            "damageEnabled": true
+          }
+        ]
+      },
+      {
+        "id": "timed_spikes_4",
+        "tileSpan": [
+          132,
+          13,
+          2,
+          1
+        ],
+        "damageRectPx": [
+          4228,
+          424,
+          56,
+          24
+        ],
+        "damage": 1,
+        "phaseOffsetMs": 1120,
+        "sequence": [
+          {
+            "state": "retracted",
+            "durationMs": 850,
+            "sprite": "spike_retracted",
+            "damageEnabled": false
+          },
+          {
+            "state": "warning",
+            "durationMs": 340,
+            "sprite": "spike_warning",
+            "damageEnabled": false
+          },
+          {
+            "state": "extended",
+            "durationMs": 690,
+            "sprite": "spike_extended",
+            "damageEnabled": true
+          }
+        ]
+      }
+    ]
+  },
+  "decorations": [
+    {
+      "sprite": "flowers",
+      "pivotPx": [
+        50,
+        512
+      ],
+      "collision": false
+    },
+    {
+      "sprite": "flowers",
+      "pivotPx": [
+        232,
+        512
+      ],
+      "collision": false
+    },
+    {
+      "sprite": "rice",
+      "pivotPx": [
+        301,
+        512
+      ],
+      "collision": false
+    },
+    {
+      "sprite": "rice",
+      "pivotPx": [
+        328,
+        512
+      ],
+      "collision": false
+    },
+    {
+      "sprite": "flowers",
+      "pivotPx": [
+        371,
+        512
+      ],
+      "collision": false
+    },
+    {
+      "sprite": "rice",
+      "pivotPx": [
+        560,
+        512
+      ],
+      "collision": false
+    },
+    {
+      "sprite": "flowers",
+      "pivotPx": [
+        759,
+        480
+      ],
+      "collision": false
+    },
+    {
+      "sprite": "rice",
+      "pivotPx": [
+        786,
+        480
+      ],
+      "collision": false
+    },
+    {
+      "sprite": "rock",
+      "pivotPx": [
+        969,
+        480
+      ],
+      "collision": false
+    },
+    {
+      "sprite": "rice",
+      "pivotPx": [
+        1000,
+        480
+      ],
+      "collision": false
+    },
+    {
+      "sprite": "flowers",
+      "pivotPx": [
+        1099,
+        480
+      ],
+      "collision": false
+    },
+    {
+      "sprite": "flowers",
+      "pivotPx": [
+        1133,
+        480
+      ],
+      "collision": false
+    },
+    {
+      "sprite": "grass",
+      "pivotPx": [
+        1387,
+        416
+      ],
+      "collision": false
+    },
+    {
+      "sprite": "rock",
+      "pivotPx": [
+        1421,
+        416
+      ],
+      "collision": false
+    },
+    {
+      "sprite": "rock",
+      "pivotPx": [
+        1516,
+        416
+      ],
+      "collision": false
+    },
+    {
+      "sprite": "flowers",
+      "pivotPx": [
+        1558,
+        416
+      ],
+      "collision": false
+    },
+    {
+      "sprite": "flowers",
+      "pivotPx": [
+        1646,
+        416
+      ],
+      "collision": false
+    },
+    {
+      "sprite": "flowers",
+      "pivotPx": [
+        1992,
+        512
+      ],
+      "collision": false
+    },
+    {
+      "sprite": "flowers",
+      "pivotPx": [
+        2093,
+        512
+      ],
+      "collision": false
+    },
+    {
+      "sprite": "rock",
+      "pivotPx": [
+        2162,
+        512
+      ],
+      "collision": false
+    },
+    {
+      "sprite": "rice",
+      "pivotPx": [
+        2507,
+        448
+      ],
+      "collision": false
+    },
+    {
+      "sprite": "rice",
+      "pivotPx": [
+        2579,
+        448
+      ],
+      "collision": false
+    },
+    {
+      "sprite": "grass",
+      "pivotPx": [
+        2599,
+        448
+      ],
+      "collision": false
+    },
+    {
+      "sprite": "flowers",
+      "pivotPx": [
+        2707,
+        448
+      ],
+      "collision": false
+    },
+    {
+      "sprite": "rice",
+      "pivotPx": [
+        2763,
+        448
+      ],
+      "collision": false
+    },
+    {
+      "sprite": "rice",
+      "pivotPx": [
+        3081,
+        384
+      ],
+      "collision": false
+    },
+    {
+      "sprite": "grass",
+      "pivotPx": [
+        3123,
+        384
+      ],
+      "collision": false
+    },
+    {
+      "sprite": "rice",
+      "pivotPx": [
+        3307,
+        384
+      ],
+      "collision": false
+    },
+    {
+      "sprite": "grass",
+      "pivotPx": [
+        3345,
+        384
+      ],
+      "collision": false
+    },
+    {
+      "sprite": "rice",
+      "pivotPx": [
+        3383,
+        384
+      ],
+      "collision": false
+    },
+    {
+      "sprite": "rice",
+      "pivotPx": [
+        3639,
+        320
+      ],
+      "collision": false
+    },
+    {
+      "sprite": "grass",
+      "pivotPx": [
+        3798,
+        320
+      ],
+      "collision": false
+    },
+    {
+      "sprite": "rock",
+      "pivotPx": [
+        3815,
+        320
+      ],
+      "collision": false
+    },
+    {
+      "sprite": "rice",
+      "pivotPx": [
+        3886,
+        320
+      ],
+      "collision": false
+    },
+    {
+      "sprite": "rice",
+      "pivotPx": [
+        4141,
+        448
+      ],
+      "collision": false
+    },
+    {
+      "sprite": "rock",
+      "pivotPx": [
+        4176,
+        448
+      ],
+      "collision": false
+    },
+    {
+      "sprite": "rock",
+      "pivotPx": [
+        4200,
+        448
+      ],
+      "collision": false
+    },
+    {
+      "sprite": "rock",
+      "pivotPx": [
+        4334,
+        448
+      ],
+      "collision": false
+    },
+    {
+      "sprite": "flowers",
+      "pivotPx": [
+        4593,
+        352
+      ],
+      "collision": false
+    },
+    {
+      "sprite": "rice",
+      "pivotPx": [
+        4695,
+        352
+      ],
+      "collision": false
+    },
+    {
+      "sprite": "rice",
+      "pivotPx": [
+        4788,
+        352
+      ],
+      "collision": false
+    },
+    {
+      "sprite": "sign",
+      "pivotPx": [
+        192,
+        512
+      ],
+      "collision": false
+    },
+    {
+      "sprite": "sign",
+      "pivotPx": [
+        4640,
+        352
+      ],
+      "collision": false
+    },
+    {
+      "sprite": "waterwheel_bg",
+      "pivotPx": [
+        960,
+        480
+      ],
+      "collision": false,
+      "depth": "background_before_terrain"
+    },
+    {
+      "sprite": "ruin_bg",
+      "pivotPx": [
+        1600,
+        416
+      ],
+      "collision": false,
+      "depth": "background_before_terrain"
+    },
+    {
+      "sprite": "ruin_bg",
+      "pivotPx": [
+        3104,
+        384
+      ],
+      "collision": false,
+      "depth": "background_before_terrain"
+    },
+    {
+      "sprite": "banner_bg",
+      "pivotPx": [
+        192,
+        512
+      ],
+      "collision": false,
+      "depth": "background_before_terrain"
+    },
+    {
+      "sprite": "banner_bg",
+      "pivotPx": [
+        3712,
+        320
+      ],
+      "collision": false,
+      "depth": "background_before_terrain"
+    },
+    {
+      "sprite": "banner_bg",
+      "pivotPx": [
+        4800,
+        352
+      ],
+      "collision": false,
+      "depth": "background_before_terrain"
+    }
+  ],
+  "enemies": [
+    {
+      "id": "moss_0",
+      "actor": "moss",
+      "pivotPx": [
+        528,
+        512
+      ],
+      "behavior": "ground_patrol",
+      "patrolXPx": [
+        496,
+        592
+      ],
+      "facing": "right",
+      "defaultState": "walk",
+      "alertRadiusPx": 112
+    },
+    {
+      "id": "moss_1",
+      "actor": "moss",
+      "pivotPx": [
+        816,
+        480
+      ],
+      "behavior": "ground_patrol",
+      "patrolXPx": [
+        752,
+        880
+      ],
+      "facing": "left",
+      "defaultState": "walk",
+      "alertRadiusPx": 112
+    },
+    {
+      "id": "moss_2",
+      "actor": "moss",
+      "pivotPx": [
+        1488,
+        416
+      ],
+      "behavior": "ground_patrol",
+      "patrolXPx": [
+        1488,
+        1552
+      ],
+      "facing": "right",
+      "defaultState": "walk",
+      "alertRadiusPx": 112
+    },
+    {
+      "id": "moss_3",
+      "actor": "moss",
+      "pivotPx": [
+        2160,
+        512
+      ],
+      "behavior": "ground_patrol",
+      "patrolXPx": [
+        2096,
+        2192
+      ],
+      "facing": "left",
+      "defaultState": "walk",
+      "alertRadiusPx": 112
+    },
+    {
+      "id": "moss_4",
+      "actor": "moss",
+      "pivotPx": [
+        2544,
+        448
+      ],
+      "behavior": "ground_patrol",
+      "patrolXPx": [
+        2512,
+        2608
+      ],
+      "facing": "right",
+      "defaultState": "walk",
+      "alertRadiusPx": 112
+    },
+    {
+      "id": "moss_5",
+      "actor": "moss",
+      "pivotPx": [
+        2736,
+        448
+      ],
+      "behavior": "ground_patrol",
+      "patrolXPx": [
+        2704,
+        2768
+      ],
+      "facing": "left",
+      "defaultState": "walk",
+      "alertRadiusPx": 112
+    },
+    {
+      "id": "moss_6",
+      "actor": "moss",
+      "pivotPx": [
+        3152,
+        384
+      ],
+      "behavior": "ground_patrol",
+      "patrolXPx": [
+        3088,
+        3216
+      ],
+      "facing": "right",
+      "defaultState": "walk",
+      "alertRadiusPx": 112
+    },
+    {
+      "id": "moss_7",
+      "actor": "moss",
+      "pivotPx": [
+        3824,
+        320
+      ],
+      "behavior": "ground_patrol",
+      "patrolXPx": [
+        3824,
+        3920
+      ],
+      "facing": "left",
+      "defaultState": "walk",
+      "alertRadiusPx": 112
+    },
+    {
+      "id": "moss_8",
+      "actor": "moss",
+      "pivotPx": [
+        4336,
+        448
+      ],
+      "behavior": "ground_patrol",
+      "patrolXPx": [
+        4304,
+        4400
+      ],
+      "facing": "right",
+      "defaultState": "walk",
+      "alertRadiusPx": 112
+    },
+    {
+      "id": "moss_9",
+      "actor": "moss",
+      "pivotPx": [
+        4656,
+        352
+      ],
+      "behavior": "ground_patrol",
+      "patrolXPx": [
+        4592,
+        4688
+      ],
+      "facing": "left",
+      "defaultState": "walk",
+      "alertRadiusPx": 112
+    },
+    {
+      "id": "kite_0",
+      "actor": "kite",
+      "pivotPx": [
+        1136,
+        320
+      ],
+      "behavior": "fly_patrol_dive",
+      "patrolXPx": [
+        1008,
+        1296
+      ],
+      "facing": "left",
+      "defaultState": "hover",
+      "alertRadiusPx": 144
+    },
+    {
+      "id": "kite_1",
+      "actor": "kite",
+      "pivotPx": [
+        1712,
+        224
+      ],
+      "behavior": "fly_patrol_dive",
+      "patrolXPx": [
+        1584,
+        1904
+      ],
+      "facing": "left",
+      "defaultState": "hover",
+      "alertRadiusPx": 144
+    },
+    {
+      "id": "kite_2",
+      "actor": "kite",
+      "pivotPx": [
+        2192,
+        320
+      ],
+      "behavior": "fly_patrol_dive",
+      "patrolXPx": [
+        2096,
+        2448
+      ],
+      "facing": "left",
+      "defaultState": "hover",
+      "alertRadiusPx": 144
+    },
+    {
+      "id": "kite_3",
+      "actor": "kite",
+      "pivotPx": [
+        2864,
+        256
+      ],
+      "behavior": "fly_patrol_dive",
+      "patrolXPx": [
+        2736,
+        3088
+      ],
+      "facing": "left",
+      "defaultState": "hover",
+      "alertRadiusPx": 144
+    },
+    {
+      "id": "kite_4",
+      "actor": "kite",
+      "pivotPx": [
+        3472,
+        224
+      ],
+      "behavior": "fly_patrol_dive",
+      "patrolXPx": [
+        3312,
+        3600
+      ],
+      "facing": "left",
+      "defaultState": "hover",
+      "alertRadiusPx": 144
+    },
+    {
+      "id": "kite_5",
+      "actor": "kite",
+      "pivotPx": [
+        3888,
+        160
+      ],
+      "behavior": "fly_patrol_dive",
+      "patrolXPx": [
+        3728,
+        4016
+      ],
+      "facing": "left",
+      "defaultState": "hover",
+      "alertRadiusPx": 144
+    },
+    {
+      "id": "kite_6",
+      "actor": "kite",
+      "pivotPx": [
+        4400,
+        256
+      ],
+      "behavior": "fly_patrol_dive",
+      "patrolXPx": [
+        4304,
+        4624
+      ],
+      "facing": "left",
+      "defaultState": "hover",
+      "alertRadiusPx": 144
+    }
+  ],
+  "items": [
+    {
+      "id": "bell_00",
+      "kind": "collectible",
+      "icon": "bell_0",
+      "animation": "wind_bell",
+      "pivotPx": [
+        304,
+        432
+      ],
+      "pickupRadiusPx": 13,
+      "value": 1
+    },
+    {
+      "id": "bell_01",
+      "kind": "collectible",
+      "icon": "bell_0",
+      "animation": "wind_bell",
+      "pivotPx": [
+        528,
+        400
+      ],
+      "pickupRadiusPx": 13,
+      "value": 1
+    },
+    {
+      "id": "bell_02",
+      "kind": "collectible",
+      "icon": "bell_0",
+      "animation": "wind_bell",
+      "pivotPx": [
+        848,
+        400
+      ],
+      "pickupRadiusPx": 13,
+      "value": 1
+    },
+    {
+      "id": "bell_03",
+      "kind": "collectible",
+      "icon": "bell_0",
+      "animation": "wind_bell",
+      "pivotPx": [
+        1040,
+        368
+      ],
+      "pickupRadiusPx": 13,
+      "value": 1
+    },
+    {
+      "id": "bell_04",
+      "kind": "collectible",
+      "icon": "bell_0",
+      "animation": "wind_bell",
+      "pivotPx": [
+        1456,
+        336
+      ],
+      "pickupRadiusPx": 13,
+      "value": 1
+    },
+    {
+      "id": "bell_05",
+      "kind": "collectible",
+      "icon": "bell_0",
+      "animation": "wind_bell",
+      "pivotPx": [
+        1616,
+        272
+      ],
+      "pickupRadiusPx": 13,
+      "value": 1
+    },
+    {
+      "id": "bell_06",
+      "kind": "collectible",
+      "icon": "bell_0",
+      "animation": "wind_bell",
+      "pivotPx": [
+        1744,
+        240
+      ],
+      "pickupRadiusPx": 13,
+      "value": 1
+    },
+    {
+      "id": "bell_07",
+      "kind": "collectible",
+      "icon": "bell_0",
+      "animation": "wind_bell",
+      "pivotPx": [
+        1872,
+        304
+      ],
+      "pickupRadiusPx": 13,
+      "value": 1
+    },
+    {
+      "id": "bell_08",
+      "kind": "collectible",
+      "icon": "bell_0",
+      "animation": "wind_bell",
+      "pivotPx": [
+        2064,
+        432
+      ],
+      "pickupRadiusPx": 13,
+      "value": 1
+    },
+    {
+      "id": "bell_09",
+      "kind": "collectible",
+      "icon": "bell_0",
+      "animation": "wind_bell",
+      "pivotPx": [
+        2224,
+        368
+      ],
+      "pickupRadiusPx": 13,
+      "value": 1
+    },
+    {
+      "id": "bell_10",
+      "kind": "collectible",
+      "icon": "bell_0",
+      "animation": "wind_bell",
+      "pivotPx": [
+        2320,
+        336
+      ],
+      "pickupRadiusPx": 13,
+      "value": 1
+    },
+    {
+      "id": "bell_11",
+      "kind": "collectible",
+      "icon": "bell_0",
+      "animation": "wind_bell",
+      "pivotPx": [
+        2480,
+        368
+      ],
+      "pickupRadiusPx": 13,
+      "value": 1
+    },
+    {
+      "id": "bell_12",
+      "kind": "collectible",
+      "icon": "bell_0",
+      "animation": "wind_bell",
+      "pivotPx": [
+        2672,
+        368
+      ],
+      "pickupRadiusPx": 13,
+      "value": 1
+    },
+    {
+      "id": "bell_13",
+      "kind": "collectible",
+      "icon": "bell_0",
+      "animation": "wind_bell",
+      "pivotPx": [
+        2800,
+        304
+      ],
+      "pickupRadiusPx": 13,
+      "value": 1
+    },
+    {
+      "id": "bell_14",
+      "kind": "collectible",
+      "icon": "bell_0",
+      "animation": "wind_bell",
+      "pivotPx": [
+        2896,
+        272
+      ],
+      "pickupRadiusPx": 13,
+      "value": 1
+    },
+    {
+      "id": "bell_15",
+      "kind": "collectible",
+      "icon": "bell_0",
+      "animation": "wind_bell",
+      "pivotPx": [
+        3088,
+        304
+      ],
+      "pickupRadiusPx": 13,
+      "value": 1
+    },
+    {
+      "id": "bell_16",
+      "kind": "collectible",
+      "icon": "bell_0",
+      "animation": "wind_bell",
+      "pivotPx": [
+        3280,
+        240
+      ],
+      "pickupRadiusPx": 13,
+      "value": 1
+    },
+    {
+      "id": "bell_17",
+      "kind": "collectible",
+      "icon": "bell_0",
+      "animation": "wind_bell",
+      "pivotPx": [
+        3472,
+        240
+      ],
+      "pickupRadiusPx": 13,
+      "value": 1
+    },
+    {
+      "id": "bell_18",
+      "kind": "collectible",
+      "icon": "bell_0",
+      "animation": "wind_bell",
+      "pivotPx": [
+        3632,
+        240
+      ],
+      "pickupRadiusPx": 13,
+      "value": 1
+    },
+    {
+      "id": "bell_19",
+      "kind": "collectible",
+      "icon": "bell_0",
+      "animation": "wind_bell",
+      "pivotPx": [
+        3824,
+        208
+      ],
+      "pickupRadiusPx": 13,
+      "value": 1
+    },
+    {
+      "id": "bell_20",
+      "kind": "collectible",
+      "icon": "bell_0",
+      "animation": "wind_bell",
+      "pivotPx": [
+        3984,
+        176
+      ],
+      "pickupRadiusPx": 13,
+      "value": 1
+    },
+    {
+      "id": "bell_21",
+      "kind": "collectible",
+      "icon": "bell_0",
+      "animation": "wind_bell",
+      "pivotPx": [
+        4112,
+        272
+      ],
+      "pickupRadiusPx": 13,
+      "value": 1
+    },
+    {
+      "id": "bell_22",
+      "kind": "collectible",
+      "icon": "bell_0",
+      "animation": "wind_bell",
+      "pivotPx": [
+        4272,
+        336
+      ],
+      "pickupRadiusPx": 13,
+      "value": 1
+    },
+    {
+      "id": "bell_23",
+      "kind": "collectible",
+      "icon": "bell_0",
+      "animation": "wind_bell",
+      "pivotPx": [
+        4432,
+        272
+      ],
+      "pickupRadiusPx": 13,
+      "value": 1
+    },
+    {
+      "id": "bell_24",
+      "kind": "collectible",
+      "icon": "bell_0",
+      "animation": "wind_bell",
+      "pivotPx": [
+        4528,
+        304
+      ],
+      "pickupRadiusPx": 13,
+      "value": 1
+    },
+    {
+      "id": "bell_25",
+      "kind": "collectible",
+      "icon": "bell_0",
+      "animation": "wind_bell",
+      "pivotPx": [
+        4656,
+        272
+      ],
+      "pickupRadiusPx": 13,
+      "value": 1
+    },
+    {
+      "id": "bell_26",
+      "kind": "collectible",
+      "icon": "bell_0",
+      "animation": "wind_bell",
+      "pivotPx": [
+        1232,
+        400
+      ],
+      "pickupRadiusPx": 13,
+      "value": 1
+    },
+    {
+      "id": "bell_27",
+      "kind": "collectible",
+      "icon": "bell_0",
+      "animation": "wind_bell",
+      "pivotPx": [
+        1808,
+        400
+      ],
+      "pickupRadiusPx": 13,
+      "value": 1
+    },
+    {
+      "id": "bell_28",
+      "kind": "collectible",
+      "icon": "bell_0",
+      "animation": "wind_bell",
+      "pivotPx": [
+        2928,
+        336
+      ],
+      "pickupRadiusPx": 13,
+      "value": 1
+    },
+    {
+      "id": "bell_29",
+      "kind": "collectible",
+      "icon": "bell_0",
+      "animation": "wind_bell",
+      "pivotPx": [
+        3984,
+        240
+      ],
+      "pickupRadiusPx": 13,
+      "value": 1
+    },
+    {
+      "id": "bell_30",
+      "kind": "collectible",
+      "icon": "bell_0",
+      "animation": "wind_bell",
+      "pivotPx": [
+        4432,
+        368
+      ],
+      "pickupRadiusPx": 13,
+      "value": 1
+    },
+    {
+      "id": "bell_31",
+      "kind": "collectible",
+      "icon": "bell_0",
+      "animation": "wind_bell",
+      "pivotPx": [
+        144,
+        496
+      ],
+      "pickupRadiusPx": 13,
+      "value": 1
+    },
+    {
+      "id": "bell_32",
+      "kind": "collectible",
+      "icon": "bell_0",
+      "animation": "wind_bell",
+      "pivotPx": [
+        208,
+        496
+      ],
+      "pickupRadiusPx": 13,
+      "value": 1
+    },
+    {
+      "id": "bell_33",
+      "kind": "collectible",
+      "icon": "bell_0",
+      "animation": "wind_bell",
+      "pivotPx": [
+        656,
+        432
+      ],
+      "pickupRadiusPx": 13,
+      "value": 1
+    },
+    {
+      "id": "bell_34",
+      "kind": "collectible",
+      "icon": "bell_0",
+      "animation": "wind_bell",
+      "pivotPx": [
+        944,
+        464
+      ],
+      "pickupRadiusPx": 13,
+      "value": 1
+    },
+    {
+      "id": "bell_35",
+      "kind": "collectible",
+      "icon": "bell_0",
+      "animation": "wind_bell",
+      "pivotPx": [
+        1296,
+        368
+      ],
+      "pickupRadiusPx": 13,
+      "value": 1
+    },
+    {
+      "id": "bell_36",
+      "kind": "collectible",
+      "icon": "bell_0",
+      "animation": "wind_bell",
+      "pivotPx": [
+        2320,
+        400
+      ],
+      "pickupRadiusPx": 13,
+      "value": 1
+    },
+    {
+      "id": "bell_37",
+      "kind": "collectible",
+      "icon": "bell_0",
+      "animation": "wind_bell",
+      "pivotPx": [
+        2416,
+        400
+      ],
+      "pickupRadiusPx": 13,
+      "value": 1
+    },
+    {
+      "id": "bell_38",
+      "kind": "collectible",
+      "icon": "bell_0",
+      "animation": "wind_bell",
+      "pivotPx": [
+        2704,
+        368
+      ],
+      "pickupRadiusPx": 13,
+      "value": 1
+    },
+    {
+      "id": "bell_39",
+      "kind": "collectible",
+      "icon": "bell_0",
+      "animation": "wind_bell",
+      "pivotPx": [
+        3120,
+        304
+      ],
+      "pickupRadiusPx": 13,
+      "value": 1
+    },
+    {
+      "id": "bell_40",
+      "kind": "collectible",
+      "icon": "bell_0",
+      "animation": "wind_bell",
+      "pivotPx": [
+        3504,
+        208
+      ],
+      "pickupRadiusPx": 13,
+      "value": 1
+    },
+    {
+      "id": "bell_41",
+      "kind": "collectible",
+      "icon": "bell_0",
+      "animation": "wind_bell",
+      "pivotPx": [
+        4176,
+        400
+      ],
+      "pickupRadiusPx": 13,
+      "value": 1
+    },
+    {
+      "id": "bell_42",
+      "kind": "collectible",
+      "icon": "bell_0",
+      "animation": "wind_bell",
+      "pivotPx": [
+        4464,
+        304
+      ],
+      "pickupRadiusPx": 13,
+      "value": 1
+    },
+    {
+      "id": "bell_43",
+      "kind": "collectible",
+      "icon": "bell_0",
+      "animation": "wind_bell",
+      "pivotPx": [
+        4816,
+        336
+      ],
+      "pickupRadiusPx": 13,
+      "value": 1
+    },
+    {
+      "id": "riceball_0",
+      "kind": "heal",
+      "icon": "riceball",
+      "pivotPx": [
+        1520,
+        400
+      ],
+      "pickupRadiusPx": 16,
+      "value": 1
+    },
+    {
+      "id": "riceball_1",
+      "kind": "heal",
+      "icon": "riceball",
+      "pivotPx": [
+        2576,
+        432
+      ],
+      "pickupRadiusPx": 16,
+      "value": 1
+    },
+    {
+      "id": "riceball_2",
+      "kind": "heal",
+      "icon": "riceball",
+      "pivotPx": [
+        3792,
+        304
+      ],
+      "pickupRadiusPx": 16,
+      "value": 1
+    }
+  ],
+  "checkpoints": [
+    {
+      "id": "lantern_1",
+      "pivotPx": [
+        1968,
+        512
+      ],
+      "respawnPx": [
+        1936,
+        512
+      ],
+      "off": "lantern_off",
+      "on": "lantern_on"
+    },
+    {
+      "id": "lantern_2",
+      "pivotPx": [
+        3088,
+        384
+      ],
+      "respawnPx": [
+        3056,
+        384
+      ],
+      "off": "lantern_off",
+      "on": "lantern_on"
+    },
+    {
+      "id": "lantern_3",
+      "pivotPx": [
+        3664,
+        320
+      ],
+      "respawnPx": [
+        3632,
+        320
+      ],
+      "off": "lantern_off",
+      "on": "lantern_on"
+    }
+  ],
+  "goal": {
+    "id": "torii",
+    "pivotPx": [
+      4800,
+      352
+    ],
+    "sprite": "gate",
+    "triggerPx": [
+      4768,
+      256,
+      64,
+      96
+    ]
+  },
+  "sections": [
+    {
+      "label": "01 里の段丘",
+      "xPx": [
+        0,
+        864
+      ],
+      "focus": "低い田から上段へ",
+      "camera": [
+        0,
+        225
+      ]
+    },
+    {
+      "label": "02 古い渡し板",
+      "xPx": [
+        864,
+        1664
+      ],
+      "focus": "崩れる床・出入りするトゲ",
+      "camera": [
+        950,
+        160
+      ]
+    },
+    {
+      "label": "03 落差のある棚田",
+      "xPx": [
+        1664,
+        2304
+      ],
+      "focus": "ばねで上の足場へ／下は谷",
+      "camera": [
+        1385,
+        180
+      ]
+    },
+    {
+      "label": "04 風が吹き上がる谷",
+      "xPx": [
+        2304,
+        3040
+      ],
+      "focus": "上昇気流・縦リフト",
+      "camera": [
+        2065,
+        200
+      ]
+    },
+    {
+      "label": "05 風見の尾根",
+      "xPx": [
+        3040,
+        3936
+      ],
+      "focus": "横風・2段の高台",
+      "camera": [
+        3180,
+        72
+      ]
+    },
+    {
+      "label": "06 鳥居への切り返し",
+      "xPx": [
+        3936,
+        4864
+      ],
+      "focus": "最後の低地から登り返す",
+      "camera": [
+        4224,
+        222
+      ]
+    }
+  ]
+}

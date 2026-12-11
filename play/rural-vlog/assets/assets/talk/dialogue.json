@@ -1,0 +1,1173 @@
+{
+  "version": 2,
+  "note": "bin/fge yarn build が assets/talk/01_village.yarn から書いた木。手で直さない（.yarn を直して build する）",
+  "vocab": "",
+  "files": [
+    "assets/talk/01_village.yarn"
+  ],
+  "variables": [
+    {
+      "name": "$has_key",
+      "value": false,
+      "file": "assets/talk/01_village.yarn",
+      "line": 3
+    },
+    {
+      "name": "$boss_defeated",
+      "value": false,
+      "file": "assets/talk/01_village.yarn",
+      "line": 4
+    },
+    {
+      "name": "$platform_clear",
+      "value": false,
+      "file": "assets/talk/01_village.yarn",
+      "line": 5
+    },
+    {
+      "name": "$race_won",
+      "value": false,
+      "file": "assets/talk/01_village.yarn",
+      "line": 6
+    }
+  ],
+  "nodes": [
+    {
+      "title": "Elder",
+      "file": "assets/talk/01_village.yarn",
+      "line": 1,
+      "headers": [],
+      "body": [
+        {
+          "kind": "if",
+          "line": 7,
+          "clauses": [
+            {
+              "line": 7,
+              "condition": {
+                "kind": "variable",
+                "name": "$race_won"
+              },
+              "body": [
+                {
+                  "kind": "line",
+                  "line": 8,
+                  "speaker": "長老",
+                  "text": "ふぉっふぉっふぉ！わしの愛車に勝つとは大したドライバーじゃ！"
+                },
+                {
+                  "kind": "line",
+                  "line": 9,
+                  "speaker": "長老",
+                  "text": "星影の村の英雄であり最速王じゃな。また走りたくなったら声をかけてくれ！"
+                },
+                {
+                  "kind": "options",
+                  "line": 10,
+                  "options": [
+                    {
+                      "line": 10,
+                      "text": "もう一度、長老グランプリ（3Dカーレース）で勝負する！",
+                      "body": [
+                        {
+                          "kind": "command",
+                          "line": 11,
+                          "name": "mode",
+                          "args": [
+                            "race"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "line": 12,
+                      "text": "また今度にする",
+                      "body": [
+                        {
+                          "kind": "line",
+                          "line": 13,
+                          "speaker": "長老",
+                          "text": "いつでも待っておるぞ！"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "line": 14,
+              "condition": {
+                "kind": "variable",
+                "name": "$boss_defeated"
+              },
+              "body": [
+                {
+                  "kind": "line",
+                  "line": 15,
+                  "speaker": "長老",
+                  "text": "見事、祠の守護ロボットを鎮めてくれたか！"
+                },
+                {
+                  "kind": "line",
+                  "line": 16,
+                  "speaker": "長老",
+                  "text": "……ふぉっふぉ、実は最後の仕上げにもう一つ、わしの自慢の愛車で村の外周コースを一勝負じゃ！"
+                },
+                {
+                  "kind": "options",
+                  "line": 17,
+                  "options": [
+                    {
+                      "line": 17,
+                      "text": "長老と3Dカーレースで勝負する！",
+                      "body": [
+                        {
+                          "kind": "line",
+                          "line": 18,
+                          "speaker": "長老",
+                          "text": "よーし、アクセル全開じゃ！ドリフトのミニターボを使いこなせよ！"
+                        },
+                        {
+                          "kind": "command",
+                          "line": 19,
+                          "name": "mode",
+                          "args": [
+                            "race"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "line": 20,
+                      "text": "少し準備してからにする",
+                      "body": [
+                        {
+                          "kind": "line",
+                          "line": 21,
+                          "speaker": "長老",
+                          "text": "準備ができたら声をかけてくれ。いつでもエンジンを温めておくぞ！"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "line": 22,
+              "condition": {
+                "kind": "variable",
+                "name": "$has_key"
+              },
+              "body": [
+                {
+                  "kind": "line",
+                  "line": 23,
+                  "speaker": "長老",
+                  "text": "おお！民家の地下迷宮から『封印の鍵』を持ち帰ったか！"
+                },
+                {
+                  "kind": "line",
+                  "line": 24,
+                  "speaker": "長老",
+                  "text": "北東の鳥居をくぐって祠へ入り、守護ロボットを鎮めてきてくれ！"
+                }
+              ]
+            },
+            {
+              "line": 25,
+              "body": [
+                {
+                  "kind": "line",
+                  "line": 26,
+                  "speaker": "長老",
+                  "text": "よく来たな。北東の祠で古代の『守護ロボット』が暴走しておる。"
+                },
+                {
+                  "kind": "line",
+                  "line": 27,
+                  "speaker": "長老",
+                  "text": "まずは西の民家（南側の茶色い屋根の家）から地下保管庫へ降り、その奥の 3D 迷宮で『封印の鍵』を探してくれ。"
+                },
+                {
+                  "kind": "options",
+                  "line": 28,
+                  "options": [
+                    {
+                      "line": 28,
+                      "text": "わかった、南西の民家から地下へ向かうよ",
+                      "body": [
+                        {
+                          "kind": "line",
+                          "line": 29,
+                          "speaker": "長老",
+                          "text": "頼んだぞ！家の右奥にある階段から地下保管庫へ降りられる。"
+                        }
+                      ]
+                    },
+                    {
+                      "line": 30,
+                      "text": "祠の守護ロボットって今すぐ見に行ける？",
+                      "body": [
+                        {
+                          "kind": "line",
+                          "line": 31,
+                          "speaker": "長老",
+                          "text": "祠は固く封印されておる。まずは南西の民家の地下迷宮で『封印の鍵』を手に入れねば入れんぞ！"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "YoungMan",
+      "file": "assets/talk/01_village.yarn",
+      "line": 35,
+      "headers": [],
+      "body": [
+        {
+          "kind": "if",
+          "line": 37,
+          "clauses": [
+            {
+              "line": 37,
+              "condition": {
+                "kind": "variable",
+                "name": "$platform_clear"
+              },
+              "body": [
+                {
+                  "kind": "line",
+                  "line": 38,
+                  "speaker": "若い男性",
+                  "text": "おっ、跳躍訓練をクリアしたんだな！もう一回タイムを詰めてみるか？"
+                }
+              ]
+            },
+            {
+              "line": 39,
+              "body": [
+                {
+                  "kind": "line",
+                  "line": 40,
+                  "speaker": "若い男性",
+                  "text": "よお！村の南のはずれに跳躍訓練コースがあるんだ。ここで準備運動していかないか？"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "options",
+          "line": 42,
+          "options": [
+            {
+              "line": 42,
+              "text": "跳躍ミニゲーム（プラットフォーマー）に挑戦する",
+              "body": [
+                {
+                  "kind": "command",
+                  "line": 43,
+                  "name": "mode",
+                  "args": [
+                    "platformer"
+                  ]
+                }
+              ]
+            },
+            {
+              "line": 44,
+              "text": "今はやめておく",
+              "body": [
+                {
+                  "kind": "line",
+                  "line": 45,
+                  "speaker": "若い男性",
+                  "text": "南の道からも行けるから、気が向いたら挑戦してみてくれ！"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "YoungWoman",
+      "file": "assets/talk/01_village.yarn",
+      "line": 48,
+      "headers": [],
+      "body": [
+        {
+          "kind": "if",
+          "line": 50,
+          "clauses": [
+            {
+              "line": 50,
+              "condition": {
+                "kind": "variable",
+                "name": "$boss_defeated"
+              },
+              "body": [
+                {
+                  "kind": "line",
+                  "line": 51,
+                  "speaker": "若い女性",
+                  "text": "祠のほう、すっかり静かになったね！ありがとう！"
+                }
+              ]
+            },
+            {
+              "line": 52,
+              "body": [
+                {
+                  "kind": "line",
+                  "line": 53,
+                  "speaker": "若い女性",
+                  "text": "南西の民家の地下室、昔から古い石造りの迷宮につながってるって噂なの。"
+                },
+                {
+                  "kind": "line",
+                  "line": 54,
+                  "speaker": "若い女性",
+                  "text": "たいまつの明かりが揺れる広いホールがあるんだって。気をつけて行ってね！"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Traveler",
+      "file": "assets/talk/01_village.yarn",
+      "line": 58,
+      "headers": [],
+      "body": [
+        {
+          "kind": "if",
+          "line": 60,
+          "clauses": [
+            {
+              "line": 60,
+              "condition": {
+                "kind": "variable",
+                "name": "$has_key"
+              },
+              "body": [
+                {
+                  "kind": "line",
+                  "line": 61,
+                  "speaker": "旅人",
+                  "text": "おや、その輝きは古代の『封印の鍵』じゃないか。祠の守護機を止める切り札になるな。"
+                }
+              ]
+            },
+            {
+              "line": 62,
+              "body": [
+                {
+                  "kind": "line",
+                  "line": 63,
+                  "speaker": "旅人",
+                  "text": "この村の鳥居と祠は、ずいぶん古い遺跡の上に建っているらしい。"
+                },
+                {
+                  "kind": "line",
+                  "line": 64,
+                  "speaker": "旅人",
+                  "text": "まずは西側の民家や、南の道も歩いて村の様子を見て回るといいよ。"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Farmer",
+      "file": "assets/talk/01_village.yarn",
+      "line": 68,
+      "headers": [],
+      "body": [
+        {
+          "kind": "line",
+          "line": 70,
+          "speaker": "農家",
+          "text": "畑の作物が育ってきたぞ！井戸の水も冷たくてうまいんだ。"
+        },
+        {
+          "kind": "line",
+          "line": 71,
+          "speaker": "農家",
+          "text": "祠のあたりが落ち着いたら、ゆっくり村を歩いていってくれよな。"
+        }
+      ]
+    },
+    {
+      "title": "CellarStairs",
+      "file": "assets/talk/01_village.yarn",
+      "line": 74,
+      "headers": [],
+      "body": [
+        {
+          "kind": "line",
+          "line": 76,
+          "text": "地下保管庫の奥に、古い石造りの 3D 迷宮へ続く封印魔法陣が光っている……。"
+        },
+        {
+          "kind": "options",
+          "line": 77,
+          "options": [
+            {
+              "line": 77,
+              "text": "地下 3D 迷宮へ降りる",
+              "body": [
+                {
+                  "kind": "command",
+                  "line": 78,
+                  "name": "mode",
+                  "args": [
+                    "dungeon"
+                  ]
+                }
+              ]
+            },
+            {
+              "line": 79,
+              "text": "やめておく",
+              "body": [
+                {
+                  "kind": "line",
+                  "line": 80,
+                  "text": "今はまだ準備を整えてからにしよう。"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "KeyFound",
+      "file": "assets/talk/01_village.yarn",
+      "line": 83,
+      "headers": [],
+      "body": [
+        {
+          "kind": "set",
+          "line": 85,
+          "name": "$has_key",
+          "expr": {
+            "kind": "value",
+            "value": true
+          }
+        },
+        {
+          "kind": "command",
+          "line": 86,
+          "name": "sfx",
+          "args": [
+            "chest"
+          ]
+        },
+        {
+          "kind": "line",
+          "line": 87,
+          "text": "宝箱を開けた！"
+        },
+        {
+          "kind": "line",
+          "line": 88,
+          "text": "『封印の鍵』を手に入れた！"
+        },
+        {
+          "kind": "line",
+          "line": 89,
+          "text": "これで北東の祠にいる守護ロボットを鎮められる。X キーで地下保管庫へ戻ろう。"
+        }
+      ]
+    },
+    {
+      "title": "ShrineLocked",
+      "file": "assets/talk/01_village.yarn",
+      "line": 92,
+      "headers": [],
+      "body": [
+        {
+          "kind": "command",
+          "line": 94,
+          "name": "sfx",
+          "args": [
+            "cancel"
+          ]
+        },
+        {
+          "kind": "line",
+          "line": 95,
+          "text": "祠の扉は固く封印されている……。"
+        },
+        {
+          "kind": "line",
+          "line": 96,
+          "text": "『封印の鍵』を持っていれば開けられそうだ。（南西の民家の地下迷宮を探してみよう）"
+        }
+      ]
+    },
+    {
+      "title": "ShrineGuardian",
+      "file": "assets/talk/01_village.yarn",
+      "line": 99,
+      "headers": [],
+      "body": [
+        {
+          "kind": "if",
+          "line": 101,
+          "clauses": [
+            {
+              "line": 101,
+              "condition": {
+                "kind": "variable",
+                "name": "$has_key"
+              },
+              "body": [
+                {
+                  "kind": "line",
+                  "line": 102,
+                  "speaker": "守護ロボット",
+                  "text": "……『封印ノ鍵』ヲ検知。適合者テストヲ開始シマス！"
+                },
+                {
+                  "kind": "options",
+                  "line": 103,
+                  "options": [
+                    {
+                      "line": 103,
+                      "text": "起動した守護ロボットと戦う！（STG 中ボス戦へ）",
+                      "body": [
+                        {
+                          "kind": "command",
+                          "line": 104,
+                          "name": "mode",
+                          "args": [
+                            "boss"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "line": 105,
+                      "text": "少し準備してくる",
+                      "body": [
+                        {
+                          "kind": "line",
+                          "line": 106,
+                          "speaker": "守護ロボット",
+                          "text": "待機モードへ移行シマス。"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "line": 107,
+              "body": [
+                {
+                  "kind": "line",
+                  "line": 108,
+                  "speaker": "守護ロボット",
+                  "text": "……警告。地下迷宮ノ『封印ノ鍵』ガ未確認デス。"
+                },
+                {
+                  "kind": "line",
+                  "line": 109,
+                  "speaker": "守護ロボット",
+                  "text": "鍵ナシデモ模擬起動テストハ可能デス。挑ミマスカ？"
+                },
+                {
+                  "kind": "options",
+                  "line": 110,
+                  "options": [
+                    {
+                      "line": 110,
+                      "text": "そのまま挑む！（STG 中ボス戦へ）",
+                      "body": [
+                        {
+                          "kind": "command",
+                          "line": 111,
+                          "name": "mode",
+                          "args": [
+                            "boss"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "line": 112,
+                      "text": "先に地下迷宮で鍵を探してくる",
+                      "body": [
+                        {
+                          "kind": "line",
+                          "line": 113,
+                          "speaker": "守護ロボット",
+                          "text": "待機モードへ移行シマス。南西ノ民家ノ地下ヲ探索シテクダサイ。"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "BossVictory",
+      "file": "assets/talk/01_village.yarn",
+      "line": 117,
+      "headers": [],
+      "body": [
+        {
+          "kind": "set",
+          "line": 119,
+          "name": "$boss_defeated",
+          "expr": {
+            "kind": "value",
+            "value": true
+          }
+        },
+        {
+          "kind": "command",
+          "line": 120,
+          "name": "sfx",
+          "args": [
+            "clear"
+          ]
+        },
+        {
+          "kind": "line",
+          "line": 121,
+          "speaker": "守護ロボット",
+          "text": "……出力正常化。システム鎮静完了。祭壇ヘノ通路ヲ開放シマス。"
+        },
+        {
+          "kind": "line",
+          "line": 122,
+          "text": "祠に静けさが戻った！長老に報告しよう！"
+        }
+      ]
+    },
+    {
+      "title": "BossDefeat",
+      "file": "assets/talk/01_village.yarn",
+      "line": 125,
+      "headers": [],
+      "body": [
+        {
+          "kind": "line",
+          "line": 127,
+          "speaker": "守護ロボット",
+          "text": "……テスト中断。安全装置ヲ作動シマシタ。"
+        },
+        {
+          "kind": "line",
+          "line": 128,
+          "text": "ライブエディタの「調整」タブで自機速度や弾速を変えて再挑戦することもできるぞ！"
+        }
+      ]
+    },
+    {
+      "title": "SouthRoadTraining",
+      "file": "assets/talk/01_village.yarn",
+      "line": 131,
+      "headers": [],
+      "body": [
+        {
+          "kind": "if",
+          "line": 133,
+          "clauses": [
+            {
+              "line": 133,
+              "condition": {
+                "kind": "variable",
+                "name": "$platform_clear"
+              },
+              "body": [
+                {
+                  "kind": "line",
+                  "line": 134,
+                  "text": "村はずれの南道の先に、跳躍訓練コースが続いている。もう一度挑戦しようか？"
+                }
+              ]
+            },
+            {
+              "line": 135,
+              "body": [
+                {
+                  "kind": "line",
+                  "line": 136,
+                  "text": "村はずれの南道の先に、足場と星コインが並ぶ跳躍訓練コースが見える！"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "options",
+          "line": 138,
+          "options": [
+            {
+              "line": 138,
+              "text": "跳躍ミニゲーム（プラットフォーマー）に挑戦する",
+              "body": [
+                {
+                  "kind": "command",
+                  "line": 139,
+                  "name": "mode",
+                  "args": [
+                    "platformer"
+                  ]
+                }
+              ]
+            },
+            {
+              "line": 140,
+              "text": "村へ引き返す",
+              "body": [
+                {
+                  "kind": "line",
+                  "line": 141,
+                  "text": "今はやめておこう。"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "TrainerClear",
+      "file": "assets/talk/01_village.yarn",
+      "line": 144,
+      "headers": [],
+      "body": [
+        {
+          "kind": "set",
+          "line": 146,
+          "name": "$platform_clear",
+          "expr": {
+            "kind": "value",
+            "value": true
+          }
+        },
+        {
+          "kind": "command",
+          "line": 147,
+          "name": "sfx",
+          "args": [
+            "clear"
+          ]
+        },
+        {
+          "kind": "line",
+          "line": 148,
+          "speaker": "若い男性",
+          "text": "完璧なジャンプさばきだったぜ！お前の足腰ならどんな迷宮も楽勝だ！"
+        }
+      ]
+    },
+    {
+      "title": "RaceVictory",
+      "file": "assets/talk/01_village.yarn",
+      "line": 151,
+      "headers": [],
+      "body": [
+        {
+          "kind": "set",
+          "line": 153,
+          "name": "$race_won",
+          "expr": {
+            "kind": "value",
+            "value": true
+          }
+        },
+        {
+          "kind": "command",
+          "line": 154,
+          "name": "sfx",
+          "args": [
+            "clear"
+          ]
+        },
+        {
+          "kind": "line",
+          "line": 155,
+          "speaker": "長老",
+          "text": "ぐぬぬ……わしの愛車が負けるとは！見事なコーナリングじゃった！"
+        },
+        {
+          "kind": "line",
+          "line": 156,
+          "speaker": "長老",
+          "text": "お前こそ星影の村の最速チャンピオンじゃ！"
+        }
+      ]
+    },
+    {
+      "title": "RaceDefeat",
+      "file": "assets/talk/01_village.yarn",
+      "line": 159,
+      "headers": [],
+      "body": [
+        {
+          "kind": "line",
+          "line": 161,
+          "speaker": "長老",
+          "text": "ふぉっふぉっふぉ！まだまだわしの老いぼれハンドルには敵わんな！"
+        },
+        {
+          "kind": "options",
+          "line": 162,
+          "options": [
+            {
+              "line": 162,
+              "text": "もう一勝負じゃ！（再挑戦）",
+              "body": [
+                {
+                  "kind": "command",
+                  "line": 163,
+                  "name": "mode",
+                  "args": [
+                    "race"
+                  ]
+                }
+              ]
+            },
+            {
+              "line": 164,
+              "text": "悔しいけど一旦引く",
+              "body": [
+                {
+                  "kind": "line",
+                  "line": 165,
+                  "speaker": "長老",
+                  "text": "コーナーで Space キーのドリフトを溜めて離すと加速するぞ。また挑んでこい！"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "GagWell",
+      "file": "assets/talk/01_village.yarn",
+      "line": 168,
+      "headers": [],
+      "body": [
+        {
+          "kind": "line",
+          "line": 170,
+          "text": "村の古い井戸をのぞき込んだ……"
+        },
+        {
+          "kind": "line",
+          "line": 171,
+          "speaker": "底から「def drink()",
+          "text": "Water \\ IO」という謎の声が響いてくる。"
+        },
+        {
+          "kind": "line",
+          "line": 172,
+          "text": "どうやら水を汲むだけでも代数エフェクトの許可が要るらしい。"
+        }
+      ]
+    },
+    {
+      "title": "GagBarrel",
+      "file": "assets/talk/01_village.yarn",
+      "line": 175,
+      "headers": [],
+      "body": [
+        {
+          "kind": "line",
+          "line": 177,
+          "text": "木樽の中を調べた……"
+        },
+        {
+          "kind": "line",
+          "line": 178,
+          "text": "中身は Option.None だった！（NullPointerException は起きなかった！）"
+        }
+      ]
+    },
+    {
+      "title": "GagLamp",
+      "file": "assets/talk/01_village.yarn",
+      "line": 181,
+      "headers": [],
+      "body": [
+        {
+          "kind": "line",
+          "line": 183,
+          "text": "街灯の柱に小さなメモが貼ってある。"
+        },
+        {
+          "kind": "line",
+          "line": 184,
+          "text": "「この明かりの色は型推論で自動決定されます。明示的な注釈は不要です。」"
+        }
+      ]
+    },
+    {
+      "title": "GagFlowers",
+      "file": "assets/talk/01_village.yarn",
+      "line": 187,
+      "headers": [],
+      "body": [
+        {
+          "kind": "line",
+          "line": 189,
+          "text": "きれいな花が咲いている。何度調べても同じ美しさだ。"
+        },
+        {
+          "kind": "line",
+          "line": 190,
+          "text": "どうやら参照透過性（Referential Transparency）を満たしているらしい。"
+        }
+      ]
+    },
+    {
+      "title": "GagPotA",
+      "file": "assets/talk/01_village.yarn",
+      "line": 193,
+      "headers": [],
+      "body": [
+        {
+          "kind": "line",
+          "line": 195,
+          "text": "ツボの中をのぞき込んだ！"
+        },
+        {
+          "kind": "line",
+          "line": 196,
+          "text": "……Result.Err(\"小銭は入っていなかった\") が返ってきた。"
+        }
+      ]
+    },
+    {
+      "title": "GagPotB",
+      "file": "assets/talk/01_village.yarn",
+      "line": 199,
+      "headers": [],
+      "body": [
+        {
+          "kind": "line",
+          "line": 201,
+          "text": "RPGの定番なのでツボを割ろうとした……"
+        },
+        {
+          "kind": "line",
+          "line": 202,
+          "text": "しかしコンパイラに「破壊的変更には Mut エフェクトが必要です」と止められた！"
+        }
+      ]
+    },
+    {
+      "title": "GagBookshelfA",
+      "file": "assets/talk/01_village.yarn",
+      "line": 205,
+      "headers": [],
+      "body": [
+        {
+          "kind": "line",
+          "line": 207,
+          "text": "本棚にぶ厚い専門書が並んでいる。"
+        },
+        {
+          "kind": "line",
+          "line": 208,
+          "text": "『モナド変換子の塔で遭難した僕が、代数エフェクトで生還した話』"
+        },
+        {
+          "kind": "line",
+          "line": 209,
+          "text": "……しおりが第1章に挟まったままだ。"
+        }
+      ]
+    },
+    {
+      "title": "GagBookshelfB",
+      "file": "assets/talk/01_village.yarn",
+      "line": 212,
+      "headers": [],
+      "body": [
+        {
+          "kind": "line",
+          "line": 214,
+          "text": "村の帳簿が開かれている。なぜか Datalog のルールで書かれている！"
+        },
+        {
+          "kind": "line",
+          "line": 215,
+          "speaker": "「Friend(x, z)",
+          "text": "- Friend(x, y), Friend(y, z).」……村人全員が推移閉包で友達だった。"
+        }
+      ]
+    },
+    {
+      "title": "GagFuton",
+      "file": "assets/talk/01_village.yarn",
+      "line": 218,
+      "headers": [],
+      "body": [
+        {
+          "kind": "line",
+          "line": 220,
+          "text": "ふかふかの布団だ。ちょっと横になって休みたい……"
+        },
+        {
+          "kind": "line",
+          "line": 221,
+          "speaker": "「警告",
+          "text": "Region の寿命が尽きると、この布団への参照は外へ持ち出せません。」"
+        }
+      ]
+    },
+    {
+      "title": "GagHearth",
+      "file": "assets/talk/01_village.yarn",
+      "line": 224,
+      "headers": [],
+      "body": [
+        {
+          "kind": "line",
+          "line": 226,
+          "text": "囲炉裏の火がパチパチと永遠に燃え続けている。"
+        },
+        {
+          "kind": "line",
+          "line": 227,
+          "text": "末尾再帰最適化（TCO）が効いているので、スタックオーバーフローの心配はなさそうだ。"
+        }
+      ]
+    },
+    {
+      "title": "GagCrate",
+      "file": "assets/talk/01_village.yarn",
+      "line": 230,
+      "headers": [],
+      "body": [
+        {
+          "kind": "line",
+          "line": 232,
+          "text": "木箱のフタに注意書きがある。"
+        },
+        {
+          "kind": "line",
+          "line": 233,
+          "text": "「case 開ける => 中身確認。なお _ (ワイルドカード) は禁止。網羅性検査を通すこと。」"
+        }
+      ]
+    },
+    {
+      "title": "GagBasementPot",
+      "file": "assets/talk/01_village.yarn",
+      "line": 236,
+      "headers": [],
+      "body": [
+        {
+          "kind": "line",
+          "line": 238,
+          "text": "地下の古いツボを調べた……うっかりヒビを入れてしまった！"
+        },
+        {
+          "kind": "line",
+          "line": 239,
+          "text": "すかさずエフェクトハンドラで resume(k) を呼び出し、割る前の世界線に戻った！"
+        }
+      ]
+    },
+    {
+      "title": "GagBasementShelf",
+      "file": "assets/talk/01_village.yarn",
+      "line": 242,
+      "headers": [],
+      "body": [
+        {
+          "kind": "line",
+          "line": 244,
+          "text": "埃をかぶった棚に『レコード多相（Row Polymorphism）入門』が置いてある。"
+        },
+        {
+          "kind": "line",
+          "line": 245,
+          "text": "「{ 鍵 = true | r } さえ満たせば、どんなカバンでも祠を開けられる」と書いてある。"
+        }
+      ]
+    },
+    {
+      "title": "GagBasementCrate",
+      "file": "assets/talk/01_village.yarn",
+      "line": 248,
+      "headers": [],
+      "body": [
+        {
+          "kind": "line",
+          "line": 250,
+          "text": "頑丈な木箱だ。中身を取り出そうとしても元の箱が一切変化しない。"
+        },
+        {
+          "kind": "line",
+          "line": 251,
+          "text": "どうやら永続データ構造（Persistent Data Structure）でできているらしい。"
+        }
+      ]
+    },
+    {
+      "title": "GagCandle",
+      "file": "assets/talk/01_village.yarn",
+      "line": 254,
+      "headers": [],
+      "body": [
+        {
+          "kind": "line",
+          "line": 256,
+          "text": "祠の燭台がゆらゆら揺れている。"
+        },
+        {
+          "kind": "line",
+          "line": 257,
+          "text": "炎の型は Flame \\ ef —— どんなエフェクト多相の環境でも燃え続けるようだ。"
+        }
+      ]
+    },
+    {
+      "title": "GagAltar",
+      "file": "assets/talk/01_village.yarn",
+      "line": 260,
+      "headers": [],
+      "body": [
+        {
+          "kind": "line",
+          "line": 262,
+          "text": "祭壇に古代の数式が刻まれている。"
+        },
+        {
+          "kind": "line",
+          "line": 263,
+          "text": "「命題は型、証明はプログラム（Curry-Howard 同型対応）」……頭が痛くなってきた。"
+        }
+      ]
+    }
+  ]
+}

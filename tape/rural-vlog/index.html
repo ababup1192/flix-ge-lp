@@ -1,0 +1,1638 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>テープ — のどかな田舎町の日常Vログ（PV・4ジャンル実機映像）</title>
+<style>
+  :root {
+    --bg: #000; --surface: #111113; --raised: #1c1c1f; --hair: rgba(255,255,255,.08);
+    --text: #f2f2f2; --dim: rgba(255,255,255,.6); --faint: rgba(255,255,255,.34);
+    --accent: #ffcc4d;
+    --c-video: #6cc4ff; --c-script: #c8a6ff; --c-sound: #ffcc4d;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); overflow: hidden; overscroll-behavior: none;
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif; -webkit-font-smoothing: antialiased; }
+  button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+  svg { display: block; flex: none; }
+  .app { height: 100vh; height: 100dvh; display: flex; flex-direction: column; padding-top: env(safe-area-inset-top); }
+
+  /* 上の帯 */
+  .top { flex: none; height: 44px; display: flex; align-items: center; padding: 0 10px 0 4px; gap: 4px; }
+  .iconbtn { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 12px; position: relative; }
+  .iconbtn:active { background: var(--hair); }
+  .count { position: absolute; top: 4px; right: 2px; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 99px; background: #fff; color: #000;
+    font-size: 10px; font-weight: 700; display: grid; place-items: center; }
+  .title { flex: 1; min-width: 0; text-align: center; line-height: 1.15; }
+  .title b { font-size: 14px; font-weight: 600; }
+  .title small { display: block; font-size: 11px; color: var(--faint); margin-top: 1px; font-variant-numeric: tabular-nums; }
+  .export { height: 30px; padding: 0 12px; border-radius: 99px; background: var(--accent); color: #1a1300; font-size: 13px; font-weight: 700; white-space: nowrap; }
+  .export:disabled { background: var(--raised); color: var(--faint); }
+
+  /* 動画 */
+  .preview { flex: 1 1 auto; min-height: 120px; position: relative; display: flex; align-items: center; justify-content: center; padding: 0 0 6px; }
+  .frame { position: relative; height: 100%; aspect-ratio: var(--frame-ratio, auto); max-width: 100%; }
+  .frame video, .frame canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .frame video { object-fit: contain; border-radius: 8px; }
+  .frame canvas { touch-action: none; }
+  .glyph { position: absolute; left: 50%; top: 50%; width: 56px; height: 56px; margin: -28px; border-radius: 50%; background: rgba(0,0,0,.45);
+    backdrop-filter: blur(8px); display: grid; place-items: center; opacity: 0; transition: opacity .25s; pointer-events: none; }
+  .glyph.on { opacity: 1; }
+  .pill { position: absolute; left: 50%; top: 10px; transform: translateX(-50%); padding: 6px 12px; border-radius: 99px; background: rgba(0,0,0,.66);
+    backdrop-filter: blur(10px); font-size: 12px; white-space: nowrap; pointer-events: none; display: none; }
+
+  /* タイムライン */
+  .timeline { flex: none; position: relative; background: var(--surface); border-top: 1px solid var(--hair); }
+  .tl-head { height: 30px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 0 10px; }
+  .tc { font-size: 12px; font-variant-numeric: tabular-nums; color: var(--faint); }
+  .tc b { color: var(--text); font-weight: 600; }
+  .play { width: 40px; height: 30px; display: grid; place-items: center; }
+  .tl-head .right { display: flex; justify-content: flex-end; }
+  .tl-body { position: relative; height: 108px; }
+  .labels { position: absolute; left: 0; top: 0; bottom: 0; width: 46px; z-index: 3; background: linear-gradient(90deg, var(--surface) 70%, transparent); pointer-events: none; }
+  .labels div { position: absolute; left: 8px; display: flex; align-items: center; gap: 0; height: 22px; }
+  .labels span { width: 26px; height: 22px; border-radius: 7px; display: grid; place-items: center; }
+  .scroller { position: absolute; inset: 0; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; touch-action: pan-x; }
+  .scroller::-webkit-scrollbar { display: none; }
+  .wrap { position: relative; height: 100%; padding: 0 50vw; width: max-content; }
+  .lanes { position: relative; height: 100%; }
+  .row { position: absolute; left: 0; }
+  .film { top: 6px; height: 44px; border-radius: 6px; overflow: hidden; }
+  .film i { position: absolute; top: 0; bottom: 0; background-image: var(--strip); background-repeat: no-repeat; }
+  .scene { position: absolute; top: 6px; height: 44px; border-left: 2px solid rgba(0,0,0,.9); }
+  .scene span { position: absolute; left: 4px; bottom: 3px; font-size: 10px; font-weight: 600; padding: 1px 5px; border-radius: 4px; background: rgba(0,0,0,.62);
+    white-space: nowrap; max-width: calc(100% - 8px); overflow: hidden; text-overflow: ellipsis; }
+  .scene.cur span { background: var(--c-video); color: #06202e; }
+  .clip { position: absolute; top: 0; height: 20px; border-radius: 5px; font-size: 10px; line-height: 20px; padding: 0 6px; white-space: nowrap; overflow: hidden;
+    text-overflow: ellipsis; color: #111; opacity: .55; }
+  .clip.cur { opacity: 1; }
+  .clip.cmd { background: rgba(255,255,255,.1); color: var(--faint); }
+  .clip.edited::after { content: "直"; position: absolute; right: 3px; top: 3px; width: 14px; height: 14px; border-radius: 4px; background: #111; color: #fff; font-size: 9px; line-height: 14px; text-align: center; }
+  .snd { position: absolute; top: 0; height: 20px; border-radius: 10px; padding: 0 7px 0 5px; display: flex; align-items: center; gap: 3px; font-size: 10px;
+    background: rgba(255,204,77,.14); color: var(--c-sound); white-space: nowrap; }
+  .snd.amb { background: rgba(255,204,77,.07); }
+  .sel { outline: 2px solid #fff; outline-offset: 1px; opacity: 1 !important; }
+  .dot { position: absolute; width: 7px; height: 7px; margin-left: -3.5px; border-radius: 50%; box-shadow: 0 0 0 2px var(--surface); z-index: 2; pointer-events: none; }
+  .playhead { position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; margin-left: -1px; background: #fff; pointer-events: none; z-index: 4; }
+
+  /* 下: 今のコマにある物 → 選ぶと、できること */
+  .dock { flex: none; background: var(--surface); border-top: 1px solid var(--hair); padding: 8px 10px calc(8px + env(safe-area-inset-bottom)); }
+  .now { display: grid; grid-template-columns: 0.9fr 1.5fr 1fr; gap: 6px; }
+  .card { height: 54px; border-radius: 12px; background: var(--raised); padding: 7px 9px; text-align: left; display: flex; flex-direction: column; justify-content: space-between;
+    border: 1px solid transparent; min-width: 0; }
+  .card:active { transform: scale(.98); }
+  .card .k { display: flex; align-items: center; gap: 5px; font-size: 10px; font-weight: 700; letter-spacing: .04em; }
+  .card .v { font-size: 12px; color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .card .n { margin-left: auto; font-size: 10px; color: var(--faint); font-weight: 600; }
+  .card:disabled { opacity: .35; }
+  .acts { display: none; }
+  .dock.selected .now { display: none; }
+  .dock.selected .acts { display: block; }
+  .acts-head { display: flex; align-items: center; gap: 8px; height: 22px; margin-bottom: 8px; }
+  .acts-head .badge { height: 20px; padding: 0 7px; border-radius: 6px; display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 700; color: #111; flex: none; }
+  .acts-head .what { flex: 1; min-width: 0; font-size: 12px; color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .acts-head .x { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--raised); flex: none; position: relative; }
+  .acts-head .x::after { content: ""; position: absolute; inset: -8px; }
+  .acts-row { display: flex; gap: 6px; }
+  .act { flex: 1; height: 44px; border-radius: 12px; background: var(--raised); display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 13px; font-weight: 600; }
+  .act.main { color: #111; }
+  .act:active { transform: scale(.98); }
+  .dock.mode .acts-row { display: none; }
+
+  /* シート */
+  .scrim { position: fixed; inset: 0; background: rgba(0,0,0,.5); opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 10; }
+  .scrim.on { opacity: 1; pointer-events: auto; }
+  .sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 11; background: var(--raised); border-radius: 18px 18px 0 0;
+    padding: 8px 16px calc(14px + env(safe-area-inset-bottom)); transform: translateY(102%); transition: transform .28s cubic-bezier(.2,.8,.2,1);
+    max-height: calc(78dvh - var(--kb, 0px)); display: flex; flex-direction: column; }
+  .sheet textarea { flex: 0 1 auto; min-height: 64px; }
+  .sheet.on { transform: none; bottom: var(--kb, 0px); }
+  .grab { width: 36px; height: 5px; border-radius: 3px; background: rgba(255,255,255,.2); margin: 0 auto 8px; flex: none; }
+  .sheet-head { display: flex; align-items: center; margin-bottom: 8px; flex: none; min-height: 32px; }
+  .sheet-head h3 { flex: 1; margin: 0; font-size: 16px; font-weight: 700; text-align: left; }
+  .xbtn { width: 44px; height: 44px; margin: -6px -10px -6px 0; display: grid; place-items: center; flex: none; color: var(--dim); }
+  .xbtn span { width: 30px; height: 30px; border-radius: 50%; background: rgba(255,255,255,.1); display: grid; place-items: center; }
+  .xbtn:active span { background: rgba(255,255,255,.2); }
+  .sheet-foot { display: flex; align-items: center; justify-content: flex-end; gap: 10px; margin-top: 12px; flex: none; }
+  .sheet-foot .left { margin-right: auto; }
+  .confirm { height: 44px; padding: 0 18px 0 14px; border-radius: 12px; background: var(--accent); color: #1a1300; font-size: 15px; font-weight: 700;
+    display: inline-flex; align-items: center; gap: 6px; }
+  .confirm:disabled { opacity: .35; cursor: default; }
+  .confirm:not(:disabled):active { transform: scale(.98); }
+  .ghost { height: 44px; padding: 0 12px; border-radius: 12px; font-size: 14px; color: var(--dim); }
+  .ghost:active { background: var(--hair); }
+  .kbd-hint { display: none; font-size: 11px; color: var(--faint); }
+  .kbd-hint kbd, .keys kbd { display: inline-block; min-width: 17px; height: 17px; line-height: 17px; padding: 0 4px; margin-right: 3px; border-radius: 4px; background: rgba(255,255,255,.08);
+    color: var(--dim); font: inherit; font-size: 10px; font-weight: 700; text-align: center; }
+  .sheet-body { overflow: auto; min-height: 0; overscroll-behavior: contain; }
+  .tb { font-size: 14px; color: var(--dim); padding: 8px 4px; min-width: 56px; text-align: left; }
+  .tb.go { color: var(--accent); font-weight: 700; text-align: right; }
+  .ctxline { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--faint); margin-bottom: 10px; flex-wrap: wrap; flex: none; }
+  .tag { display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 6px; font-size: 11px; font-weight: 700; color: #111; }
+  textarea { width: 100%; font: inherit; font-size: 16px; color: var(--text); background: #0c0c0d; border: 1px solid var(--hair); border-radius: 12px; padding: 12px; resize: none; outline: none; }
+  .mincho { font-family: "Hiragino Mincho ProN", "Yu Mincho", serif; line-height: 1.75; }
+  .before { font-size: 12px; color: var(--faint); margin-top: 8px; line-height: 1.6; white-space: pre-wrap; }
+  .primary { height: 46px; border-radius: 12px; background: var(--accent); color: #1a1300; font-weight: 700; font-size: 15px; width: 100%; margin-top: 12px; flex: none; }
+  .secondary { height: 44px; border-radius: 12px; background: rgba(255,255,255,.08); font-size: 14px; width: 100%; margin-top: 8px; flex: none; }
+  .item { display: flex; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--hair); align-items: flex-start; }
+  .item:last-child { border-bottom: 0; }
+  .thumb { width: var(--thumb-w); height: 60px; border-radius: 4px; flex: none; background-image: var(--strip); background-size: var(--thumb-bg); position: relative; }
+  .thumb i { position: absolute; left: 3px; top: 3px; width: 16px; height: 16px; border-radius: 5px; font-style: normal; font-size: 9px; font-weight: 700; color: #111; display: grid; place-items: center; }
+  .item .main { flex: 1; min-width: 0; }
+  .item .meta { font-size: 11px; color: var(--faint); margin-bottom: 3px; }
+  .item .note { font-size: 14px; line-height: 1.5; word-break: break-word; white-space: pre-wrap; }
+  .item .old { font-size: 12px; color: var(--faint); text-decoration: line-through; margin-top: 3px; }
+  .del { color: var(--faint); padding: 4px; }
+  .empty { color: var(--faint); font-size: 13px; text-align: center; padding: 24px 12px; line-height: 1.7; }
+  .kv { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; font-size: 13px; }
+  .kv dt { color: var(--faint); } .kv dd { margin: 0; }
+  .label { font-size: 11px; color: var(--faint); letter-spacing: .06em; margin: 14px 0 6px; }
+  .quote { font-size: 14px; line-height: 1.7; padding: 10px 12px; border-radius: 10px; background: #0c0c0d; white-space: pre-wrap; }
+  pre { margin: 0; white-space: pre-wrap; word-break: break-word; font-size: 11px; line-height: 1.55; color: var(--dim); background: #0c0c0d; border-radius: 12px; padding: 12px; }
+  .titlebtn { flex: 1; min-width: 0; text-align: center; line-height: 1.15; border-radius: 10px; padding: 2px 0; }
+  .titlebtn:active { background: var(--hair); }
+  .titlebtn small { display: inline-flex; align-items: center; gap: 3px; font-size: 11px; color: var(--dim); margin-top: 1px; }
+  .editpill { position: absolute; left: 50%; top: 10px; transform: translateX(-50%); padding: 5px 10px; border-radius: 99px; background: rgba(200,166,255,.92);
+    color: #1b1030; font-size: 11px; font-weight: 600; white-space: nowrap; pointer-events: none; display: none; }
+  .editpill.orig { background: rgba(255,255,255,.9); }
+  .fork { position: absolute; top: 2px; width: 18px; height: 18px; margin-left: -9px; transform: rotate(45deg); border-radius: 4px; background: #fff; z-index: 3;
+    box-shadow: 0 0 0 2px var(--surface); }
+  .fork i { position: absolute; inset: 0; display: grid; place-items: center; transform: rotate(-45deg); font-style: normal; font-size: 10px; font-weight: 800; color: #111; }
+  .chap { display: flex; gap: 12px; align-items: center; padding: 8px 0; position: relative; }
+  .chap .thumb { width: var(--chap-w); height: 53px; background-size: var(--chap-bg); }
+  .chap .main { flex: 1; min-width: 0; }
+  .chap .nm { font-size: 14px; font-weight: 600; }
+  .chap .tm { font-size: 11px; color: var(--faint); font-variant-numeric: tabular-nums; margin-top: 2px; display: flex; gap: 6px; align-items: center; }
+  .chap.cur .nm { color: var(--accent); }
+  .chap::before { content: ""; position: absolute; left: 14px; top: -8px; bottom: -8px; width: 2px; background: rgba(255,255,255,.08); z-index: -1; }
+  .mini { display: inline-flex; align-items: center; height: 16px; padding: 0 5px; border-radius: 4px; font-size: 10px; font-weight: 700; color: #111; }
+  .fpt { position: relative; padding: 4px 0 6px 34px; }
+  .fpt::before { content: ""; position: absolute; left: 14px; top: -8px; bottom: -8px; width: 2px; background: rgba(255,255,255,.08); z-index: -1; }
+  .fpt .fq { display: flex; align-items: baseline; gap: 6px; min-height: 28px; padding: 4px 0; font-size: 12px; color: var(--dim); cursor: pointer; }
+  .fpt .fq::before { content: ""; position: absolute; left: 9px; top: 12px; width: 10px; height: 10px; transform: rotate(45deg); border-radius: 2px; background: #fff; box-shadow: 0 0 0 3px var(--surface); }
+  .fpt .fq b { flex: none; font-weight: 700; color: var(--text); }
+  .fpt .fq .q { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .fpt .fq time { flex: none; font-size: 11px; color: var(--faint); font-variant-numeric: tabular-nums; }
+  .route { position: relative; display: flex; align-items: baseline; gap: 6px; min-height: 30px; padding: 5px 0 5px 14px; font-size: 13px; color: inherit; text-decoration: none; }
+  .route::before { content: ""; position: absolute; left: -19px; top: 0; width: 28px; height: 15px; border-left: 2px solid rgba(255,255,255,.2); border-bottom: 2px solid rgba(255,255,255,.2); border-bottom-left-radius: 8px; }
+  .route .lb { min-width: 0; overflow-wrap: anywhere; }
+  .route small { flex: none; margin-left: auto; font-size: 10px; color: var(--faint); white-space: nowrap; }
+  .route.here { font-weight: 700; color: var(--accent); }
+  .route.here::before { border-color: var(--accent); }
+  .route.link .lb { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(255,255,255,.35); }
+  .route.none { color: var(--faint); }
+  .fpt details > summary { list-style: none; cursor: pointer; }
+  .fpt details > summary::-webkit-details-marker { display: none; }
+  .fpt details > summary .lb::before { content: "▸ "; }
+  .fpt details[open] > summary .lb::before { content: "▾ "; }
+  .scriptrow { display: flex; align-items: center; gap: 8px; margin: 16px 0 4px; }
+  .scriptrow .label { flex: 1; margin: 0; }
+  .scriptdl { height: 28px; padding: 0 10px; border-radius: 99px; background: rgba(255,255,255,.1); font-size: 12px; font-weight: 600; white-space: nowrap; }
+  .scriptdl:active { background: rgba(255,255,255,.2); }
+  .modes { flex: none; display: inline-flex; height: 30px; padding: 2px; border-radius: 99px; background: var(--raised); }
+  .modes button { padding: 0 11px; border-radius: 99px; font-size: 12px; font-weight: 600; color: var(--dim); }
+  .modes button.on { background: #fff; color: #111; }
+  .topbtn { flex: none; height: 30px; min-width: 30px; padding: 0 8px; display: inline-flex; align-items: center; justify-content: center; gap: 4px; border-radius: 99px; background: var(--raised); color: var(--text); font-size: 12px; font-weight: 600; white-space: nowrap; text-decoration: none; }
+  .topbtn[hidden] { display: none; }
+  .topbtn .long { display: none; }
+  body.wide .topbtn .long { display: inline; }
+  body.topbtns .titlebtn b { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  body.topbtns .titlebtn small { max-width: 100%; overflow: hidden; white-space: nowrap; }
+  body.topbtns .titlebtn br { display: none; }
+  #startBtn { background: var(--c-video); color: #04121c; padding: 0 12px 0 9px; }
+  #startBtn .long { display: inline; }
+  #viewBtn.busy { color: var(--c-video); }
+  .viewpill { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); padding: 10px 16px; border-radius: 99px; background: rgba(0,0,0,.72);
+    backdrop-filter: blur(10px); font-size: 13px; font-weight: 600; white-space: nowrap; pointer-events: none; display: none; font-variant-numeric: tabular-nums; z-index: 3; }
+  .viewpill.on { display: block; }
+  /* 狭いスマホ: 1 段目に一覧・題名・書き出す、2 段目に映像/グラフ・画面の切り替え・はじめから遊ぶ */
+  @media (max-width: 560px) {
+    body.topbtns:not(.wide) .top { flex-wrap: wrap; height: auto; row-gap: 2px; padding-bottom: 6px; }
+    body.topbtns:not(.wide) .top::after { content: ""; order: 4; flex-basis: 100%; height: 0; }
+    body.topbtns:not(.wide) #listBtn { order: 1; }
+    body.topbtns:not(.wide) #chapBtn { order: 2; min-height: 40px; }
+    body.topbtns:not(.wide) #exportBtn { order: 3; }
+    body.topbtns:not(.wide) #modes { order: 5; margin-left: 6px; }
+    body.topbtns:not(.wide) #viewBtn { order: 6; }
+    body.topbtns:not(.wide) #viewBtn::after { content: attr(data-short); }
+    body.topbtns:not(.wide) #startBtn { order: 7; margin-left: auto; height: 34px; font-size: 13px; }
+  }
+  .gview { display: none; }
+  body.mode-graph .gview { display: flex; flex-direction: column; min-height: 0; background: var(--bg); }
+  body.mode-graph:not(.wide) .gview { position: fixed; inset: 0; z-index: 25; padding-top: env(safe-area-inset-top); }
+  body.wide.mode-graph .gview { grid-area: view; }
+  body.wide.mode-graph .preview { display: none; }
+  .gv-head { flex: none; height: 44px; display: flex; align-items: center; gap: 6px; padding: 0 8px 0 14px; border-bottom: 1px solid var(--hair); }
+  .gv-head .ttl { flex: 1; min-width: 0; font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .gv-head .ttl small { margin-left: 6px; font-size: 11px; font-weight: 400; color: var(--faint); }
+  .zb { width: 30px; height: 30px; border-radius: 99px; background: rgba(255,255,255,.1); font-size: 15px; font-weight: 700; display: grid; place-items: center; }
+  .zb.fit { width: auto; padding: 0 10px; font-size: 12px; }
+  body.wide .gv-head .xbtn { display: none; }
+  .gwrap { flex: 1 1 auto; min-height: 0; overflow: auto; background: #0c0c0d; overscroll-behavior: contain; touch-action: pan-x pan-y; }
+  .gwrap svg { display: block; margin: 0 auto; }
+  .gwrap marker path { fill: rgba(255,255,255,.4); }
+  .gbox { cursor: pointer; }
+  .gbox rect { fill: var(--raised); stroke: rgba(255,255,255,.18); stroke-width: 1.5; }
+  .gbox.here rect { fill: #24303a; stroke: rgba(108,196,255,.55); }
+  .gbox.root rect { stroke: var(--c-video); }
+  .gbox.end rect { stroke: var(--accent); }
+  .gbox.lost rect { stroke: #ff7a59; stroke-dasharray: 4 3; }
+  .gbox.cur rect { stroke: #fff; stroke-width: 2.5; }
+  .gbox.pick rect { stroke: var(--accent); stroke-width: 4; }
+  .gbox .t { font-size: 12px; font-weight: 600; fill: var(--text); }
+  .gbox .i { font-size: 9px; fill: var(--faint); text-anchor: end; }
+  .gbox .s { font-size: 11px; fill: var(--faint); }
+  .gbox .b { font-size: 11px; fill: var(--c-script); }
+  .gbox .tm { font-size: 11px; font-weight: 700; fill: var(--c-video); text-anchor: end; }
+  .gbox.end .b { fill: var(--accent); font-weight: 700; }
+  .gedge path { fill: none; stroke: rgba(255,255,255,.4); stroke-width: 1.4; }
+  .gedge.back path { stroke-dasharray: 5 4; }
+  .gedge.choice path { stroke: var(--c-script); }
+  .gedge.hot path { stroke: var(--accent); stroke-width: 2.6; }
+  .gedge text { font-size: 11px; fill: var(--c-script); text-anchor: middle; paint-order: stroke; stroke: #0c0c0d; stroke-width: 4px; }
+  .npanel { display: none; }
+  body.mode-graph .npanel { display: block; }
+  body.mode-graph:not(.wide) .npanel { flex: none; max-height: 42%; overflow: auto; padding: 10px 14px calc(12px + env(safe-area-inset-bottom)); border-top: 1px solid var(--hair); background: var(--surface); }
+  .insp .npanel { flex: 1 1 0; min-height: 0; overflow: auto; padding: 10px 12px 12px; }
+  body.mode-graph .insp > .dock, body.mode-graph .insp > #listSheet { display: none !important; }
+  .npanel .nm { font-size: 14px; font-weight: 600; word-break: break-word; }
+  .npanel .nm small { display: block; margin-top: 2px; font-size: 11px; font-weight: 400; color: var(--faint); }
+  .gacts { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 8px; }
+  .gact { height: 30px; padding: 0 10px; border-radius: 99px; display: inline-flex; align-items: center; background: rgba(255,255,255,.1); color: var(--text);
+    font-size: 12px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+  .gact.go { background: var(--c-video); color: #04121c; }
+  .gact:active { opacity: .8; }
+  .gnone { font-size: 11px; color: var(--faint); }
+  .glinks .label { margin: 10px 0 4px; }
+  .glink { display: block; width: 100%; text-align: left; padding: 6px 8px; margin-top: 4px; border-radius: 8px; background: rgba(255,255,255,.06); font-size: 12px; line-height: 1.45; }
+  .glink b { color: var(--c-script); font-weight: 700; }
+  .glink small { margin-left: 6px; font-size: 10px; color: var(--faint); }
+  .glink:active { background: rgba(255,255,255,.14); }
+  .glink.gone { color: #ff7a59; cursor: default; }
+  .grows { list-style: none; margin: 8px 0 0; padding: 0; font-size: 12px; line-height: 1.5; }
+  .grows li { display: grid; grid-template-columns: 30px 1fr; gap: 6px; padding: 2px 0; border-top: 1px solid var(--hair); }
+  .grows .ln { color: var(--faint); text-align: right; font-variant-numeric: tabular-nums; font-size: 11px; }
+  .grows li.here { cursor: pointer; }
+  .grows li.here .ln { color: var(--c-video); font-weight: 700; }
+  .grows span { word-break: break-word; }
+  .raw { font-family: ui-monospace, Menlo, monospace; font-size: .78em; color: var(--faint); font-weight: 400; margin-left: 4px; }
+  .grows .k-stage { color: #7aa7f0; } .grows .k-actor { color: #d68cc4; } .grows .k-sound { color: #5cc4a4; } .grows .k-fx { color: #f08a66; }
+  .grows .k-wait, .grows .k-other { color: var(--faint); } .grows .k-end { color: var(--accent); font-weight: 700; } .grows .k-gate { color: #a98bf0; }
+  .grows .k-choice, .grows .k-jump { color: var(--accent); }
+  .scenenote { position: absolute; right: 10px; bottom: 10px; height: 38px; padding: 0 14px 0 11px; border-radius: 99px; display: none; align-items: center; gap: 6px;
+    background: rgba(255,255,255,.94); color: #111; font-size: 13px; font-weight: 700; box-shadow: 0 4px 16px rgba(0,0,0,.35); z-index: 2; }
+  .scenenote:active { transform: scale(.97); }
+  .scenenote.on { display: inline-flex; animation: pop .18s ease-out; }
+  @keyframes pop { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  .playhere { height: 28px; padding: 0 10px 0 7px; border-radius: 99px; display: inline-flex; align-items: center; gap: 4px; background: rgba(255,255,255,.1);
+    color: var(--text); font-size: 12px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+  .playhere svg { width: 18px; height: 18px; }
+  .playhere:active { background: rgba(255,255,255,.2); }
+  .toast { position: fixed; left: 50%; top: calc(52px + env(safe-area-inset-top)); transform: translate(-50%, -8px); padding: 8px 14px; border-radius: 99px;
+    background: rgba(40,40,42,.94); backdrop-filter: blur(12px); font-size: 13px; z-index: 30; opacity: 0; transition: all .2s; pointer-events: none; white-space: nowrap; }
+  .toast.on { opacity: 1; transform: translate(-50%, 0); }
+
+  /* ── 広い画面（幅 720 以上）。body の form-* / input-* は JS が matchMedia で付ける。スマホの形には何も効かせない ── */
+  .bin, .insp, .ruler, .marks, .zoombox, .keys, .lbn, .tip { display: none; }
+  body.wide .app { display: grid; grid-template-rows: 44px minmax(0, 1fr) auto; }
+  body.form-three .app { grid-template-columns: 248px minmax(0, 1fr) 340px; grid-template-areas: "top top top" "bin view insp" "tl tl tl"; }
+  body.form-three.wide-video .app { grid-template-columns: 216px minmax(0, 1fr) 300px; }
+  body.form-two .app, body.form-portrait .app { grid-template-columns: minmax(0, 1fr) 300px; grid-template-areas: "top top" "view insp" "tl tl"; }
+  body.wide .top { grid-area: top; border-bottom: 1px solid var(--hair); }
+  body.form-three #listBtn { visibility: hidden; }
+  body.wide .preview { grid-area: view; min-height: 0; padding: 12px; }
+  body.wide.wide-video .frame { aspect-ratio: var(--frame-ratio); height: auto; width: 100%; max-height: 100%; background: #0c0c0d; border-radius: 8px; }
+  body.wide .timeline { grid-area: tl; }
+  body.form-three .bin { grid-area: bin; display: flex; flex-direction: column; min-height: 0; background: var(--surface); border-right: 1px solid var(--hair); }
+  body.wide .insp { grid-area: insp; display: flex; flex-direction: column; min-height: 0; background: var(--surface); border-left: 1px solid var(--hair); }
+  .panel-h { flex: none; height: 32px; display: flex; align-items: center; padding: 0 12px; font-size: 11px; color: var(--faint); letter-spacing: .06em; border-bottom: 1px solid var(--hair); }
+  .bin-body { flex: 1; min-height: 0; overflow: auto; padding: 2px 12px 12px; position: relative; z-index: 0; }
+  .bin-body .chap .tm { flex-wrap: wrap; row-gap: 3px; }
+  .bin-body .mini { white-space: nowrap; }
+  .bin-body .route { flex-wrap: wrap; }
+  .bin-body .route .lb { flex: 1 0 auto; max-width: 100%; }
+  .bin-body .flash { outline: 2px solid #fff; outline-offset: 2px; border-radius: 8px; }
+  body.wide.input-mouse .keys { display: grid; flex: none; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 5px 8px; padding: 9px 12px;
+    border-bottom: 1px solid var(--hair); font-size: 11px; color: var(--faint); }
+  .keys span { white-space: nowrap; }
+  .keys kbd { background: var(--raised); }
+  .insp .dock { flex: none; border-top: 0; padding: 10px 12px; background: none; border-bottom: 1px solid var(--hair); }
+  .insp .now { grid-template-columns: 1fr; }
+  .insp .card { height: auto; min-height: 52px; gap: 4px; }
+  .insp .card .v { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; line-height: 1.45; }
+  .insp .acts-head { height: auto; align-items: flex-start; }
+  .insp .acts-head .what { white-space: normal; line-height: 1.5; padding-top: 1px; }
+  .insp .acts-row { flex-wrap: wrap; }
+  .insp .act { flex: 1 1 40%; }
+  .insp .sheet { position: static; transform: none; transition: none; display: none; z-index: auto; border-radius: 0; background: none; max-height: none;
+    padding: 8px 12px 12px; border-bottom: 1px solid var(--hair); flex: 0 1 auto; min-height: 0; }
+  .insp .sheet.on { display: flex; }
+  .insp .grab { display: none; }
+  .insp .sheet-head { margin-bottom: 8px; }
+  .insp .sheet-head h3 { font-size: 14px; }
+  .insp .textarea, .insp textarea { font-size: 15px; }
+  body:not(.form-three) .insp:has(> .sheet.on) > .dock, body.form-three .insp:has(> .sheet.on:not(#listSheet)) > .dock { display: none; }
+  .insp #listSheet.on { flex: 1 1 0; border-bottom: 0; }
+  body.form-three #listSheet .xbtn { visibility: hidden; }
+  body.wide.input-mouse .kbd-hint { display: inline-flex; align-items: center; }
+  body.wide.input-mouse .item .del { opacity: 0; transition: opacity .12s; }
+  body.wide.input-mouse .item:hover .del, body.wide.input-mouse .item .del[data-armed] { opacity: 1; }
+  body.wide #exportSheet, body.wide #playSheet { left: 50%; right: auto; bottom: auto; top: 50%; width: min(640px, 90vw); max-height: 80vh; border-radius: 18px;
+    transform: translate(-50%, -46%); opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; }
+  body.wide #exportSheet.on, body.wide #playSheet.on { transform: translate(-50%, -50%); opacity: 1; pointer-events: auto; }
+  body.wide #exportSheet .grab, body.wide #playSheet .grab { display: none; }
+  body.wide:not([data-open="exportSheet"]):not([data-open="playSheet"]) .scrim { display: none; }
+
+  /* 広い画面のタイムライン: 上にルーラー（時刻と注釈のマーカー）、段は字が読める太さで固定 */
+  body.wide .tl-body { height: 166px; }
+  body.wide .ruler { display: block; position: absolute; left: 0; top: 0; height: 22px; border-bottom: 1px solid var(--hair); background-repeat: no-repeat; background-position: 0 100%; }
+  .ruler span { position: absolute; top: 3px; padding-left: 3px; font-size: 10px; color: var(--faint); font-variant-numeric: tabular-nums; }
+  body.wide .marks { display: block; position: absolute; left: 0; top: 0; height: 22px; }
+  .mk { position: absolute; top: 9px; width: 10px; height: 12px; margin-left: -5px; border-radius: 3px 3px 5px 5px; box-shadow: 0 0 0 1.5px var(--surface); z-index: 3; cursor: pointer; }
+  body.wide #dots { display: none; }
+  body.wide .film, body.wide .scene { top: 28px; height: 62px; }
+  body.wide .scene span { font-size: 11px; }
+  body.wide #scriptRow { top: 96px !important; height: 30px !important; }
+  body.wide #soundRow { top: 132px !important; height: 26px !important; }
+  body.wide .clip { height: 30px; line-height: 30px; font-size: 12px; border-radius: 6px; padding: 0 8px; }
+  body.wide .clip.edited::after { top: 8px; }
+  body.wide .snd { height: 26px; font-size: 12px; border-radius: 13px; padding: 0 9px 0 7px; }
+  body.wide .fork { top: 30px; }
+  body.wide .labels { width: 92px; background: linear-gradient(90deg, var(--surface) 82%, transparent); }
+  body.wide .labels div { gap: 6px; }
+  body.wide .labels div:nth-child(1) { top: 48px !important; }
+  body.wide .labels div:nth-child(2) { top: 100px !important; }
+  body.wide .labels div:nth-child(3) { top: 134px !important; }
+  body.wide .lbn { display: inline; font-size: 11px; font-weight: 700; }
+  body.wide .zoombox { display: flex; position: absolute; right: 0; top: 0; height: 22px; z-index: 5; align-items: center; gap: 6px; padding: 0 10px 0 22px;
+    background: linear-gradient(90deg, transparent, var(--surface) 18px); font-size: 10px; color: var(--faint); }
+  .zoombox input { width: 96px; height: 14px; margin: 0; accent-color: var(--text); }
+  body.wide .playhead::before { content: ""; position: absolute; left: -5px; top: 0; width: 12px; height: 11px; background: #fff; clip-path: polygon(0 0, 100% 0, 100% 55%, 50% 100%, 0 55%); }
+  body.wide.input-mouse .clip:hover, body.wide.input-mouse .snd:hover { opacity: .9; }
+  body.wide.input-mouse .card:hover { border-color: rgba(255,255,255,.16); }
+  body.wide.input-mouse .tip.on { display: block; }
+  .tip { position: fixed; z-index: 35; max-width: 320px; padding: 8px 10px; border-radius: 10px; background: rgba(40,40,42,.96); box-shadow: 0 6px 20px rgba(0,0,0,.4);
+    font-size: 12px; line-height: 1.6; white-space: pre-wrap; pointer-events: none; }
+  .tip .m { color: var(--faint); font-size: 11px; }
+  #splash { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 100; background: #0b0e12; transition: opacity .2s; }
+  #splash.gone { opacity: 0; pointer-events: none; }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top">
+    <button class="iconbtn" id="listBtn" aria-label="注釈と直しの一覧">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M9 7h11M9 12h11M9 17h11"/><circle cx="4.5" cy="7" r="1" fill="currentColor"/><circle cx="4.5" cy="12" r="1" fill="currentColor"/><circle cx="4.5" cy="17" r="1" fill="currentColor"/></svg>
+      <span class="count" id="listCount" style="display:none"></span>
+    </button>
+    <button class="titlebtn" id="chapBtn"><b id="tapeTitle"></b><br><small><span id="sceneName">タイトル</span><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></small></button>
+    <div class="modes" id="modes" role="tablist" aria-label="見る物"><button data-m="video" class="on">映像</button><button data-m="graph">グラフ</button></div>
+    <a class="topbtn" id="startBtn" target="_blank" rel="noopener" href="#" hidden aria-label="ゲームをはじめから遊ぶ（別のタブ）"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><rect x="3" y="7" width="18" height="11" rx="4"/><path d="M8 11v3M6.5 12.5h3" stroke-linecap="round"/><circle cx="15.5" cy="11.5" r="1" fill="currentColor" stroke="none"/><circle cx="17.5" cy="13.5" r="1" fill="currentColor" stroke="none"/></svg><span class="long">はじめから遊ぶ</span></a>
+    <button class="topbtn" id="viewBtn" hidden></button>
+    <button class="export" id="exportBtn">書き出す</button>
+  </div>
+
+  <div class="preview">
+    <div class="frame" id="frame">
+      <video id="video" playsinline preload="auto"></video>
+      <canvas id="overlay"></canvas>
+      <div class="glyph" id="glyph"></div>
+      <div class="pill" id="pill"></div>
+      <div class="editpill" id="editPill"></div>
+      <div class="viewpill" id="viewPill" role="status"></div>
+      <button class="scenenote" id="sceneNote"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h14v10H10l-5 4z"/><path d="M12 8v4M10 10h4"/></svg><span id="sceneNoteText">このシーンに注釈</span></button>
+    </div>
+  </div>
+
+  <div class="gview" id="graphView">
+    <div class="gv-head"><div class="ttl" id="gvTitle"></div><button class="zb" id="zoomOut" aria-label="縮める">−</button><button class="zb" id="zoomIn" aria-label="広げる">＋</button><button class="zb fit" id="zoomFit">全体</button><button class="scriptdl" id="gvScript">シナリオ原稿 .md</button>
+      <button class="xbtn" id="gvClose" aria-label="映像へ戻る"><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span></button></div>
+    <div class="gwrap" id="gwrap"></div>
+    <div class="npanel" id="nodePanel"></div>
+  </div>
+
+  <div class="timeline">
+    <div class="tl-head">
+      <div class="tc"><b id="tcNow">0:00.0</b> / <span id="tcDur"></span></div>
+      <button class="play" id="playBtn" aria-label="再生"></button>
+      <div class="right">
+        <a class="playhere" id="playHereBtn" target="_blank" rel="noopener" href="#" aria-label="ここからゲームを遊ぶ">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3" y="7" width="18" height="11" rx="4"/><path d="M8 11v3M6.5 12.5h3" stroke-linecap="round"/><circle cx="15.5" cy="11.5" r="1" fill="currentColor" stroke="none"/><circle cx="17.5" cy="13.5" r="1" fill="currentColor" stroke="none"/></svg>ここから遊ぶ
+        </a>
+      </div>
+    </div>
+    <div class="tl-body">
+      <div class="scroller" id="scroller"><div class="wrap"><div class="lanes" id="lanes">
+        <div class="ruler" id="ruler"></div>
+        <div class="marks" id="marks"></div>
+        <div class="row film" id="film"></div>
+        <div id="scenes"></div>
+        <div class="row" id="scriptRow" style="top:56px;height:20px"></div>
+        <div class="row" id="soundRow" style="top:82px;height:20px"></div>
+        <div id="dots"></div>
+        <div id="forks"></div>
+      </div></div></div>
+      <div class="labels">
+        <div style="top:17px"><span id="lbVideo"></span><b class="lbn" style="color:var(--c-video)">映像</b></div>
+        <div style="top:55px"><span id="lbScript"></span><b class="lbn" style="color:var(--c-script)">台本</b></div>
+        <div style="top:81px"><span id="lbSound"></span><b class="lbn" style="color:var(--c-sound)">音</b></div>
+      </div>
+      <div class="playhead"></div>
+      <div class="zoombox"><span>ズーム</span><input type="range" id="zoom" min="0" max="100" step="1" aria-label="帯のズーム"></div>
+    </div>
+  </div>
+
+  <div class="dock" id="dock">
+    <div class="now">
+      <button class="card" id="cardVideo"><div class="k" style="color:var(--c-video)"><i data-icon="video"></i>映像<span class="n" id="nVideo"></span></div><div class="v" id="vVideo"></div></button>
+      <button class="card" id="cardScript"><div class="k" style="color:var(--c-script)"><i data-icon="script"></i>台本<span class="n" id="nScript"></span></div><div class="v" id="vScript"></div></button>
+      <button class="card" id="cardSound"><div class="k" style="color:var(--c-sound)"><i data-icon="sound"></i>音<span class="n" id="nSound"></span></div><div class="v" id="vSound"></div></button>
+    </div>
+    <div class="acts">
+      <div class="acts-head"><span class="badge" id="selBadge"></span><span class="what" id="selWhat"></span><button class="x" id="selClose" aria-label="選ぶのをやめる">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+      <div class="acts-row" id="actsRow"></div>
+    </div>
+  </div>
+
+  <aside class="bin" id="bin"><div class="panel-h">チャプター</div><div class="bin-body" id="binBody"></div></aside>
+  <aside class="insp" id="insp">
+    <div class="keys" id="keys">
+      <span><kbd>Space</kbd>再生</span><span><kbd>J</kbd><kbd>K</kbd><kbd>L</kbd>送り</span><span><kbd>←</kbd><kbd>→</kbd>1 コマ</span>
+      <span><kbd>[</kbd><kbd>]</kbd>前後の行</span><span><kbd>↑</kbd><kbd>↓</kbd>帯を替える</span><span><kbd>M</kbd>注釈</span>
+      <span><kbd>E</kbd>直す</span><span><kbd>R</kbd>囲む</span><span><kbd>O</kbd>物を選ぶ</span><span><kbd>P</kbd>ここから遊ぶ</span>
+      <span><kbd>Esc</kbd>やめる</span><span><kbd class="mod">⌘</kbd><kbd>↵</kbd>付ける</span><span><kbd class="mod">⌘</kbd><kbd>S</kbd>書き出す</span>
+    </div>
+    <div class="panel-h">インスペクタ</div>
+  </aside>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<div class="sheet" id="noteSheet"><div class="grab"></div>
+  <div class="sheet-head"><h3>注釈</h3><button class="xbtn" data-close aria-label="閉じる"><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span></button></div>
+  <div class="ctxline" id="noteCtx"></div>
+  <textarea id="noteText" rows="3" placeholder="気になったこと・こうしてほしいこと"></textarea>
+  <div class="sheet-foot"><span class="kbd-hint"><kbd class="mod">⌘</kbd><kbd>↵</kbd></span><button class="confirm" id="noteSave"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>追加</button></div>
+</div>
+<div class="sheet" id="editSheet"><div class="grab"></div>
+  <div class="sheet-head"><h3>文章を直す</h3><button class="xbtn" data-close aria-label="閉じる"><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span></button></div>
+  <div class="ctxline" id="editCtx"></div>
+  <textarea id="editText" class="mincho" rows="6"></textarea>
+  <div class="before" id="editBefore"></div>
+  <div class="sheet-foot"><button class="ghost left" id="editRevert" style="display:none">元の文章に戻す</button><span class="kbd-hint"><kbd class="mod">⌘</kbd><kbd>↵</kbd></span><button class="confirm" id="editSave"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>適用</button></div>
+</div>
+<div class="sheet" id="listSheet"><div class="grab"></div>
+  <div class="sheet-head"><h3>注釈と直し</h3><button class="xbtn" data-close aria-label="閉じる"><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span></button></div>
+  <div class="sheet-body" id="listBody"></div>
+</div>
+<div class="sheet" id="infoSheet"><div class="grab"></div>
+  <div class="sheet-head"><h3>このコマ</h3><button class="xbtn" data-close aria-label="閉じる"><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span></button></div>
+  <div class="sheet-body" id="infoBody"></div>
+</div>
+<div class="sheet" id="exportSheet"><div class="grab"></div>
+  <div class="sheet-head"><h3>書き出す</h3><button class="xbtn" data-close aria-label="閉じる"><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span></button></div>
+  <div class="ctxline" id="exportSum"></div>
+  <div class="sheet-body"><pre id="exportText"></pre></div>
+  <button class="secondary" id="copyBtn">コピー</button>
+  <div class="sheet-foot"><span class="kbd-hint"><kbd class="mod">⌘</kbd><kbd>S</kbd></span><button class="confirm" id="saveBtn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>保存</button></div>
+</div>
+<div class="sheet" id="chapSheet"><div class="grab"></div>
+  <div class="sheet-head"><h3>チャプター</h3><button class="xbtn" data-close aria-label="閉じる"><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span></button></div>
+  <div class="sheet-body" id="chapBody"></div>
+</div>
+<div class="sheet" id="playSheet"><div class="grab"></div>
+  <div class="sheet-head"><h3>ここから遊ぶ</h3><button class="xbtn" data-close aria-label="閉じる"><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span></button></div>
+  <div class="sheet-body" id="playBody"></div>
+</div>
+<div class="toast" id="toast"></div>
+<canvas id="splash"></canvas>
+<div class="tip" id="tip"></div>
+
+<script>
+const TAPE = {"game":"rural-vlog","title":"のどかな田舎町の日常Vログ（PV・4ジャンル実機映像）","flow":"pv_15s","commit":"bcb8fa8","fps":30,"duration":15.0,"playUrl":"../../play/rural-vlog/","stripPerSec":2,"scenes":[{"id":"village","name":"のどかな村（RPG）","t":0,"thumb":1},{"id":"dungeon3d","name":"地下3D迷宮（リアルタイム歩行）","t":3.5,"thumb":10},{"id":"boss_stg","name":"守護ロボット戦（極太レーザー）","t":6.2,"thumb":16},{"id":"race3d","name":"街中3Dレーシング（ユーロビート）","t":9.2,"thumb":20},{"id":"finale","name":"フィナーレ（4ジャンル集結）","t":12.8,"thumb":26}],"sounds":[{"t":0.0,"name":"bgm_village","kind":"bgm","label":"村のBGM"},{"t":3.5,"name":"bgm_dungeon","kind":"bgm","label":"地下迷宮BGM"},{"t":6.2,"name":"bgm_boss","kind":"bgm","label":"サイバーボスBGM"},{"t":9.2,"name":"bgm_race","kind":"bgm","label":"ユーロビートBGM"},{"t":9.3,"name":"race_eng_mid","kind":"sfx","label":"エンジン加速"},{"t":10.7,"name":"race_gear","kind":"sfx","label":"Hシフトアップ"},{"t":11.4,"name":"race_drift","kind":"sfx","label":"ドリフト"},{"t":12.8,"name":"race_finish","kind":"sfx","label":"ゴール演出"}],"video":"video.mp4","videoBytes":8358975,"strip":{"file":"strip.jpg","count":30,"w":54,"h":96,"cols":30,"rows":1}};
+
+// セリフ（台本）を持たないテープ（芯の欄だけ）は、台本の欄を空で補って帯を出さない。ゲームの別の欄は頁が読まないだけで、そのまま TAPE に残る
+const HAS_DIALOGUE = !!(TAPE.lines && TAPE.timeline);
+for (const [k, v] of Object.entries({ lines: {}, timeline: [[0, null]], speakers: [], speaker: {}, branches: [], sounds: [], objects: [], probes: {}, probeNames: {}, yarn: "", node: "", msg: {} })) if (TAPE[k] === undefined) TAPE[k] = v;
+if (!HAS_DIALOGUE) document.querySelectorAll("#scriptRow").forEach(n => n.style.display = "none");
+// 縦と横の 2 本を撮ったテープ（views.phone がある）は縦で開き、?view=pc の時だけ横で開く。上の欄の video・strip・msg・objects は横の分
+const VIEWS = TAPE.views && TAPE.views.phone ? { pc: { video: TAPE.video, videoBytes: TAPE.videoBytes, strip: TAPE.strip, msg: TAPE.msg, objects: TAPE.objects }, phone: TAPE.views.phone } : null;
+let tapeView = VIEWS ? (new URLSearchParams(location.search).get("view") === "pc" ? "pc" : "phone") : null;
+// WhyNot: 選んだ分の msg をそのまま TAPE に入れない — 切り替えで MSG の中身を入れ替えるので、同じ物を指すと元の分が書き換わる
+if (VIEWS) Object.assign(TAPE, VIEWS[tapeView], { msg: { ...VIEWS[tapeView].msg }, objects: VIEWS[tapeView].objects.slice() });
+// 注釈は 3 つの帯のどれかに付く。帯の色・絵・名前を 1 か所で決め、タイムライン・下の札・一覧・書き出しが同じ物を使う
+const TRACK = {
+  video:  { name: "映像", c: "var(--c-video)",  hex: "#6cc4ff" },
+  script: { name: "台本", c: "var(--c-script)", hex: "#c8a6ff" },
+  sound:  { name: "音",   c: "var(--c-sound)",  hex: "#ffcc4d" }
+};
+const SVG = {
+  video: c => `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z" fill="${c}" stroke="none"/></svg>`,
+  script: c => `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round"><path d="M5 5h14v10H10l-5 4z" stroke-linejoin="round"/></svg>`,
+  sound: c => `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg>`,
+  play: '<svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>',
+  pause: '<svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><rect x="6.5" y="5" width="4" height="14" rx="1.2"/><rect x="13.5" y="5" width="4" height="14" rx="1.2"/></svg>',
+  rect: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="3 2.6"><rect x="4" y="5" width="16" height="14" rx="2"/></svg>',
+  pick: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4l5 15 2.2-6.3L18.5 10.5z"/></svg>',
+  note: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h14v10H10l-5 4z"/></svg>',
+  pen: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>',
+  info: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5" stroke-linecap="round"/></svg>',
+  listen: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6"/></svg>',
+  trash: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12"/></svg>'
+};
+const WHO = Object.fromEntries(TAPE.speakers.map((s, i) => [s.name, `var(--speaker-${i})`]));
+
+const $ = id => document.getElementById(id);
+const video = $("video"), canvas = $("overlay"), ctx = canvas.getContext("2d"), scroller = $("scroller"), dock = $("dock");
+let PPS = 56;
+// WhyNot: 鍵を game と commit だけにしない — 同じ origin（Pages）に同じゲームのテープが flow ごと・置き場ごとに並び、別の頁の注釈を読み合う
+const KEY = "tape4:" + location.pathname + ":" + TAPE.flow + ":" + TAPE.game + ":" + TAPE.commit;
+let anns = [], edits = {};
+try { const s = JSON.parse(localStorage.getItem(KEY) || "{}"); anns = (s.anns || []).filter(knownAnn); edits = Object.fromEntries(Object.entries(s.edits || {}).filter(([ln, v]) => typeof v === "string" && TAPE.lines[ln]?.text !== undefined)); } catch {}
+// WhyNot: 読んだ注釈をそのまま信じない — 古い版の頁が書いた物や手で直した物が、今の TAPE に無い scene・行・音を指すと、一覧と書き出しが落ちる
+function knownAnn(a) {
+  if (!a || typeof a !== "object" || !a.target || !TAPE.scenes.some(s => s.id === a.scene) || !(a.seconds >= 0 && a.seconds <= TAPE.duration)) return false;
+  if (a.kind === "scene") return TAPE.scenes.some(s => s.id === a.target.id);
+  if (a.kind === "object") return TAPE.objects.some(o => o.id === a.target.id);
+  if (a.kind === "sound") return TAPE.sounds.some(s => s.name === a.target.name);
+  if (a.kind === "script") return TAPE.lines[a.target.line] !== undefined;
+  return a.kind === "rect" && !!a.rect;
+}
+const persist = () => { try { localStorage.setItem(KEY, JSON.stringify({ anns, edits })); } catch {} };
+
+let sel = null;      // 選んでいる物: { track, ... }
+let mode = null;     // "rect" | "pick"（映像を選んだ後の、画面の上での操作）
+let drag = null, pending = null, editing = null;
+
+const frameOf = t => Math.round(t * TAPE.fps);
+const atTime = (rows, t) => { let v = rows[0][1]; for (const [s, x] of rows) if (t >= s - 1e-6) v = x; return v; };
+const sceneAt = t => { let s = TAPE.scenes[0]; for (const x of TAPE.scenes) if (t >= x.t - 1e-6) s = x; return s; };
+const sceneEnd = s => { const i = TAPE.scenes.indexOf(s); return i + 1 < TAPE.scenes.length ? TAPE.scenes[i + 1].t : TAPE.duration; };
+const lineAt = t => atTime(TAPE.timeline, t);
+const lineStart = ln => TAPE.timeline.find(r => r[1] === ln)[0];
+const textOf = ln => edits[ln] ?? (TAPE.lines[ln] || {}).text;
+const probesAt = t => Object.fromEntries(Object.entries(TAPE.probes).map(([k, r]) => [k, atTime(r, t)]));
+const objectsAt = t => TAPE.objects.filter(o => t >= o.from && t < o.to);
+const soundsIn = s => TAPE.sounds.filter(x => x.t >= s.t && x.t < sceneEnd(s));
+const soundNear = t => { const s = sceneAt(t), list = soundsIn(s); return list.reduce((b, x) => (!b || Math.abs(x.t - t) < Math.abs(b.t - t) ? x : b), null); };
+const yarn = TAPE.yarn.split("/").pop();
+const mmss = t => `${Math.floor(t / 60)}:${(t % 60).toFixed(1).padStart(4, "0")}`;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const flat = s => s.replace(/／/g, " ");
+const THUMB_W = Math.round(60 * TAPE.strip.w / TAPE.strip.h), CHAP_W = Math.round(53 * TAPE.strip.w / TAPE.strip.h);
+// strip は左上から行ごとに並べた格子（cols の無い前の版の頁は横 1 列）
+const stripCols = () => TAPE.strip.cols || TAPE.strip.count, stripRows = () => TAPE.strip.rows || 1;
+const cellPos = (i, w, h) => `${-(i % stripCols()) * w}px ${-Math.floor(i / stripCols()) * h}px`;
+const cellSize = (w, h) => `${w * stripCols()}px ${h * stripRows()}px`;
+const thumbPos = t => cellPos(Math.min(TAPE.strip.count - 1, Math.floor(t * TAPE.stripPerSec)), THUMB_W, 60);
+function toast(m) { const e = $("toast"); e.textContent = m; e.classList.add("on"); clearTimeout(toast.h); toast.h = setTimeout(() => e.classList.remove("on"), 1800); }
+const scriptRef = ln => { if (!ln) return null; const l = TAPE.lines[ln] || {};
+  const node = l.node ?? TAPE.node;
+  return l.cmd ? { file: TAPE.yarn, node, line: ln, command: l.cmd } : { file: TAPE.yarn, node, line: ln, speaker: TAPE.speaker[l.who] ?? l.who, text: textOf(ln) }; };
+const annTrack = a => a.kind === "sound" ? "sound" : a.kind === "script" ? "script" : "video";
+
+// ── タイムライン ──
+function buildTimeline() {
+  layoutTimeline();
+  ["video", "script", "sound"].forEach(k => { const lb = $("lb" + k[0].toUpperCase() + k.slice(1)); lb.innerHTML = SVG[k](TRACK[k].hex); lb.style.background = TRACK[k].hex + "22"; });
+  document.querySelectorAll("[data-icon]").forEach(i => i.outerHTML = SVG[i.dataset.icon](TRACK[i.dataset.icon].hex));
+  renderTracks(); renderForks();
+}
+function layoutTimeline() {
+  const W = TAPE.duration * PPS, TILE = PPS / TAPE.stripPerSec, wide = form !== "phone";
+  $("lanes").style.width = W + "px";
+  $("film").style.width = W + "px";
+  layoutFilm();
+  $("scenes").innerHTML = TAPE.scenes.map(s => `<div class="scene" data-id="${s.id}" style="left:${s.t * PPS}px;width:${(sceneEnd(s) - s.t) * PPS}px"><span>${esc(s.name)}</span></div>`).join("");
+  $("scenes").querySelectorAll(".scene").forEach(n => n.onclick = () => { const s = TAPE.scenes.find(x => x.id === n.dataset.id); seek(s.t + .05); select({ track: "video" }); });
+  if (wide) layoutRuler(W);
+}
+function layoutFilm() {
+  const film = $("film"), TILE = PPS / TAPE.stripPerSec, boxH = film.clientHeight, cols = stripCols();
+  // WhyNot: 高さ 0（タイムラインが隠れている間）で描かない — コマの高さも 0 になって帯の絵が消える。見える時の relayout で描く
+  if (!boxH) return;
+  // WhyNot: 広い形の映像のトラックの絵を、トラックの高さへ引き伸ばさない — 人の顔が潰れて読めない。トラックより高いコマは上下の真ん中を見せる
+  const cellH = form !== "phone" ? Math.max(boxH, TILE * TAPE.strip.h / TAPE.strip.w) : boxH;
+  // WhyNot: 帯を背景 1 枚で並べない — strip は行を重ねた格子で、1 枚の背景では次の行へ続けられない。strip の 1 行を 1 つの区間にする。
+  // 区間の端は整数の px に丸める — ズームで小数の px になると、行の境目に細い隙間が出る
+  const x = i => Math.round(i * TILE);
+  film.innerHTML = Array.from({ length: stripRows() }, (_, r) => `<i style="left:${x(r * cols)}px;width:${x(Math.min(TAPE.strip.count, (r + 1) * cols)) - x(r * cols)}px;` +
+    `background-size:${cols * TILE}px ${stripRows() * cellH}px;background-position:0 ${(boxH - cellH) / 2 - r * cellH}px"></i>`).join("");
+}
+function layoutRuler(W) {
+  const step = [1, 2, 5, 10, 15].find(s => s * PPS >= 64) || 30, minor = PPS >= 10 ? PPS : step * PPS;
+  const r = $("ruler"); r.style.width = W + "px";
+  r.style.backgroundImage = `repeating-linear-gradient(90deg, rgba(255,255,255,.3) 0 1px, transparent 1px ${step * PPS}px), repeating-linear-gradient(90deg, rgba(255,255,255,.14) 0 1px, transparent 1px ${minor}px)`;
+  r.style.backgroundSize = `${W}px 9px, ${W}px 4px`;
+  const labels = []; for (let t = 0; t < TAPE.duration; t += step) labels.push(`<span style="left:${t * PPS}px">${Math.floor(t / 60)}:${String(t % 60).padStart(2, "0")}</span>`);
+  r.innerHTML = labels.join("");
+}
+function renderTracks() {
+  const rows = TAPE.timeline;
+  $("scriptRow").innerHTML = rows.map(([t, ln], i) => {
+    if (!ln) return "";
+    const end = i + 1 < rows.length ? rows[i + 1][0] : TAPE.duration, l = TAPE.lines[ln];
+    return `<div class="clip ${l.cmd ? "cmd" : ""} ${edits[ln] !== undefined ? "edited" : ""}" data-ln="${ln}" style="left:${t * PPS + 1}px;width:${(end - t) * PPS - 2}px;${l.cmd ? "" : `background:${WHO[l.who]}`}">${esc(l.cmd ? l.cmd.replace(/[<>]/g, "") : flat(textOf(ln)))}</div>`;
+  }).join("");
+  $("scriptRow").querySelectorAll(".clip").forEach(n => n.onclick = () => { const ln = +n.dataset.ln; seek(lineStart(ln) + .05); select({ track: "script", ln }); });
+  $("soundRow").innerHTML = TAPE.sounds.map((s, i) => `<div class="snd ${s.kind === "ambience" ? "amb" : ""}" data-i="${i}" style="left:${s.t * PPS - 6}px">♪ ${esc(s.label)}</div>`).join("");
+  $("soundRow").querySelectorAll(".snd").forEach(n => n.onclick = () => { const s = TAPE.sounds[+n.dataset.i]; seek(s.t); select({ track: "sound", sound: s }); });
+  const marks = [
+    ...anns.map(a => ({ t: a.seconds, track: annTrack(a) })),
+    ...Object.keys(edits).map(ln => ({ t: lineStart(+ln) + .3, track: "script" }))
+  ];
+  const top = { video: 4, script: 52, sound: 78 };
+  $("dots").innerHTML = marks.map(m => `<div class="dot" style="left:${m.t * PPS}px;top:${top[m.track]}px;background:${TRACK[m.track].c}"></div>`).join("");
+  if (form !== "phone") renderMarks();
+  markSelection();
+}
+// 分岐の点: 隣のテープとつないだ分岐（branches）と、このテープが選んだ選択肢（choices）を秒の順に。
+// WhyNot: branches だけにしない — 1 本だけのテープ（--dir）は branches が空で、グラフに分岐があってもチャプターとタイムラインに出ない
+function forkPoints() {
+  const pts = TAPE.branches.map(br => ({ t: br.t, line: br.line, question: br.question, routes: br.routes, example: br.example }));
+  (TAPE.choices || []).forEach(ch => {
+    if (TAPE.branches.some(br => br.line === ch.line && br.t === ch.t)) return;
+    pts.push({ t: ch.t, line: ch.line, question: questionHead(ch.question || ch.node), routes: ch.options.map((label, i) => i === ch.picked ? { label, here: true, note: "このテープ" } : { label, note: "まだ撮っていない" }) });
+  });
+  return pts.sort((a, b) => a.t - b.t);
+}
+// 問いの頭。branches の問い（Go の questionOf）と同じ切り方にそろえる。
+// WhyNot: 選択肢を Go で branches へ足さない — branches は隣のテープとつないだ分岐の欄で、置き場へ出す時（publish）にも読み返す
+function questionHead(text) {
+  let q = text.replace(/／/g, "");
+  const i = q.search(/[。！？]/);
+  if (i > 0) q = q.slice(0, i);
+  const r = [...q];
+  return r.length > 14 ? r.slice(0, 13).join("") + "…" : q;
+}
+// これより道が多い分岐は、撮っていない道（2 本以上の時）を畳む。WhyNot: 撮っていない道を全部並べない — 探索の選択肢（調べる物 5 つ）が並ぶと、チャプターの一覧がシーンより分岐で埋まる
+const FOLD_ROUTES = 3;
+let openForks = new Set();
+function forkHtml(p, i, idPrefix) {
+  const route = r => {
+    const lb = `<span class="lb">${esc(r.label)}</span><small>${esc(r.note || "")}</small>`;
+    if (r.here) return `<div class="route here">${lb}</div>`;
+    if (r.href) return `<a class="route link" href="${esc(r.href)}">${lb}</a>`;
+    return `<div class="route none">${lb}</div>`;
+  };
+  const shown = p.routes.filter(r => r.here || r.href), rest = p.routes.filter(r => !r.here && !r.href);
+  const tail = p.routes.length > FOLD_ROUTES && rest.length > 1
+    ? `<details data-fork="${i}"${openForks.has(i) ? " open" : ""}><summary class="route none"><span class="lb">ほか ${rest.length} 本</span><small>まだ撮っていない</small></summary>${rest.map(route).join("")}</details>`
+    : rest.map(route).join("");
+  return `<div class="fpt" id="${idPrefix}${i}"><div class="fq" data-t="${p.t}"><b>分岐</b><span class="q">${esc(p.question)}</span><time>${mmss(p.t)}</time></div>${shown.map(route).join("")}${tail}</div>`;
+}
+function renderForks() {
+  $("forks").innerHTML = forkPoints().map((p, i) => `<div class="fork" data-i="${i}" style="left:${p.t * PPS}px"><i>分</i></div>`).join("");
+  $("forks").querySelectorAll(".fork").forEach(n => n.onclick = () => openChapters(true, +n.dataset.i));
+}
+function openChapters(toFork, fork = 0) {
+  video.pause();
+  // 分岐の印から来たら、その選択肢のあるノードを選んだグラフを開く（グラフの無いテープはチャプターへ）
+  const pt = forkPoints()[fork];
+  if (toFork && GRAPH) { if (pt) gPick = branchNode(pt); setView("graph"); return; }
+  if (form === "three") { focusBin(toFork ? fork : null); return; }
+  renderChapters($("chapBody"), "fork");
+  open("chapSheet");
+  setTimeout(() => (toFork && pt ? $("fork" + fork) : $("chapBody").querySelector(".chap.cur"))?.scrollIntoView({ block: "center" }), 300);
+}
+function renderChapters(body, forkId) { body.innerHTML = chaptersHtml(forkId); wireChapters(body); }
+function chaptersHtml(forkId) {
+  const t = video.currentTime, cur = sceneAt(t).id;
+  const cnt = s => {
+    const by = k => anns.filter(a => annTrack(a) === k && sceneAt(a.seconds).id === s.id).length + (k === "script" ? Object.keys(edits).filter(n => sceneAt(lineStart(+n)).id === s.id).length : 0);
+    return ["video", "script", "sound"].map(k => by(k) ? `<span class="mini" style="background:${TRACK[k].c}">${TRACK[k].name} ${by(k)}</span>` : "").join("");
+  };
+  const rows = [], pts = forkPoints();
+  let k = 0;
+  const forksBefore = end => { while (k < pts.length && pts[k].t < end - 1e-6) { rows.push(forkHtml(pts[k], k, forkId)); k++; } };
+  TAPE.scenes.forEach(s => {
+    forksBefore(s.t);
+    rows.push(`<div class="chap ${s.id === cur ? "cur" : ""}" data-t="${s.t}"><div class="thumb" style="background-position:${cellPos(s.thumb ?? Math.floor(s.t * TAPE.stripPerSec + 1), CHAP_W, 53)}"></div>
+      <div class="main"><div class="nm">${esc(s.name)}</div><div class="tm">${mmss(s.t)} – ${mmss(sceneEnd(s))} ${cnt(s)}</div></div></div>`);
+  });
+  forksBefore(Infinity);
+  return `<div class="ctxline">通し · ${TAPE.scenes.length} シーン${pts.length ? ` · 分岐 ${pts.length}${pts.some(p => p.example) ? "（例の分岐は見せ方を試すための仮の物です）" : ""}` : ""}</div>` + rows.join("") + scriptRow();
+}
+function wireChapters(body) {
+  body.querySelectorAll(".chap").forEach(n => n.onclick = () => { close(); seek(+n.dataset.t + .05); });
+  body.querySelectorAll(".fq").forEach(n => n.onclick = () => { close(); seek(+n.dataset.t + .05); });
+  // WhyNot: 描く時に href へ view を書き込まない — renderBin は字が同じなら描き直さず、画面を替えた後も古い href が残る
+  body.querySelectorAll(".route.link").forEach(a => a.onclick = e => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return; e.preventDefault(); location.href = withTapeView(a.getAttribute("href")); });
+  body.querySelectorAll("details[data-fork]").forEach(n => n.ontoggle = () => { const i = +n.dataset.fork; n.open ? openForks.add(i) : openForks.delete(i); });
+  body.querySelectorAll(".scriptdl").forEach(n => n.onclick = () => saveFile(TAPE.script, `${TAPE.game}.md`));
+}
+// ── 分岐のグラフ: 「映像 / グラフ」で見る物を切り替える（シナリオの全体を見る）。bin/fge yarn graph と同じ置き場で箱と矢印を描き、
+// 箱を押すとそのノードの行を出す。このテープに映るノードは「この場面へ」で映像に戻ってその秒へ送る ──
+const GRAPH = TAPE.graph || null;
+// 変数の表示名（ゲームの Doc の vars）。行の $名前 は表示名を主に出し、$名前 を小さく添える（esc 済みの HTML に当てる）
+const VAR_NAMES = (GRAPH && GRAPH.vars) || {};
+const withVarNames = html => html.replace(/\$[A-Za-z_][A-Za-z0-9_]*/g, v => VAR_NAMES[v] ? `${esc(VAR_NAMES[v])}<span class="raw">${v}</span>` : v);
+let viewMode = "video", gPick = null, gZoom = null;
+const nodeOfLine = ln => (TAPE.lines[ln] && TAPE.lines[ln].node) || TAPE.node;
+function nodeStart(node) { const r = TAPE.timeline.find(([, ln]) => ln != null && nodeOfLine(ln) === node); return r ? r[0] : null; }
+function nodeAtTime(t) { const ln = lineAt(t); return ln ? nodeOfLine(ln) : null; }
+const branchNode = br => TAPE.lines[br.line] ? nodeOfLine(br.line) : nodeAtTime(br.t);
+// WhyNot: playUrl に ?talk= を字でつながない — playUrl が既に ? を持つと ??talk= になって開けない
+function nodeHref(node) { const u = new URL(TAPE.playUrl, location.href); u.searchParams.set("talk", node); return u.href; }
+// このテープに映らないノードを映した隣のテープ（branches の routes の starts）と、その頁でのノードの最初の秒
+function routeTo(node) {
+  for (const br of TAPE.branches) for (const r of br.routes) {
+    if (!r.here && r.href && r.starts && r.starts[node] !== undefined) return { note: r.note, href: r.href.replace(/#t=.*$/, "") + "#t=" + r.starts[node] };
+  }
+  return null;
+}
+// 全体に合わせた時の倍率。WhyNot: 高さに収まるまで縮めきらない — 長いシナリオでは字が読めない点になる。.7 より下は送って見る
+function fitScale(L) { const w = $("gwrap"); return Math.min(1, (w.clientWidth - 16) / L.w, Math.max((w.clientHeight - 16) / L.h, .7)); }
+// WhyNot: いつも横に並べない — スマホと縦長の窓では横に長いグラフが 1 箱ずつしか見えない。縦と横の大きく収まる方を使う
+function graphLayout() { return form === "phone" || fitScale(GRAPH.v) > fitScale(GRAPH.h) ? GRAPH.v : GRAPH.h; }
+function svgHtml(L, k, cur, pick) {
+  const edges = L.edges.map(e => `<g class="gedge${e.back ? " back" : ""}${e.choice ? " choice" : ""}${e.from === pick || e.to === pick ? " hot" : ""}"><title>${esc(e.tip)}</title><path d="${e.d}" marker-end="url(#gArrow)"/>${e.label ? `<text x="${e.lx}" y="${e.ly}">${esc(e.label)}</text>` : ""}</g>`).join("");
+  const boxes = L.nodes.map(n => {
+    const at = nodeStart(n.id);
+    return `<g class="gbox ${n.kind || ""}${at !== null ? " here" : ""}${n.id === cur ? " cur" : ""}${n.id === pick ? " pick" : ""}" data-node="${esc(n.id)}"><title>${esc(n.id)}</title>` +
+      `<rect x="${n.x}" y="${n.y}" width="${L.bw}" height="${L.bh}" rx="6"/><text class="t" x="${n.x + 12}" y="${n.y + 22}">${esc(n.head)}</text>` +
+      `<text class="s" x="${n.x + 12}" y="${n.y + 40}">${esc(n.sub)}</text><text class="b" x="${n.x + 12}" y="${n.y + 56}">${esc(n.badge || "")}</text>` +
+      (at !== null ? `<text class="tm" x="${n.x + L.bw - 8}" y="${n.y + 56}">▶ ${mmss(at)}</text>` : `<text class="i" x="${n.x + L.bw - 8}" y="${n.y + 56}">${esc(n.id)}</text>`) + `</g>`;
+  }).join("");
+  return `<svg width="${L.w * k}" height="${L.h * k}" viewBox="0 0 ${L.w} ${L.h}" role="img" aria-label="ノードと jump の矢印"><defs><marker id="gArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>${edges}${boxes}</svg>`;
+}
+function renderGraph(center) {
+  if (!GRAPH || viewMode !== "graph") return;
+  const L = graphLayout(), k = gZoom ?? fitScale(L), cur = nodeAtTime(video.currentTime), pick = gPick || cur || TAPE.node;
+  $("gwrap").innerHTML = svgHtml(L, k, cur, pick);
+  $("gwrap").querySelectorAll(".gbox").forEach(n => n.onclick = () => pickNode(n.dataset.node));
+  $("gvTitle").innerHTML = `分岐のグラフ<small>${GRAPH.v.nodes.length} ノード · ${Math.round(k * 100)}%</small>`;
+  $("nodePanel").innerHTML = nodeHtml(pick);
+  wireNode($("nodePanel"));
+  if (center) centerPick(L, k, pick);
+}
+function nodeHtml(node) {
+  const d = GRAPH.detail[node], n = GRAPH.v.nodes.find(x => x.id === node);
+  if (!d || !n) return "";
+  const at = nodeStart(node), route = at === null ? routeTo(node) : null;
+  // WhyNot: 別のファイルの行番号でテープの行を引かない — シナリオが 2 つ以上の .yarn に分かれると同じ番号が別の行を指す
+  const here = new Set(d.file === TAPE.yarn ? TAPE.timeline.map(r => r[1]).filter(ln => ln != null) : []);
+  const go = at !== null ? `<button class="gact go" data-go="${at}">▶ この場面へ ${mmss(at)}</button>`
+    : route ? `<button class="gact" data-href="${esc(route.href)}">${esc(route.note)}で見る</button>` : `<span class="gnone">このテープには映っていない</span>`;
+  const play = TAPE.playUrl ? `<a class="gact" target="_blank" rel="noopener" href="${esc(nodeHref(node))}">ここから遊ぶ</a>` : "";
+  const rows = d.rows.map(r => `<li class="${here.has(r.l) ? "here" : ""}" data-ln="${r.l}"><span class="ln">${r.l}</span><span class="k-${r.c}" style="padding-left:${r.d * 10}px">${withVarNames(esc(r.t))}</span></li>`).join("");
+  // 矢印の先と元は箱と同じ冒頭の文で出し、押すとその箱へ移る（ノード名は小さく添える）
+  const link = (to, pre) => GRAPH.detail[to] ? `<button class="glink" data-node="${esc(to)}">${pre}${esc(GRAPH.detail[to].head_text)}<small>${esc(to)}</small></button>`
+    : `<div class="glink gone">${pre}無いノード<small>${esc(to)}</small></div>`;
+  const outs = d.out.map(o => link(o.to, o.choice ? `<b>「${esc(o.choice)}」</b>→ ` : "→ ")).join("") || `<span class="gnone">${d.rows.some(r => r.c === "end") ? "結末" : "行き先なし"}</span>`;
+  const ins = d.incoming.map(i => link(i.from, "← ")).join("") || `<span class="gnone">最初のノード</span>`;
+  return `<div class="nm">${esc(n.head)}<small>${esc(node)} · ${esc(d.file)}</small></div><div class="gacts">${go}${play}</div>` +
+    `<div class="glinks"><div class="label">行き先</div>${outs}<div class="label">来る所</div>${ins}</div><ul class="grows">${rows}</ul>`;
+}
+function wireNode(body) {
+  body.querySelectorAll(".gact[data-go]").forEach(n => n.onclick = () => { setView("video"); seek(+n.dataset.go + .05); });
+  body.querySelectorAll(".gact[data-href]").forEach(n => n.onclick = () => { location.href = withTapeView(n.dataset.href); });
+  body.querySelectorAll(".glink").forEach(n => n.onclick = () => { pickNode(n.dataset.node); centerPick(graphLayout(), gZoom ?? fitScale(graphLayout()), n.dataset.node); });
+  body.querySelectorAll(".grows li.here").forEach(n => n.onclick = () => { setView("video"); seek(lineStart(+n.dataset.ln) + .05); });
+}
+function pickNode(node) { gPick = node; renderGraph(false); }
+function centerPick(L, k, node) {
+  const w = $("gwrap"), n = L.nodes.find(x => x.id === node);
+  if (n) { w.scrollLeft = (n.x + L.bw / 2) * k - w.clientWidth / 2; w.scrollTop = (n.y + L.bh / 2) * k - w.clientHeight / 2; }
+}
+function setView(m) {
+  viewMode = GRAPH ? m : "video";
+  document.body.classList.toggle("mode-graph", viewMode === "graph");
+  $("modes").querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.m === viewMode));
+  if (viewMode === "graph") { video.pause(); renderGraph(true); }
+}
+function zoomBy(f) {
+  const L = graphLayout(), w = $("gwrap"), k0 = gZoom ?? fitScale(L), cx = (w.scrollLeft + w.clientWidth / 2) / k0, cy = (w.scrollTop + w.clientHeight / 2) / k0;
+  gZoom = f === 0 ? null : Math.max(.3, Math.min(2, k0 * f));
+  renderGraph(false);
+  const k = gZoom ?? fitScale(L);
+  w.scrollLeft = cx * k - w.clientWidth / 2; w.scrollTop = cy * k - w.clientHeight / 2;
+}
+$("modes").querySelectorAll("button").forEach(b => b.onclick = () => setView(b.dataset.m));
+$("gvClose").onclick = () => setView("video");
+$("zoomIn").onclick = () => zoomBy(1.25); $("zoomOut").onclick = () => zoomBy(.8); $("zoomFit").onclick = () => zoomBy(0);
+$("gvScript").onclick = () => saveFile(TAPE.script, `${TAPE.game}.md`);
+if (!GRAPH) $("modes").style.display = "none";
+if (!TAPE.script) $("gvScript").style.display = "none";
+// 2 本の指で広げる・縮める（頁の拡大は viewport で止めてある）。マウスはトラックパッドのピンチ（ctrl + ホイール）
+let gPinch = null;
+$("gwrap").addEventListener("touchstart", e => { if (e.touches.length === 2) gPinch = { d: Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY), k: gZoom ?? fitScale(graphLayout()) }; }, { passive: true });
+$("gwrap").addEventListener("touchmove", e => {
+  if (!gPinch || e.touches.length !== 2) return;
+  e.preventDefault();
+  const d = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+  zoomBy(Math.max(.3, Math.min(2, gPinch.k * d / gPinch.d)) / (gZoom ?? fitScale(graphLayout())));
+}, { passive: false });
+$("gwrap").addEventListener("touchend", () => { gPinch = null; });
+$("gwrap").addEventListener("wheel", e => { if (!e.ctrlKey) return; e.preventDefault(); zoomBy(e.deltaY < 0 ? 1.1 : .9); }, { passive: false });
+function scriptRow() { return TAPE.script ? `<div class="scriptrow"><div class="label">シナリオ · ${esc(yarn)}</div><button class="scriptdl">シナリオ原稿 .md</button></div>` : ""; }
+function markSelection() {
+  document.querySelectorAll(".sel").forEach(n => n.classList.remove("sel"));
+  if (!sel) return;
+  if (sel.track === "video") document.querySelector(`.scene[data-id="${sceneAt(video.currentTime).id}"]`)?.classList.add("sel");
+  if (sel.track === "script") document.querySelector(`.clip[data-ln="${sel.ln}"]`)?.classList.add("sel");
+  if (sel.track === "sound") document.querySelector(`.snd[data-i="${TAPE.sounds.indexOf(sel.sound)}"]`)?.classList.add("sel");
+}
+
+let touching = false, raf = 0;
+const startTouch = () => { touching = true; video.pause(); };
+const endTouch = () => setTimeout(() => { touching = false; }, 160);
+scroller.addEventListener("pointerdown", startTouch); scroller.addEventListener("touchstart", startTouch, { passive: true });
+scroller.addEventListener("pointerup", endTouch); scroller.addEventListener("touchend", endTouch);
+scroller.addEventListener("wheel", () => { startTouch(); endTouch(); }, { passive: true });
+scroller.addEventListener("scroll", () => {
+  if (!touching) return;
+  cancelAnimationFrame(raf);
+  raf = requestAnimationFrame(() => { const t = Math.max(0, Math.min(TAPE.duration - .01, scroller.scrollLeft / PPS)); video.currentTime = t; onTime(t, true); });
+});
+function follow(t) { scroller.scrollLeft = t * PPS; }
+function seek(t) { video.pause(); video.currentTime = t; follow(t); onTime(t); }
+
+// ── 動画の上 ──
+const box = () => canvas.getBoundingClientRect();
+// WhyNot: canvas を枠いっぱいのままにしない — 枠より横長・縦長の動画は object-fit: contain で内側に映るので、割合の矩形が映っていない所へずれる
+function fitCanvas() {
+  const f = $("frame"), fw = f.clientWidth, fh = f.clientHeight, vw = video.videoWidth, vh = video.videoHeight;
+  if (!fw || !fh || !vw || !vh || Math.abs(fw / fh - vw / vh) < .01) { canvas.style.left = canvas.style.top = canvas.style.width = canvas.style.height = ""; return; }
+  const k = Math.min(fw / vw, fh / vh), w = vw * k, h = vh * k;
+  Object.assign(canvas.style, { left: (fw - w) / 2 + "px", top: (fh - h) / 2 + "px", width: w + "px", height: h + "px" });
+}
+function redraw() {
+  fitCanvas();
+  const b = box(), dpr = devicePixelRatio || 1, t = video.currentTime, f = frameOf(t);
+  canvas.width = b.width * dpr; canvas.height = b.height * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, b.width, b.height);
+  drawEdited(b, t);
+  if (mode === "pick") objectsAt(t).forEach(o => rr(b, o.rect, TRACK.video.hex, o.name, true));
+  if (sel && sel.track === "script" && TAPE.lines[sel.ln]?.text) { const m = objectsAt(t).find(o => o.id === "message"); if (m) rr(b, m.rect, TRACK.script.hex, "", true); }
+  if (video.paused && !mode) anns.forEach((a, i) => { if (a.rect && (!a.screen || a.screen === tapeView) && Math.abs(a.frame - f) <= 12) rr(b, a.rect, TRACK.video.hex, a.target?.name || "", false); });
+  if (drag) rr(b, nr(drag), "#ffffff", "", false);
+}
+// 直した台詞を、ゲームのメッセージウィンドウと同じ位置・同じ文字送りで重ねる（本物の描画ではなく近似）
+const MSG = TAPE.msg;
+const SPEAKER_INK = Object.fromEntries(TAPE.speakers.map(s => [s.name, s.ink]));
+let comparing = false;
+// msg.when の問いの値が全部そろうコマだけ重ねる（NVL のように別の形のウィンドウの時は重ねない）
+function msgOn(t) { const p = probesAt(t); return Object.entries(MSG.when || {}).every(([k, v]) => String(p[k]) === v); }
+function msgBox(n) { const h = (n - 1) * MSG.lh + MSG.padTop + MSG.padBot; return { top: MSG.cy - h / 2, h }; }
+function wrapLines(text, maxW) {
+  const out = [];
+  text.split("／").forEach(seg => {
+    let cur = "";
+    for (const ch of seg) { if (ctx.measureText(cur + ch).width > maxW && cur) { out.push(cur); cur = ch; } else cur += ch; }
+    out.push(cur);
+  });
+  return out;
+}
+function drawEdited(b, t) {
+  const ln = lineAt(t), pill = $("editPill");
+  if (!ln || edits[ln] === undefined || !msgOn(t) || !objectsAt(t).some(o => o.id === "message")) { pill.style.display = "none"; return; }
+  pill.style.display = "block";
+  if (comparing) { pill.textContent = "元の文章（指を離すと直した文章）"; pill.classList.add("orig"); return; }
+  pill.textContent = "直した文章を重ねています · 長押しで元と比べる"; pill.classList.remove("orig");
+  const W = b.width, H = b.height, l = TAPE.lines[ln];
+  ctx.font = `600 ${MSG.font * H}px "Hiragino Mincho ProN", "Yu Mincho", serif`;
+  const lines = wrapLines(edits[ln], (MSG.x1 - MSG.x0) * W - 40);
+  const origN = l.text.split("／").length;
+  const a = msgBox(origN), n = msgBox(lines.length);
+  const top = Math.min(a.top, n.top), bottom = Math.max(a.top + a.h, n.top + n.h);
+  const x = MSG.x0 * W, w = (MSG.x1 - MSG.x0) * W;
+  ctx.save();
+  ctx.fillStyle = "rgba(14,34,44,.96)"; ctx.strokeStyle = "rgba(160,200,220,.28)"; ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x, top * H, w, (bottom - top) * H, 10) : ctx.rect(x, top * H, w, (bottom - top) * H); ctx.fill(); ctx.stroke();
+  const shown = Math.max(0, Math.floor((t - lineStart(ln)) * MSG.cps));
+  let left = shown;
+  ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  lines.forEach((txt, i) => {
+    const part = left >= txt.length ? txt : txt.slice(0, Math.max(0, left)); left -= txt.length;
+    if (!part) return;
+    const y = (n.top + MSG.padTop + i * MSG.lh) * H, cx = x + w / 2;
+    const fullW = ctx.measureText(txt).width, px = cx - fullW / 2 + ctx.measureText(part).width / 2;
+    ctx.lineWidth = 3; ctx.strokeStyle = "rgba(20,10,40,.85)"; ctx.strokeText(part, px, y);
+    ctx.fillStyle = SPEAKER_INK[l.who] || "#fff"; ctx.fillText(part, px, y);
+  });
+  ctx.restore();
+}
+function rr(b, r, color, name, dashed) {
+  const x = r.x * b.width, y = r.y * b.height, w = r.w * b.width, h = r.h * b.height;
+  ctx.save(); ctx.lineWidth = 1.6; ctx.strokeStyle = color; ctx.fillStyle = color + (dashed ? "12" : "24"); if (dashed) ctx.setLineDash([5, 4]);
+  ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x, y, w, h, 6) : ctx.rect(x, y, w, h); ctx.fill(); ctx.stroke(); ctx.restore();
+  if (name) { ctx.font = "600 11px -apple-system, sans-serif"; const tw = ctx.measureText(name).width + 12, ly = Math.max(y + 4, 4);
+    ctx.fillStyle = color; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x + 4, ly, tw, 18, 9) : ctx.rect(x + 4, ly, tw, 18); ctx.fill();
+    ctx.fillStyle = "#06202e"; ctx.textBaseline = "middle"; ctx.fillText(name, x + 10, ly + 9.5); }
+}
+const c01 = v => Math.max(0, Math.min(1, v));
+const toN = e => { const b = box(); return { x: c01((e.clientX - b.left) / b.width), y: c01((e.clientY - b.top) / b.height) }; };
+const nr = d => ({ x: Math.min(d.a.x, d.b.x), y: Math.min(d.a.y, d.b.y), w: Math.abs(d.a.x - d.b.x), h: Math.abs(d.a.y - d.b.y) });
+const r3 = r => Object.fromEntries(Object.entries(r).map(([k, v]) => [k, Math.round(v * 1000) / 1000]));
+const inside = (p, r) => p.x >= r.x && p.x <= r.x + r.w && p.y >= r.y && p.y <= r.y + r.h;
+
+canvas.addEventListener("pointerdown", e => {
+  if (mode === "rect") { try { canvas.setPointerCapture(e.pointerId); } catch {} const p = toN(e); drag = { a: p, b: p }; redraw(); return; }
+  if (mode === "pick") {
+    const p = toN(e), hits = objectsAt(video.currentTime).filter(o => inside(p, o.rect));
+    if (!hits.length) { toast("そこには何もありません"); return; }
+    const o = hits.reduce((a, b) => a.rect.w * a.rect.h <= b.rect.w * b.rect.h ? a : b);
+    askNote("object", { id: o.id, name: o.name }, o.rect); return;
+  }
+  // 長押しは元の文章と見比べる（Snapseed・Lightroom と同じ「押している間だけ前」）。短く離したら再生／停止
+  holdTimer = setTimeout(() => { holdTimer = null; comparing = true; redraw(); }, 280);
+});
+let holdTimer = null;
+const endHold = () => {
+  if (holdTimer) { clearTimeout(holdTimer); holdTimer = null; togglePlay(); return; }
+  if (comparing) { comparing = false; redraw(); }
+};
+canvas.addEventListener("pointerup", () => { if (!drag && !mode) endHold(); });
+canvas.addEventListener("pointercancel", () => { clearTimeout(holdTimer); holdTimer = null; comparing = false; redraw(); });
+canvas.addEventListener("contextmenu", e => e.preventDefault());
+canvas.addEventListener("touchend", e => e.preventDefault(), { passive: false });
+canvas.addEventListener("pointermove", e => { if (drag) { drag.b = toN(e); redraw(); } });
+canvas.addEventListener("pointerup", () => {
+  if (!drag) return; let r = nr(drag); drag = null;
+  if (r.w < .03 || r.h < .02) r = { x: c01(r.x - .08), y: c01(r.y - .05), w: .16, h: .1 };
+  askNote("rect", null, r);
+});
+
+// ── 再生 ──
+const setIcon = () => { $("playBtn").innerHTML = video.paused ? SVG.play : SVG.pause; };
+function togglePlay() {
+  setMode(null);
+  if (video.paused) { if (video.currentTime >= TAPE.duration - .1) video.currentTime = 0; select(null); video.play(); } else video.pause();
+  const g = $("glyph"); g.innerHTML = video.paused ? SVG.pause : SVG.play; g.classList.add("on"); clearTimeout(g.h); g.h = setTimeout(() => g.classList.remove("on"), 420);
+}
+$("playBtn").onclick = togglePlay;
+video.onplay = () => { setIcon(); syncSceneNote(); loop(); };
+video.onpause = () => { setIcon(); syncSceneNote(); redraw(); };
+function syncSceneNote() {
+  const b = $("sceneNote"), on = video.paused && !mode && video.readyState >= 1;
+  b.classList.toggle("on", on);
+  $("sceneNoteText").textContent = `「${sceneAt(video.currentTime).name}」に注釈`;
+}
+$("sceneNote").onclick = e => { e.stopPropagation(); const s = sceneAt(video.currentTime); askNote("scene", { id: s.id, name: s.name, from: s.t, to: sceneEnd(s) }, null); };
+function loop() { if (video.paused) return; const t = video.currentTime; follow(t); onTime(t); requestAnimationFrame(loop); }
+
+// ── 今のコマが変わった ──
+let last = {};
+function onTime(t, scrubbing) {
+  $("tcNow").textContent = mmss(t);
+  const s = sceneAt(t), ln = lineAt(t);
+  if (s.id !== last.scene) {
+    last.scene = s.id; $("sceneName").textContent = s.name;
+    document.querySelectorAll(".scene").forEach(n => n.classList.toggle("cur", n.dataset.id === s.id));
+    if (form === "three") renderBin();
+    renderGraph(false);
+  }
+  if (ln !== last.ln) { last.ln = ln; document.querySelectorAll(".clip").forEach(n => n.classList.toggle("cur", +n.dataset.ln === ln)); }
+  // 帯を送ったら、選んでいる物も今のコマに合わせて移す（違う物を指したまま操作させない）
+  if (sel && scrubbing) {
+    if (sel.track === "script") { if (TAPE.lines[ln]) sel.ln = ln; else select(null); }
+    if (sel.track === "sound") { const n = soundNear(t); if (n) sel.sound = n; else select(null); }
+  }
+  if (sel && !mode) renderActs();
+  renderNow(t); markSelection(); syncSceneNote(); $("playHereBtn").href = playHref(t); redraw();
+}
+
+// ── 下: 今のコマにある物（3 枚の札） ──
+function renderNow(t) {
+  const s = sceneAt(t), ln = lineAt(t), l = TAPE.lines[ln], snd = soundNear(t);
+  const count = k => {
+    const a = anns.filter(x => annTrack(x) === k && sceneAt(x.seconds).id === s.id).length;
+    const e = k === "script" ? Object.keys(edits).filter(n => sceneAt(lineStart(+n)).id === s.id).length : 0;
+    return a + e ? `●${a + e}` : "";
+  };
+  $("vVideo").textContent = s.name; $("nVideo").textContent = count("video");
+  $("vScript").textContent = !ln ? "—" : l.cmd ? l.cmd : `${l.who}「${flat(textOf(ln))}」`; $("nScript").textContent = count("script");
+  $("cardScript").disabled = !ln;
+  $("vSound").textContent = snd ? snd.label : "—"; $("nSound").textContent = count("sound");
+  $("cardSound").disabled = !snd;
+}
+$("cardVideo").onclick = () => select({ track: "video" });
+$("cardScript").onclick = () => { const ln = lineAt(video.currentTime); if (ln) select({ track: "script", ln }); };
+$("cardSound").onclick = () => { const s = soundNear(video.currentTime); if (s) { seek(s.t); select({ track: "sound", sound: s }); } };
+
+// ── 選ぶ → できること ──
+function select(x) {
+  video.pause(); sel = x; setMode(null);
+  dock.classList.toggle("selected", !!sel);
+  if (sel) renderActs();
+  markSelection(); redraw();
+}
+$("selClose").onclick = () => select(null);
+function renderActs() {
+  const t = video.currentTime, k = sel.track, T = TRACK[k];
+  $("selBadge").innerHTML = SVG[k]("#111") + T.name; $("selBadge").style.background = T.c;
+  let what = "", acts = [];
+  if (k === "video") {
+    what = `${sceneAt(t).name} · ${mmss(t)}`;
+    acts = [["rect", SVG.rect, "囲む", () => setMode("rect")], ["pick", SVG.pick, "物を選ぶ", () => setMode("pick")], ["info", SVG.info, "このコマ", openInfo]];
+  } else if (k === "script") {
+    const l = TAPE.lines[sel.ln];
+    what = `${yarn}:${sel.ln} · ${l.cmd || l.who + "「" + flat(textOf(sel.ln)) + "」"}`;
+    acts = l.text ? [["edit", SVG.pen, "文章を直す", () => openEdit(sel.ln), true], ["note", SVG.note, "注釈", () => askNote("script", { line: sel.ln }, null, t)]]
+                  : [["note", SVG.note, "この演出に注釈", () => askNote("script", { line: sel.ln, command: l.cmd }, null, t), true]];
+  } else {
+    const s = sel.sound;
+    what = `${s.label}（${s.name}） · ${mmss(s.t)}`;
+    acts = [["note", SVG.note, "この音に注釈", () => askNote("sound", { name: s.name, kind: s.kind, label: s.label, line: s.line }, null, s.t), true], ["listen", SVG.listen, "聴く", () => listen(s)]];
+  }
+  $("selWhat").textContent = what;
+  $("actsRow").innerHTML = acts.map(([id, ic, label, , main]) => `<button class="act ${main ? "main" : ""}" data-a="${id}" style="${main ? `background:${T.c}` : ""}">${ic}${label}</button>`).join("");
+  acts.forEach(([id, , , fn]) => $("actsRow").querySelector(`[data-a="${id}"]`).onclick = fn);
+}
+function setMode(m) {
+  mode = m; syncSceneNote();
+  dock.classList.toggle("mode", !!m);
+  const p = $("pill");
+  if (m) { video.pause(); p.style.display = "block"; p.style.color = TRACK.video.c; p.textContent = m === "rect" ? (extras() ? "気になる所をドラッグして囲む · Esc でやめる" : "気になる所を指で囲む") : (extras() ? "注釈を付ける物をクリック · Esc でやめる" : "注釈を付ける物をタップ");
+    $("selWhat").textContent = m === "rect" ? (extras() ? "画面をドラッグして囲んでください" : "画面を指で囲んでください") : (extras() ? "画面の物をクリックしてください" : "画面の物をタップしてください"); }
+  else { p.style.display = "none"; if (sel) renderActs(); }
+  redraw();
+}
+function listen(s) { video.currentTime = Math.max(0, s.t - .4); video.play(); setTimeout(() => { video.pause(); seek(s.t); select({ track: "sound", sound: s }); }, 1800); }
+
+// ── シート ──
+let openId = null;
+let openedAt = 0;
+function open(id) { openedAt = performance.now(); if (openId) $(openId).classList.remove("on"); openId = id; $("scrim").classList.add("on"); $(id).classList.add("on"); document.body.dataset.open = id; }
+function close() {
+  if (openId && !(form === "three" && openId === "listSheet")) $(openId).classList.remove("on");
+  openId = null; $("scrim").classList.remove("on"); pending = null; delete document.body.dataset.open; redraw();
+}
+$("scrim").onclick = () => { if (performance.now() - openedAt > 450) close(); };
+document.querySelectorAll("[data-close]").forEach(b => b.onclick = close);
+const tag = (k, text) => `<span class="tag" style="background:${TRACK[k].c}">${esc(text)}</span>`;
+const where = t => `${esc(sceneAt(t).name)} · ${mmss(t)}${lineAt(t) ? ` · ${yarn}:${lineAt(t)}` : ""}`;
+function label(a) {
+  if (a.kind === "scene") return `シーン全体（${a.target.name}）`;
+  if (a.kind === "rect") return "囲んだ所";
+  if (a.kind === "object") return a.target.name;
+  if (a.kind === "sound") return `♪ ${a.target.label}`;
+  return a.target.command ? a.target.command : `${yarn}:${a.target.line}`;
+}
+
+function askNote(kind, target, rect, at) {
+  const t = at ?? video.currentTime;
+  pending = { kind, target, rect: rect ? r3(rect) : null, seconds: Math.round(t * 10) / 10, frame: frameOf(t), scene: sceneAt(t).id };
+  const k = kind === "script" || kind === "sound" ? kind : "video";
+  $("noteCtx").innerHTML = tag(k, `${TRACK[k].name}: ${label(pending)}`) + `<span>${where(t)}</span>`;
+  $("noteText").value = ""; syncNote(); setMode(null); open("noteSheet"); setTimeout(() => $("noteText").focus(), 280);
+}
+// WhyNot: 入力が空・変えていない時の確定を押させてから叱らない — 押せない事は押す前に見えていた方がよい
+const syncNote = () => { $("noteSave").disabled = !$("noteText").value.trim(); };
+const editValue = () => $("editText").value.trim().replace(/\n+/g, "／");
+const syncEdit = () => { const v = editValue(); $("editSave").disabled = !v || editing == null || v === textOf(editing); };
+$("noteText").addEventListener("input", syncNote); $("editText").addEventListener("input", syncEdit);
+$("noteSave").onclick = () => {
+  const note = $("noteText").value.trim(); if (!pending) return; if (!note) { toast("一言書いてください"); return; }
+  anns.push({ ...pending, ...(VIEWS && pending.rect ? { screen: tapeView } : {}), note, script: scriptRef(lineAt(pending.seconds)), probes: probesAt(pending.seconds) });
+  anns.sort((a, b) => a.frame - b.frame); persist(); close(); select(null); refresh(); toast("注釈を付けました");
+};
+
+function openEdit(ln) {
+  const l = TAPE.lines[ln]; editing = ln;
+  $("editCtx").innerHTML = `<span class="tag" style="background:${WHO[l.who]}">${esc(l.who)}</span><span>${yarn}:${ln}</span>`;
+  $("editText").value = textOf(ln).replace(/／/g, "\n");
+  $("editBefore").innerHTML = edits[ln] !== undefined ? `元の文章: ${esc(flat(l.text))}` : "改行が台本の「／」（行の折り返し）になります";
+  $("editRevert").style.display = edits[ln] !== undefined ? "" : "none";
+  syncEdit();
+  open("editSheet"); setTimeout(() => $("editText").focus(), 280);
+}
+$("editSave").onclick = () => {
+  const v = $("editText").value.trim().replace(/\n+/g, "／"); if (!v) { toast("空にはできません"); return; }
+  if (v === TAPE.lines[editing].text) delete edits[editing]; else edits[editing] = v;
+  persist(); close(); select(null); refresh(); toast("直しました");
+};
+$("editRevert").onclick = () => { delete edits[editing]; persist(); close(); refresh(); toast("元に戻しました"); };
+
+function openInfo() {
+  const t = video.currentTime, ln = lineAt(t), l = TAPE.lines[ln] || {}, p = probesAt(t);
+  const names = TAPE.probeNames;
+  $("infoBody").innerHTML = `<div class="ctxline">${where(t)} · f${frameOf(t)}</div>
+    <dl class="kv">${Object.entries(p).map(([k, v]) => `<dt>${names[k] || k}</dt><dd>${esc(v)}</dd>`).join("")}<dt>ノード</dt><dd>${esc(l.node ?? TAPE.node)}</dd></dl>
+    <div class="label">出ている物</div><div class="ctxline">${objectsAt(t).map(o => tag("video", o.name)).join("") || "—"}</div>`;
+  open("infoSheet");
+}
+
+$("listBtn").onclick = () => { video.pause(); renderList(); open("listSheet"); };
+function renderList() {
+  const items = markItems().sort((x, y) => x.t - y.t);
+  if (!items.length) { $("listBody").innerHTML = `<div class="empty">まだありません。<br>${form === "phone" ? "下の" : "インスペクタの"}札（映像・台本・音）か、タイムラインの帯をタップして選ぶと、付けられる物が出ます。</div>`; return; }
+  $("listBody").innerHTML = items.map((it, i) => {
+    const thumb = `<div class="thumb" style="background-position:${thumbPos(it.t)}"><i style="background:${TRACK[it.k].c}">${TRACK[it.k].name[0]}</i></div>`;
+    if (it.a) return `<div class="item" data-i="${i}">${thumb}<div class="main"><div class="meta">${TRACK[it.k].name}: ${esc(label(it.a))} · ${where(it.t)}</div><div class="note">${esc(it.a.note)}</div></div><button class="del" data-del>${SVG.trash}</button></div>`;
+    const l = TAPE.lines[it.ln];
+    return `<div class="item" data-i="${i}">${thumb}<div class="main"><div class="meta">台本: 文章の直し · ${yarn}:${it.ln}（${esc(l.who)}）</div><div class="note mincho">${esc(flat(edits[it.ln]))}</div><div class="old">${esc(flat(l.text))}</div></div><button class="del" data-del>${SVG.trash}</button></div>`;
+  }).join("");
+  $("listBody").querySelectorAll(".item").forEach(n => n.onclick = e => {
+    const it = items[+n.dataset.i], d = e.target.closest("[data-del]");
+    if (d) {
+      if (!d.dataset.armed) { d.dataset.armed = 1; d.style.color = "#ff6b5e"; toast("もう一度押すと消します"); setTimeout(() => { delete d.dataset.armed; d.style.color = ""; }, 2200); return; }
+      if (it.a) anns.splice(anns.indexOf(it.a), 1); else delete edits[it.ln];
+      persist(); refresh(); renderList(); return;
+    }
+    close(); seek(it.t);
+    selectItem(it);
+  });
+}
+// WhyNot: 注釈に音の番号の欄を足さない — .md と localStorage の形が変わる。名前が同じ音のうち時刻が一番近い物で足りる
+const soundOf = a => TAPE.sounds.filter(s => s.name === a.target.name).reduce((b, s) => !b || Math.abs(s.t - a.seconds) < Math.abs(b.t - a.seconds) ? s : b, undefined);
+function selectItem(it) {
+  if (it.k === "script") { select({ track: "script", ln: it.ln ?? it.a.target?.line ?? lineAt(it.t) }); return; }
+  if (it.k === "video") { select({ track: "video" }); return; }
+  const s = soundOf(it.a);
+  if (s) select({ track: "sound", sound: s });
+}
+
+$("chapBtn").onclick = () => openChapters(false);
+// 直した行は edit.<行>（後の文）と was.<行>（前の文のハッシュ）で渡す。URL が長すぎると開けない端末があるので、MAX_URL を超える分は載せずに数える
+const MAX_URL = 8000;
+function playLink(t) {
+  const ln = lineAt(t), l = ln && TAPE.lines[ln], node = encodeURIComponent((l && l.node) ?? TAPE.node);
+  let href = ln ? `${TAPE.playUrl}?talk=${node}&line=${ln}&at=${fnv1a(l.text ?? l.cmd)}` : `${TAPE.playUrl}?talk=${node}`, dropped = 0;
+  Object.keys(edits).map(Number).sort((a, b) => a - b).forEach(e => {
+    const part = `&edit.${e}=${encodeURIComponent(edits[e])}&was.${e}=${fnv1a(TAPE.lines[e].text)}`;
+    if (href.length + part.length > MAX_URL) dropped++; else href += part;
+  });
+  return { href, dropped };
+}
+const playHref = t => playLink(t).href;
+function fnv1a(s) { let h = 0x811c9dc5; for (const b of new TextEncoder().encode(s)) h = Math.imul(h ^ b, 0x01000193) >>> 0; return h.toString(16).padStart(8, "0"); }
+$("playHereBtn").onclick = () => {
+  video.pause(); const link = playLink(video.currentTime); $("playHereBtn").href = link.href;
+  toast(link.dropped ? `直しの一部（${link.dropped} 件）は URL に乗らないので当てずに開きます` : "別のタブでゲームを開きます");
+};
+
+// ── 書き出す ──
+function buildPrompt() {
+  const edited = Object.keys(edits).map(Number).sort((a, b) => a - b);
+  const out = [`${TAPE.title}（${TAPE.game}・${TAPE.commit}）の動画を見て、直してほしい所をまとめました。`, "注釈は 映像・台本・音 のどれかに付いています。rect は画面に対する割合（左上が 0,0）です。"];
+  if (VIEWS) out.push("同じ flow を スマホの縦の画面（screen: phone）と PC の横の画面（screen: pc）で撮っています。rect は screen の画面の割合です。");
+  if (edited.length) { out.push("", "## 台本の直し（このとおりに書き換えてください）"); out.push("台本が変わっていたら、行番号でなく「前」の文章で探してください。"); edited.forEach(ln => out.push(`- ${yarn}:${ln}（${TAPE.lines[ln].who}）\n  前: ${TAPE.lines[ln].text}\n  後: ${edits[ln]}`)); }
+  ["video", "script", "sound"].forEach(k => {
+    const list = anns.filter(a => annTrack(a) === k); if (!list.length) return;
+    out.push("", `## ${TRACK[k].name}への注釈`);
+    list.forEach(a => out.push(`- [${label(a)} · ${TAPE.scenes.find(s => s.id === a.scene).name} ${mmss(a.seconds)}${a.script ? " · " + yarn + ":" + a.script.line : ""}${a.screen ? " · " + SCREEN_NAME[a.screen] : ""}] ${a.note}`));
+  });
+  const json = { game: TAPE.game, commit: TAPE.commit, flow: TAPE.flow, fps: TAPE.fps,
+    reproduce: { flow: `${TAPE.flow} をコマ frame まで流すと同じ瞬間`, talk: "start talk node=<script.node> line=<script.line> で台本の行から始められる" },
+    scriptEdits: edited.map(ln => ({ file: TAPE.yarn, node: TAPE.lines[ln].node ?? TAPE.node, line: ln, speaker: TAPE.speaker[TAPE.lines[ln].who] ?? TAPE.lines[ln].who, before: TAPE.lines[ln].text, after: edits[ln] })),
+    annotations: anns.map((a, i) => ({ id: i + 1, track: annTrack(a), kind: a.kind, target: a.target, scene: a.scene, frame: a.frame, seconds: a.seconds, rect: a.rect, screen: a.screen, script: a.script, note: a.note, probes: a.probes })) };
+  out.push("", "```json", JSON.stringify(json, null, 2), "```", "");
+  return out.join("\n");
+}
+$("exportBtn").onclick = () => {
+  video.pause();
+  const n = k => anns.filter(a => annTrack(a) === k).length + (k === "script" ? Object.keys(edits).length : 0);
+  $("exportSum").innerHTML = ["video", "script", "sound"].filter(k => n(k)).map(k => tag(k, `${TRACK[k].name} ${n(k)}`)).join("");
+  $("exportText").textContent = buildPrompt(); open("exportSheet");
+};
+const fileName = () => { const d = new Date(), p = n => String(n).padStart(2, "0"); return `tape-${TAPE.game}-${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}.md`; };
+let downloads = null;
+if (window.claude && claude.use) claude.use("downloads").then(d => { downloads = d; }).catch(() => {});
+async function saveFile(text, name) {
+  if (downloads) { try { await downloads.save({ filename: name, data: text }); toast("保存しました"); return; } catch (e) { if (e && e.code === "declined") { toast("保存をやめました"); return; } } }
+  const file = new File([text], name, { type: "text/markdown" });
+  // WhyNot: マウスの広い形では共有シートを出さない — PC の共有シートはファイルを置く先を選べず、保存のつもりで押した人が迷う
+  if (!extras() && navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file], title: name }); return; } catch (e) { if (e && e.name === "AbortError") return; } }
+  const a = document.createElement("a"); a.href = URL.createObjectURL(file); a.download = name; document.body.appendChild(a); a.click(); a.remove(); toast("ダウンロードしました");
+}
+$("saveBtn").onclick = () => saveFile($("exportText").textContent, fileName());
+$("copyBtn").onclick = async () => { try { await navigator.clipboard.writeText($("exportText").textContent); toast("コピーしました"); } catch { toast("コピーできませんでした"); } };
+
+function applyStrip() {
+  const root = document.documentElement.style;
+  root.setProperty("--strip", `url("${encodeURI(TAPE.strip.file)}")`);
+  root.setProperty("--thumb-w", THUMB_W + "px"); root.setProperty("--thumb-bg", cellSize(THUMB_W, 60));
+  root.setProperty("--chap-w", CHAP_W + "px"); root.setProperty("--chap-bg", cellSize(CHAP_W, 53));
+}
+function applyTape() {
+  const root = document.documentElement.style;
+  TAPE.speakers.forEach((s, i) => root.setProperty(`--speaker-${i}`, s.color));
+  applyStrip();
+  $("tapeTitle").textContent = TAPE.title; $("tcDur").textContent = mmss(TAPE.duration);
+  if (!TAPE.playUrl) $("playHereBtn").style.display = "none";
+}
+function refresh() {
+  const n = anns.length + Object.keys(edits).length;
+  $("listCount").style.display = n ? "" : "none"; $("listCount").textContent = n;
+  $("exportBtn").disabled = !n; $("exportBtn").textContent = n ? `書き出す（${n}）` : "書き出す";
+  renderTracks(); renderNow(video.currentTime); if (sel) renderActs(); redraw();
+  if (form === "three") { renderList(); renderBin(); }
+}
+video.onseeked = () => onTime(video.currentTime);
+video.addEventListener("loadedmetadata", () => {
+  document.documentElement.style.setProperty("--frame-ratio", `${video.videoWidth} / ${video.videoHeight}`);
+  document.body.classList.toggle("wide-video", video.videoWidth > video.videoHeight);
+  redraw(); relayout();
+});
+if (window.visualViewport) {
+  const kb = () => { const v = visualViewport, h = Math.max(0, innerHeight - v.height - v.offsetTop); document.documentElement.style.setProperty("--kb", h > 1 ? h + "px" : "0px"); };
+  visualViewport.addEventListener("resize", kb); visualViewport.addEventListener("scroll", kb);
+}
+addEventListener("resize", redraw);
+
+// ── 広い画面（幅 720 以上・高さ 500 以上）: 形を決め、ドックとシートを右の欄（インスペクタ）へ移す。スマホの形では何もしない ──
+const MQ = {
+  // WhyNot: 幅だけで決めない — 横向きのスマホは幅が 720 を超えるが、広い形にすると動画の枠がほとんど残らない
+  phone: matchMedia("(max-width: 719.98px), (max-height: 499.98px)"),
+  portrait: matchMedia("(min-width: 720px) and (orientation: portrait)"),
+  three: matchMedia("(min-width: 1024px) and (orientation: landscape)"),
+  mouse: matchMedia("(hover: hover) and (pointer: fine)")
+};
+let form = "phone", mouse = false;
+const IN_PANEL = ["dock", "noteSheet", "editSheet", "infoSheet", "chapSheet", "listSheet", "nodePanel"];
+const homes = IN_PANEL.map(id => { const n = $(id); return { n, parent: n.parentNode, next: n.nextSibling }; });
+const extras = () => form !== "phone" && mouse;
+
+function applyForm() {
+  const f = MQ.phone.matches ? "phone" : MQ.portrait.matches ? "portrait" : MQ.three.matches ? "three" : "two", b = document.body;
+  mouse = MQ.mouse.matches;
+  b.classList.toggle("input-mouse", mouse); b.classList.toggle("input-touch", !mouse);
+  if (f === form) return;
+  // WhyNot: 書きかけのシートを閉じない — iPad を回す・窓が 1024 をまたぐだけで書いた字が消える。
+  // 書きかけでないシートは閉じる（2 列で開いたチャプターは、3 列では左の欄と同じ中身が 2 つ並ぶ）
+  const draft = openId === "noteSheet" || openId === "editSheet", focused = document.activeElement;
+  if (!draft) close();
+  form = f;
+  ["phone", "portrait", "two", "three"].forEach(x => b.classList.toggle("form-" + x, x === f));
+  b.classList.toggle("wide", f !== "phone");
+  homes.forEach(h => {
+    if (f === "phone" || (f === "three" && h.n.id === "chapSheet")) h.parent.insertBefore(h.n, h.next);
+    else $("insp").appendChild(h.n);
+  });
+  $("listSheet").classList.toggle("on", f === "three");
+  if (draft && f === "phone") $("scrim").classList.add("on");
+  if (draft && focused && focused.tagName === "TEXTAREA") focused.focus({ preventScroll: true });
+  // WhyNot: 広い形を 1 秒 56px のまま始めない — クリップの字が読めない
+  PPS = f === "phone" ? 56 : 96;
+  if (f !== "phone") $("zoom").value = zoomToSlider(PPS);
+  relayout();
+  if (f === "three") { renderList(); renderBin(); }
+}
+function relayout() { const t = video.currentTime; layoutTimeline(); renderTracks(); renderForks(); follow(t); last = {}; onTime(t); renderGraph(false); }
+addEventListener("resize", applyForm);
+document.querySelectorAll(".mod").forEach(k => k.textContent = /Mac|iPhone|iPad/.test(navigator.platform) ? "⌘" : "Ctrl");
+
+let binHtml = "", binScrolledAt = -Infinity;
+function renderBin() {
+  const body = $("binBody"), html = chaptersHtml("bfork");
+  if (html === binHtml) return;
+  const top = body.scrollTop;
+  binHtml = html; body.innerHTML = html; wireChapters(body); body.scrollTop = top;
+  // WhyNot: 手で欄を送った直後は今のシーンへ引き戻さない — 再生中はシーンが変わるたびに、読んでいた所から飛ばされる
+  if (performance.now() - binScrolledAt > 1500) body.querySelector(".chap.cur")?.scrollIntoView({ block: "nearest" });
+}
+["wheel", "touchstart", "pointerdown"].forEach(ev => $("binBody").addEventListener(ev, () => { binScrolledAt = performance.now(); }, { passive: true }));
+function focusBin(fork = null) {
+  renderBin();
+  const n = fork !== null ? $("bfork" + fork) : $("binBody").querySelector(".chap.cur");
+  if (!n) return;
+  n.scrollIntoView({ block: "center", behavior: "smooth" });
+  n.classList.add("flash"); setTimeout(() => n.classList.remove("flash"), 900);
+}
+
+function markItems() {
+  return [...anns.map(a => ({ t: a.seconds, k: annTrack(a), a })), ...Object.keys(edits).map(ln => ({ t: lineStart(+ln) + .3, k: "script", ln: +ln }))];
+}
+function renderMarks() {
+  const items = markItems();
+  $("marks").innerHTML = items.map((m, i) => `<div class="mk" data-i="${i}" style="left:${m.t * PPS}px;background:${TRACK[m.k].c}"></div>`).join("");
+  $("marks").querySelectorAll(".mk").forEach(n => n.onclick = () => { const m = items[+n.dataset.i]; seek(m.t); selectItem(m); });
+}
+
+const Z_MIN = 14, Z_MAX = 240;
+const zoomToSlider = p => Math.round(100 * Math.log(p / Z_MIN) / Math.log(Z_MAX / Z_MIN));
+function setZoom(p) {
+  PPS = Math.max(Z_MIN, Math.min(Z_MAX, p));
+  $("zoom").value = zoomToSlider(PPS);
+  relayout();
+}
+$("zoom").addEventListener("input", e => setZoom(Z_MIN * Math.pow(Z_MAX / Z_MIN, e.target.value / 100)));
+scroller.addEventListener("wheel", e => {
+  if (!extras()) return;
+  e.preventDefault();
+  if (e.ctrlKey || e.metaKey) { setZoom(PPS * Math.exp(-e.deltaY * .01)); return; }
+  scroller.scrollLeft += Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+}, { passive: false });
+let pinch = null;
+const span2 = ts => Math.hypot(ts[0].clientX - ts[1].clientX, ts[0].clientY - ts[1].clientY);
+const pinchMove = e => { if (e.touches.length !== 2 || form === "phone") return; e.preventDefault(); setZoom(pinch.p * span2(e.touches) / pinch.d); };
+const pinchEnd = e => {
+  if (e.touches.length >= 2) return;
+  pinch.on.forEach(n => { n.removeEventListener("touchmove", pinchMove); n.removeEventListener("touchend", pinchEnd); n.removeEventListener("touchcancel", pinchEnd); });
+  pinch = null; endTouch();
+};
+// WhyNot: touchmove・touchend を scroller で受けない — ズームの relayout が指の下のクリップを作り直し、DOM から外れた target の event は scroller まで上がって来ない
+scroller.addEventListener("touchstart", e => {
+  if (pinch || form === "phone" || e.touches.length !== 2) return;
+  pinch = { d: span2(e.touches), p: PPS, on: [...new Set([...e.touches].map(t => t.target))] };
+  pinch.on.forEach(n => { n.addEventListener("touchmove", pinchMove, { passive: false }); n.addEventListener("touchend", pinchEnd); n.addEventListener("touchcancel", pinchEnd); });
+}, { passive: true });
+
+// WhyNot: 戻し再生に playbackRate を使わない — video は負の速さを持てない
+let shut = null;
+function shuttle(dir) {
+  setMode(null);
+  if (shut && shut.dir === dir) shut.speed = Math.min(4, shut.speed * 2);
+  else { stopShuttle(); shut = { dir, speed: 1 }; }
+  toast(`${dir > 0 ? "▶" : "◀"} ${shut.speed}×`);
+  if (dir > 0) { if (video.paused) togglePlay(); video.playbackRate = shut.speed; return; }
+  if (sel) select(null); else video.pause();
+  shut.last = performance.now();
+  const tick = now => {
+    if (!shut || shut.dir > 0) return;
+    const t = Math.max(0, video.currentTime - (now - shut.last) / 1000 * shut.speed);
+    shut.last = now; video.currentTime = t; follow(t); onTime(t);
+    if (t <= 0) { stopShuttle(); return; }
+    shut.raf = requestAnimationFrame(tick);
+  };
+  shut.raf = requestAnimationFrame(tick);
+}
+function stopShuttle() { if (!shut) return; cancelAnimationFrame(shut.raf); shut = null; video.playbackRate = 1; }
+video.addEventListener("pause", () => { if (shut && shut.dir > 0) stopShuttle(); });
+
+const stepFrames = n => { stopShuttle(); seek(Math.max(0, Math.min(TAPE.duration - .01, (frameOf(video.currentTime) + n) / TAPE.fps))); };
+const stepSeconds = n => { stopShuttle(); seek(Math.max(0, Math.min(TAPE.duration - .01, video.currentTime + n))); };
+function jumpLine(d) {
+  stopShuttle();
+  const t = video.currentTime, starts = TAPE.timeline.filter(r => r[1]).map(r => r[0]);
+  const target = d > 0 ? starts.find(s => s > t + .06) : starts.filter(s => s < t - .3).pop();
+  if (target === undefined) return;
+  seek(target + .05);
+  const ln = lineAt(target + .05);
+  if (sel && sel.track === "script" && TAPE.lines[ln]) select({ track: "script", ln });
+}
+const ORDER = ["video", "script", "sound"];
+function cycleTrack(d) {
+  stopShuttle();
+  let i = sel ? ORDER.indexOf(sel.track) : d > 0 ? -1 : ORDER.length;
+  for (let n = 0; n < 3; n++) {
+    i = (i + d + 3) % 3;
+    const card = $("card" + ORDER[i][0].toUpperCase() + ORDER[i].slice(1));
+    if (!card.disabled) { card.onclick(); return; }
+  }
+}
+function noteHere() {
+  stopShuttle(); video.pause();
+  const t = video.currentTime;
+  if (sel && sel.track === "script") { const l = TAPE.lines[sel.ln]; askNote("script", l.cmd ? { line: sel.ln, command: l.cmd } : { line: sel.ln }, null, t); return; }
+  if (sel && sel.track === "sound") { const s = sel.sound; askNote("sound", { name: s.name, kind: s.kind, label: s.label, line: s.line }, null, s.t); return; }
+  const s = sceneAt(t); askNote("scene", { id: s.id, name: s.name, from: s.t, to: sceneEnd(s) }, null);
+}
+function startMode(m) { stopShuttle(); if (!sel || sel.track !== "video") select({ track: "video" }); setMode(m); }
+function cancelSomething() {
+  if (mode) setMode(null); else if (openId) close(); else if (sel) select(null);
+  if (document.activeElement && document.activeElement !== document.body) document.activeElement.blur();
+}
+function saveShortcut() {
+  if (openId === "noteSheet" || openId === "editSheet") { toast("先に付けるか閉じてください"); return; }
+  if (openId === "exportSheet") { $("saveBtn").click(); return; }
+  if ($("exportBtn").disabled) { toast("まだ書き出す物がありません"); return; }
+  $("exportBtn").onclick(); $("saveBtn").focus();
+}
+const KEYS = {
+  " ": () => { stopShuttle(); togglePlay(); },
+  k: () => { stopShuttle(); video.pause(); },
+  j: () => shuttle(-1), l: () => shuttle(1),
+  ArrowLeft: e => e.shiftKey ? stepSeconds(-1) : stepFrames(-1),
+  ArrowRight: e => e.shiftKey ? stepSeconds(1) : stepFrames(1),
+  Home: () => { stopShuttle(); seek(0); }, End: () => { stopShuttle(); seek(TAPE.duration - .05); },
+  "[": () => jumpLine(-1), "]": () => jumpLine(1),
+  ArrowUp: () => cycleTrack(-1), ArrowDown: () => cycleTrack(1),
+  n: noteHere, m: noteHere,
+  e: () => { if (sel && sel.track === "script" && TAPE.lines[sel.ln].text) openEdit(sel.ln); else toast("台詞を選んでいる時に直せます（↑↓ で台本を選ぶ）"); },
+  r: () => startMode("rect"), o: () => startMode("pick"),
+  p: () => { if (TAPE.playUrl) $("playHereBtn").click(); }
+};
+addEventListener("keydown", e => {
+  if (!extras()) return;
+  // WhyNot: 変換中のキーを拾わない — Esc で変換を取り消したつもりがシートを閉じ、確定の Enter が付けるになる。Safari は確定のキーを isComposing 偽・keyCode 229 で送る
+  if (e.isComposing || e.keyCode === 229) return;
+  const mod = e.metaKey || e.ctrlKey, typing = e.target.tagName === "TEXTAREA" || (e.target.tagName === "INPUT" && e.target.type !== "range");
+  if (mod && e.key === "Enter") { e.preventDefault(); if (openId === "noteSheet") $("noteSave").click(); else if (openId === "editSheet") $("editSave").click(); return; }
+  if (mod && e.key.toLowerCase() === "s") { e.preventDefault(); saveShortcut(); return; }
+  if (e.key === "Escape") { e.preventDefault(); cancelSomething(); return; }
+  if (typing || mod || e.altKey || e.target.type === "range") return;
+  const fn = KEYS[e.key.length === 1 ? e.key.toLowerCase() : e.key];
+  if (!fn) return;
+  e.preventDefault();
+  if (document.activeElement && document.activeElement.tagName === "BUTTON") document.activeElement.blur();
+  fn(e);
+});
+
+const tip = $("tip");
+function tipFor(n) {
+  if (n.classList.contains("clip")) {
+    const ln = +n.dataset.ln, l = TAPE.lines[ln];
+    if (l.cmd) return `<span class="m">演出 · ${yarn}:${ln}</span>\n${esc(l.cmd)}`;
+    return `<span class="m"><b style="color:${WHO[l.who]}">${esc(l.who)}</b> · ${yarn}:${ln}${edits[ln] !== undefined ? " · 直した文章" : ""}</span>\n<span class="mincho">${esc(textOf(ln).replace(/／/g, "\n"))}</span>`;
+  }
+  if (n.classList.contains("snd")) { const s = TAPE.sounds[+n.dataset.i]; return `♪ ${esc(s.label)}\n<span class="m">${s.name} · ${s.kind === "ambience" ? "環境音" : "効果音"} · ${mmss(s.t)} · ${yarn}:${s.line}</span>`; }
+  if (n.classList.contains("scene")) { const s = TAPE.scenes.find(x => x.id === n.dataset.id); return `${esc(s.name)}\n<span class="m">${mmss(s.t)} – ${mmss(sceneEnd(s))}</span>`; }
+  if (n.classList.contains("mk")) {
+    const m = markItems()[+n.dataset.i];
+    if (m.a) return `<span class="m">${TRACK[m.k].name}: ${esc(label(m.a))} · ${mmss(m.t)}</span>\n${esc(m.a.note)}`;
+    return `<span class="m">台本: 文章の直し · ${yarn}:${m.ln}</span>\n<span class="mincho">${esc(edits[m.ln].replace(/／/g, "\n"))}</span>`;
+  }
+  if (n.classList.contains("fork")) { const br = forkPoints()[+n.dataset.i]; return `分岐: ${esc(br.question)}\n<span class="m">${br.routes.map(r => (r.here ? "✓ " : "") + esc(r.label)).join(" / ")}</span>`; }
+  if (n.classList.contains("card") && !n.disabled) return esc(n.querySelector(".v").textContent);
+  return "";
+}
+function placeTip(e) {
+  const w = tip.offsetWidth, h = tip.offsetHeight;
+  let x = e.clientX + 14, y = e.clientY + 18;
+  if (x + w > innerWidth - 8) x = e.clientX - w - 14;
+  if (y + h > innerHeight - 8) y = e.clientY - h - 14;
+  tip.style.left = Math.max(8, x) + "px"; tip.style.top = Math.max(8, y) + "px";
+}
+document.addEventListener("mouseover", e => {
+  if (!extras()) return;
+  const n = e.target.closest(".clip,.snd,.scene,.mk,.fork,.card"), html = n ? tipFor(n) : "";
+  if (!html) { tip.classList.remove("on"); return; }
+  tip.innerHTML = html; tip.classList.add("on"); placeTip(e);
+});
+document.addEventListener("mousemove", e => { if (tip.classList.contains("on")) placeTip(e); });
+scroller.addEventListener("scroll", () => tip.classList.remove("on"));
+
+applyTape(); applyForm();
+setIcon(); buildTimeline(); refresh(); onTime(0);
+
+// ── 起動画面: 動画を取っている間、ゲームのブラウザ版（fge-web.js の fgeSplash）と同じ配置・色・ゲージ・ドットの字で描く ──
+// design はゲームの縦画面の既定（540×960）に固定し、ゲームと同じく黒帯ありで画面へ広げる。
+// WhyNot: 画面の CSS px をそのまま design にしない — ロゴと字の大きさの段がゲームの起動画面と変わり、並べると別の絵に見える
+const SPLASH = {"logo":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAFRElEQVR42uRbXWgcVRT+ZrJNYrNp6MZVWpAWQ30TTNH6VMXG1q2UFgz44EOrUVEQWqg/GPClUKi0KlgQLGo0PhQUfBCKTdPUB/NmwRakL5aKUrBo6BZNUpM0ycoZe6d3Z+/M3J8zm+zmg6HLZtid7+eec+ZONwcD5LvuroAZlcUF7o/E9OQNT/dcv9nIA0BH51rta/WWgniW5E3T4NWbeD3J6wjhrwTyScvCXwnkBdpXd1YSBWhm8gsL80oR/Hp8+XIhn7gEGr3am5CXU+CvVOerBGikIYeLvEiBtxzJe36L0+foOJ/ZEuAgn+ssBIfnt4TvZ0GeXQAu8gLy6yzIswrAtebX9vTihTMXg3/l5ZAFeTYBOMhH3c/f/0CmzrMJwFntyfX1L30IANi07/XMyTsLwEleuL9l8xoAwIZia7gMsiLvJAAnebHO6xV7ZwE4yQv3ye0n3xisK3krAbjJp7kfbYWc5GE6CSaRv2fzDuzsLhlfQGtbB8qtQPdbu2r+dv3oKRTmgLnZ6ar3T18fwbXz3/Gkz4X8vu0fYCkQCF26I/bQyP5sBYiSD4lXgOGxg07xLz7Uh95DJ9AN4PeJuaD6C1zwf8bV8a9w6++J2OgPPHUcA6Xj1kL4tuSHzx50Ji/WtyCd/3zU+HOGzuwPiQsh2ARIIs8FKn7kvHDcFrYi+LrkV3UVWcmL1icmvrH3jiSmxUSE9sI6NwGi5AHguS2D+PLcmyzkVa1v6tdfas7THYdlkEF0rdYCJLU6rhkg6v6fV2eUIuiMw1E47QfEEeRsd6o4//HpAdy4cgGc0K0Fvq67nIWPXKXWp4IoiC4waYe+bbRf3nXCOv5y7C8Pv1/jflQE1c4QFbpX93wWHrbw08gnVWDRGUzjL+75SQRV8dPB81sP4+NvXwyOOORWtZkXwSj29h2rmfnpAIDdDx8IX5sUPxnk/vxk2XgpEHHhfvnfidoTKsDebcfcBQCAkz/e6dF71vcHBwAU7ioGr3WKpKr1UfFLAokgzm9pySlFoIOuI7oUTp4/omeKzkk0iwt8cuqVsAZ8Mf5O1d903F+z7bWq98l9l/a67pGnqxIhMFO+pl8EbaGKrm4d+ef7j8Li53KPL26LbQthzvaLRRJ0IW94Qhp6OIarpEKYaQJ03Y97wEEJSnNfTIs2T4kyTYApZPd7xn5Az8Z+5LtLNTtDUzHpmbh4rjEFULW+8d++Cda/XKhosNnddziYDe69r71evmS7BERsC48fRbT4qQooCQNpSmx4Ach9clUGZ/GrmwAm0x5ut7WkoqVT/KIpMH1SLOYDZwFoC9pku5uIiamN3L+04VEAwMzl2fC2V9d9l6Wws1DC6fKIuwB//TRqRF7gmScOJdYGulGRjyRs3djvNCSx1IC0eV+QJ/f7ad13FUP3VbUhelCnUD0dEimgGy/V/UDcVrkuPN3/WZ20Iyw7TzsxU50dQUWXq7+M9k1tRk5S5+hdfBD5yenUzQ5BnrbLWQWAwdYY3T32DJxNPMdEBKofV4a2/7/ZqXG1uuSNBYgTY2rxJr4efTuIKG2SUJzj3LdNwaXBx6qeED27413kvdVWpGVYT4JJUdR5zk+umooggwTngFUC4nq4SABuz++mUAknBqfo6MwFYwHSBhjR0kwHlzTQ8DR/a5ZfABj8xkZ340K3XXF+pw1mbk56HgDoiJDlhSwFiDx0B6FmIy/DBwAk/KioGckL91MT0MzOKwWQU9Cs5GX3Efe7QdWvq5qRfOwSUJ3YjOSh89PZRk9DmpnaTjeaELop9rk/sJHIA8B/AwBTpJ1ZVnsZCgAAAABJRU5ErkJggg==","font":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAAEUUlEQVR42uyc626kOhAGPUe8/ytztNKyQo67+2sbbJhU/ZmEgK/lCw2T/wr8alIC7Pu+nz/vwkp/Vv4IEHSE0inn3/e/9KR/Pvfz+XxKKeXP52oJeupXn7dXROlb12fP6x6Jrc62jh1YBfBGs9qYPTJeLUCrLazOUevnXavWKSqfNAP0NsJ5pB6fx889nXFO86A1CxzH6nPv6Pw6D6sNzmVT0rPKbw0iSw61DbZMxVsde2SmGtu61spnZEpulclKtyVSjxB1HRV5lAFRn1/3g1c3tVzSEmBZ6a1FynSt5KMeH91rZNvEEz+zFNXtEe0r1OVlaAmIjKlNtK49m9oqhJJPq2KtafgJG8SeZeNc19YIX1Zo9ZyWwdaMYV3bO/LurpsyE6kbO3WHrqz30d1DlMdScUbSndH5M+sFsAxCwQgAv16AKzYJyi1OfSyzsfFuMzPntTZjPbezSnlKInpqpVuS0Ua1Td0Mr+z8jCBq5a86FgmaaSv1AZYaMLNC6Ve0gbwEqLcndaTqTCmllOQDnNHZ6O5QcC9qiFYNfV/Blm1IKyypNH4r/KuEg5XQcs+M1crDCtbMDMooYd2r2EYStTpUFSaKz3sRMSUO3iu21+iKCJ7Udz+syg6MzauUF261KqV0qNLo5Uu5W4JsuptnTdT5aqWsv1kyKZWxni5aI9Wapa6Ybs8briOWr45Etb5e+ZRl99sHFoiSwS+WABGgpOIAbzA62o2PvJD61hGTqm8UPrTCpcqzfSt6lb3Wy0/prMwLqTMkUdPN1KmXH7eB1o6+PqcsCIpckV/r9fLoTmD27nlmntubprVslDESqnS+AFqEKKJ3LEovGvHKLW507MdUk3nl2PtZXQJK4hWx0Zc/Z38vYPSY8hQyuxy2jplLQBkMtXqjs/4sjQCKGi5eMWVnZcqM7LJg2dlWTdlv5I79z+o22iIre8KMV3e+Wp67R5AVHlbC0t43maK6jYSlwzq9eTRaDdf6foDyXOEpo1KdhWZcBw/q+N6YAyFg+L5Q8BtG6CXf0Z9RcLVCbyj309owOrb6v56YMwAbhvvxQu9LBFCfrEVfBM2+r65ECKPzVj6Y6iV6jW7q9JX9kkK24TIN3DO9zhDAy0spo3LNkhngSfeI1vvwdzbaOQ8ldOu9x6hO+48S4Kn/VOHcyCNltB4B159RHt8YTNlqk9U3gaPRVIJHkmqHWtG8Oh8vTNvTaV561mwFQif2/P3p5S9vjgMgQK5TAb4KQsEIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAP/4fwBnLGeVAc6dEAAAAABJRU5ErkJggg==","glyphs":"0020000000050500210050000505002200a0000505002300f00005050024014000050500250190000505002601e00005050027023000050500280280000505002902d0000505002a0320000505002b0370000505002c03c0000505002d0410000505002e0460000505002f04b00005050030050000050500310550000505003205a0000505003305f00005050034064000050500350690000505003606e00005050037073000050500380780000505003900000b0505003a00500b0505003b00a00b0505003c00f00b0505003d01400b0505003e01900b0505003f01e00b0505004002300b0505004102800b0505004202d00b0505004303200b0505004403700b0505004503c00b0505004604100b0505004704600b0505004804b00b0505004905000b0505004a05500b0505004b05a00b0505004c05f00b0505004d06400b0505004e06900b0505004f06e00b0505005007300b0505005107800b05050052000016050500530050160505005400a0160505005500f01605050056014016050500570190160505005801e016050500590230160505005a0280160505005b02d0160505005c0320160505005d0370160505005e03c0160505005f041016050500600460160505006104b01605050062050016050500630550160505006405a0160505006505f01605050066064016050500670690160505006806e016050500690730160505006a0780160505006b0000210505006c0050210505006d00a0210505006e00f0210505006f014021050500700190210505007101e02105050072023021050500730280210505007402d02105050075032021050500760370210505007703c02105050078041021050500790460210505007a04b0210505007b0500210505007c0550210505007d05a0210505007e05f0210505","fontSize":10,"ascent":9,"descent":2,"cellH":11};
+const SPLASH_COLORS = { backdrop: "#0b0e12", white: "#ffffff", brand: "rgb(158,204,242)", dim: "rgb(140,148,163)" };
+const SPLASH_DESIGN = { w: 540, h: 960 };
+const splash = { el: $("splash"), got: 0, ratio: null, phase: "loading...", font: null, logo: null, glyphs: new Map(), tints: {}, startedAt: performance.now(), on: true, layout: null, view: null };
+for (let i = 0; i + 14 <= (SPLASH.glyphs || "").length; i += 14) {
+  const hex = (at, n) => parseInt(SPLASH.glyphs.substr(i + at, n), 16) || 0;
+  splash.glyphs.set(hex(0, 4), { x: hex(4, 3), y: hex(7, 3), w: hex(10, 2), adv: hex(12, 2) });
+}
+[["font", SPLASH.font], ["logo", SPLASH.logo]].forEach(([key, url]) => {
+  if (!url) return;
+  const img = new Image(); img.onload = () => { splash[key] = img; splash.tints = {}; }; img.src = url;
+});
+const splashDrawable = s => !!s && [...s].every(c => splash.glyphs.has(c.charCodeAt(0)));
+// WhyNot: 題名をそのまま描かない — 組み込みのドットの字は英数字だけで、日本語の題名は 1 字も出ない。描けなければゲームの名前、それも無理ならエンジンの名前
+const splashTitle = () => [TAPE.title, TAPE.game].find(splashDrawable) || "Flix_GE";
+function splashLayout(dw, dh) {
+  const scale = Math.max(1, Math.floor(dh / 200)), logoBase = splash.logo ? splash.logo.naturalHeight : 0;
+  let logoH = 0;
+  if (logoBase > 0) {
+    logoH = logoBase / 4;
+    [logoBase / 4, logoBase / 2, logoBase, logoBase * 2].forEach(h => { if (h <= dh * .3) logoH = Math.max(logoH, h); });
+  }
+  const lineH = ((SPLASH.ascent || 9) + (SPLASH.descent || 2) + (SPLASH.lineGap || 0)) * scale, gaugeH = Math.max(2, 3 * scale), gap = 4 * scale;
+  const top = Math.floor((dh - (logoH + gap + lineH + gap * 2 + gaugeH + gap + lineH)) / 2), cx = Math.floor(dw / 2);
+  const titleTop = top + logoH + gap, gaugeTop = titleTop + lineH + gap * 2, gaugeW = Math.floor(Math.min(dw - 16 * scale, dw * .6));
+  return { scale, logoH, cx, logoTop: top, titleTop, gaugeTop, gaugeW, gaugeH, gaugeLeft: Math.floor(cx - gaugeW / 2), phaseTop: gaugeTop + gaugeH + gap };
+}
+function splashTint(color) {
+  if (splash.tints[color]) return splash.tints[color];
+  const f = splash.font, t = document.createElement("canvas");
+  t.width = f.naturalWidth; t.height = f.naturalHeight;
+  const c = t.getContext("2d");
+  c.drawImage(f, 0, 0); c.globalCompositeOperation = "source-in"; c.fillStyle = color; c.fillRect(0, 0, t.width, t.height);
+  return splash.tints[color] = t;
+}
+function splashText(c, text, L, top, color) {
+  if (!text || !splash.font) return;
+  const cellH = SPLASH.cellH || 11, tint = splashTint(color);
+  const width = [...text].reduce((w, ch) => w + (splash.glyphs.get(ch.charCodeAt(0))?.adv || 0), 0);
+  let pen = 0;
+  for (const ch of text) {
+    const g = splash.glyphs.get(ch.charCodeAt(0));
+    if (!g) continue;
+    if (g.w > 0) c.drawImage(tint, g.x, g.y, g.w, cellH, L.cx - width * L.scale / 2 + pen * L.scale, top, g.w * L.scale, cellH * L.scale);
+    pen += g.adv;
+  }
+}
+function splashDraw() {
+  const el = splash.el, dpr = devicePixelRatio || 1, dw = SPLASH_DESIGN.w, dh = SPLASH_DESIGN.h;
+  const cw = Math.max(1, Math.round(el.clientWidth * dpr)), ch = Math.max(1, Math.round(el.clientHeight * dpr));
+  if (el.width !== cw || el.height !== ch) { el.width = cw; el.height = ch; }
+  const c = el.getContext("2d"), L = splashLayout(dw, dh);
+  c.setTransform(1, 0, 0, 1, 0, 0); c.fillStyle = SPLASH_COLORS.backdrop; c.fillRect(0, 0, cw, ch);
+  const vpW = cw / ch > dw / dh ? Math.trunc(ch * dw / dh) : cw, vpH = cw / ch > dw / dh ? ch : Math.trunc(cw * dh / dw);
+  const k = vpW / dw, x = Math.floor((cw - vpW) / 2), y = Math.floor((ch - vpH) / 2);
+  splash.layout = L; splash.view = { k, x, y };
+  c.setTransform(k, 0, 0, k, x, y); c.imageSmoothingEnabled = false;
+  if (splash.logo && L.logoH > 0) {
+    const lw = L.logoH * splash.logo.naturalWidth / splash.logo.naturalHeight;
+    c.drawImage(splash.logo, Math.floor(L.cx - lw / 2), L.logoTop, lw, L.logoH);
+  }
+  splashText(c, splashTitle(), L, L.titleTop, SPLASH_COLORS.brand);
+  c.globalAlpha = .18; c.fillStyle = SPLASH_COLORS.white; c.fillRect(L.gaugeLeft, L.gaugeTop, L.gaugeW, L.gaugeH); c.globalAlpha = 1;
+  if (splash.ratio !== null) {
+    const fw = Math.floor(L.gaugeW * splash.ratio);
+    if (fw >= 1) c.fillRect(L.gaugeLeft, L.gaugeTop, fw, L.gaugeH);
+  } else {
+    const sec = (performance.now() - splash.startedAt) / 1000, bw = Math.floor(L.gaugeW * .25);
+    c.fillRect(L.gaugeLeft + Math.floor((L.gaugeW - bw) * (sec - Math.floor(sec))), L.gaugeTop, bw, L.gaugeH);
+  }
+  splashText(c, splash.phase, L, L.phaseTop, SPLASH_COLORS.dim);
+}
+(function splashLoop() { if (splash.on) { splashDraw(); requestAnimationFrame(splashLoop); } })();
+function splashProgress(done, total) {
+  splash.got = done; splash.ratio = total > 0 ? Math.max(0, Math.min(1, done / total)) : null;
+  splash.phase = splash.ratio === null ? "loading..." : "loading " + Math.floor(splash.ratio * 100) + "%";
+}
+function splashHide() {
+  if (!splash.on) return;
+  splash.on = false; splash.el.classList.add("gone"); setTimeout(() => splash.el.remove(), 200);
+}
+// WhyNot: r.blob() で一息に取らない — 45MB ほどの動画を取り終えるまで何割取れたかが分からず、起動画面のゲージが進まない
+async function fetchVideo(url, bytes, progress) {
+  const r = await fetch(url);
+  if (!r.ok) throw new Error(url + ": " + r.status);
+  const total = +r.headers.get("Content-Length") || bytes || 0;
+  if (!r.body?.getReader) return r.blob();
+  const reader = r.body.getReader(), parts = [];
+  let got = 0;
+  progress(0, total);
+  for (let part = await reader.read(); !part.done; part = await reader.read()) {
+    parts.push(part.value); got += part.value.length; progress(got, total);
+  }
+  return new Blob(parts, { type: r.headers.get("Content-Type") || "video/mp4" });
+}
+fetchVideo(TAPE.video, TAPE.videoBytes, splashProgress).then(b => { video.src = URL.createObjectURL(b); }).catch(() => { video.src = TAPE.video; }).finally(splashHide);
+const startAt = +(/^#t=([\d.]+)$/.exec(location.hash) || [])[1];
+if (startAt > 0) video.addEventListener("loadedmetadata", () => seek(Math.min(startAt, TAPE.duration - .01)), { once: true });
+// ── 縦（スマホ）と横（PC）の動画の切り替え: 秒・止めているか・選んでいる物・帯と一覧はそのまま、動画・帯の絵・メッセージウィンドウ・物の枠だけを替える ──
+const SCREEN_NAME = { phone: "スマホの画面", pc: "PC の画面" };
+const SHORT_NAME = { phone: "スマホ", pc: "PC" };
+const ICON_PC = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="11" rx="1.5"/><path d="M9 20h6M12 16v4"/></svg>';
+const ICON_PHONE = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></svg>';
+// 選んでいる画面を隣の頁（分岐の道）へ持っていく。縦は既定なので何も足さない
+function withTapeView(href) {
+  if (tapeView !== "pc") return href;
+  const i = href.indexOf("#"), base = i < 0 ? href : href.slice(0, i), hash = i < 0 ? "" : href.slice(i);
+  return base + (base.includes("?") ? "&" : "?") + "view=pc" + hash;
+}
+// はじめから遊ぶ: 頁の隣に置いたブラウザ版（TAPE.start）を、見ている画面の向きで開く
+function syncStartBtn() {
+  const b = $("startBtn");
+  if (!TAPE.start) return;
+  b.hidden = false; document.body.classList.add("topbtns");
+  b.href = VIEWS ? TAPE.start + "?orientation=" + (tapeView === "pc" ? "landscape" : "portrait") : TAPE.start;
+}
+function syncViewBtn() {
+  const b = $("viewBtn");
+  if (!VIEWS) return;
+  b.hidden = false; document.body.classList.add("topbtns");
+  const to = tapeView === "phone" ? "pc" : "phone";
+  b.innerHTML = (to === "pc" ? ICON_PC : ICON_PHONE) + `<span class="long">${SCREEN_NAME[to]}</span>`;
+  b.dataset.short = SHORT_NAME[to];
+  b.setAttribute("aria-label", `${SCREEN_NAME[to]}で撮った動画に替える`);
+  syncStartBtn();
+}
+// 切り替えている間はボタンと動画の上に様子を出す（ratio は取った割合・割合が分からない時は null・終わったら false）
+function showSwitching(v, ratio) {
+  const b = $("viewBtn"), p = $("viewPill"), on = ratio !== false;
+  b.classList.toggle("busy", on); p.classList.toggle("on", on);
+  if (!on) { syncViewBtn(); return; }
+  const pct = ratio === null ? "" : ` ${Math.floor(ratio * 100)}%`;
+  b.dataset.short = "切り替え中" + pct; b.querySelector(".long").textContent = "切り替え中…" + pct;
+  p.textContent = `${SCREEN_NAME[v]}に切り替え中…${pct}`;
+}
+// 置き場が Range を返すか。返すなら動画の URL を video.src へ直に渡し、取り終えるのを待たずに秒へ送る
+let rangeOk = null;
+async function canRange(url) {
+  if (rangeOk !== null) return rangeOk;
+  try { const r = await fetch(url, { headers: { Range: "bytes=0-1" } }); rangeOk = r.status === 206; r.body?.cancel?.(); } catch { rangeOk = false; }
+  return rangeOk;
+}
+// 取り終えた動画（blob の URL）を画面ごとに持ち、行き来で取り直さない
+const viewSrc = {};
+function setTapeView(v) {
+  if (!VIEWS || !VIEWS[v] || v === tapeView) return;
+  const d = VIEWS[v], t = video.currentTime, playing = !video.paused, from = tapeView;
+  tapeView = v;
+  TAPE.video = d.video; TAPE.videoBytes = d.videoBytes; TAPE.strip = d.strip; TAPE.objects = d.objects.slice();
+  Object.keys(MSG).forEach(k => delete MSG[k]); Object.assign(MSG, d.msg);
+  applyStrip(); layoutFilm();
+  // WhyNot: 頁を読み直して替えない — 書きかけの注釈・開いている欄・帯の広げ具合が消え、動画も最初から取り直す
+  try { const u = new URL(location.href); if (v === "pc") u.searchParams.set("view", "pc"); else u.searchParams.delete("view"); history.replaceState(history.state, "", u.href); } catch {}
+  syncViewBtn(); showSwitching(v, null);
+  if (video.src.startsWith("blob:")) viewSrc[from] = video.src;
+  // WhyNot: Range を返さない置き場（手元の簡易な http サーバ）で URL を video.src へ直に渡さない — 秒へ送れず頭へ戻る。その時だけ丸ごと取って割合を出す
+  const src = viewSrc[v] ? Promise.resolve(viewSrc[v]) : canRange(d.video).then(ok => ok ? d.video
+    : fetchVideo(d.video, d.videoBytes, (got, total) => { if (tapeView === v) showSwitching(v, total > 0 ? Math.min(1, got / total) : null); })
+      .then(b => viewSrc[v] = URL.createObjectURL(b))).catch(() => d.video);
+  src.then(url => {
+    if (tapeView !== v) return;
+    const done = () => { if (tapeView === v) showSwitching(v, false); };
+    video.addEventListener("loadedmetadata", () => {
+      video.addEventListener("seeked", done, { once: true });
+      refresh(); seek(Math.min(t, TAPE.duration - .01)); if (playing) video.play();
+    }, { once: true });
+    video.addEventListener("error", done, { once: true });
+    video.src = url;
+  });
+}
+$("viewBtn").onclick = () => setTapeView(tapeView === "phone" ? "pc" : "phone");
+syncViewBtn(); syncStartBtn();
+</script>
+</body>
+</html>

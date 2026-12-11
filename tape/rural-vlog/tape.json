@@ -1,0 +1,25 @@
+{
+  "game": "rural-vlog",
+  "title": "のどかな田舎町の日常Vログ（PV・4ジャンル実機映像）",
+  "flow": "pv_15s",
+  "fps": 30,
+  "duration": 15.0,
+  "playUrl": "../../play/rural-vlog/",
+  "scenes": [
+    { "id": "village",   "name": "のどかな村（RPG）",         "t": 0.0 },
+    { "id": "dungeon3d", "name": "地下3D迷宮（リアルタイム歩行）", "t": 3.5 },
+    { "id": "boss_stg",  "name": "守護ロボット戦（極太レーザー）", "t": 6.2 },
+    { "id": "race3d",    "name": "街中3Dレーシング（ユーロビート）", "t": 9.2 },
+    { "id": "finale",    "name": "フィナーレ（4ジャンル集結）",  "t": 12.8 }
+  ],
+  "sounds": [
+    { "t": 0.0,  "name": "bgm_village", "kind": "bgm", "label": "村のBGM" },
+    { "t": 3.5,  "name": "bgm_dungeon", "kind": "bgm", "label": "地下迷宮BGM" },
+    { "t": 6.2,  "name": "bgm_boss",    "kind": "bgm", "label": "サイバーボスBGM" },
+    { "t": 9.2,  "name": "bgm_race",    "kind": "bgm", "label": "ユーロビートBGM" },
+    { "t": 9.3,  "name": "race_eng_mid","kind": "sfx", "label": "エンジン加速" },
+    { "t": 10.7, "name": "race_gear",   "kind": "sfx", "label": "Hシフトアップ" },
+    { "t": 11.4, "name": "race_drift",  "kind": "sfx", "label": "ドリフト" },
+    { "t": 12.8, "name": "race_finish", "kind": "sfx", "label": "ゴール演出" }
+  ]
+}

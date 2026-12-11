@@ -1,0 +1,7 @@
+{
+  "maxSpeed": 34.0,
+  "accel": 26.0,
+  "turnRate": 1.85,
+  "driftBoost": 1.32,
+  "elderSkill": 0.90
+}

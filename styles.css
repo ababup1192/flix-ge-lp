@@ -2222,6 +2222,80 @@ code {
   grid-column: span 2;
 }
 
+.game-card.card-feature {
+  grid-column: span 4;
+  flex-direction: row;
+  align-items: stretch;
+  cursor: default;
+}
+
+.game-card.card-feature .card-thumb {
+  flex: 1.15;
+  aspect-ratio: 16 / 10;
+  display: block;
+}
+
+.card-feature-body {
+  flex: 1;
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  background: rgba(20, 23, 31, 0.96);
+  border-left: 1px solid var(--border-subtle);
+}
+
+.card-feature-body h3 {
+  margin: 0;
+  font-size: 1.32rem;
+  font-weight: 800;
+}
+
+.card-feature-desc {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+
+.card-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.card-links .meta-tag {
+  font-size: 0.82rem;
+  padding: 7px 14px;
+  text-decoration: none;
+  transition: transform 0.16s ease, filter 0.16s ease;
+}
+
+.card-links .meta-tag:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.15);
+}
+
+.meta-tag.tag-tape {
+  color: #38bdf8;
+  background: rgba(56, 189, 248, 0.14);
+  border: 1px solid rgba(56, 189, 248, 0.32);
+}
+
+@media (max-width: 780px) {
+  .game-card.card-feature {
+    grid-column: span 2;
+    flex-direction: column;
+  }
+  .card-feature-body {
+    border-left: none;
+    border-top: 1px solid var(--border-subtle);
+    padding: 16px 18px;
+  }
+}
+
 .game-card.card-portrait {
   grid-column: span 1;
   grid-row: span 2;
@@ -2236,6 +2310,10 @@ code {
 .bento-gallery.is-filtered .game-card.card-portrait {
   grid-column: span 1;
   grid-row: span 1;
+}
+
+.bento-gallery.is-filtered .game-card.card-feature {
+  grid-column: span 3;
 }
 
 .game-card.is-hidden {

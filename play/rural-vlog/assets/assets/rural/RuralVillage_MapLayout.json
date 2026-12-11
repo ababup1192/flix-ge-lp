@@ -1,0 +1,5649 @@
+{
+  "schema": "RuralVillage.MapLayout",
+  "version": 1,
+  "tileSizePx": 48,
+  "origin": "top_left_zero_based",
+  "gridOrder": "cells[y][x]",
+  "start": {
+    "map": "town",
+    "tile": [
+      9,
+      9
+    ],
+    "direction": "up",
+    "character": "hero"
+  },
+  "passageLegend": {
+    "O": "walkable",
+    "X": "blocked",
+    "*": "draw_above_actors_and_ignore_for_collision"
+  },
+  "atlases": {
+    "out.A2": {
+      "path": "img/tilesets/Village_A2.png",
+      "size": [
+        768,
+        576
+      ],
+      "mzSlot": "A2"
+    },
+    "out.A5": {
+      "path": "img/tilesets/Village_A5.png",
+      "size": [
+        384,
+        768
+      ],
+      "mzSlot": "A5"
+    },
+    "out.B": {
+      "path": "img/tilesets/Village_B.png",
+      "size": [
+        768,
+        768
+      ],
+      "mzSlot": "B"
+    },
+    "out.C": {
+      "path": "img/tilesets/Village_C.png",
+      "size": [
+        768,
+        768
+      ],
+      "mzSlot": "C"
+    },
+    "in.A5": {
+      "path": "img/tilesets/VillageInterior_A5.png",
+      "size": [
+        384,
+        768
+      ],
+      "mzSlot": "A5"
+    },
+    "in.B": {
+      "path": "img/tilesets/VillageInterior_B.png",
+      "size": [
+        768,
+        768
+      ],
+      "mzSlot": "B"
+    },
+    "in.C": {
+      "path": "img/tilesets/VillageInterior_C.png",
+      "size": [
+        768,
+        768
+      ],
+      "mzSlot": "C"
+    }
+  },
+  "tiles": {
+    "out.blue.0.0": {
+      "atlas": "out.B",
+      "slot": "B",
+      "sourcePx": [
+        48,
+        0,
+        48,
+        48
+      ],
+      "atlasCell": [
+        1,
+        0
+      ],
+      "passage": "X"
+    },
+    "out.blue.1.0": {
+      "atlas": "out.B",
+      "slot": "B",
+      "sourcePx": [
+        96,
+        0,
+        48,
+        48
+      ],
+      "atlasCell": [
+        2,
+        0
+      ],
+      "passage": "X"
+    },
+    "out.blue.2.0": {
+      "atlas": "out.B",
+      "slot": "B",
+      "sourcePx": [
+        144,
+        0,
+        48,
+        48
+      ],
+      "atlasCell": [
+        3,
+        0
+      ],
+      "passage": "X"
+    },
+    "out.blue.0.1": {
+      "atlas": "out.B",
+      "slot": "B",
+      "sourcePx": [
+        48,
+        48,
+        48,
+        48
+      ],
+      "atlasCell": [
+        1,
+        1
+      ],
+      "passage": "X"
+    },
+    "out.blue.1.1": {
+      "atlas": "out.B",
+      "slot": "B",
+      "sourcePx": [
+        96,
+        48,
+        48,
+        48
+      ],
+      "atlasCell": [
+        2,
+        1
+      ],
+      "passage": "X"
+    },
+    "out.blue.2.1": {
+      "atlas": "out.B",
+      "slot": "B",
+      "sourcePx": [
+        144,
+        48,
+        48,
+        48
+      ],
+      "atlasCell": [
+        3,
+        1
+      ],
+      "passage": "X"
+    },
+    "out.brown.0.0": {
+      "atlas": "out.B",
+      "slot": "B",
+      "sourcePx": [
+        192,
+        0,
+        48,
+        48
+      ],
+      "atlasCell": [
+        4,
+        0
+      ],
+      "passage": "X"
+    },
+    "out.brown.1.0": {
+      "atlas": "out.B",
+      "slot": "B",
+      "sourcePx": [
+        240,
+        0,
+        48,
+        48
+      ],
+      "atlasCell": [
+        5,
+        0
+      ],
+      "passage": "X"
+    },
+    "out.brown.2.0": {
+      "atlas": "out.B",
+      "slot": "B",
+      "sourcePx": [
+        288,
+        0,
+        48,
+        48
+      ],
+      "atlasCell": [
+        6,
+        0
+      ],
+      "passage": "X"
+    },
+    "out.brown.0.1": {
+      "atlas": "out.B",
+      "slot": "B",
+      "sourcePx": [
+        192,
+        48,
+        48,
+        48
+      ],
+      "atlasCell": [
+        4,
+        1
+      ],
+      "passage": "X"
+    },
+    "out.brown.1.1": {
+      "atlas": "out.B",
+      "slot": "B",
+      "sourcePx": [
+        240,
+        48,
+        48,
+        48
+      ],
+      "atlasCell": [
+        5,
+        1
+      ],
+      "passage": "X"
+    },
+    "out.brown.2.1": {
+      "atlas": "out.B",
+      "slot": "B",
+      "sourcePx": [
+        288,
+        48,
+        48,
+        48
+      ],
+      "atlasCell": [
+        6,
+        1
+      ],
+      "passage": "X"
+    },
+    "out.left": {
+      "atlas": "out.B",
+      "slot": "B",
+      "sourcePx": [
+        48,
+        96,
+        48,
+        48
+      ],
+      "atlasCell": [
+        1,
+        2
+      ],
+      "passage": "X"
+    },
+    "out.plain": {
+      "atlas": "out.B",
+      "slot": "B",
+      "sourcePx": [
+        96,
+        96,
+        48,
+        48
+      ],
+      "atlasCell": [
+        2,
+        2
+      ],
+      "passage": "X"
+    },
+    "out.right": {
+      "atlas": "out.B",
+      "slot": "B",
+      "sourcePx": [
+        144,
+        96,
+        48,
+        48
+      ],
+      "atlasCell": [
+        3,
+        2
+      ],
+      "passage": "X"
+    },
+    "out.door": {
+      "atlas": "out.B",
+      "slot": "B",
+      "sourcePx": [
+        192,
+        96,
+        48,
+        48
+      ],
+      "atlasCell": [
+        4,
+        2
+      ],
+      "passage": "X"
+    },
+    "out.window": {
+      "atlas": "out.B",
+      "slot": "B",
+      "sourcePx": [
+        240,
+        96,
+        48,
+        48
+      ],
+      "atlasCell": [
+        5,
+        2
+      ],
+      "passage": "X"
+    },
+    "out.barrel": {
+      "atlas": "out.B",
+      "slot": "B",
+      "sourcePx": [
+        48,
+        144,
+        48,
+        48
+      ],
+      "atlasCell": [
+        1,
+        3
+      ],
+      "passage": "X"
+    },
+    "out.lamp": {
+      "atlas": "out.B",
+      "slot": "B",
+      "sourcePx": [
+        96,
+        144,
+        48,
+        48
+      ],
+      "atlasCell": [
+        2,
+        3
+      ],
+      "passage": "X"
+    },
+    "out.flowers": {
+      "atlas": "out.B",
+      "slot": "B",
+      "sourcePx": [
+        144,
+        144,
+        48,
+        48
+      ],
+      "atlasCell": [
+        3,
+        3
+      ],
+      "passage": "O"
+    },
+    "out.grass": {
+      "atlas": "out.B",
+      "slot": "B",
+      "sourcePx": [
+        192,
+        144,
+        48,
+        48
+      ],
+      "atlasCell": [
+        4,
+        3
+      ],
+      "passage": "O"
+    },
+    "out.greens": {
+      "atlas": "out.B",
+      "slot": "B",
+      "sourcePx": [
+        240,
+        144,
+        48,
+        48
+      ],
+      "atlasCell": [
+        5,
+        3
+      ],
+      "passage": "X"
+    },
+    "out.roots": {
+      "atlas": "out.B",
+      "slot": "B",
+      "sourcePx": [
+        288,
+        144,
+        48,
+        48
+      ],
+      "atlasCell": [
+        6,
+        3
+      ],
+      "passage": "X"
+    },
+    "out.fence0": {
+      "atlas": "out.B",
+      "slot": "B",
+      "sourcePx": [
+        48,
+        192,
+        48,
+        48
+      ],
+      "atlasCell": [
+        1,
+        4
+      ],
+      "passage": "X"
+    },
+    "out.fence1": {
+      "atlas": "out.B",
+      "slot": "B",
+      "sourcePx": [
+        96,
+        192,
+        48,
+        48
+      ],
+      "atlasCell": [
+        2,
+        4
+      ],
+      "passage": "X"
+    },
+    "out.fence2": {
+      "atlas": "out.B",
+      "slot": "B",
+      "sourcePx": [
+        144,
+        192,
+        48,
+        48
+      ],
+      "atlasCell": [
+        3,
+        4
+      ],
+      "passage": "X"
+    },
+    "out.wall": {
+      "atlas": "out.B",
+      "slot": "B",
+      "sourcePx": [
+        192,
+        192,
+        48,
+        48
+      ],
+      "atlasCell": [
+        4,
+        4
+      ],
+      "passage": "X"
+    },
+    "out.rice": {
+      "atlas": "out.B",
+      "slot": "B",
+      "sourcePx": [
+        240,
+        192,
+        48,
+        48
+      ],
+      "atlasCell": [
+        5,
+        4
+      ],
+      "passage": "X"
+    },
+    "out.well.0.0": {
+      "atlas": "out.B",
+      "slot": "B",
+      "sourcePx": [
+        48,
+        240,
+        48,
+        48
+      ],
+      "atlasCell": [
+        1,
+        5
+      ],
+      "passage": "X"
+    },
+    "out.well.1.0": {
+      "atlas": "out.B",
+      "slot": "B",
+      "sourcePx": [
+        96,
+        240,
+        48,
+        48
+      ],
+      "atlasCell": [
+        2,
+        5
+      ],
+      "passage": "X"
+    },
+    "out.well.0.1": {
+      "atlas": "out.B",
+      "slot": "B",
+      "sourcePx": [
+        48,
+        288,
+        48,
+        48
+      ],
+      "atlasCell": [
+        1,
+        6
+      ],
+      "passage": "X"
+    },
+    "out.well.1.1": {
+      "atlas": "out.B",
+      "slot": "B",
+      "sourcePx": [
+        96,
+        288,
+        48,
+        48
+      ],
+      "atlasCell": [
+        2,
+        6
+      ],
+      "passage": "X"
+    },
+    "out.torii.0.0": {
+      "atlas": "out.C",
+      "slot": "C",
+      "sourcePx": [
+        0,
+        0,
+        48,
+        48
+      ],
+      "atlasCell": [
+        0,
+        0
+      ],
+      "passage": "*"
+    },
+    "out.torii.1.0": {
+      "atlas": "out.C",
+      "slot": "C",
+      "sourcePx": [
+        48,
+        0,
+        48,
+        48
+      ],
+      "atlasCell": [
+        1,
+        0
+      ],
+      "passage": "*"
+    },
+    "out.torii.2.0": {
+      "atlas": "out.C",
+      "slot": "C",
+      "sourcePx": [
+        96,
+        0,
+        48,
+        48
+      ],
+      "atlasCell": [
+        2,
+        0
+      ],
+      "passage": "*"
+    },
+    "out.post.0.0": {
+      "atlas": "out.B",
+      "slot": "B",
+      "sourcePx": [
+        192,
+        240,
+        48,
+        48
+      ],
+      "atlasCell": [
+        4,
+        5
+      ],
+      "passage": "X"
+    },
+    "out.post.1.0": {
+      "atlas": "out.B",
+      "slot": "B",
+      "sourcePx": [
+        240,
+        240,
+        48,
+        48
+      ],
+      "atlasCell": [
+        5,
+        5
+      ],
+      "passage": "O"
+    },
+    "out.post.2.0": {
+      "atlas": "out.B",
+      "slot": "B",
+      "sourcePx": [
+        288,
+        240,
+        48,
+        48
+      ],
+      "atlasCell": [
+        6,
+        5
+      ],
+      "passage": "X"
+    },
+    "out.cedar.0.0": {
+      "atlas": "out.C",
+      "slot": "C",
+      "sourcePx": [
+        0,
+        48,
+        48,
+        48
+      ],
+      "atlasCell": [
+        0,
+        1
+      ],
+      "passage": "*"
+    },
+    "out.cedar.1.0": {
+      "atlas": "out.C",
+      "slot": "C",
+      "sourcePx": [
+        48,
+        48,
+        48,
+        48
+      ],
+      "atlasCell": [
+        1,
+        1
+      ],
+      "passage": "*"
+    },
+    "out.cedar.2.0": {
+      "atlas": "out.C",
+      "slot": "C",
+      "sourcePx": [
+        96,
+        48,
+        48,
+        48
+      ],
+      "atlasCell": [
+        2,
+        1
+      ],
+      "passage": "*"
+    },
+    "out.cedar.0.1": {
+      "atlas": "out.C",
+      "slot": "C",
+      "sourcePx": [
+        0,
+        96,
+        48,
+        48
+      ],
+      "atlasCell": [
+        0,
+        2
+      ],
+      "passage": "*"
+    },
+    "out.cedar.1.1": {
+      "atlas": "out.C",
+      "slot": "C",
+      "sourcePx": [
+        48,
+        96,
+        48,
+        48
+      ],
+      "atlasCell": [
+        1,
+        2
+      ],
+      "passage": "*"
+    },
+    "out.cedar.2.1": {
+      "atlas": "out.C",
+      "slot": "C",
+      "sourcePx": [
+        96,
+        96,
+        48,
+        48
+      ],
+      "atlasCell": [
+        2,
+        2
+      ],
+      "passage": "*"
+    },
+    "out.cedarbase.0.0": {
+      "atlas": "out.B",
+      "slot": "B",
+      "sourcePx": [
+        48,
+        384,
+        48,
+        48
+      ],
+      "atlasCell": [
+        1,
+        8
+      ],
+      "passage": "O"
+    },
+    "out.cedarbase.1.0": {
+      "atlas": "out.B",
+      "slot": "B",
+      "sourcePx": [
+        96,
+        384,
+        48,
+        48
+      ],
+      "atlasCell": [
+        2,
+        8
+      ],
+      "passage": "X"
+    },
+    "out.cedarbase.2.0": {
+      "atlas": "out.B",
+      "slot": "B",
+      "sourcePx": [
+        144,
+        384,
+        48,
+        48
+      ],
+      "atlasCell": [
+        3,
+        8
+      ],
+      "passage": "O"
+    },
+    "out.crown.0.0": {
+      "atlas": "out.C",
+      "slot": "C",
+      "sourcePx": [
+        144,
+        48,
+        48,
+        48
+      ],
+      "atlasCell": [
+        3,
+        1
+      ],
+      "passage": "*"
+    },
+    "out.crown.1.0": {
+      "atlas": "out.C",
+      "slot": "C",
+      "sourcePx": [
+        192,
+        48,
+        48,
+        48
+      ],
+      "atlasCell": [
+        4,
+        1
+      ],
+      "passage": "*"
+    },
+    "out.crown.2.0": {
+      "atlas": "out.C",
+      "slot": "C",
+      "sourcePx": [
+        240,
+        48,
+        48,
+        48
+      ],
+      "atlasCell": [
+        5,
+        1
+      ],
+      "passage": "*"
+    },
+    "out.crown.0.1": {
+      "atlas": "out.C",
+      "slot": "C",
+      "sourcePx": [
+        144,
+        96,
+        48,
+        48
+      ],
+      "atlasCell": [
+        3,
+        2
+      ],
+      "passage": "*"
+    },
+    "out.crown.1.1": {
+      "atlas": "out.C",
+      "slot": "C",
+      "sourcePx": [
+        192,
+        96,
+        48,
+        48
+      ],
+      "atlasCell": [
+        4,
+        2
+      ],
+      "passage": "*"
+    },
+    "out.crown.2.1": {
+      "atlas": "out.C",
+      "slot": "C",
+      "sourcePx": [
+        240,
+        96,
+        48,
+        48
+      ],
+      "atlasCell": [
+        5,
+        2
+      ],
+      "passage": "*"
+    },
+    "out.crownbase.0.0": {
+      "atlas": "out.B",
+      "slot": "B",
+      "sourcePx": [
+        192,
+        384,
+        48,
+        48
+      ],
+      "atlasCell": [
+        4,
+        8
+      ],
+      "passage": "O"
+    },
+    "out.crownbase.1.0": {
+      "atlas": "out.B",
+      "slot": "B",
+      "sourcePx": [
+        240,
+        384,
+        48,
+        48
+      ],
+      "atlasCell": [
+        5,
+        8
+      ],
+      "passage": "X"
+    },
+    "out.crownbase.2.0": {
+      "atlas": "out.B",
+      "slot": "B",
+      "sourcePx": [
+        288,
+        384,
+        48,
+        48
+      ],
+      "atlasCell": [
+        6,
+        8
+      ],
+      "passage": "O"
+    },
+    "out.grass_bite": {
+      "atlas": "out.B",
+      "slot": "B",
+      "sourcePx": [
+        288,
+        192,
+        48,
+        48
+      ],
+      "atlasCell": [
+        6,
+        4
+      ],
+      "passage": "O"
+    },
+    "out.gravel": {
+      "atlas": "out.B",
+      "slot": "B",
+      "sourcePx": [
+        336,
+        192,
+        48,
+        48
+      ],
+      "atlasCell": [
+        7,
+        4
+      ],
+      "passage": "O"
+    },
+    "in.board": {
+      "atlas": "in.A5",
+      "slot": "A5",
+      "sourcePx": [
+        0,
+        0,
+        48,
+        48
+      ],
+      "atlasCell": [
+        0,
+        0
+      ],
+      "passage": "O"
+    },
+    "in.light": {
+      "atlas": "in.A5",
+      "slot": "A5",
+      "sourcePx": [
+        48,
+        0,
+        48,
+        48
+      ],
+      "atlasCell": [
+        1,
+        0
+      ],
+      "passage": "O"
+    },
+    "in.tatami": {
+      "atlas": "in.A5",
+      "slot": "A5",
+      "sourcePx": [
+        96,
+        0,
+        48,
+        48
+      ],
+      "atlasCell": [
+        2,
+        0
+      ],
+      "passage": "O"
+    },
+    "in.stone": {
+      "atlas": "in.A5",
+      "slot": "A5",
+      "sourcePx": [
+        144,
+        0,
+        48,
+        48
+      ],
+      "atlasCell": [
+        3,
+        0
+      ],
+      "passage": "O"
+    },
+    "in.sacred": {
+      "atlas": "in.A5",
+      "slot": "A5",
+      "sourcePx": [
+        192,
+        0,
+        48,
+        48
+      ],
+      "atlasCell": [
+        4,
+        0
+      ],
+      "passage": "O"
+    },
+    "in.stone_dark": {
+      "atlas": "in.A5",
+      "slot": "A5",
+      "sourcePx": [
+        240,
+        0,
+        48,
+        48
+      ],
+      "atlasCell": [
+        5,
+        0
+      ],
+      "passage": "O"
+    },
+    "in.wall": {
+      "atlas": "in.B",
+      "slot": "B",
+      "sourcePx": [
+        48,
+        0,
+        48,
+        48
+      ],
+      "atlasCell": [
+        1,
+        0
+      ],
+      "passage": "X"
+    },
+    "in.wall_shrine": {
+      "atlas": "in.B",
+      "slot": "B",
+      "sourcePx": [
+        96,
+        0,
+        48,
+        48
+      ],
+      "atlasCell": [
+        2,
+        0
+      ],
+      "passage": "X"
+    },
+    "in.shoji": {
+      "atlas": "in.B",
+      "slot": "B",
+      "sourcePx": [
+        144,
+        0,
+        48,
+        48
+      ],
+      "atlasCell": [
+        3,
+        0
+      ],
+      "passage": "X"
+    },
+    "in.table.0.0": {
+      "atlas": "in.B",
+      "slot": "B",
+      "sourcePx": [
+        48,
+        48,
+        48,
+        48
+      ],
+      "atlasCell": [
+        1,
+        1
+      ],
+      "passage": "X"
+    },
+    "in.table.1.0": {
+      "atlas": "in.B",
+      "slot": "B",
+      "sourcePx": [
+        96,
+        48,
+        48,
+        48
+      ],
+      "atlasCell": [
+        2,
+        1
+      ],
+      "passage": "X"
+    },
+    "in.cushion": {
+      "atlas": "in.B",
+      "slot": "B",
+      "sourcePx": [
+        192,
+        48,
+        48,
+        48
+      ],
+      "atlasCell": [
+        4,
+        1
+      ],
+      "passage": "O"
+    },
+    "in.futon.0.0": {
+      "atlas": "in.B",
+      "slot": "B",
+      "sourcePx": [
+        240,
+        48,
+        48,
+        48
+      ],
+      "atlasCell": [
+        5,
+        1
+      ],
+      "passage": "X"
+    },
+    "in.futon.0.1": {
+      "atlas": "in.B",
+      "slot": "B",
+      "sourcePx": [
+        240,
+        96,
+        48,
+        48
+      ],
+      "atlasCell": [
+        5,
+        2
+      ],
+      "passage": "X"
+    },
+    "in.shelf": {
+      "atlas": "in.B",
+      "slot": "B",
+      "sourcePx": [
+        288,
+        48,
+        48,
+        48
+      ],
+      "atlasCell": [
+        6,
+        1
+      ],
+      "passage": "X"
+    },
+    "in.crate": {
+      "atlas": "in.B",
+      "slot": "B",
+      "sourcePx": [
+        336,
+        48,
+        48,
+        48
+      ],
+      "atlasCell": [
+        7,
+        1
+      ],
+      "passage": "X"
+    },
+    "in.pot": {
+      "atlas": "in.B",
+      "slot": "B",
+      "sourcePx": [
+        48,
+        144,
+        48,
+        48
+      ],
+      "atlasCell": [
+        1,
+        3
+      ],
+      "passage": "X"
+    },
+    "in.hearth": {
+      "atlas": "in.B",
+      "slot": "B",
+      "sourcePx": [
+        96,
+        144,
+        48,
+        48
+      ],
+      "atlasCell": [
+        2,
+        3
+      ],
+      "passage": "X"
+    },
+    "in.stairs.0.0": {
+      "atlas": "in.B",
+      "slot": "B",
+      "sourcePx": [
+        144,
+        144,
+        48,
+        48
+      ],
+      "atlasCell": [
+        3,
+        3
+      ],
+      "passage": "O"
+    },
+    "in.stairs.1.0": {
+      "atlas": "in.B",
+      "slot": "B",
+      "sourcePx": [
+        192,
+        144,
+        48,
+        48
+      ],
+      "atlasCell": [
+        4,
+        3
+      ],
+      "passage": "O"
+    },
+    "in.stairs.0.1": {
+      "atlas": "in.B",
+      "slot": "B",
+      "sourcePx": [
+        144,
+        192,
+        48,
+        48
+      ],
+      "atlasCell": [
+        3,
+        4
+      ],
+      "passage": "O"
+    },
+    "in.stairs.1.1": {
+      "atlas": "in.B",
+      "slot": "B",
+      "sourcePx": [
+        192,
+        192,
+        48,
+        48
+      ],
+      "atlasCell": [
+        4,
+        4
+      ],
+      "passage": "O"
+    },
+    "in.candle": {
+      "atlas": "in.B",
+      "slot": "B",
+      "sourcePx": [
+        288,
+        144,
+        48,
+        48
+      ],
+      "atlasCell": [
+        6,
+        3
+      ],
+      "passage": "X"
+    },
+    "in.altar.0.0": {
+      "atlas": "in.B",
+      "slot": "B",
+      "sourcePx": [
+        48,
+        288,
+        48,
+        48
+      ],
+      "atlasCell": [
+        1,
+        6
+      ],
+      "passage": "X"
+    },
+    "in.altar.1.0": {
+      "atlas": "in.B",
+      "slot": "B",
+      "sourcePx": [
+        96,
+        288,
+        48,
+        48
+      ],
+      "atlasCell": [
+        2,
+        6
+      ],
+      "passage": "X"
+    },
+    "in.altar.2.0": {
+      "atlas": "in.B",
+      "slot": "B",
+      "sourcePx": [
+        144,
+        288,
+        48,
+        48
+      ],
+      "atlasCell": [
+        3,
+        6
+      ],
+      "passage": "X"
+    },
+    "in.altar.0.1": {
+      "atlas": "in.B",
+      "slot": "B",
+      "sourcePx": [
+        48,
+        336,
+        48,
+        48
+      ],
+      "atlasCell": [
+        1,
+        7
+      ],
+      "passage": "X"
+    },
+    "in.altar.1.1": {
+      "atlas": "in.B",
+      "slot": "B",
+      "sourcePx": [
+        96,
+        336,
+        48,
+        48
+      ],
+      "atlasCell": [
+        2,
+        7
+      ],
+      "passage": "X"
+    },
+    "in.altar.2.1": {
+      "atlas": "in.B",
+      "slot": "B",
+      "sourcePx": [
+        144,
+        336,
+        48,
+        48
+      ],
+      "atlasCell": [
+        3,
+        7
+      ],
+      "passage": "X"
+    },
+    "in.rope.0.0": {
+      "atlas": "in.C",
+      "slot": "C",
+      "sourcePx": [
+        0,
+        0,
+        48,
+        48
+      ],
+      "atlasCell": [
+        0,
+        0
+      ],
+      "passage": "*"
+    },
+    "in.rope.1.0": {
+      "atlas": "in.C",
+      "slot": "C",
+      "sourcePx": [
+        48,
+        0,
+        48,
+        48
+      ],
+      "atlasCell": [
+        1,
+        0
+      ],
+      "passage": "*"
+    },
+    "in.rope.2.0": {
+      "atlas": "in.C",
+      "slot": "C",
+      "sourcePx": [
+        96,
+        0,
+        48,
+        48
+      ],
+      "atlasCell": [
+        2,
+        0
+      ],
+      "passage": "*"
+    },
+    "in.threshold": {
+      "atlas": "in.B",
+      "slot": "B",
+      "sourcePx": [
+        336,
+        144,
+        48,
+        48
+      ],
+      "atlasCell": [
+        7,
+        3
+      ],
+      "passage": "O"
+    },
+    "in.wood_straight": {
+      "atlas": "in.B",
+      "slot": "B",
+      "sourcePx": [
+        0,
+        432,
+        48,
+        48
+      ],
+      "atlasCell": [
+        0,
+        9
+      ],
+      "passage": "X"
+    },
+    "in.wood_cap_l": {
+      "atlas": "in.B",
+      "slot": "B",
+      "sourcePx": [
+        48,
+        432,
+        48,
+        48
+      ],
+      "atlasCell": [
+        1,
+        9
+      ],
+      "passage": "X"
+    },
+    "in.wood_cap_r": {
+      "atlas": "in.B",
+      "slot": "B",
+      "sourcePx": [
+        96,
+        432,
+        48,
+        48
+      ],
+      "atlasCell": [
+        2,
+        9
+      ],
+      "passage": "X"
+    },
+    "in.wood_tl": {
+      "atlas": "in.B",
+      "slot": "B",
+      "sourcePx": [
+        144,
+        432,
+        48,
+        48
+      ],
+      "atlasCell": [
+        3,
+        9
+      ],
+      "passage": "X"
+    },
+    "in.wood_tr": {
+      "atlas": "in.B",
+      "slot": "B",
+      "sourcePx": [
+        192,
+        432,
+        48,
+        48
+      ],
+      "atlasCell": [
+        4,
+        9
+      ],
+      "passage": "X"
+    },
+    "in.wood_side_l": {
+      "atlas": "in.B",
+      "slot": "B",
+      "sourcePx": [
+        240,
+        432,
+        48,
+        48
+      ],
+      "atlasCell": [
+        5,
+        9
+      ],
+      "passage": "X"
+    },
+    "in.wood_side_r": {
+      "atlas": "in.B",
+      "slot": "B",
+      "sourcePx": [
+        288,
+        432,
+        48,
+        48
+      ],
+      "atlasCell": [
+        6,
+        9
+      ],
+      "passage": "X"
+    },
+    "in.wood_bl": {
+      "atlas": "in.B",
+      "slot": "B",
+      "sourcePx": [
+        336,
+        432,
+        48,
+        48
+      ],
+      "atlasCell": [
+        7,
+        9
+      ],
+      "passage": "X"
+    },
+    "in.wood_br": {
+      "atlas": "in.B",
+      "slot": "B",
+      "sourcePx": [
+        384,
+        432,
+        48,
+        48
+      ],
+      "atlasCell": [
+        8,
+        9
+      ],
+      "passage": "X"
+    },
+    "in.wood_lower": {
+      "atlas": "in.B",
+      "slot": "B",
+      "sourcePx": [
+        0,
+        480,
+        48,
+        48
+      ],
+      "atlasCell": [
+        0,
+        10
+      ],
+      "passage": "X"
+    },
+    "in.wood_door_l": {
+      "atlas": "in.B",
+      "slot": "B",
+      "sourcePx": [
+        48,
+        480,
+        48,
+        48
+      ],
+      "atlasCell": [
+        1,
+        10
+      ],
+      "passage": "X"
+    },
+    "in.wood_door_r": {
+      "atlas": "in.B",
+      "slot": "B",
+      "sourcePx": [
+        96,
+        480,
+        48,
+        48
+      ],
+      "atlasCell": [
+        2,
+        10
+      ],
+      "passage": "X"
+    },
+    "in.wood_post": {
+      "atlas": "in.B",
+      "slot": "B",
+      "sourcePx": [
+        144,
+        480,
+        48,
+        48
+      ],
+      "atlasCell": [
+        3,
+        10
+      ],
+      "passage": "X"
+    },
+    "in.wood_window_l": {
+      "atlas": "in.B",
+      "slot": "B",
+      "sourcePx": [
+        192,
+        480,
+        48,
+        48
+      ],
+      "atlasCell": [
+        4,
+        10
+      ],
+      "passage": "X"
+    },
+    "in.wood_window_mid": {
+      "atlas": "in.B",
+      "slot": "B",
+      "sourcePx": [
+        240,
+        480,
+        48,
+        48
+      ],
+      "atlasCell": [
+        5,
+        10
+      ],
+      "passage": "X"
+    },
+    "in.wood_window_r": {
+      "atlas": "in.B",
+      "slot": "B",
+      "sourcePx": [
+        288,
+        480,
+        48,
+        48
+      ],
+      "atlasCell": [
+        6,
+        10
+      ],
+      "passage": "X"
+    },
+    "in.wood_window_single": {
+      "atlas": "in.B",
+      "slot": "B",
+      "sourcePx": [
+        336,
+        480,
+        48,
+        48
+      ],
+      "atlasCell": [
+        7,
+        10
+      ],
+      "passage": "X"
+    },
+    "in.stone_straight": {
+      "atlas": "in.B",
+      "slot": "B",
+      "sourcePx": [
+        0,
+        528,
+        48,
+        48
+      ],
+      "atlasCell": [
+        0,
+        11
+      ],
+      "passage": "X"
+    },
+    "in.stone_cap_l": {
+      "atlas": "in.B",
+      "slot": "B",
+      "sourcePx": [
+        48,
+        528,
+        48,
+        48
+      ],
+      "atlasCell": [
+        1,
+        11
+      ],
+      "passage": "X"
+    },
+    "in.stone_cap_r": {
+      "atlas": "in.B",
+      "slot": "B",
+      "sourcePx": [
+        96,
+        528,
+        48,
+        48
+      ],
+      "atlasCell": [
+        2,
+        11
+      ],
+      "passage": "X"
+    },
+    "in.stone_tl": {
+      "atlas": "in.B",
+      "slot": "B",
+      "sourcePx": [
+        144,
+        528,
+        48,
+        48
+      ],
+      "atlasCell": [
+        3,
+        11
+      ],
+      "passage": "X"
+    },
+    "in.stone_tr": {
+      "atlas": "in.B",
+      "slot": "B",
+      "sourcePx": [
+        192,
+        528,
+        48,
+        48
+      ],
+      "atlasCell": [
+        4,
+        11
+      ],
+      "passage": "X"
+    },
+    "in.stone_side_l": {
+      "atlas": "in.B",
+      "slot": "B",
+      "sourcePx": [
+        240,
+        528,
+        48,
+        48
+      ],
+      "atlasCell": [
+        5,
+        11
+      ],
+      "passage": "X"
+    },
+    "in.stone_side_r": {
+      "atlas": "in.B",
+      "slot": "B",
+      "sourcePx": [
+        288,
+        528,
+        48,
+        48
+      ],
+      "atlasCell": [
+        6,
+        11
+      ],
+      "passage": "X"
+    },
+    "in.stone_bl": {
+      "atlas": "in.B",
+      "slot": "B",
+      "sourcePx": [
+        336,
+        528,
+        48,
+        48
+      ],
+      "atlasCell": [
+        7,
+        11
+      ],
+      "passage": "X"
+    },
+    "in.stone_br": {
+      "atlas": "in.B",
+      "slot": "B",
+      "sourcePx": [
+        384,
+        528,
+        48,
+        48
+      ],
+      "atlasCell": [
+        8,
+        11
+      ],
+      "passage": "X"
+    },
+    "in.stone_lower": {
+      "atlas": "in.B",
+      "slot": "B",
+      "sourcePx": [
+        0,
+        576,
+        48,
+        48
+      ],
+      "atlasCell": [
+        0,
+        12
+      ],
+      "passage": "X"
+    },
+    "in.stone_door_l": {
+      "atlas": "in.B",
+      "slot": "B",
+      "sourcePx": [
+        48,
+        576,
+        48,
+        48
+      ],
+      "atlasCell": [
+        1,
+        12
+      ],
+      "passage": "X"
+    },
+    "in.stone_door_r": {
+      "atlas": "in.B",
+      "slot": "B",
+      "sourcePx": [
+        96,
+        576,
+        48,
+        48
+      ],
+      "atlasCell": [
+        2,
+        12
+      ],
+      "passage": "X"
+    },
+    "in.stone_post": {
+      "atlas": "in.B",
+      "slot": "B",
+      "sourcePx": [
+        144,
+        576,
+        48,
+        48
+      ],
+      "atlasCell": [
+        3,
+        12
+      ],
+      "passage": "X"
+    },
+    "in.stone_window_l": {
+      "atlas": "in.B",
+      "slot": "B",
+      "sourcePx": [
+        192,
+        576,
+        48,
+        48
+      ],
+      "atlasCell": [
+        4,
+        12
+      ],
+      "passage": "X"
+    },
+    "in.stone_window_mid": {
+      "atlas": "in.B",
+      "slot": "B",
+      "sourcePx": [
+        240,
+        576,
+        48,
+        48
+      ],
+      "atlasCell": [
+        5,
+        12
+      ],
+      "passage": "X"
+    },
+    "in.stone_window_r": {
+      "atlas": "in.B",
+      "slot": "B",
+      "sourcePx": [
+        288,
+        576,
+        48,
+        48
+      ],
+      "atlasCell": [
+        6,
+        12
+      ],
+      "passage": "X"
+    },
+    "in.stone_window_single": {
+      "atlas": "in.B",
+      "slot": "B",
+      "sourcePx": [
+        336,
+        576,
+        48,
+        48
+      ],
+      "atlasCell": [
+        7,
+        12
+      ],
+      "passage": "X"
+    },
+    "out.floor.grass": {
+      "atlas": "out.A5",
+      "slot": "A5",
+      "sourcePx": [
+        0,
+        0,
+        48,
+        48
+      ],
+      "atlasCell": [
+        0,
+        0
+      ],
+      "passage": "O"
+    },
+    "out.floor.dirt": {
+      "atlas": "out.A5",
+      "slot": "A5",
+      "sourcePx": [
+        48,
+        0,
+        48,
+        48
+      ],
+      "atlasCell": [
+        1,
+        0
+      ],
+      "passage": "O"
+    },
+    "out.floor.stone": {
+      "atlas": "out.A5",
+      "slot": "A5",
+      "sourcePx": [
+        96,
+        0,
+        48,
+        48
+      ],
+      "atlasCell": [
+        2,
+        0
+      ],
+      "passage": "O"
+    },
+    "out.floor.soil": {
+      "atlas": "out.A5",
+      "slot": "A5",
+      "sourcePx": [
+        144,
+        0,
+        48,
+        48
+      ],
+      "atlasCell": [
+        3,
+        0
+      ],
+      "passage": "O"
+    },
+    "out.floor.boards": {
+      "atlas": "out.A5",
+      "slot": "A5",
+      "sourcePx": [
+        192,
+        0,
+        48,
+        48
+      ],
+      "atlasCell": [
+        4,
+        0
+      ],
+      "passage": "O"
+    },
+    "out.road.04-14-03-13": {
+      "atlas": "out.A2",
+      "slot": "A2",
+      "autotileBaseCell": [
+        0,
+        0
+      ],
+      "passage": "O",
+      "quads": [
+        {
+          "sourcePx": [
+            0,
+            96,
+            24,
+            24
+          ],
+          "destOffsetPx": [
+            0,
+            0
+          ]
+        },
+        {
+          "sourcePx": [
+            24,
+            96,
+            24,
+            24
+          ],
+          "destOffsetPx": [
+            24,
+            0
+          ]
+        },
+        {
+          "sourcePx": [
+            0,
+            72,
+            24,
+            24
+          ],
+          "destOffsetPx": [
+            0,
+            24
+          ]
+        },
+        {
+          "sourcePx": [
+            24,
+            72,
+            24,
+            24
+          ],
+          "destOffsetPx": [
+            24,
+            24
+          ]
+        }
+      ]
+    },
+    "out.road.24-14-23-13": {
+      "atlas": "out.A2",
+      "slot": "A2",
+      "autotileBaseCell": [
+        0,
+        0
+      ],
+      "passage": "O",
+      "quads": [
+        {
+          "sourcePx": [
+            48,
+            96,
+            24,
+            24
+          ],
+          "destOffsetPx": [
+            0,
+            0
+          ]
+        },
+        {
+          "sourcePx": [
+            24,
+            96,
+            24,
+            24
+          ],
+          "destOffsetPx": [
+            24,
+            0
+          ]
+        },
+        {
+          "sourcePx": [
+            48,
+            72,
+            24,
+            24
+          ],
+          "destOffsetPx": [
+            0,
+            24
+          ]
+        },
+        {
+          "sourcePx": [
+            24,
+            72,
+            24,
+            24
+          ],
+          "destOffsetPx": [
+            24,
+            24
+          ]
+        }
+      ]
+    },
+    "out.road.24-34-23-33": {
+      "atlas": "out.A2",
+      "slot": "A2",
+      "autotileBaseCell": [
+        0,
+        0
+      ],
+      "passage": "O",
+      "quads": [
+        {
+          "sourcePx": [
+            48,
+            96,
+            24,
+            24
+          ],
+          "destOffsetPx": [
+            0,
+            0
+          ]
+        },
+        {
+          "sourcePx": [
+            72,
+            96,
+            24,
+            24
+          ],
+          "destOffsetPx": [
+            24,
+            0
+          ]
+        },
+        {
+          "sourcePx": [
+            48,
+            72,
+            24,
+            24
+          ],
+          "destOffsetPx": [
+            0,
+            24
+          ]
+        },
+        {
+          "sourcePx": [
+            72,
+            72,
+            24,
+            24
+          ],
+          "destOffsetPx": [
+            24,
+            24
+          ]
+        }
+      ]
+    },
+    "out.road.02-12-05-15": {
+      "atlas": "out.A2",
+      "slot": "A2",
+      "autotileBaseCell": [
+        0,
+        0
+      ],
+      "passage": "O",
+      "quads": [
+        {
+          "sourcePx": [
+            0,
+            48,
+            24,
+            24
+          ],
+          "destOffsetPx": [
+            0,
+            0
+          ]
+        },
+        {
+          "sourcePx": [
+            24,
+            48,
+            24,
+            24
+          ],
+          "destOffsetPx": [
+            24,
+            0
+          ]
+        },
+        {
+          "sourcePx": [
+            0,
+            120,
+            24,
+            24
+          ],
+          "destOffsetPx": [
+            0,
+            24
+          ]
+        },
+        {
+          "sourcePx": [
+            24,
+            120,
+            24,
+            24
+          ],
+          "destOffsetPx": [
+            24,
+            24
+          ]
+        }
+      ]
+    },
+    "out.road.20-14-21-13": {
+      "atlas": "out.A2",
+      "slot": "A2",
+      "autotileBaseCell": [
+        0,
+        0
+      ],
+      "passage": "O",
+      "quads": [
+        {
+          "sourcePx": [
+            48,
+            0,
+            24,
+            24
+          ],
+          "destOffsetPx": [
+            0,
+            0
+          ]
+        },
+        {
+          "sourcePx": [
+            24,
+            96,
+            24,
+            24
+          ],
+          "destOffsetPx": [
+            24,
+            0
+          ]
+        },
+        {
+          "sourcePx": [
+            48,
+            24,
+            24,
+            24
+          ],
+          "destOffsetPx": [
+            0,
+            24
+          ]
+        },
+        {
+          "sourcePx": [
+            24,
+            72,
+            24,
+            24
+          ],
+          "destOffsetPx": [
+            24,
+            24
+          ]
+        }
+      ]
+    },
+    "out.road.24-14-23-31": {
+      "atlas": "out.A2",
+      "slot": "A2",
+      "autotileBaseCell": [
+        0,
+        0
+      ],
+      "passage": "O",
+      "quads": [
+        {
+          "sourcePx": [
+            48,
+            96,
+            24,
+            24
+          ],
+          "destOffsetPx": [
+            0,
+            0
+          ]
+        },
+        {
+          "sourcePx": [
+            24,
+            96,
+            24,
+            24
+          ],
+          "destOffsetPx": [
+            24,
+            0
+          ]
+        },
+        {
+          "sourcePx": [
+            48,
+            72,
+            24,
+            24
+          ],
+          "destOffsetPx": [
+            0,
+            24
+          ]
+        },
+        {
+          "sourcePx": [
+            72,
+            24,
+            24,
+            24
+          ],
+          "destOffsetPx": [
+            24,
+            24
+          ]
+        }
+      ]
+    },
+    "out.road.24-34-25-35": {
+      "atlas": "out.A2",
+      "slot": "A2",
+      "autotileBaseCell": [
+        0,
+        0
+      ],
+      "passage": "O",
+      "quads": [
+        {
+          "sourcePx": [
+            48,
+            96,
+            24,
+            24
+          ],
+          "destOffsetPx": [
+            0,
+            0
+          ]
+        },
+        {
+          "sourcePx": [
+            72,
+            96,
+            24,
+            24
+          ],
+          "destOffsetPx": [
+            24,
+            0
+          ]
+        },
+        {
+          "sourcePx": [
+            48,
+            120,
+            24,
+            24
+          ],
+          "destOffsetPx": [
+            0,
+            24
+          ]
+        },
+        {
+          "sourcePx": [
+            72,
+            120,
+            24,
+            24
+          ],
+          "destOffsetPx": [
+            24,
+            24
+          ]
+        }
+      ]
+    },
+    "out.road.02-12-03-13": {
+      "atlas": "out.A2",
+      "slot": "A2",
+      "autotileBaseCell": [
+        0,
+        0
+      ],
+      "passage": "O",
+      "quads": [
+        {
+          "sourcePx": [
+            0,
+            48,
+            24,
+            24
+          ],
+          "destOffsetPx": [
+            0,
+            0
+          ]
+        },
+        {
+          "sourcePx": [
+            24,
+            48,
+            24,
+            24
+          ],
+          "destOffsetPx": [
+            24,
+            0
+          ]
+        },
+        {
+          "sourcePx": [
+            0,
+            72,
+            24,
+            24
+          ],
+          "destOffsetPx": [
+            0,
+            24
+          ]
+        },
+        {
+          "sourcePx": [
+            24,
+            72,
+            24,
+            24
+          ],
+          "destOffsetPx": [
+            24,
+            24
+          ]
+        }
+      ]
+    },
+    "out.road.20-14-23-13": {
+      "atlas": "out.A2",
+      "slot": "A2",
+      "autotileBaseCell": [
+        0,
+        0
+      ],
+      "passage": "O",
+      "quads": [
+        {
+          "sourcePx": [
+            48,
+            0,
+            24,
+            24
+          ],
+          "destOffsetPx": [
+            0,
+            0
+          ]
+        },
+        {
+          "sourcePx": [
+            24,
+            96,
+            24,
+            24
+          ],
+          "destOffsetPx": [
+            24,
+            0
+          ]
+        },
+        {
+          "sourcePx": [
+            48,
+            72,
+            24,
+            24
+          ],
+          "destOffsetPx": [
+            0,
+            24
+          ]
+        },
+        {
+          "sourcePx": [
+            24,
+            72,
+            24,
+            24
+          ],
+          "destOffsetPx": [
+            24,
+            24
+          ]
+        }
+      ]
+    },
+    "out.road.02-32-03-33": {
+      "atlas": "out.A2",
+      "slot": "A2",
+      "autotileBaseCell": [
+        0,
+        0
+      ],
+      "passage": "O",
+      "quads": [
+        {
+          "sourcePx": [
+            0,
+            48,
+            24,
+            24
+          ],
+          "destOffsetPx": [
+            0,
+            0
+          ]
+        },
+        {
+          "sourcePx": [
+            72,
+            48,
+            24,
+            24
+          ],
+          "destOffsetPx": [
+            24,
+            0
+          ]
+        },
+        {
+          "sourcePx": [
+            0,
+            72,
+            24,
+            24
+          ],
+          "destOffsetPx": [
+            0,
+            24
+          ]
+        },
+        {
+          "sourcePx": [
+            72,
+            72,
+            24,
+            24
+          ],
+          "destOffsetPx": [
+            24,
+            24
+          ]
+        }
+      ]
+    },
+    "out.road.22-12-23-13": {
+      "atlas": "out.A2",
+      "slot": "A2",
+      "autotileBaseCell": [
+        0,
+        0
+      ],
+      "passage": "O",
+      "quads": [
+        {
+          "sourcePx": [
+            48,
+            48,
+            24,
+            24
+          ],
+          "destOffsetPx": [
+            0,
+            0
+          ]
+        },
+        {
+          "sourcePx": [
+            24,
+            48,
+            24,
+            24
+          ],
+          "destOffsetPx": [
+            24,
+            0
+          ]
+        },
+        {
+          "sourcePx": [
+            48,
+            72,
+            24,
+            24
+          ],
+          "destOffsetPx": [
+            0,
+            24
+          ]
+        },
+        {
+          "sourcePx": [
+            24,
+            72,
+            24,
+            24
+          ],
+          "destOffsetPx": [
+            24,
+            24
+          ]
+        }
+      ]
+    },
+    "out.road.20-30-21-13": {
+      "atlas": "out.A2",
+      "slot": "A2",
+      "autotileBaseCell": [
+        0,
+        0
+      ],
+      "passage": "O",
+      "quads": [
+        {
+          "sourcePx": [
+            48,
+            0,
+            24,
+            24
+          ],
+          "destOffsetPx": [
+            0,
+            0
+          ]
+        },
+        {
+          "sourcePx": [
+            72,
+            0,
+            24,
+            24
+          ],
+          "destOffsetPx": [
+            24,
+            0
+          ]
+        },
+        {
+          "sourcePx": [
+            48,
+            24,
+            24,
+            24
+          ],
+          "destOffsetPx": [
+            0,
+            24
+          ]
+        },
+        {
+          "sourcePx": [
+            24,
+            72,
+            24,
+            24
+          ],
+          "destOffsetPx": [
+            24,
+            24
+          ]
+        }
+      ]
+    },
+    "out.road.24-14-25-15": {
+      "atlas": "out.A2",
+      "slot": "A2",
+      "autotileBaseCell": [
+        0,
+        0
+      ],
+      "passage": "O",
+      "quads": [
+        {
+          "sourcePx": [
+            48,
+            96,
+            24,
+            24
+          ],
+          "destOffsetPx": [
+            0,
+            0
+          ]
+        },
+        {
+          "sourcePx": [
+            24,
+            96,
+            24,
+            24
+          ],
+          "destOffsetPx": [
+            24,
+            0
+          ]
+        },
+        {
+          "sourcePx": [
+            48,
+            120,
+            24,
+            24
+          ],
+          "destOffsetPx": [
+            0,
+            24
+          ]
+        },
+        {
+          "sourcePx": [
+            24,
+            120,
+            24,
+            24
+          ],
+          "destOffsetPx": [
+            24,
+            24
+          ]
+        }
+      ]
+    },
+    "out.road.24-14-21-31": {
+      "atlas": "out.A2",
+      "slot": "A2",
+      "autotileBaseCell": [
+        0,
+        0
+      ],
+      "passage": "O",
+      "quads": [
+        {
+          "sourcePx": [
+            48,
+            96,
+            24,
+            24
+          ],
+          "destOffsetPx": [
+            0,
+            0
+          ]
+        },
+        {
+          "sourcePx": [
+            24,
+            96,
+            24,
+            24
+          ],
+          "destOffsetPx": [
+            24,
+            0
+          ]
+        },
+        {
+          "sourcePx": [
+            48,
+            24,
+            24,
+            24
+          ],
+          "destOffsetPx": [
+            0,
+            24
+          ]
+        },
+        {
+          "sourcePx": [
+            72,
+            24,
+            24,
+            24
+          ],
+          "destOffsetPx": [
+            24,
+            24
+          ]
+        }
+      ]
+    },
+    "out.road.24-14-21-13": {
+      "atlas": "out.A2",
+      "slot": "A2",
+      "autotileBaseCell": [
+        0,
+        0
+      ],
+      "passage": "O",
+      "quads": [
+        {
+          "sourcePx": [
+            48,
+            96,
+            24,
+            24
+          ],
+          "destOffsetPx": [
+            0,
+            0
+          ]
+        },
+        {
+          "sourcePx": [
+            24,
+            96,
+            24,
+            24
+          ],
+          "destOffsetPx": [
+            24,
+            0
+          ]
+        },
+        {
+          "sourcePx": [
+            48,
+            24,
+            24,
+            24
+          ],
+          "destOffsetPx": [
+            0,
+            24
+          ]
+        },
+        {
+          "sourcePx": [
+            24,
+            72,
+            24,
+            24
+          ],
+          "destOffsetPx": [
+            24,
+            24
+          ]
+        }
+      ]
+    },
+    "out.road.24-30-23-13": {
+      "atlas": "out.A2",
+      "slot": "A2",
+      "autotileBaseCell": [
+        0,
+        0
+      ],
+      "passage": "O",
+      "quads": [
+        {
+          "sourcePx": [
+            48,
+            96,
+            24,
+            24
+          ],
+          "destOffsetPx": [
+            0,
+            0
+          ]
+        },
+        {
+          "sourcePx": [
+            72,
+            0,
+            24,
+            24
+          ],
+          "destOffsetPx": [
+            24,
+            0
+          ]
+        },
+        {
+          "sourcePx": [
+            48,
+            72,
+            24,
+            24
+          ],
+          "destOffsetPx": [
+            0,
+            24
+          ]
+        },
+        {
+          "sourcePx": [
+            24,
+            72,
+            24,
+            24
+          ],
+          "destOffsetPx": [
+            24,
+            24
+          ]
+        }
+      ]
+    },
+    "out.road.22-12-23-31": {
+      "atlas": "out.A2",
+      "slot": "A2",
+      "autotileBaseCell": [
+        0,
+        0
+      ],
+      "passage": "O",
+      "quads": [
+        {
+          "sourcePx": [
+            48,
+            48,
+            24,
+            24
+          ],
+          "destOffsetPx": [
+            0,
+            0
+          ]
+        },
+        {
+          "sourcePx": [
+            24,
+            48,
+            24,
+            24
+          ],
+          "destOffsetPx": [
+            24,
+            0
+          ]
+        },
+        {
+          "sourcePx": [
+            48,
+            72,
+            24,
+            24
+          ],
+          "destOffsetPx": [
+            0,
+            24
+          ]
+        },
+        {
+          "sourcePx": [
+            72,
+            24,
+            24,
+            24
+          ],
+          "destOffsetPx": [
+            24,
+            24
+          ]
+        }
+      ]
+    },
+    "out.road.22-12-25-15": {
+      "atlas": "out.A2",
+      "slot": "A2",
+      "autotileBaseCell": [
+        0,
+        0
+      ],
+      "passage": "O",
+      "quads": [
+        {
+          "sourcePx": [
+            48,
+            48,
+            24,
+            24
+          ],
+          "destOffsetPx": [
+            0,
+            0
+          ]
+        },
+        {
+          "sourcePx": [
+            24,
+            48,
+            24,
+            24
+          ],
+          "destOffsetPx": [
+            24,
+            0
+          ]
+        },
+        {
+          "sourcePx": [
+            48,
+            120,
+            24,
+            24
+          ],
+          "destOffsetPx": [
+            0,
+            24
+          ]
+        },
+        {
+          "sourcePx": [
+            24,
+            120,
+            24,
+            24
+          ],
+          "destOffsetPx": [
+            24,
+            24
+          ]
+        }
+      ]
+    },
+    "out.road.22-12-21-13": {
+      "atlas": "out.A2",
+      "slot": "A2",
+      "autotileBaseCell": [
+        0,
+        0
+      ],
+      "passage": "O",
+      "quads": [
+        {
+          "sourcePx": [
+            48,
+            48,
+            24,
+            24
+          ],
+          "destOffsetPx": [
+            0,
+            0
+          ]
+        },
+        {
+          "sourcePx": [
+            24,
+            48,
+            24,
+            24
+          ],
+          "destOffsetPx": [
+            24,
+            0
+          ]
+        },
+        {
+          "sourcePx": [
+            48,
+            24,
+            24,
+            24
+          ],
+          "destOffsetPx": [
+            0,
+            24
+          ]
+        },
+        {
+          "sourcePx": [
+            24,
+            72,
+            24,
+            24
+          ],
+          "destOffsetPx": [
+            24,
+            24
+          ]
+        }
+      ]
+    },
+    "out.road.04-14-05-15": {
+      "atlas": "out.A2",
+      "slot": "A2",
+      "autotileBaseCell": [
+        0,
+        0
+      ],
+      "passage": "O",
+      "quads": [
+        {
+          "sourcePx": [
+            0,
+            96,
+            24,
+            24
+          ],
+          "destOffsetPx": [
+            0,
+            0
+          ]
+        },
+        {
+          "sourcePx": [
+            24,
+            96,
+            24,
+            24
+          ],
+          "destOffsetPx": [
+            24,
+            0
+          ]
+        },
+        {
+          "sourcePx": [
+            0,
+            120,
+            24,
+            24
+          ],
+          "destOffsetPx": [
+            0,
+            24
+          ]
+        },
+        {
+          "sourcePx": [
+            24,
+            120,
+            24,
+            24
+          ],
+          "destOffsetPx": [
+            24,
+            24
+          ]
+        }
+      ]
+    },
+    "out.road.04-34-05-35": {
+      "atlas": "out.A2",
+      "slot": "A2",
+      "autotileBaseCell": [
+        0,
+        0
+      ],
+      "passage": "O",
+      "quads": [
+        {
+          "sourcePx": [
+            0,
+            96,
+            24,
+            24
+          ],
+          "destOffsetPx": [
+            0,
+            0
+          ]
+        },
+        {
+          "sourcePx": [
+            72,
+            96,
+            24,
+            24
+          ],
+          "destOffsetPx": [
+            24,
+            0
+          ]
+        },
+        {
+          "sourcePx": [
+            0,
+            120,
+            24,
+            24
+          ],
+          "destOffsetPx": [
+            0,
+            24
+          ]
+        },
+        {
+          "sourcePx": [
+            72,
+            120,
+            24,
+            24
+          ],
+          "destOffsetPx": [
+            24,
+            24
+          ]
+        }
+      ]
+    },
+    "out.road.24-30-25-15": {
+      "atlas": "out.A2",
+      "slot": "A2",
+      "autotileBaseCell": [
+        0,
+        0
+      ],
+      "passage": "O",
+      "quads": [
+        {
+          "sourcePx": [
+            48,
+            96,
+            24,
+            24
+          ],
+          "destOffsetPx": [
+            0,
+            0
+          ]
+        },
+        {
+          "sourcePx": [
+            72,
+            0,
+            24,
+            24
+          ],
+          "destOffsetPx": [
+            24,
+            0
+          ]
+        },
+        {
+          "sourcePx": [
+            48,
+            120,
+            24,
+            24
+          ],
+          "destOffsetPx": [
+            0,
+            24
+          ]
+        },
+        {
+          "sourcePx": [
+            24,
+            120,
+            24,
+            24
+          ],
+          "destOffsetPx": [
+            24,
+            24
+          ]
+        }
+      ]
+    },
+    "out.road.20-14-25-15": {
+      "atlas": "out.A2",
+      "slot": "A2",
+      "autotileBaseCell": [
+        0,
+        0
+      ],
+      "passage": "O",
+      "quads": [
+        {
+          "sourcePx": [
+            48,
+            0,
+            24,
+            24
+          ],
+          "destOffsetPx": [
+            0,
+            0
+          ]
+        },
+        {
+          "sourcePx": [
+            24,
+            96,
+            24,
+            24
+          ],
+          "destOffsetPx": [
+            24,
+            0
+          ]
+        },
+        {
+          "sourcePx": [
+            48,
+            120,
+            24,
+            24
+          ],
+          "destOffsetPx": [
+            0,
+            24
+          ]
+        },
+        {
+          "sourcePx": [
+            24,
+            120,
+            24,
+            24
+          ],
+          "destOffsetPx": [
+            24,
+            24
+          ]
+        }
+      ]
+    },
+    "out.road.24-30-23-31": {
+      "atlas": "out.A2",
+      "slot": "A2",
+      "autotileBaseCell": [
+        0,
+        0
+      ],
+      "passage": "O",
+      "quads": [
+        {
+          "sourcePx": [
+            48,
+            96,
+            24,
+            24
+          ],
+          "destOffsetPx": [
+            0,
+            0
+          ]
+        },
+        {
+          "sourcePx": [
+            72,
+            0,
+            24,
+            24
+          ],
+          "destOffsetPx": [
+            24,
+            0
+          ]
+        },
+        {
+          "sourcePx": [
+            48,
+            72,
+            24,
+            24
+          ],
+          "destOffsetPx": [
+            0,
+            24
+          ]
+        },
+        {
+          "sourcePx": [
+            72,
+            24,
+            24,
+            24
+          ],
+          "destOffsetPx": [
+            24,
+            24
+          ]
+        }
+      ]
+    },
+    "out.road.22-32-25-35": {
+      "atlas": "out.A2",
+      "slot": "A2",
+      "autotileBaseCell": [
+        0,
+        0
+      ],
+      "passage": "O",
+      "quads": [
+        {
+          "sourcePx": [
+            48,
+            48,
+            24,
+            24
+          ],
+          "destOffsetPx": [
+            0,
+            0
+          ]
+        },
+        {
+          "sourcePx": [
+            72,
+            48,
+            24,
+            24
+          ],
+          "destOffsetPx": [
+            24,
+            0
+          ]
+        },
+        {
+          "sourcePx": [
+            48,
+            120,
+            24,
+            24
+          ],
+          "destOffsetPx": [
+            0,
+            24
+          ]
+        },
+        {
+          "sourcePx": [
+            72,
+            120,
+            24,
+            24
+          ],
+          "destOffsetPx": [
+            24,
+            24
+          ]
+        }
+      ]
+    },
+    "out.road.22-32-23-33": {
+      "atlas": "out.A2",
+      "slot": "A2",
+      "autotileBaseCell": [
+        0,
+        0
+      ],
+      "passage": "O",
+      "quads": [
+        {
+          "sourcePx": [
+            48,
+            48,
+            24,
+            24
+          ],
+          "destOffsetPx": [
+            0,
+            0
+          ]
+        },
+        {
+          "sourcePx": [
+            72,
+            48,
+            24,
+            24
+          ],
+          "destOffsetPx": [
+            24,
+            0
+          ]
+        },
+        {
+          "sourcePx": [
+            48,
+            72,
+            24,
+            24
+          ],
+          "destOffsetPx": [
+            0,
+            24
+          ]
+        },
+        {
+          "sourcePx": [
+            72,
+            72,
+            24,
+            24
+          ],
+          "destOffsetPx": [
+            24,
+            24
+          ]
+        }
+      ]
+    }
+  },
+  "characters": {
+    "hero": {
+      "path": "img/characters/$VillageHero.png",
+      "frameSizePx": [
+        48,
+        48
+      ],
+      "directionRows": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "columns": [
+        "stepA",
+        "stand",
+        "stepB"
+      ],
+      "defaultColumn": 1,
+      "mode": "mz_single_character",
+      "mzRenderLiftPx": 6
+    },
+    "chief": {
+      "path": "img/characters/$VillageChief.png",
+      "frameSizePx": [
+        48,
+        48
+      ],
+      "directionRows": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "columns": [
+        "stepA",
+        "stand",
+        "stepB"
+      ],
+      "defaultColumn": 1,
+      "mode": "mz_single_character",
+      "mzRenderLiftPx": 6
+    },
+    "young_man": {
+      "path": "img/characters/$VillageYoungMan.png",
+      "frameSizePx": [
+        48,
+        48
+      ],
+      "directionRows": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "columns": [
+        "stepA",
+        "stand",
+        "stepB"
+      ],
+      "defaultColumn": 1,
+      "mode": "mz_single_character",
+      "mzRenderLiftPx": 6
+    },
+    "young_woman": {
+      "path": "img/characters/$VillageYoungWoman.png",
+      "frameSizePx": [
+        48,
+        48
+      ],
+      "directionRows": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "columns": [
+        "stepA",
+        "stand",
+        "stepB"
+      ],
+      "defaultColumn": 1,
+      "mode": "mz_single_character",
+      "mzRenderLiftPx": 6
+    },
+    "traveler": {
+      "path": "img/characters/$VillageTraveler.png",
+      "frameSizePx": [
+        48,
+        48
+      ],
+      "directionRows": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "columns": [
+        "stepA",
+        "stand",
+        "stepB"
+      ],
+      "defaultColumn": 1,
+      "mode": "mz_single_character",
+      "mzRenderLiftPx": 6
+    },
+    "farmer": {
+      "path": "img/characters/$VillageFarmer.png",
+      "frameSizePx": [
+        48,
+        48
+      ],
+      "directionRows": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "columns": [
+        "stepA",
+        "stand",
+        "stepB"
+      ],
+      "defaultColumn": 1,
+      "mode": "mz_single_character",
+      "mzRenderLiftPx": 6
+    },
+    "shrine_robot": {
+      "path": "img/characters/$ShrineRobot.png",
+      "frameSizePx": [
+        96,
+        96
+      ],
+      "directionRows": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "columns": [
+        "stepA",
+        "stand",
+        "stepB"
+      ],
+      "defaultColumn": 1,
+      "mode": "mz_single_character",
+      "mzRenderLiftPx": 6
+    }
+  },
+  "maps": {
+    "town": {
+      "id": "town",
+      "label": "田舎町",
+      "width": 20,
+      "height": 14,
+      "layers": [
+        {
+          "editorLayer": 1,
+          "role": "base",
+          "cells": [
+            ["out.floor.grass","out.floor.grass","out.floor.grass","out.floor.grass","out.floor.grass","out.floor.grass","out.floor.grass","out.floor.grass","out.floor.grass","out.road.04-14-03-13","out.road.24-14-23-13","out.road.24-34-23-33","out.floor.grass","out.floor.grass","out.floor.grass","out.floor.grass","out.floor.grass","out.floor.grass","out.floor.grass","out.floor.grass"],
+            ["out.floor.grass","out.floor.grass","out.floor.grass","out.floor.grass","out.floor.grass","out.floor.grass","out.floor.grass","out.floor.grass","out.road.02-12-05-15","out.road.20-14-21-13","out.road.24-14-23-13","out.road.24-34-23-33","out.floor.grass","out.floor.grass","out.floor.grass","out.floor.grass","out.floor.grass","out.floor.grass","out.floor.grass","out.floor.grass"],
+            ["out.floor.grass","out.floor.grass","out.floor.grass","out.floor.grass","out.floor.grass","out.floor.grass","out.floor.grass","out.floor.grass","out.floor.grass","out.road.04-14-03-13","out.road.24-14-23-31","out.road.24-34-25-35","out.floor.grass","out.floor.grass","out.floor.grass","out.floor.grass","out.floor.grass","out.floor.grass","out.floor.grass","out.floor.grass"],
+            ["out.floor.grass","out.floor.grass","out.floor.grass","out.floor.grass","out.floor.grass","out.floor.grass","out.floor.grass","out.floor.grass","out.road.02-12-03-13","out.road.20-14-23-13","out.road.24-34-23-33","out.floor.grass","out.floor.grass","out.floor.grass","out.floor.grass","out.floor.grass","out.floor.grass","out.floor.grass","out.floor.grass","out.floor.grass"],
+            ["out.road.02-32-03-33","out.floor.grass","out.road.02-12-03-13","out.road.22-12-23-13","out.road.22-12-23-13","out.road.22-12-23-13","out.road.22-12-23-13","out.road.22-12-23-13","out.road.20-14-23-13","out.road.24-14-23-13","out.road.24-34-23-33","out.floor.grass","out.floor.grass","out.floor.grass","out.floor.stone","out.floor.stone","out.floor.stone","out.floor.grass","out.floor.grass","out.floor.grass"],
+            ["out.road.20-30-21-13","out.road.22-12-23-13","out.road.20-14-23-13","out.road.24-14-23-13","out.road.24-14-23-31","out.road.24-14-25-15","out.road.24-14-21-31","out.road.24-14-25-15","out.road.24-14-21-13","out.road.24-14-23-13","out.road.24-30-23-13","out.road.22-12-23-31","out.road.22-12-25-15","out.road.22-12-21-13","out.floor.stone","out.floor.stone","out.floor.stone","out.road.22-12-23-13","out.road.22-12-23-13","out.road.22-12-23-13"],
+            ["out.road.04-14-05-15","out.road.24-14-25-15","out.road.24-14-21-13","out.road.24-14-23-31","out.road.24-34-25-35","out.floor.grass","out.road.04-34-05-35","out.floor.grass","out.road.04-14-03-13","out.road.24-14-23-13","out.road.24-14-23-13","out.road.24-34-23-33","out.floor.grass","out.road.04-14-03-13","out.floor.stone","out.floor.stone","out.floor.stone","out.road.24-14-25-15","out.road.24-14-25-15","out.road.24-14-25-15"],
+            ["out.floor.grass","out.floor.grass","out.road.04-14-05-15","out.road.24-34-25-35","out.floor.grass","out.floor.grass","out.floor.grass","out.floor.grass","out.road.04-14-03-13","out.road.24-14-23-13","out.road.24-14-23-31","out.road.24-30-25-15","out.road.22-12-25-15","out.road.20-14-25-15","out.road.24-14-25-15","out.road.24-34-25-35","out.floor.grass","out.floor.grass","out.floor.grass","out.floor.grass"],
+            ["out.floor.grass","out.floor.grass","out.floor.grass","out.floor.grass","out.floor.grass","out.floor.grass","out.floor.grass","out.floor.grass","out.road.04-14-03-13","out.road.24-14-23-13","out.road.24-34-23-33","out.floor.grass","out.floor.grass","out.floor.grass","out.floor.grass","out.floor.grass","out.floor.grass","out.floor.grass","out.floor.grass","out.floor.grass"],
+            ["out.floor.grass","out.floor.grass","out.floor.grass","out.floor.grass","out.floor.grass","out.floor.grass","out.floor.grass","out.road.02-12-03-13","out.road.20-14-23-13","out.road.24-14-23-13","out.road.24-30-23-31","out.road.22-32-25-35","out.floor.grass","out.floor.soil","out.floor.soil","out.floor.soil","out.floor.soil","out.floor.soil","out.floor.grass","out.floor.grass"],
+            ["out.floor.grass","out.floor.grass","out.road.02-12-03-13","out.road.22-12-23-13","out.road.22-12-23-31","out.road.22-12-25-15","out.road.22-12-25-15","out.road.20-14-21-13","out.road.24-14-23-13","out.road.24-14-23-13","out.road.24-34-23-33","out.floor.grass","out.floor.grass","out.floor.soil","out.floor.soil","out.floor.soil","out.floor.soil","out.floor.soil","out.floor.grass","out.floor.grass"],
+            ["out.floor.grass","out.floor.grass","out.road.04-14-05-15","out.road.24-14-25-15","out.road.24-34-25-35","out.floor.grass","out.floor.grass","out.road.04-14-05-15","out.road.24-14-21-13","out.road.24-14-23-13","out.road.24-34-23-33","out.floor.grass","out.floor.grass","out.floor.soil","out.floor.soil","out.floor.soil","out.floor.soil","out.floor.soil","out.floor.grass","out.floor.grass"],
+            ["out.floor.grass","out.floor.grass","out.floor.grass","out.floor.grass","out.floor.grass","out.floor.grass","out.floor.grass","out.floor.grass","out.road.04-14-03-13","out.road.24-14-23-13","out.road.24-30-23-13","out.road.22-32-23-33","out.floor.grass","out.floor.grass","out.floor.grass","out.floor.grass","out.floor.grass","out.floor.grass","out.floor.grass","out.floor.grass"],
+            ["out.floor.grass","out.floor.grass","out.floor.grass","out.floor.grass","out.floor.grass","out.floor.grass","out.floor.grass","out.floor.grass","out.road.04-14-03-13","out.road.24-14-23-13","out.road.24-14-23-13","out.road.24-34-23-33","out.floor.grass","out.floor.grass","out.floor.grass","out.floor.grass","out.floor.grass","out.floor.grass","out.floor.grass","out.floor.grass"]
+          ]
+        },
+        {
+          "editorLayer": 2,
+          "role": "ground_decal",
+          "cells": [
+            [null,null,null,"out.grass",null,null,null,null,"out.grass",null,null,null,"out.grass","out.grass",null,"out.grass","out.grass","out.grass",null,null],
+            ["out.grass","out.grass",null,null,null,null,null,null,"out.grass_bite",null,null,null,null,null,null,null,null,null,null,null],
+            ["out.grass",null,null,null,null,null,null,"out.grass",null,"out.gravel",null,null,null,null,null,null,null,null,null,null],
+            ["out.grass",null,null,null,null,null,null,null,null,null,"out.grass_bite",null,"out.grass",null,null,null,null,null,null,null],
+            [null,null,null,null,null,null,null,null,null,null,null,null,"out.grass",null,null,null,null,null,null,"out.grass"],
+            [null,null,null,null,null,"out.gravel",null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+            ["out.grass_bite",null,null,null,null,"out.grass",null,null,null,null,null,null,"out.grass",null,null,null,null,null,null,null],
+            [null,null,null,null,null,null,"out.grass","out.grass",null,null,null,null,null,null,"out.grass_bite",null,null,null,null,null],
+            ["out.grass",null,null,null,null,null,null,null,null,"out.gravel",null,"out.grass",null,null,null,null,null,null,null,null],
+            ["out.grass",null,null,null,null,null,null,"out.grass_bite",null,null,null,null,"out.flowers",null,null,null,null,null,null,"out.grass"],
+            [null,"out.grass",null,null,null,null,null,null,null,null,null,null,"out.grass",null,null,null,null,null,null,null],
+            [null,null,null,null,null,"out.grass",null,null,null,"out.gravel",null,null,null,null,null,null,null,null,null,"out.grass"],
+            [null,null,null,null,null,null,null,null,null,null,null,"out.grass_bite",null,null,null,null,null,null,null,null],
+            [null,null,null,null,null,null,null,null,"out.gravel",null,null,null,null,null,null,null,null,null,null,null]
+          ]
+        },
+        {
+          "editorLayer": 3,
+          "role": "objects",
+          "cells": [
+            ["out.crownbase.0.0","out.crownbase.1.0","out.crownbase.2.0",null,null,"out.cedarbase.0.0","out.cedarbase.1.0","out.cedarbase.2.0",null,null,null,null,null,null,null,null,null,null,null,null],
+            [null,null,"out.blue.0.0","out.blue.1.0","out.blue.1.0","out.blue.1.0","out.blue.2.0",null,null,null,null,"out.cedarbase.0.0","out.cedarbase.1.0","out.cedarbase.2.0","out.brown.0.0","out.brown.1.0","out.brown.2.0","out.crownbase.0.0","out.crownbase.1.0","out.crownbase.2.0"],
+            [null,null,"out.blue.0.1","out.blue.1.1","out.blue.1.1","out.blue.1.1","out.blue.2.1",null,null,null,null,null,null,null,"out.brown.0.1","out.brown.1.1","out.brown.2.1",null,null,null],
+            [null,"out.barrel","out.left","out.window","out.door","out.window","out.right","out.barrel",null,null,null,null,null,null,"out.left","out.door","out.right","out.cedarbase.0.0","out.cedarbase.1.0","out.cedarbase.2.0"],
+            [null,null,null,null,null,null,null,null,null,null,null,null,null,"out.lamp",null,null,null,"out.lamp",null,null],
+            [null,null,null,null,null,null,null,null,null,"out.well.0.0","out.well.1.0",null,null,null,"out.post.0.0","out.post.1.0","out.post.2.0",null,null,null],
+            ["out.cedarbase.0.0","out.cedarbase.1.0","out.cedarbase.2.0",null,null,null,null,null,null,"out.well.0.1","out.well.1.1",null,null,null,null,null,null,null,null,null],
+            [null,null,"out.brown.0.0","out.brown.1.0","out.brown.1.0","out.brown.2.0",null,null,null,null,null,null,null,null,null,null,null,"out.crownbase.0.0","out.crownbase.1.0","out.crownbase.2.0"],
+            [null,null,"out.brown.0.1","out.brown.1.1","out.brown.1.1","out.brown.2.1","out.cedarbase.0.0","out.cedarbase.1.0","out.cedarbase.2.0",null,null,null,"out.fence0","out.fence1","out.fence1","out.fence1","out.fence1","out.fence1","out.fence2",null],
+            [null,"out.barrel","out.left","out.door","out.window","out.right","out.barrel",null,null,null,null,null,null,"out.greens","out.roots","out.greens","out.roots","out.greens",null,null],
+            [null,null,null,null,null,null,null,null,null,null,null,null,null,"out.greens","out.roots","out.greens","out.roots","out.greens",null,null],
+            ["out.crownbase.0.0","out.crownbase.1.0","out.crownbase.2.0",null,null,null,null,null,null,null,null,null,null,"out.greens","out.roots","out.greens","out.roots","out.greens","out.barrel",null],
+            ["out.wall","out.wall","out.wall","out.wall","out.wall","out.wall","out.wall","out.wall",null,null,null,null,"out.fence0","out.fence1","out.fence1","out.fence1","out.fence1","out.fence1","out.fence2","out.wall"],
+            ["out.rice","out.rice","out.rice","out.rice","out.rice","out.rice","out.rice","out.rice",null,null,null,null,"out.rice","out.rice","out.rice","out.rice","out.rice","out.rice","out.rice","out.rice"]
+          ]
+        },
+        {
+          "editorLayer": 4,
+          "role": "foreground",
+          "cells": [
+            [null,null,null,null,null,null,null,null,null,null,null,"out.cedar.0.1","out.cedar.1.1","out.cedar.2.1",null,null,null,"out.crown.0.1","out.crown.1.1","out.crown.2.1"],
+            [null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"out.cedar.0.0","out.cedar.1.0","out.cedar.2.0"],
+            [null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"out.cedar.0.1","out.cedar.1.1","out.cedar.2.1"],
+            [null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+            ["out.cedar.0.0","out.cedar.1.0","out.cedar.2.0",null,null,null,null,null,null,null,null,null,null,null,"out.torii.0.0","out.torii.1.0","out.torii.2.0",null,null,null],
+            ["out.cedar.0.1","out.cedar.1.1","out.cedar.2.1",null,null,null,null,null,null,null,null,null,null,null,null,null,null,"out.crown.0.0","out.crown.1.0","out.crown.2.0"],
+            [null,null,null,null,null,null,"out.cedar.0.0","out.cedar.1.0","out.cedar.2.0",null,null,null,null,null,null,null,null,"out.crown.0.1","out.crown.1.1","out.crown.2.1"],
+            [null,null,null,null,null,null,"out.cedar.0.1","out.cedar.1.1","out.cedar.2.1",null,null,null,null,null,null,null,null,null,null,null],
+            [null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+            ["out.crown.0.0","out.crown.1.0","out.crown.2.0",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+            ["out.crown.0.1","out.crown.1.1","out.crown.2.1",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+            [null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+            [null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+            [null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null]
+          ]
+        }
+      ],
+      "events": [
+        {
+          "id": "house_a_door",
+          "kind": "transfer",
+          "position": [
+            4,
+            3
+          ],
+          "trigger": "action",
+          "destination": {
+            "map": "house_a",
+            "tile": [
+              5,
+              6
+            ],
+            "direction": "up"
+          }
+        },
+        {
+          "id": "house_b_door",
+          "kind": "transfer",
+          "position": [
+            3,
+            9
+          ],
+          "trigger": "action",
+          "destination": {
+            "map": "house_b",
+            "tile": [
+              5,
+              6
+            ],
+            "direction": "up"
+          }
+        },
+        {
+          "id": "shrine_door",
+          "kind": "transfer",
+          "position": [
+            15,
+            3
+          ],
+          "trigger": "action",
+          "destination": {
+            "map": "shrine",
+            "tile": [
+              5,
+              6
+            ],
+            "direction": "up"
+          }
+        },
+        {
+          "id": "south_a",
+          "kind": "transfer",
+          "position": [
+            9,
+            13
+          ],
+          "trigger": "touch",
+          "destination": {
+            "map": "south_road",
+            "tile": [
+              7,
+              1
+            ],
+            "direction": "down"
+          }
+        },
+        {
+          "id": "south_b",
+          "kind": "transfer",
+          "position": [
+            10,
+            13
+          ],
+          "trigger": "touch",
+          "destination": {
+            "map": "south_road",
+            "tile": [
+              8,
+              1
+            ],
+            "direction": "down"
+          }
+        },
+        {
+          "id": "chief_npc",
+          "kind": "npc",
+          "position": [
+            3,
+            5
+          ],
+          "sprite": "chief",
+          "direction": "down",
+          "trigger": "action",
+          "blocksMovement": true,
+          "stepAnimation": true,
+          "movement": "fixed"
+        },
+        {
+          "id": "young_man_npc",
+          "kind": "npc",
+          "position": [
+            6,
+            5
+          ],
+          "sprite": "young_man",
+          "direction": "right",
+          "trigger": "action",
+          "blocksMovement": true,
+          "stepAnimation": true,
+          "movement": "fixed"
+        },
+        {
+          "id": "young_woman_npc",
+          "kind": "npc",
+          "position": [
+            5,
+            10
+          ],
+          "sprite": "young_woman",
+          "direction": "right",
+          "trigger": "action",
+          "blocksMovement": true,
+          "stepAnimation": true,
+          "movement": "fixed"
+        },
+        {
+          "id": "traveler_npc",
+          "kind": "npc",
+          "position": [
+            10,
+            10
+          ],
+          "sprite": "traveler",
+          "direction": "down",
+          "trigger": "action",
+          "blocksMovement": true,
+          "stepAnimation": true,
+          "movement": "fixed"
+        },
+        {
+          "id": "farmer_npc",
+          "kind": "npc",
+          "position": [
+            12,
+            10
+          ],
+          "sprite": "farmer",
+          "direction": "right",
+          "trigger": "action",
+          "blocksMovement": true,
+          "stepAnimation": true,
+          "movement": "fixed"
+        }
+      ],
+      "previewHero": [
+        9,
+        9
+      ],
+      "tileWalkable": [
+        [
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          true,
+          false,
+          false,
+          false,
+          true,
+          false,
+          true
+        ],
+        [
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false,
+          true,
+          false,
+          true
+        ],
+        [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          true,
+          true,
+          true,
+          false,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          true,
+          true,
+          true,
+          false,
+          true,
+          false,
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          true
+        ],
+        [
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true
+        ],
+        [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true
+        ],
+        [
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      ],
+      "eventCollisionCells": [
+        [
+          3,
+          5
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          12,
+          10
+        ]
+      ],
+      "previewPath": "previews/town.png"
+    },
+    "house_a": {
+      "id": "house_a",
+      "label": "民家A：畳の居間",
+      "width": 12,
+      "height": 9,
+      "layers": [
+        {
+          "editorLayer": 1,
+          "role": "base",
+          "cells": [
+            [null,null,null,null,null,null,null,null,null,null,null,null],
+            [null,"in.light","in.light","in.light","in.light","in.light","in.light","in.light","in.light","in.light","in.light",null],
+            [null,"in.light","in.light","in.light","in.light","in.light","in.light","in.light","in.light","in.light","in.light",null],
+            [null,"in.light","in.tatami","in.tatami","in.tatami","in.tatami","in.light","in.light","in.light","in.light","in.light",null],
+            [null,"in.light","in.tatami","in.tatami","in.tatami","in.tatami","in.light","in.light","in.light","in.light","in.light",null],
+            [null,"in.light","in.tatami","in.tatami","in.tatami","in.tatami","in.light","in.light","in.light","in.light","in.light",null],
+            [null,"in.light","in.tatami","in.tatami","in.tatami","in.tatami","in.light","in.light","in.light","in.light","in.light",null],
+            [null,"in.light","in.light","in.light","in.light","in.light","in.light","in.light","in.light","in.light","in.light",null],
+            [null,null,null,null,null,null,null,null,null,null,null,null]
+          ]
+        },
+        {
+          "editorLayer": 2,
+          "role": "ground_decal",
+          "cells": [
+            [null,null,null,null,null,null,null,null,null,null,null,null],
+            [null,null,null,null,null,null,null,null,null,null,null,null],
+            [null,null,null,null,null,null,null,null,null,null,null,null],
+            [null,null,null,null,null,null,null,null,null,null,null,null],
+            [null,null,null,null,null,null,null,null,null,null,null,null],
+            [null,null,null,"in.cushion","in.cushion",null,null,null,null,null,null,null],
+            [null,null,null,null,null,null,null,null,null,null,null,null],
+            [null,null,null,null,null,"in.threshold","in.threshold",null,null,null,null,null],
+            [null,null,null,null,null,null,null,null,null,null,null,null]
+          ]
+        },
+        {
+          "editorLayer": 3,
+          "role": "objects",
+          "cells": [
+            [null,null,null,null,null,null,null,null,null,null,null,null],
+            [null,"in.wood_tl","in.wood_straight","in.wood_window_l","in.wood_window_mid","in.wood_window_r","in.wood_post","in.wood_straight","in.wood_window_single","in.wood_straight","in.wood_tr",null],
+            [null,"in.wood_side_l","in.shelf",null,null,null,null,"in.pot","in.futon.0.0",null,"in.wood_side_r",null],
+            [null,"in.wood_side_l",null,null,null,null,null,null,"in.futon.0.1",null,"in.wood_side_r",null],
+            [null,"in.wood_side_l",null,"in.table.0.0","in.table.1.0",null,null,null,null,null,"in.wood_side_r",null],
+            [null,"in.wood_side_l",null,null,null,null,null,null,"in.hearth",null,"in.wood_side_r",null],
+            [null,"in.wood_side_l",null,null,null,null,null,null,null,null,"in.wood_side_r",null],
+            [null,"in.wood_bl","in.wood_lower","in.wood_lower","in.wood_door_l",null,null,"in.wood_door_r","in.wood_lower","in.wood_lower","in.wood_br",null],
+            [null,null,null,null,null,null,null,null,null,null,null,null]
+          ]
+        },
+        {
+          "editorLayer": 4,
+          "role": "foreground",
+          "cells": [
+            [null,null,null,null,null,null,null,null,null,null,null,null],
+            [null,null,null,null,null,null,null,null,null,null,null,null],
+            [null,null,null,null,null,null,null,null,null,null,null,null],
+            [null,null,null,null,null,null,null,null,null,null,null,null],
+            [null,null,null,null,null,null,null,null,null,null,null,null],
+            [null,null,null,null,null,null,null,null,null,null,null,null],
+            [null,null,null,null,null,null,null,null,null,null,null,null],
+            [null,null,null,null,null,null,null,null,null,null,null,null],
+            [null,null,null,null,null,null,null,null,null,null,null,null]
+          ]
+        }
+      ],
+      "events": [
+        {
+          "id": "return_town_a1",
+          "kind": "transfer",
+          "position": [
+            5,
+            7
+          ],
+          "trigger": "touch",
+          "destination": {
+            "map": "town",
+            "tile": [
+              4,
+              4
+            ],
+            "direction": "down"
+          }
+        },
+        {
+          "id": "return_town_a2",
+          "kind": "transfer",
+          "position": [
+            6,
+            7
+          ],
+          "trigger": "touch",
+          "destination": {
+            "map": "town",
+            "tile": [
+              4,
+              4
+            ],
+            "direction": "down"
+          }
+        }
+      ],
+      "previewHero": [
+        5,
+        6
+      ],
+      "tileWalkable": [
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          true,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          true,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          true,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          true,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      ],
+      "eventCollisionCells": [],
+      "previewPath": "previews/house_a.png"
+    },
+    "house_b": {
+      "id": "house_b",
+      "label": "民家B：地下入口",
+      "width": 12,
+      "height": 9,
+      "layers": [
+        {
+          "editorLayer": 1,
+          "role": "base",
+          "cells": [
+            [null,null,null,null,null,null,null,null,null,null,null,null],
+            [null,"in.board","in.board","in.board","in.board","in.board","in.board","in.board","in.board","in.board","in.board",null],
+            [null,"in.board","in.board","in.board","in.board","in.board","in.board","in.board","in.board","in.board","in.board",null],
+            [null,"in.board","in.board","in.board","in.board","in.board","in.board","in.board","in.board","in.board","in.board",null],
+            [null,"in.board","in.board","in.board","in.board","in.board","in.board","in.board","in.board","in.board","in.board",null],
+            [null,"in.board","in.board","in.board","in.board","in.board","in.board","in.board","in.board","in.board","in.board",null],
+            [null,"in.board","in.board","in.board","in.board","in.board","in.board","in.board","in.board","in.board","in.board",null],
+            [null,"in.board","in.board","in.board","in.board","in.board","in.board","in.board","in.board","in.board","in.board",null],
+            [null,null,null,null,null,null,null,null,null,null,null,null]
+          ]
+        },
+        {
+          "editorLayer": 2,
+          "role": "ground_decal",
+          "cells": [
+            [null,null,null,null,null,null,null,null,null,null,null,null],
+            [null,null,null,null,null,null,null,null,null,null,null,null],
+            [null,null,null,null,null,null,null,null,null,null,null,null],
+            [null,null,null,null,null,null,null,null,null,null,null,null],
+            [null,null,null,null,null,null,null,null,null,null,null,null],
+            [null,null,null,null,null,null,null,null,null,null,null,null],
+            [null,null,null,null,null,null,null,null,null,null,null,null],
+            [null,null,null,null,null,"in.threshold","in.threshold",null,null,null,null,null],
+            [null,null,null,null,null,null,null,null,null,null,null,null]
+          ]
+        },
+        {
+          "editorLayer": 3,
+          "role": "objects",
+          "cells": [
+            [null,null,null,null,null,null,null,null,null,null,null,null],
+            [null,"in.wood_tl","in.wood_straight","in.wood_window_l","in.wood_window_r","in.wood_straight","in.wood_post","in.wood_window_l","in.wood_window_r","in.wood_straight","in.wood_tr",null],
+            [null,"in.wood_side_l","in.shelf","in.shelf",null,null,null,"in.crate","in.stairs.0.0","in.stairs.1.0","in.wood_side_r",null],
+            [null,"in.wood_side_l",null,"in.table.0.0","in.table.1.0",null,null,"in.pot","in.stairs.0.1","in.stairs.1.1","in.wood_side_r",null],
+            [null,"in.wood_side_l",null,null,null,null,null,null,null,null,"in.wood_side_r",null],
+            [null,"in.wood_side_l","in.pot",null,null,null,null,null,"in.hearth",null,"in.wood_side_r",null],
+            [null,"in.wood_side_l",null,null,null,null,null,"in.candle",null,null,"in.wood_side_r",null],
+            [null,"in.wood_bl","in.wood_lower","in.wood_lower","in.wood_door_l",null,null,"in.wood_door_r","in.wood_lower","in.wood_lower","in.wood_br",null],
+            [null,null,null,null,null,null,null,null,null,null,null,null]
+          ]
+        },
+        {
+          "editorLayer": 4,
+          "role": "foreground",
+          "cells": [
+            [null,null,null,null,null,null,null,null,null,null,null,null],
+            [null,null,null,null,null,null,null,null,null,null,null,null],
+            [null,null,null,null,null,null,null,null,null,null,null,null],
+            [null,null,null,null,null,null,null,null,null,null,null,null],
+            [null,null,null,null,null,null,null,null,null,null,null,null],
+            [null,null,null,null,null,null,null,null,null,null,null,null],
+            [null,null,null,null,null,null,null,null,null,null,null,null],
+            [null,null,null,null,null,null,null,null,null,null,null,null],
+            [null,null,null,null,null,null,null,null,null,null,null,null]
+          ]
+        }
+      ],
+      "events": [
+        {
+          "id": "return_town_b1",
+          "kind": "transfer",
+          "position": [
+            5,
+            7
+          ],
+          "trigger": "touch",
+          "destination": {
+            "map": "town",
+            "tile": [
+              3,
+              10
+            ],
+            "direction": "down"
+          }
+        },
+        {
+          "id": "return_town_b2",
+          "kind": "transfer",
+          "position": [
+            6,
+            7
+          ],
+          "trigger": "touch",
+          "destination": {
+            "map": "town",
+            "tile": [
+              3,
+              10
+            ],
+            "direction": "down"
+          }
+        },
+        {
+          "id": "down_stairs_a",
+          "kind": "transfer",
+          "position": [
+            8,
+            3
+          ],
+          "trigger": "touch",
+          "destination": {
+            "map": "basement",
+            "tile": [
+              5,
+              2
+            ],
+            "direction": "down"
+          }
+        },
+        {
+          "id": "down_stairs_b",
+          "kind": "transfer",
+          "position": [
+            9,
+            3
+          ],
+          "trigger": "touch",
+          "destination": {
+            "map": "basement",
+            "tile": [
+              6,
+              2
+            ],
+            "direction": "down"
+          }
+        }
+      ],
+      "previewHero": [
+        5,
+        6
+      ],
+      "tileWalkable": [
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          false,
+          true,
+          true,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          true,
+          false,
+          false,
+          true,
+          true,
+          false,
+          true,
+          true,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          true,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          true,
+          true,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      ],
+      "eventCollisionCells": [],
+      "previewPath": "previews/house_b.png"
+    },
+    "shrine": {
+      "id": "shrine",
+      "label": "祠：守護ロボット",
+      "width": 12,
+      "height": 9,
+      "layers": [
+        {
+          "editorLayer": 1,
+          "role": "base",
+          "cells": [
+            [null,null,null,null,null,null,null,null,null,null,null,null],
+            [null,"in.stone","in.stone","in.stone","in.stone","in.stone","in.stone","in.stone","in.stone","in.stone","in.stone",null],
+            [null,"in.stone","in.stone","in.stone","in.stone","in.stone","in.stone","in.stone","in.stone","in.stone","in.stone",null],
+            [null,"in.stone","in.stone","in.stone","in.stone","in.sacred","in.sacred","in.stone","in.stone","in.stone","in.stone",null],
+            [null,"in.stone","in.stone","in.stone","in.stone","in.sacred","in.sacred","in.stone","in.stone","in.stone","in.stone",null],
+            [null,"in.stone","in.stone","in.stone","in.stone","in.sacred","in.sacred","in.stone","in.stone","in.stone","in.stone",null],
+            [null,"in.stone","in.stone","in.stone","in.stone","in.sacred","in.sacred","in.stone","in.stone","in.stone","in.stone",null],
+            [null,"in.stone","in.stone","in.stone","in.stone","in.sacred","in.sacred","in.stone","in.stone","in.stone","in.stone",null],
+            [null,null,null,null,null,null,null,null,null,null,null,null]
+          ]
+        },
+        {
+          "editorLayer": 2,
+          "role": "ground_decal",
+          "cells": [
+            [null,null,null,null,null,null,null,null,null,null,null,null],
+            [null,null,null,null,null,null,null,null,null,null,null,null],
+            [null,null,null,null,null,null,null,null,null,null,null,null],
+            [null,null,null,null,null,null,null,null,null,null,null,null],
+            [null,null,null,null,null,null,null,null,null,null,null,null],
+            [null,null,null,null,null,null,null,null,null,null,null,null],
+            [null,null,null,null,null,null,null,null,null,null,null,null],
+            [null,null,null,null,null,"in.threshold","in.threshold",null,null,null,null,null],
+            [null,null,null,null,null,null,null,null,null,null,null,null]
+          ]
+        },
+        {
+          "editorLayer": 3,
+          "role": "objects",
+          "cells": [
+            [null,null,null,null,null,null,null,null,null,null,null,null],
+            [null,"in.stone_tl","in.stone_straight","in.stone_post","in.stone_straight","in.stone_straight","in.stone_straight","in.stone_straight","in.stone_post","in.stone_straight","in.stone_tr",null],
+            [null,"in.stone_side_l",null,null,"in.altar.0.0","in.altar.1.0","in.altar.2.0",null,null,null,"in.stone_side_r",null],
+            [null,"in.stone_side_l",null,"in.candle","in.altar.0.1","in.altar.1.1","in.altar.2.1","in.candle",null,null,"in.stone_side_r",null],
+            [null,"in.stone_side_l",null,null,null,null,null,null,null,null,"in.stone_side_r",null],
+            [null,"in.stone_side_l",null,"in.candle",null,null,null,"in.candle",null,null,"in.stone_side_r",null],
+            [null,"in.stone_side_l",null,null,null,null,null,null,null,null,"in.stone_side_r",null],
+            [null,"in.stone_bl","in.stone_lower","in.stone_lower","in.stone_door_l",null,null,"in.stone_door_r","in.stone_lower","in.stone_lower","in.stone_br",null],
+            [null,null,null,null,null,null,null,null,null,null,null,null]
+          ]
+        },
+        {
+          "editorLayer": 4,
+          "role": "foreground",
+          "cells": [
+            [null,null,null,null,null,null,null,null,null,null,null,null],
+            [null,null,null,null,null,null,null,null,null,null,null,null],
+            [null,null,null,null,"in.rope.0.0","in.rope.1.0","in.rope.2.0",null,null,null,null,null],
+            [null,null,null,null,null,null,null,null,null,null,null,null],
+            [null,null,null,null,null,null,null,null,null,null,null,null],
+            [null,null,null,null,null,null,null,null,null,null,null,null],
+            [null,null,null,null,null,null,null,null,null,null,null,null],
+            [null,null,null,null,null,null,null,null,null,null,null,null],
+            [null,null,null,null,null,null,null,null,null,null,null,null]
+          ]
+        }
+      ],
+      "events": [
+        {
+          "id": "return_town_shrine1",
+          "kind": "transfer",
+          "position": [
+            5,
+            7
+          ],
+          "trigger": "touch",
+          "destination": {
+            "map": "town",
+            "tile": [
+              15,
+              4
+            ],
+            "direction": "down"
+          }
+        },
+        {
+          "id": "return_town_shrine2",
+          "kind": "transfer",
+          "position": [
+            6,
+            7
+          ],
+          "trigger": "touch",
+          "destination": {
+            "map": "town",
+            "tile": [
+              15,
+              4
+            ],
+            "direction": "down"
+          }
+        },
+        {
+          "id": "shrine_guardian",
+          "kind": "encounter",
+          "position": [
+            5,
+            5
+          ],
+          "sprite": "shrine_robot",
+          "direction": "down",
+          "trigger": "action",
+          "blocksMovement": true,
+          "stepAnimation": false,
+          "footprintCells": [
+            [
+              5,
+              4
+            ],
+            [
+              6,
+              4
+            ],
+            [
+              5,
+              5
+            ],
+            [
+              6,
+              5
+            ]
+          ],
+          "encounter": {
+            "type": "shooting",
+            "handler": "startShrineShooting",
+            "atlas": "shooting/ShrineRobot_Shooting.png",
+            "animationData": "shooting/ShrineRobot_Shooting.json",
+            "opening": [
+              "wake",
+              "takeoff",
+              "hover"
+            ],
+            "suggestedAttack": [
+              "charge",
+              "fire",
+              "hover"
+            ],
+            "projectileCue": {
+              "motion": "fire",
+              "frameIndexInMotion": 0
+            },
+            "postVictory": "markDefeatedAndRemoveCollision"
+          }
+        }
+      ],
+      "previewHero": [
+        5,
+        6
+      ],
+      "tileWalkable": [
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          true,
+          true,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          true,
+          false,
+          true,
+          true,
+          true,
+          false,
+          true,
+          true,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      ],
+      "eventCollisionCells": [
+        [
+          5,
+          4
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          5
+        ]
+      ],
+      "previewPath": "previews/shrine.png"
+    },
+    "south_road": {
+      "id": "south_road",
+      "label": "町はずれの道",
+      "width": 16,
+      "height": 10,
+      "layers": [
+        {
+          "editorLayer": 1,
+          "role": "base",
+          "cells": [
+            ["out.floor.grass","out.floor.grass","out.floor.grass","out.floor.grass","out.floor.grass","out.floor.grass","out.road.04-14-03-13","out.road.24-14-23-13","out.road.24-14-23-13","out.road.24-34-23-33","out.floor.grass","out.floor.grass","out.floor.grass","out.floor.grass","out.floor.grass","out.floor.grass"],
+            ["out.floor.grass","out.floor.grass","out.floor.grass","out.floor.grass","out.floor.grass","out.floor.grass","out.road.04-14-03-13","out.road.24-14-23-13","out.road.24-14-23-13","out.road.24-34-23-33","out.floor.grass","out.floor.grass","out.floor.grass","out.floor.grass","out.floor.grass","out.floor.grass"],
+            ["out.floor.grass","out.floor.grass","out.floor.grass","out.floor.grass","out.floor.grass","out.floor.grass","out.road.04-14-03-13","out.road.24-14-23-13","out.road.24-14-23-13","out.road.24-30-23-13","out.road.22-32-23-33","out.floor.grass","out.floor.grass","out.floor.grass","out.floor.grass","out.floor.grass"],
+            ["out.floor.grass","out.floor.grass","out.floor.grass","out.floor.grass","out.floor.grass","out.floor.grass","out.road.04-14-05-15","out.road.24-14-21-13","out.road.24-14-23-13","out.road.24-14-23-13","out.road.24-34-23-33","out.floor.grass","out.floor.grass","out.floor.grass","out.floor.grass","out.floor.grass"],
+            ["out.floor.grass","out.floor.grass","out.floor.grass","out.floor.grass","out.floor.grass","out.floor.grass","out.floor.grass","out.road.04-14-03-13","out.road.24-14-23-13","out.road.24-14-23-13","out.road.24-30-23-13","out.road.22-32-23-33","out.floor.grass","out.floor.grass","out.floor.grass","out.floor.grass"],
+            ["out.floor.grass","out.floor.grass","out.floor.grass","out.floor.grass","out.floor.grass","out.floor.grass","out.floor.grass","out.road.04-14-05-15","out.road.24-14-21-13","out.road.24-14-23-13","out.road.24-14-23-13","out.road.24-34-23-33","out.floor.grass","out.floor.grass","out.floor.grass","out.floor.grass"],
+            ["out.floor.grass","out.floor.grass","out.floor.grass","out.floor.grass","out.floor.grass","out.floor.grass","out.floor.grass","out.floor.grass","out.road.04-14-03-13","out.road.24-14-23-13","out.road.24-14-23-13","out.road.24-34-23-33","out.floor.grass","out.floor.grass","out.floor.grass","out.floor.grass"],
+            ["out.floor.grass","out.floor.grass","out.floor.grass","out.floor.grass","out.floor.grass","out.floor.grass","out.floor.grass","out.floor.grass","out.road.04-14-03-13","out.road.24-14-23-13","out.road.24-14-23-13","out.road.24-30-23-13","out.road.22-32-23-33","out.floor.grass","out.floor.grass","out.floor.grass"],
+            ["out.floor.grass","out.floor.grass","out.floor.grass","out.floor.grass","out.floor.grass","out.floor.grass","out.floor.grass","out.floor.grass","out.road.04-14-05-15","out.road.24-14-21-13","out.road.24-14-23-13","out.road.24-14-23-13","out.road.24-34-23-33","out.floor.grass","out.floor.grass","out.floor.grass"],
+            ["out.floor.grass","out.floor.grass","out.floor.grass","out.floor.grass","out.floor.grass","out.floor.grass","out.floor.grass","out.floor.grass","out.floor.grass","out.road.04-14-03-13","out.road.24-14-23-13","out.road.24-14-23-13","out.road.24-30-23-13","out.road.22-32-23-33","out.floor.grass","out.floor.grass"]
+          ]
+        },
+        {
+          "editorLayer": 2,
+          "role": "ground_decal",
+          "cells": [
+            [null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+            ["out.flowers",null,null,null,null,null,null,null,"out.gravel",null,null,"out.grass",null,null,null,null],
+            [null,null,"out.flowers",null,"out.flowers",null,null,null,null,null,null,null,null,"out.grass",null,null],
+            [null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+            [null,null,null,null,null,null,null,null,null,"out.gravel",null,null,null,null,null,null],
+            [null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+            [null,null,null,null,"out.flowers",null,null,null,null,null,null,null,null,null,"out.flowers",null],
+            [null,null,null,null,null,null,null,null,null,null,"out.gravel",null,null,null,null,null],
+            ["out.flowers",null,null,null,null,"out.grass",null,null,null,null,null,null,null,null,null,null],
+            [null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null]
+          ]
+        },
+        {
+          "editorLayer": 3,
+          "role": "objects",
+          "cells": [
+            ["out.wall","out.wall","out.wall","out.wall",null,null,null,null,null,null,null,null,"out.wall","out.wall","out.wall","out.wall"],
+            [null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+            [null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+            [null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+            [null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+            [null,null,null,null,null,null,null,null,null,null,null,null,"out.crownbase.0.0","out.crownbase.1.0","out.crownbase.2.0",null],
+            [null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+            [null,"out.cedarbase.0.0","out.cedarbase.1.0","out.cedarbase.2.0",null,null,null,null,null,null,null,null,null,null,null,null],
+            [null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+            [null,null,"out.crownbase.0.0","out.crownbase.1.0","out.crownbase.2.0",null,null,null,null,null,null,null,null,"out.cedarbase.0.0","out.cedarbase.1.0","out.cedarbase.2.0"]
+          ]
+        },
+        {
+          "editorLayer": 4,
+          "role": "foreground",
+          "cells": [
+            [null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+            [null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+            [null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+            [null,null,null,null,null,null,null,null,null,null,null,null,"out.crown.0.0","out.crown.1.0","out.crown.2.0",null],
+            [null,null,null,null,null,null,null,null,null,null,null,null,"out.crown.0.1","out.crown.1.1","out.crown.2.1",null],
+            [null,"out.cedar.0.0","out.cedar.1.0","out.cedar.2.0",null,null,null,null,null,null,null,null,null,null,null,null],
+            [null,"out.cedar.0.1","out.cedar.1.1","out.cedar.2.1",null,null,null,null,null,null,null,null,null,null,null,null],
+            [null,null,"out.crown.0.0","out.crown.1.0","out.crown.2.0",null,null,null,null,null,null,null,null,"out.cedar.0.0","out.cedar.1.0","out.cedar.2.0"],
+            [null,null,"out.crown.0.1","out.crown.1.1","out.crown.2.1",null,null,null,null,null,null,null,null,"out.cedar.0.1","out.cedar.1.1","out.cedar.2.1"],
+            [null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null]
+          ]
+        }
+      ],
+      "events": [
+        {
+          "id": "north_a",
+          "kind": "transfer",
+          "position": [
+            7,
+            0
+          ],
+          "trigger": "touch",
+          "destination": {
+            "map": "town",
+            "tile": [
+              9,
+              12
+            ],
+            "direction": "up"
+          }
+        },
+        {
+          "id": "north_b",
+          "kind": "transfer",
+          "position": [
+            8,
+            0
+          ],
+          "trigger": "touch",
+          "destination": {
+            "map": "town",
+            "tile": [
+              10,
+              12
+            ],
+            "direction": "up"
+          }
+        }
+      ],
+      "previewHero": [
+        7,
+        2
+      ],
+      "tileWalkable": [
+        [
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          true
+        ]
+      ],
+      "eventCollisionCells": [],
+      "previewPath": "previews/south_road.png"
+    },
+    "basement": {
+      "id": "basement",
+      "label": "地下室：保管庫",
+      "width": 12,
+      "height": 9,
+      "layers": [
+        {
+          "editorLayer": 1,
+          "role": "base",
+          "cells": [
+            [null,null,null,null,null,null,null,null,null,null,null,null],
+            [null,"in.stone","in.stone","in.stone","in.stone","in.stone","in.stone","in.stone","in.stone","in.stone","in.stone",null],
+            [null,"in.stone","in.stone","in.stone","in.stone","in.stone","in.stone","in.stone","in.stone","in.stone","in.stone",null],
+            [null,"in.stone","in.stone","in.stone","in.stone","in.stone","in.stone","in.stone","in.stone","in.stone","in.stone",null],
+            [null,"in.stone","in.stone","in.stone","in.stone","in.stone","in.stone","in.stone","in.stone","in.stone","in.stone",null],
+            [null,"in.stone_dark","in.stone_dark","in.stone_dark","in.stone_dark","in.stone_dark","in.stone_dark","in.stone_dark","in.stone_dark","in.stone_dark","in.stone_dark",null],
+            [null,"in.stone_dark","in.stone_dark","in.stone_dark","in.stone_dark","in.stone_dark","in.stone_dark","in.stone_dark","in.stone_dark","in.stone_dark","in.stone_dark",null],
+            [null,"in.stone_dark","in.stone_dark","in.stone_dark","in.stone_dark","in.stone_dark","in.stone_dark","in.stone_dark","in.stone_dark","in.stone_dark","in.stone_dark",null],
+            [null,null,null,null,null,null,null,null,null,null,null,null]
+          ]
+        },
+        {
+          "editorLayer": 2,
+          "role": "ground_decal",
+          "cells": [
+            [null,null,null,null,null,null,null,null,null,null,null,null],
+            [null,null,null,null,null,"in.threshold","in.threshold",null,null,null,null,null],
+            [null,null,null,null,null,null,null,null,null,null,null,null],
+            [null,null,null,null,null,null,null,null,null,null,null,null],
+            [null,null,null,null,null,null,null,null,null,null,null,null],
+            [null,null,null,null,null,null,null,null,null,null,null,null],
+            [null,null,null,null,null,null,null,null,null,null,null,null],
+            [null,null,null,null,null,null,null,null,null,null,null,null],
+            [null,null,null,null,null,null,null,null,null,null,null,null]
+          ]
+        },
+        {
+          "editorLayer": 3,
+          "role": "objects",
+          "cells": [
+            [null,null,null,null,null,null,null,null,null,null,null,null],
+            [null,"in.stone_tl","in.stone_straight","in.stone_straight","in.stone_straight",null,null,"in.stone_straight","in.stone_straight","in.stone_straight","in.stone_tr",null],
+            [null,"in.stone_side_l","in.crate","in.crate",null,null,null,null,"in.pot","in.shelf","in.stone_side_r",null],
+            [null,"in.stone_side_l",null,null,null,null,null,null,null,null,"in.stone_side_r",null],
+            [null,"in.stone_side_l",null,null,null,null,null,null,"in.crate","in.crate","in.stone_side_r",null],
+            [null,"in.stone_side_l",null,null,null,null,null,null,null,null,"in.stone_side_r",null],
+            [null,"in.stone_side_l","in.pot",null,null,null,null,null,null,"in.candle","in.stone_side_r",null],
+            [null,"in.stone_bl","in.stone_lower","in.stone_lower","in.stone_lower","in.stone_lower","in.stone_lower","in.stone_lower","in.stone_lower","in.stone_lower","in.stone_br",null],
+            [null,null,null,null,null,null,null,null,null,null,null,null]
+          ]
+        },
+        {
+          "editorLayer": 4,
+          "role": "foreground",
+          "cells": [
+            [null,null,null,null,null,null,null,null,null,null,null,null],
+            [null,null,null,null,null,null,null,null,null,null,null,null],
+            [null,null,null,null,null,null,null,null,null,null,null,null],
+            [null,null,null,null,null,null,null,null,null,null,null,null],
+            [null,null,null,null,null,null,null,null,null,null,null,null],
+            [null,null,null,null,null,null,null,null,null,null,null,null],
+            [null,null,null,null,null,null,null,null,null,null,null,null],
+            [null,null,null,null,null,null,null,null,null,null,null,null],
+            [null,null,null,null,null,null,null,null,null,null,null,null]
+          ]
+        }
+      ],
+      "events": [
+        {
+          "id": "up_stairs_a",
+          "kind": "transfer",
+          "position": [
+            5,
+            1
+          ],
+          "trigger": "touch",
+          "destination": {
+            "map": "house_b",
+            "tile": [
+              8,
+              4
+            ],
+            "direction": "down"
+          }
+        },
+        {
+          "id": "up_stairs_b",
+          "kind": "transfer",
+          "position": [
+            6,
+            1
+          ],
+          "trigger": "touch",
+          "destination": {
+            "map": "house_b",
+            "tile": [
+              9,
+              4
+            ],
+            "direction": "down"
+          }
+        }
+      ],
+      "previewHero": [
+        5,
+        2
+      ],
+      "tileWalkable": [
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      ],
+      "eventCollisionCells": [],
+      "previewPath": "previews/basement.png"
+    }
+  }
+}

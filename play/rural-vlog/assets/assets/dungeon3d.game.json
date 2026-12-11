@@ -1,0 +1,16 @@
+{
+  "fovDeg": 59.4,
+  "stepSeconds": 0.18,
+  "turnSeconds": 0.18,
+  "torchIntensity": 0.95,
+  "fogFar": 15.6,
+  "dungeonStyle": 0,
+  "artLook": 0,
+  "wallCourses": 11,
+  "stoneHue": 0.15,
+  "mossDensity": 0.6,
+  "grimeStrength": 0.75,
+  "crackDensity": 0.7,
+  "stoneSeed": 17,
+  "wallAccent": false
+}

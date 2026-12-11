@@ -1,0 +1,7 @@
+{
+  "playerSpeed": 290.0,
+  "bulletSpeed": 560.0,
+  "fireInterval": 0.12,
+  "bossMaxHp": 60,
+  "bossBulletSpeed": 210.0
+}

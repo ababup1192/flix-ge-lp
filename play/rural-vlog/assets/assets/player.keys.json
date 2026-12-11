@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "title": "操作（スマホ仮想パッド＆キー割り当て）",
+  "up": ["Up", "W"],
+  "down": ["Down", "S"],
+  "left": ["Left", "A"],
+  "right": ["Right", "D"],
+  "action": ["Space", "Z", "Enter"],
+  "dash": ["LeftShift", "RightShift"],
+  "items": ["I", "Tab"],
+  "back": ["X", "Escape"]
+}

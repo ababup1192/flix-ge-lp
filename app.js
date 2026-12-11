@@ -133,6 +133,10 @@
       "filter.3d": "3D / HD-2D",
       "filter.2d": "2D",
       "tag.detail": "詳細 ↗",
+      "game.ruralvlog.badge": "FEATURED SAMPLE · 4 GENRES IN 1",
+      "game.ruralvlog.title": "のどかな田舎町の日常Vログ",
+      "game.ruralvlog.desc":
+        "のどかな2D村RPGから始まり、地下3D迷宮・守護ロボット弾幕STG・横スクロールアクション・街中3Dカーレースまで1本に詰まった総合サンプル。PC・スマホ横持ち両対応。",
       "game.flyflyfly.title": "Fly!Fly!Fly!",
       "game.hd2d.title": "HD-2D 港町デモ",
       "game.saihate.title": "インターネット・サイハテ・ダンジョン",
@@ -374,6 +378,10 @@
       "filter.3d": "3D / HD-2D",
       "filter.2d": "2D / GIF",
       "tag.detail": "Details ↗",
+      "game.ruralvlog.badge": "FEATURED SAMPLE · 4 GENRES IN 1",
+      "game.ruralvlog.title": "Peaceful Rural Village Vlog",
+      "game.ruralvlog.desc":
+        "Starts as a cozy 2D village RPG and escalates into a 3D dungeon, robot bullet-hell STG, action platformer, and 3D city racing—all in one WebAssembly build for PC & mobile.",
       "game.flyflyfly.title": "Fly!Fly!Fly!",
       "game.hd2d.title": "HD-2D Harbor Town",
       "game.saihate.title": "Internet Saihate Dungeon",
