@@ -104,7 +104,8 @@
         <!-- Auto-advancing Video & Screenshot Showcase -->
         <div class="ne-showcase" aria-label="エディタ実画面プレビュー">
           <div class="ne-showcase-tabs" role="tablist" aria-label="画面の切り替え">
-            <button type="button" role="tab" aria-selected="true" class="ne-tab active" data-shot="live">▶ ライブプレビュー</button>
+            <button type="button" role="tab" aria-selected="true" class="ne-tab active" data-shot="rig2d">▶ 影絵 ⇄ 2Dリグ</button>
+            <button type="button" role="tab" aria-selected="false" class="ne-tab" data-shot="live">▶ ライブプレビュー</button>
             <button type="button" role="tab" aria-selected="false" class="ne-tab" data-shot="camera">▶ カメラ調整</button>
             <button type="button" role="tab" aria-selected="false" class="ne-tab" data-shot="portrait">立ち絵配置</button>
             <button type="button" role="tab" aria-selected="false" class="ne-tab" data-shot="audio">BGM・波形</button>
@@ -115,19 +116,19 @@
               <span class="ne-dot is-red"></span>
               <span class="ne-dot is-yellow"></span>
               <span class="ne-dot is-green"></span>
-              <span class="ne-window-title" id="ne-window-title">ゲームを遊びながら、その場でセリフと演出を編集</span>
+              <span class="ne-window-title" id="ne-window-title">影絵 ⇄ 独自 2D リグを即時切替（Live2D Cubism にも対応）</span>
               <a href="demo/" class="ne-window-try" data-ga-place="showcase_bar">デモで触る ↗</a>
             </div>
             <a href="demo/" class="ne-stage-link" data-ga-place="showcase_video" aria-label="ブラウザでお試しデモを開く">
               <video
                 id="ne-stage-video"
-                src="assets/live_preview.webm"
-                poster="assets/shot_overview.jpg"
+                src="assets/rig2d_toggle.webm"
+                poster="assets/shot_rig2d.jpg"
                 autoplay
                 muted
                 playsinline
                 preload="auto"
-                aria-label="左のゲーム画面と右の台本が連動し、セリフの編集がその場で反映される様子"
+                aria-label="影絵から Flix_GE 独自 2D リグへ切り替え、立ち絵が呼吸・瞬き・口パク・ポーズ変化する様子"
               ></video>
               <img
                 id="ne-stage-img"
@@ -139,7 +140,7 @@
               />
             </a>
             <figcaption class="ne-stage-caption" id="ne-stage-caption">
-              左のゲーム進行に合わせて台本が自動追従。セリフを直すと、その場でゲーム画面にすぐ反映されます。
+              外部 SDK 不要の Flix_GE 独自 2D リグで立ち絵が呼吸・瞬き・口パク・髪揺れ。デモ内の R キーで影絵と即時切替でき、Live2D（.moc3）にも対応します。
             </figcaption>
           </figure>
         </div>
@@ -516,8 +517,15 @@
   <script>
     // Hero interactive video/screenshot switcher (auto-advances when video ends)
     (function () {
-      var order = ["live", "camera", "portrait", "audio"];
+      var order = ["rig2d", "live", "camera", "portrait", "audio"];
       var shots = {
+        rig2d: {
+          type: "video",
+          src: "assets/rig2d_toggle.webm",
+          poster: "assets/shot_rig2d.jpg",
+          title: "影絵 ⇄ 独自 2D リグを即時切替（Live2D Cubism にも対応）",
+          caption: "外部 SDK 不要の Flix_GE 独自 2D リグで立ち絵が呼吸・瞬き・口パク・髪揺れ。デモ内の R キーで影絵と即時切替でき、Live2D（.moc3）にも対応します。"
+        },
         live: {
           type: "video",
           src: "assets/live_preview.webm",
@@ -553,7 +561,7 @@
       var titleEl = document.getElementById("ne-window-title");
       var captionEl = document.getElementById("ne-stage-caption");
       var tabs = document.querySelectorAll("[data-shot]");
-      var currentKey = "live";
+      var currentKey = "rig2d";
       var imgTimer = null;
 
       function clearImgTimer() {
