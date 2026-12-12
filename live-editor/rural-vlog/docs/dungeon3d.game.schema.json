@@ -1,0 +1,142 @@
+{
+  "sections": {
+    "fovDeg": {
+      "default": 59.4,
+      "group": "tuning",
+      "kind": "field",
+      "label": "カメラ視野角 FOV（度）",
+      "min": 45.0,
+      "max": 90.0,
+      "order": 1,
+      "type": "float"
+    },
+    "stepSeconds": {
+      "default": 0.18,
+      "group": "tuning",
+      "kind": "field",
+      "label": "1歩の移動時間（秒）",
+      "min": 0.08,
+      "max": 0.5,
+      "order": 2,
+      "type": "float"
+    },
+    "turnSeconds": {
+      "default": 0.18,
+      "group": "tuning",
+      "kind": "field",
+      "label": "90度旋回の時間（秒）",
+      "min": 0.08,
+      "max": 0.45,
+      "order": 3,
+      "type": "float"
+    },
+    "torchIntensity": {
+      "default": 0.95,
+      "group": "tuning",
+      "kind": "field",
+      "label": "たいまつ光量",
+      "min": 0.4,
+      "max": 4.0,
+      "order": 4,
+      "type": "float"
+    },
+    "fogFar": {
+      "default": 15.6,
+      "group": "tuning",
+      "kind": "field",
+      "label": "奥の霧の距離（m）",
+      "min": 6.0,
+      "max": 28.0,
+      "order": 5,
+      "type": "float"
+    },
+    "dungeonStyle": {
+      "default": 0,
+      "group": "tuning",
+      "kind": "field",
+      "label": "様式（0遺跡/1煉瓦/2神殿/3氷洞/4溶岩砦）",
+      "min": 0,
+      "max": 4,
+      "order": 6,
+      "type": "int"
+    },
+    "artLook": {
+      "default": 0,
+      "group": "tuning",
+      "kind": "field",
+      "label": "画風（0くっきりPBR / 1レトロPS1 / 2ペイント調）",
+      "min": 0,
+      "max": 2,
+      "order": 7,
+      "type": "int"
+    },
+    "wallCourses": {
+      "default": 11,
+      "group": "tuning",
+      "kind": "field",
+      "label": "石壁の段数（密度）",
+      "min": 6,
+      "max": 14,
+      "order": 8,
+      "type": "int"
+    },
+    "stoneHue": {
+      "default": 0.15,
+      "group": "tuning",
+      "kind": "field",
+      "label": "石の色味微調整",
+      "min": 0.0,
+      "max": 1.0,
+      "order": 9,
+      "type": "float"
+    },
+    "mossDensity": {
+      "default": 0.6,
+      "group": "tuning",
+      "kind": "field",
+      "label": "苔・氷霜の分布・濃さ",
+      "min": 0.0,
+      "max": 1.0,
+      "order": 10,
+      "type": "float"
+    },
+    "grimeStrength": {
+      "default": 0.75,
+      "group": "tuning",
+      "kind": "field",
+      "label": "水垂れ・濡れ床・煤汚れ",
+      "min": 0.0,
+      "max": 1.0,
+      "order": 11,
+      "type": "float"
+    },
+    "crackDensity": {
+      "default": 0.7,
+      "group": "tuning",
+      "kind": "field",
+      "label": "ひび割れの量",
+      "min": 0.0,
+      "max": 1.0,
+      "order": 12,
+      "type": "float"
+    },
+    "stoneSeed": {
+      "default": 17,
+      "group": "tuning",
+      "kind": "field",
+      "label": "石積み・模様シード",
+      "min": 1,
+      "max": 99,
+      "order": 13,
+      "type": "int"
+    },
+    "wallAccent": {
+      "default": false,
+      "group": "tuning",
+      "kind": "field",
+      "label": "壁の紋章・鉄格子装飾",
+      "order": 14,
+      "type": "bool"
+    }
+  }
+}

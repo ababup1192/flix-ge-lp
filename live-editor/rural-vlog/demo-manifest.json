@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "title": "のどかな田舎町の日常Vログ",
+    "designWidth": 816,
+    "designHeight": 624
+  },
+  "gameUrl": "../../play/rural-vlog/?fge=autoplay",
+  "docs": [
+    {
+      "id": "rpg",
+      "path": "assets/rpg.game.json",
+      "name": "RPG（村・会話）",
+      "docUrl": "./docs/rpg.game.json",
+      "schemaUrl": "./docs/rpg.game.schema.json"
+    },
+    {
+      "id": "dungeon3d",
+      "path": "assets/dungeon3d.game.json",
+      "name": "3D地下迷宮",
+      "docUrl": "./docs/dungeon3d.game.json",
+      "schemaUrl": "./docs/dungeon3d.game.schema.json"
+    },
+    {
+      "id": "boss_stg",
+      "path": "assets/boss_stg.game.json",
+      "name": "守護ロボットSTG",
+      "docUrl": "./docs/boss_stg.game.json",
+      "schemaUrl": "./docs/boss_stg.game.schema.json"
+    },
+    {
+      "id": "platformer",
+      "path": "assets/platformer.game.json",
+      "name": "跳躍アクション",
+      "docUrl": "./docs/platformer.game.json",
+      "schemaUrl": "./docs/platformer.game.schema.json"
+    },
+    {
+      "id": "race",
+      "path": "assets/race.game.json",
+      "name": "街中3Dレース",
+      "docUrl": "./docs/race.game.json",
+      "schemaUrl": "./docs/race.game.schema.json"
+    }
+  ]
+}

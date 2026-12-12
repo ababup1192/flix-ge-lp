@@ -1,0 +1,54 @@
+{
+  "sections": {
+    "playerSpeed": {
+      "default": 290.0,
+      "group": "tuning",
+      "kind": "field",
+      "label": "自機の移動速度（px/秒）",
+      "min": 140.0,
+      "max": 520.0,
+      "order": 1,
+      "type": "float"
+    },
+    "bulletSpeed": {
+      "default": 560.0,
+      "group": "tuning",
+      "kind": "field",
+      "label": "自機ショット速度（px/秒）",
+      "min": 260.0,
+      "max": 900.0,
+      "order": 2,
+      "type": "float"
+    },
+    "fireInterval": {
+      "default": 0.12,
+      "group": "tuning",
+      "kind": "field",
+      "label": "連射間隔（秒）",
+      "min": 0.05,
+      "max": 0.35,
+      "order": 3,
+      "type": "float"
+    },
+    "bossMaxHp": {
+      "default": 45,
+      "group": "tuning",
+      "kind": "field",
+      "label": "中ボスの最大HP",
+      "min": 10,
+      "max": 150,
+      "order": 4,
+      "type": "int"
+    },
+    "bossBulletSpeed": {
+      "default": 210.0,
+      "group": "tuning",
+      "kind": "field",
+      "label": "敵弾の速度（px/秒）",
+      "min": 100.0,
+      "max": 420.0,
+      "order": 5,
+      "type": "float"
+    }
+  }
+}

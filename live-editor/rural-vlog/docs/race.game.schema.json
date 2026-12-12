@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "長老グランプリ (3D カーレース)",
+  "type": "object",
+  "properties": {
+    "maxSpeed":   { "type": "number", "title": "最高速度 (m/s)",     "minimum": 18.0, "maximum": 55.0 },
+    "accel":      { "type": "number", "title": "加速力 (m/s²)",      "minimum": 10.0, "maximum": 45.0 },
+    "turnRate":   { "type": "number", "title": "ハンドル切れ角",     "minimum": 1.0,  "maximum": 3.2  },
+    "driftBoost": { "type": "number", "title": "ターボ倍率",         "minimum": 1.1,  "maximum": 1.6  },
+    "elderSkill": { "type": "number", "title": "長老の速さ (倍率)",  "minimum": 0.65, "maximum": 1.10 }
+  }
+}

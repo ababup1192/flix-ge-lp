@@ -1,0 +1,34 @@
+{
+  "sections": {
+    "moveSpeed": {
+      "default": 250.0,
+      "group": "tuning",
+      "kind": "field",
+      "label": "横移動の速さ（px/秒）",
+      "min": 120.0,
+      "max": 420.0,
+      "order": 1,
+      "type": "float"
+    },
+    "jumpVelocity": {
+      "default": 540.0,
+      "group": "tuning",
+      "kind": "field",
+      "label": "ジャンプ初速（px/秒）",
+      "min": 320.0,
+      "max": 760.0,
+      "order": 2,
+      "type": "float"
+    },
+    "gravity": {
+      "default": 1350.0,
+      "group": "tuning",
+      "kind": "field",
+      "label": "重力（px/秒²）",
+      "min": 700.0,
+      "max": 2200.0,
+      "order": 3,
+      "type": "float"
+    }
+  }
+}

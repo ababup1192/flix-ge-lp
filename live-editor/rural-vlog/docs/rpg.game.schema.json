@@ -1,0 +1,24 @@
+{
+  "sections": {
+    "moveTilesPerSec": {
+      "default": 4.2,
+      "group": "tuning",
+      "kind": "field",
+      "label": "歩く速さ（マス/秒）",
+      "min": 2.0,
+      "max": 10.0,
+      "order": 1,
+      "type": "float"
+    },
+    "textCharsPerSec": {
+      "default": 42.0,
+      "group": "tuning",
+      "kind": "field",
+      "label": "会話の文字送り（文字/秒）",
+      "min": 15.0,
+      "max": 120.0,
+      "order": 2,
+      "type": "float"
+    }
+  }
+}
