@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>星潮 / ASTRAL — Flix_GE Examples</title>
-  <meta name="description" content="深宇宙を飛び交う3万個の結晶。Flix_GE の WebGPU デモを15秒の映像とブラウザで体験できます。">
+  <meta name="description" content="深宇宙を飛び交う3万個の結晶。Flix_GE の WebGPU デモをブラウザで体験できます。">
   <link rel="canonical" href="https://flixge.dev/examples/">
   <link rel="icon" href="/assets/brand/flix_ge_icon_64.png">
   <meta property="og:type" content="website">
@@ -28,7 +28,7 @@
     .home { color: white; font: bold 17px system-ui, sans-serif; letter-spacing: -.03em }
     .home img { border-radius: 8px }
     .save { margin-left: auto }
-    video { display: block; width: 100%; aspect-ratio: 16/9; background: black; border-radius: 12px }
+    .preview { display: block; width: 100%; height: auto; border-radius: 12px }
     footer { padding: 25px 0 22px; justify-content: space-between; gap: 22px }
     h1 { margin: 0; gap: 20px; font: 650 clamp(30px, 4vw, 48px)/1.2 system-ui, sans-serif; letter-spacing: .12em }
     h1 span { color: #85e6f5; font-size: .42em; letter-spacing: .28em }
@@ -56,10 +56,8 @@
         MP4 · 15s
       </a>
     </nav>
-    <video controls muted playsinline loop preload="metadata" poster="astral.jpg"
-           src="astral.mp4" width="1920" style="height:auto" aria-label="3万個の結晶が銀河、螺旋、ワープの順に軌道を変え、衝撃波で広がる無音の映像">
-      <a href="astral.mp4">星潮の映像を見る</a>
-    </video>
+    <img class="preview" src="astral.jpg" width="1920" height="1080" fetchpriority="high"
+         alt="青や金色に輝く3万個の結晶が深宇宙に渦巻く銀河を描く、星潮のプレイ画面">
     <footer>
       <div>
         <h1>ASTRAL <span>星潮</span></h1>
@@ -71,10 +69,5 @@
       </a>
     </footer>
   </main>
-  <script>
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !navigator.connection?.saveData) {
-      document.querySelector('video').play().catch(() => {});
-    }
-  </script>
 </body>
 </html>
