@@ -57,11 +57,12 @@
 
 /* Split Hero */
 #quickstart {
-  padding: 116px 0 0;
+  padding-top: 0;
+  scroll-margin-top: 96px;
 }
 
 .ne-hero {
-  padding: 68px 0;
+  padding: 116px 0 40px;
 }
 
 .ne-hero-grid {
@@ -883,12 +884,8 @@
 }
 
 @media (max-width: 640px) {
-  #quickstart {
-    padding-top: 102px;
-  }
-
   .ne-hero {
-    padding: 48px 0;
+    padding: 102px 0 28px;
   }
 
   .ne-section {
