@@ -57,8 +57,16 @@
 
 /* Split Hero */
 #quickstart {
-  padding-top: 0;
   scroll-margin-top: 96px;
+}
+
+#quickstart h2 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+#quickstart .prompt-note {
+  margin: 4px 0 12px;
 }
 
 .ne-hero {

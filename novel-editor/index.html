@@ -76,59 +76,48 @@
           </div>
 
           <h1 class="hero-title ne-hero-title">
-            書いて、動かして、<br />AIと仕上げる<br />ノベル制作ツール。
+            AIと作る、<br />ノベル制作ツール。
           </h1>
+          <p class="hero-subtitle ne-hero-subtitle">作りたい物語を伝えると、AIが最初の台本を用意します。ゲームを遊びながら、セリフや演出を編集できます。</p>
 
-          <p class="hero-subtitle ne-hero-subtitle">
-            プロットから最初の動く台本を AI と一緒に作り、左のゲームを遊びながら右でセリフや演出をその場で調整。
-            むずかしいコードを書かずに、こだわりのノベルゲームを形にできます。
-          </p>
-
-          <!-- Instant clarity platform badges -->
-          <div class="ne-platform-bar" aria-label="対応出力と画面サイズ">
-            <span class="ne-plat-pill"><span class="ne-plat-ico" aria-hidden="true">💻</span>PC（Windows / Mac）対応</span>
-            <span class="ne-plat-pill"><span class="ne-plat-ico" aria-hidden="true">🌐</span>ブラウザ・スマホで公開</span>
-            <span class="ne-plat-pill"><span class="ne-plat-ico" aria-hidden="true">📱</span>縦画面・横画面どちらもOK</span>
-          </div>
-
-          <div class="hero-ctas ne-hero-ctas">
-            <a href="demo/" class="btn btn-primary ne-cta-main">▶ ブラウザで今すぐ試す（無料）</a>
-            <a href="#quickstart" class="btn btn-glass">一文で始める</a>
-          </div>
-
-          <p class="ne-hero-note">
-            インストール不要・アカウント登録不要。サンプル作品をその場で書き換えて遊べます。
-          </p>
+          <section id="quickstart" class="prompt-card" aria-labelledby="ne-start-title">
+            <h2 id="ne-start-title">一文で始める</h2>
+            <p class="prompt-note">Claude Code または Codex に、この一文を貼り付けてください。</p>
+            <div class="prompt-composer">
+              <p id="novel-quickstart-prompt-text" class="prompt-text">Flix Game Engine でノベルゲームを作りたいです。https://flixge.dev/novel-editor/ai-setup/ の手順でセットアップし、作りたい物語を私に聞いてから 1 本作り、ライブエディタを起動して見せてください。</p>
+            </div>
+            <button type="button" class="copy-btn prompt-copy-btn" data-copy-target="novel-quickstart-prompt-text"><span>この一文をコピー</span></button>
+          </section>
         </div>
 
         <!-- Auto-advancing Video & Screenshot Showcase -->
         <div class="ne-showcase" aria-label="エディタ実画面プレビュー">
           <div class="ne-showcase-tabs" role="tablist" aria-label="画面の切り替え">
-            <button type="button" role="tab" aria-selected="true" class="ne-tab active" data-shot="rig2d">▶ 影絵 ⇄ 2Dリグ</button>
-            <button type="button" role="tab" aria-selected="false" class="ne-tab" data-shot="live">▶ ライブプレビュー</button>
+            <button type="button" role="tab" aria-selected="true" class="ne-tab active" data-shot="live">▶ ライブプレビュー</button>
+            <button type="button" role="tab" aria-selected="false" class="ne-tab" data-shot="rig2d">▶ 影絵 ⇄ 2Dリグ</button>
             <button type="button" role="tab" aria-selected="false" class="ne-tab" data-shot="camera">▶ カメラ調整</button>
             <button type="button" role="tab" aria-selected="false" class="ne-tab" data-shot="portrait">立ち絵配置</button>
             <button type="button" role="tab" aria-selected="false" class="ne-tab" data-shot="audio">BGM・波形</button>
           </div>
 
           <figure class="ne-window-frame">
-            <div class="ne-window-bar" aria-hidden="true">
+            <div class="ne-window-bar">
               <span class="ne-dot is-red"></span>
               <span class="ne-dot is-yellow"></span>
               <span class="ne-dot is-green"></span>
-              <span class="ne-window-title" id="ne-window-title">影絵 ⇄ 独自 2D リグを即時切替（Live2D Cubism にも対応）</span>
+              <span class="ne-window-title" id="ne-window-title">ゲームを遊びながら、その場でセリフと演出を編集</span>
               <a href="demo/" class="ne-window-try" data-ga-place="showcase_bar">デモで触る ↗</a>
             </div>
             <a href="demo/" class="ne-stage-link" data-ga-place="showcase_video" aria-label="ブラウザでお試しデモを開く">
               <video
                 id="ne-stage-video"
-                src="assets/rig2d_toggle.webm"
-                poster="assets/shot_rig2d.jpg"
+                src="assets/live_preview.webm"
+                poster="assets/shot_overview.jpg"
                 autoplay
                 muted
                 playsinline
                 preload="auto"
-                aria-label="影絵から Flix_GE 独自 2D リグへ切り替え、立ち絵が呼吸・瞬き・口パク・ポーズ変化する様子"
+                aria-labelledby="ne-window-title"
               ></video>
               <img
                 id="ne-stage-img"
@@ -140,43 +129,9 @@
               />
             </a>
             <figcaption class="ne-stage-caption" id="ne-stage-caption">
-              外部 SDK 不要の Flix_GE 独自 2D リグで立ち絵が呼吸・瞬き・口パク・髪揺れ。デモ内の R キーで影絵と即時切替でき、Live2D（.moc3）にも対応します。
+              左のゲーム進行に合わせて台本が自動追従。セリフを直すと、その場でゲーム画面にすぐ反映されます。
             </figcaption>
           </figure>
-        </div>
-      </div>
-    </section>
-
-    <section id="quickstart" class="ne-section">
-      <div class="container">
-        <div class="cta-box">
-          <div class="cta-left">
-            <p class="section-kicker">GET STARTED IN ONE SENTENCE</p>
-            <h2 class="cta-title">一文で始める</h2>
-            <p class="cta-desc">
-              Claude の Code タブ / Claude Code、または Codex アプリ / CLI に、この一文を貼り付けてください。
-            </p>
-          </div>
-
-          <div class="prompt-card prompt-card-full">
-            <div class="prompt-card-head">
-              <span class="prompt-support">Claude / Codex 対応</span>
-              <div class="prompt-badges" aria-hidden="true">
-                <span class="prompt-badge">Claude</span>
-                <span class="prompt-badge is-codex">Codex</span>
-              </div>
-            </div>
-            <div class="prompt-composer">
-              <p id="novel-quickstart-prompt-text" class="prompt-text">Flix Game Engine でノベルゲームを作りたいです。https://flixge.dev/novel-editor/ai-setup/ の手順でセットアップし、作りたい物語を私に聞いてから 1 本作り、ライブエディタを起動して見せてください。</p>
-              <span class="prompt-send" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
-              </span>
-            </div>
-            <button type="button" class="copy-btn prompt-copy-btn" data-copy-target="novel-quickstart-prompt-text">
-              <span>この一文をコピー</span>
-            </button>
-            <p class="prompt-note">Node.js やコマンド操作は不要。AI がノベル用プラグインを組み込み、ブラウザのライブエディタまで自動で起動します。</p>
-          </div>
         </div>
       </div>
     </section>
@@ -554,7 +509,7 @@ bin/fge live --kind novel</code></pre>
   <script>
     // Hero interactive video/screenshot switcher (auto-advances when video ends)
     (function () {
-      var order = ["rig2d", "live", "camera", "portrait", "audio"];
+      var order = ["live", "rig2d", "camera", "portrait", "audio"];
       var shots = {
         rig2d: {
           type: "video",
@@ -598,7 +553,7 @@ bin/fge live --kind novel</code></pre>
       var titleEl = document.getElementById("ne-window-title");
       var captionEl = document.getElementById("ne-stage-caption");
       var tabs = document.querySelectorAll("[data-shot]");
-      var currentKey = "rig2d";
+      var currentKey = order[0];
       var imgTimer = null;
 
       function clearImgTimer() {
