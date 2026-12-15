@@ -140,8 +140,8 @@
   }
 </style>
 <meta name="apple-mobile-web-app-title" content="Crest Harbor">
-<link rel="manifest" href="manifest.webmanifest?v=7bc09d4a8b80">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=7bc09d4a8b80">
+<link rel="manifest" href="manifest.webmanifest?v=48e738dead83">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=48e738dead83">
 <script>
 // fge-switches.js — 頁の旗の読み手。URL の ?fge=<語>,<語>,… と、道具が頁より先に入れる window.fgeDev と、前の鍵（?fps=1 など）を 1 つの形にする。
 // 書き出し（bin/fge export-web）が index.html の頭と sw.js に中身を埋める。字の決まりは docs/web-export.md の「頁の旗」。
@@ -277,7 +277,7 @@ function fgePageSwitches() {
 </script>
 <script>
 (function () {
-  var baked = "7bc09d4a8b80";
+  var baked = "48e738dead83";
   var preload = [["bundle.json", "fetch"], ["classes.wasm.br", "fetch"], ["brotli-decode.js", "script"], ["wasm-gc-runtime.js", "script"], ["fge-web.js", "script"]];
   var warmed = "";
   function warm(v) {
@@ -332,7 +332,7 @@ function fgePageSwitches() {
   });
 })();
 </script>
-</head>
+<style>#fge-audio-unlock {display:none !important}</style></head>
 <body>
 <canvas id="fge-canvas" tabindex="0"></canvas>
 <div id="fge-pad"></div>
@@ -365,6 +365,89 @@ fgeBootVersion.then(function (v) {
     document.body.appendChild(s);
   });
 });
+</script>
+<script>
+(() => {
+  if (!navigator.maxTouchPoints) return;
+  const canvas = document.getElementById('fge-canvas');
+  const pad = document.createElement('div');
+  pad.id = 'crest-stick';
+  pad.innerHTML = '<i></i><span>移動</span>';
+  const style = document.createElement('style');
+  style.textContent = `
+    #crest-stick {position:fixed;left:max(7vw,env(safe-area-inset-left));bottom:max(9vh,env(safe-area-inset-bottom));width:96px;height:96px;
+      border-radius:50%;border:1px solid #ffefd99c;background:#15100c42;z-index:7;pointer-events:none;color:white;
+      font:600 12px system-ui;text-shadow:0 1px 4px #000;display:grid;place-items:center}
+    #crest-stick i {width:38px;height:38px;border-radius:50%;background:#fff0d89c;box-shadow:0 1px 5px #0005}
+    #crest-stick span {position:absolute;bottom:6px}
+    #crest-stick.active span {display:none}
+    #fge-canvas {touch-action:none}
+  `;
+  document.head.append(style);
+  const ready = setInterval(() => {
+    if (!(window.fgeFrameNo > 2)) return;
+    clearInterval(ready);
+    document.body.append(pad);
+  }, 200);
+  const held = new Set();
+  function key(code, down) {
+    if (held.has(code) === down) return;
+    if (down) held.add(code); else held.delete(code);
+    window.dispatchEvent(new KeyboardEvent(down ? 'keydown' : 'keyup', {code}));
+  }
+  let move, look;
+  function drive(x,y) {
+    const r = Math.hypot(x,y), scale = 35 / Math.max(35,r);
+    pad.firstChild.style.transform = 'translate('+x*scale+'px,'+y*scale+'px)';
+    const threshold = Math.max(7, r*0.39);
+    key('KeyW', y < -threshold); key('KeyS', y > threshold);
+    key('KeyA', x < -threshold); key('KeyD', x > threshold);
+    key('ShiftLeft', r > 62);
+  }
+  function release(id) {
+    if (move && move.id === id) {
+      move = null; drive(0,0); pad.classList.remove('active');
+      pad.style.cssText = '';
+    }
+    if (look && look.id === id) {
+      look = null; window.fgePointer.buttons[0] = false;
+    }
+  }
+  function reset() { release(move?.id); release(look?.id); }
+  for (const name of ['blur','resize','pagehide']) window.addEventListener(name,reset);
+  document.addEventListener('visibilitychange',reset);
+  canvas.addEventListener('lostpointercapture', e => release(e.pointerId));
+  canvas.addEventListener('pointerdown', e => {
+    if (e.pointerType !== 'touch' || !pad.isConnected) return;
+    const x=e.clientX,y=e.clientY,id=e.pointerId;
+    const left = x < innerWidth*0.46;
+    if (left ? move : look) return;
+    e.stopImmediatePropagation();
+    canvas.setPointerCapture(id);
+    if (left) {
+      const b=pad.getBoundingClientRect(), cx=b.left+b.width/2, cy=b.top+b.height/2;
+      const near=Math.hypot(x-cx,y-cy)<50;
+      move={id,x:near?cx:x,y:near?cy:y};
+      pad.style.left=(move.x-b.width/2)+'px'; pad.style.top=(move.y-b.height/2)+'px';
+      pad.classList.add('active');
+      drive(x-move.x,y-move.y);
+    } else {
+      look={id,x,y}; window.fgePointer.buttons[0]=true;
+    }
+  },true);
+  canvas.addEventListener('pointermove', e => {
+    const x=e.clientX,y=e.clientY;
+    if (move?.id===e.pointerId) drive(x-move.x,y-move.y);
+    else if (look?.id===e.pointerId) {
+      const k=1550/Math.max(innerWidth,innerHeight);
+      window.fgePointer.dx+=(x-look.x)*k;
+      window.fgePointer.dy+=(y-look.y)*k;
+      look.x=x; look.y=y;
+    } else return;
+    e.stopImmediatePropagation();
+  },true);
+  for (const name of ['pointerup','pointercancel']) canvas.addEventListener(name,e=>release(e.pointerId),true);
+})();
 </script>
 </body>
 </html>
