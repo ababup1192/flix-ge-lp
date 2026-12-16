@@ -1,12 +1,25 @@
 <!doctype html><html lang=ja><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>3Dゲームの自動テストとAI修正 | Flix_GE</title>
 <link rel="canonical" href="https://flixge.dev/testing.html">
-<link rel="icon" href="/flix_ge_icon_64.png" type="image/png">
-<meta name="description" content="3Dゲームの自動テストとAI修正 | Flix_GE。Windows・macOS・Linuxで始められるオープンソースのゲームエンジン。AIと一緒にゲームを作り、Webで遊びながら調整できます。">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Flix_GE">
-<meta property="og:url" content="https://flixge.dev/testing.html"><meta property="og:title" content="3Dゲームの自動テストとAI修正 | Flix_GE">
-<meta property="og:description" content="3Dゲームの自動テストとAI修正 | Flix_GE。Windows・macOS・Linuxで始められるオープンソースのゲームエンジン。AIと一緒にゲームを作り、Webで遊びながら調整できます。"><meta property="og:image" content="https://flixge.dev/assets/ogp.png">
+<meta name="description" content="扉を開けても通れない不具合を再現。AIによる修正とリトライ追加の前後を9種類の更新頻度で検証しました。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Flix_GE">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:url" content="https://flixge.dev/testing.html">
+<meta property="og:title" content="3Dゲームの自動テストとAI修正 | Flix_GE">
+<meta property="og:description" content="扉を開けても通れない不具合を再現。AIによる修正とリトライ追加の前後を9種類の更新頻度で検証しました。">
+<meta property="og:image" content="https://flixge.dev/assets/ogp-crest-6d45f97.jpg">
+<meta property="og:image:secure_url" content="https://flixge.dev/assets/ogp-crest-6d45f97.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Flix_GEのトップ画面。AIと作るゲームエンジンのロゴと、夜の港町CREST Harbor。">
 <meta name="twitter:card" content="summary_large_image">
-
+<meta name="twitter:creator" content="@ababupdownba">
+<meta name="twitter:title" content="3Dゲームの自動テストとAI修正 | Flix_GE">
+<meta name="twitter:description" content="扉を開けても通れない不具合を再現。AIによる修正とリトライ追加の前後を9種類の更新頻度で検証しました。">
+<meta name="twitter:image" content="https://flixge.dev/assets/ogp-crest-6d45f97.jpg">
+<meta name="twitter:image:alt" content="Flix_GEのトップ画面。AIと作るゲームエンジンのロゴと、夜の港町CREST Harbor。">
+<link rel="icon" href="/flix_ge_icon_64.png" type="image/png">
 <style>
 *{box-sizing:border-box}html{scroll-padding-top:64px;background:#030405;color:#eef2f5;font:16px Arial,"Hiragino Sans",sans-serif;--a:#3ee6f0;--l:1px solid #ffffff20}body,h1,h2,h3{margin:0}a{color:inherit;text-decoration:none}a:hover{color:var(--a)}.w{width:min(1200px,100% - 80px);margin:auto}header{position:fixed;top:0;width:100%;z-index:10;background:#03050999;backdrop-filter:blur(16px);border-bottom:var(--l)}nav,.row,.brand{display:flex;gap:28px;align-items:center}nav{height:64px;font-size:14px}.brand{font-size:22px;letter-spacing:-1px;font-weight:bold;gap:9px}.brand img{width:32px}nav .btn{margin-left:auto;padding:11px 20px;font-size:14px}.btn,button{background:var(--a);color:#001417;padding:15px 26px;font:bold 15px Arial,sans-serif;border:0;cursor:pointer;box-shadow:0 0 24px #3ee6f044;display:inline-block}.btn:hover,button:hover{background:#9dfaff;color:black}
 #hero{min-height:100svh;display:flex;align-items:end;position:relative;isolation:isolate;padding:110px 0 10vh;background:#03050a}#hero .w{margin-block:0}#hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#03050a 0%,#03050ab0 38%,transparent 84%),linear-gradient(transparent 50%,#030405c9),var(--pic,url(crest.jpg)) center/cover}
