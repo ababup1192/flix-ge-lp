@@ -1,0 +1,36 @@
+{
+  "meta": {
+    "title": "CREST Harbor",
+    "designWidth": 1280,
+    "designHeight": 720,
+    "live": {
+      "events": {
+        "move:start": {
+          "icon": "👣",
+          "label": "移動開始"
+        },
+        "move:stop": {
+          "icon": "⏹",
+          "label": "停止"
+        }
+      }
+    },
+    "resources": [
+      {
+        "id": "game",
+        "pattern": "harbor.json"
+      }
+    ]
+  },
+  "gameUrl": "./game/?fge=autoplay,autostart,nosw",
+  "docs": [
+    {
+      "id": "game",
+      "name": "CREST Harbor",
+      "role": "preview-color",
+      "path": "harbor.json",
+      "docUrl": "./docs/harbor.json",
+      "schemaUrl": "./docs/harbor.schema.json"
+    }
+  ]
+}

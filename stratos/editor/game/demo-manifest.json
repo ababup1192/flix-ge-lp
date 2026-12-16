@@ -1,0 +1,82 @@
+{
+  "protocolVersion": 1,
+  "liveDemoBridge": true,
+  "gameUrl": "./game/?fge=autoplay",
+  "meta": {
+    "title": "STRATOS",
+    "designWidth": 960,
+    "designHeight": 540
+  },
+  "docs": [
+    {
+      "id": "game",
+      "path": "assets/stratos.game.json",
+      "name": "文言",
+      "schemaPath": "assets/game.schema.json",
+      "role": "tuning",
+      "docUrl": "./docs/assets/stratos.game.json",
+      "url": "./docs/assets/stratos.game.json",
+      "schemaUrl": "./docs/assets/game.schema.json"
+    },
+    {
+      "id": "look",
+      "path": "assets/stratos.look.json",
+      "name": "昼の見た目（太陽と影・空と霞・ポストプロセス）",
+      "schemaPath": "assets/look.schema.json",
+      "role": "material",
+      "docUrl": "./docs/assets/stratos.look.json",
+      "url": "./docs/assets/stratos.look.json",
+      "schemaUrl": "./docs/assets/look.schema.json"
+    },
+    {
+      "id": "walk",
+      "path": "assets/stratos.walk.json",
+      "name": "歩きとカメラの手触り",
+      "schemaPath": "assets/walk.schema.json",
+      "role": "tuning",
+      "docUrl": "./docs/assets/stratos.walk.json",
+      "url": "./docs/assets/stratos.walk.json",
+      "schemaUrl": "./docs/assets/walk.schema.json"
+    },
+    {
+      "id": "keys",
+      "path": "assets/player.keys.json",
+      "name": "キー割り当て（どのキーで動かすか）",
+      "schemaPath": "assets/keys.schema.json",
+      "role": "tuning",
+      "docUrl": "./docs/assets/player.keys.json",
+      "url": "./docs/assets/player.keys.json",
+      "schemaUrl": "./docs/assets/keys.schema.json"
+    },
+    {
+      "id": "places",
+      "path": "assets/stratos.places.json",
+      "name": "場所（flow の walk の行き先）",
+      "schemaPath": "assets/places.schema.json",
+      "role": "tuning",
+      "docUrl": "./docs/assets/stratos.places.json",
+      "url": "./docs/assets/stratos.places.json",
+      "schemaUrl": "./docs/assets/places.schema.json"
+    },
+    {
+      "id": "scenes",
+      "path": "assets/stratos.scenes.json",
+      "name": "場面の説明（ギャラリーに出る題と一言）",
+      "schemaPath": "assets/scenes.schema.json",
+      "role": "tuning",
+      "docUrl": "./docs/assets/stratos.scenes.json",
+      "url": "./docs/assets/stratos.scenes.json",
+      "schemaUrl": "./docs/assets/scenes.schema.json"
+    },
+    {
+      "id": "project",
+      "path": "project.json",
+      "name": "ゲームの題・画面",
+      "schemaPath": "project.schema.json",
+      "role": "tuning",
+      "docUrl": "./docs/project.json",
+      "url": "./docs/project.json",
+      "schemaUrl": "./docs/project.schema.json"
+    }
+  ]
+}

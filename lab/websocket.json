@@ -1,0 +1,61 @@
+{
+  "sample": "Flix_GE examples/netplay-demo",
+  "server": "Java 25, prebuilt server.jar, 20 Hz, max connections configured at 8",
+  "clients": "2 headless Chrome Web clients, same machine, loopback WebSocket, one active and one idle",
+  "durationSecondsPerRun": 10,
+  "activity": "After warm-up, alternate D and A every second, held for approximately 730 ms each, with Space every other second.",
+  "scope": "WebSocket message payload bytes observed at clients via Playwright. Excludes setup, downloads, protocol overhead and billing. Health readiness is elapsed time from server process launch to first successful HTTP health check, polling every 25 ms. Sequential runs with fresh server and clients.",
+  "runs": [
+    {
+      "run": 1,
+      "healthReadyMs": 123.22,
+      "activeUploadBytes": 564,
+      "activeDownloadBytes": 3174,
+      "idleUploadBytes": 230,
+      "idleDownloadBytes": 3174,
+      "totalOutboundPayloadBytes": 6348,
+      "activeUploadFrames": 28,
+      "activeDownloadFrames": 200,
+      "idleUploadFrames": 10,
+      "idleDownloadFrames": 200
+    },
+    {
+      "run": 2,
+      "healthReadyMs": 91.83,
+      "activeUploadBytes": 748,
+      "activeDownloadBytes": 3372,
+      "idleUploadBytes": 230,
+      "idleDownloadBytes": 3372,
+      "totalOutboundPayloadBytes": 6744,
+      "activeUploadFrames": 36,
+      "activeDownloadFrames": 200,
+      "idleUploadFrames": 10,
+      "idleDownloadFrames": 200
+    },
+    {
+      "run": 3,
+      "healthReadyMs": 65.05,
+      "activeUploadBytes": 564,
+      "activeDownloadBytes": 3184,
+      "idleUploadBytes": 230,
+      "idleDownloadBytes": 3184,
+      "totalOutboundPayloadBytes": 6368,
+      "activeUploadFrames": 28,
+      "activeDownloadFrames": 201,
+      "idleUploadFrames": 10,
+      "idleDownloadFrames": 201
+    }
+  ],
+  "median": {
+    "healthReadyMs": 91.83,
+    "activeUploadBytes": 564,
+    "activeDownloadBytes": 3184,
+    "idleUploadBytes": 230,
+    "idleDownloadBytes": 3184,
+    "totalOutboundPayloadBytes": 6368,
+    "activeUploadFrames": 28,
+    "activeDownloadFrames": 200,
+    "idleUploadFrames": 10,
+    "idleDownloadFrames": 200
+  }
+}

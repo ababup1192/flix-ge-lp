@@ -1,0 +1,649 @@
+{
+  "version": 2,
+  "note": "bin/fge yarn build が assets/talk/01_start.yarn assets/talk/02_walk.yarn assets/talk/03_ending.yarn から書いた木。手で直さない（.yarn を直して build する）",
+  "vocab": "assets/talk/vocab.json",
+  "files": [
+    "assets/talk/01_start.yarn",
+    "assets/talk/02_walk.yarn",
+    "assets/talk/03_ending.yarn"
+  ],
+  "variables": [
+    {
+      "name": "$trust",
+      "value": 0,
+      "file": "assets/talk/01_start.yarn",
+      "line": 3
+    },
+    {
+      "name": "$told",
+      "value": false,
+      "file": "assets/talk/01_start.yarn",
+      "line": 4
+    }
+  ],
+  "nodes": [
+    {
+      "title": "Start",
+      "file": "assets/talk/01_start.yarn",
+      "line": 1,
+      "headers": [],
+      "body": [
+        {
+          "kind": "command",
+          "line": 5,
+          "name": "bg",
+          "args": [
+            "school_gate",
+            "grade=evening",
+            "transition=black",
+            "time=1.5"
+          ]
+        },
+        {
+          "kind": "command",
+          "line": 6,
+          "name": "window",
+          "args": [
+            "bottom"
+          ]
+        },
+        {
+          "kind": "command",
+          "line": 7,
+          "name": "audio",
+          "args": [
+            "se",
+            "se_chime"
+          ]
+        },
+        {
+          "kind": "line",
+          "line": 8,
+          "text": "Someone tapped my shoulder at the school gate."
+        },
+        {
+          "kind": "command",
+          "line": 9,
+          "name": "show",
+          "args": [
+            "chinatsu",
+            "at=left",
+            "from=left",
+            "time=0.8"
+          ]
+        },
+        {
+          "kind": "line",
+          "line": 10,
+          "speaker": "chinatsu",
+          "text": "Minato, got a minute? I want you to star in my film."
+        },
+        {
+          "kind": "command",
+          "line": 11,
+          "name": "show",
+          "args": [
+            "minato",
+            "at=right",
+            "from=right",
+            "time=0.8"
+          ]
+        },
+        {
+          "kind": "line",
+          "line": 12,
+          "speaker": "minato",
+          "text": "A film? We run the computer club. We don't even own a camera!"
+        },
+        {
+          "kind": "line",
+          "line": 13,
+          "speaker": "chinatsu",
+          "text": "We're already rolling. See how you fade when I talk?"
+        },
+        {
+          "kind": "line",
+          "line": 14,
+          "speaker": "minato",
+          "text": "Hey, you're right! Now I'm in front, and you're fading!"
+        },
+        {
+          "kind": "line",
+          "line": 15,
+          "speaker": "chinatsu",
+          "text": "The speaker gets the spotlight. We're in a Flix visual novel."
+        },
+        {
+          "kind": "command",
+          "line": 16,
+          "name": "audio",
+          "args": [
+            "bgm",
+            "bgm_cheerful"
+          ]
+        },
+        {
+          "kind": "line",
+          "line": 17,
+          "speaker": "minato",
+          "text": "Even the music's started! I never said yes!"
+        },
+        {
+          "kind": "line",
+          "line": 18,
+          "speaker": "chinatsu",
+          "text": "Catchy, right? Let's scout some locations!"
+        },
+        {
+          "kind": "command",
+          "line": 19,
+          "name": "audio",
+          "args": [
+            "se",
+            "se_whoosh"
+          ]
+        },
+        {
+          "kind": "command",
+          "line": 20,
+          "name": "bg",
+          "args": [
+            "shop_street",
+            "grade=evening",
+            "transition=pan",
+            "time=1.5"
+          ]
+        },
+        {
+          "kind": "line",
+          "line": 21,
+          "speaker": "minato",
+          "text": "The whole street just slid into view. No walking required!"
+        },
+        {
+          "kind": "line",
+          "line": 22,
+          "speaker": "chinatsu",
+          "text": "Now for a test. Which prop would you buy?"
+        },
+        {
+          "kind": "options",
+          "line": 23,
+          "options": [
+            {
+              "line": 23,
+              "text": "A vintage flashlight",
+              "body": [
+                {
+                  "kind": "set",
+                  "line": 24,
+                  "name": "$trust",
+                  "expr": {
+                    "kind": "+",
+                    "args": [
+                      {
+                        "kind": "variable",
+                        "name": "$trust"
+                      },
+                      {
+                        "kind": "value",
+                        "value": 1
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "line": 25,
+              "text": "A bag of roasted sweet potatoes",
+              "body": []
+            }
+          ]
+        },
+        {
+          "kind": "line",
+          "line": 26,
+          "speaker": "chinatsu",
+          "text": "Noted! Let's head up the hill for sunset."
+        },
+        {
+          "kind": "jump",
+          "line": 27,
+          "node": "Walk"
+        }
+      ]
+    },
+    {
+      "title": "Walk",
+      "file": "assets/talk/02_walk.yarn",
+      "line": 1,
+      "headers": [],
+      "body": [
+        {
+          "kind": "command",
+          "line": 3,
+          "name": "bg",
+          "args": [
+            "park_hill",
+            "grade=evening",
+            "transition=fade",
+            "time=2.0"
+          ]
+        },
+        {
+          "kind": "line",
+          "line": 4,
+          "speaker": "minato",
+          "text": "The street just faded into a park. What a view!"
+        },
+        {
+          "kind": "line",
+          "line": 5,
+          "speaker": "chinatsu",
+          "text": "You can cut, pan or fade. We even switched scripts."
+        },
+        {
+          "kind": "line",
+          "line": 6,
+          "speaker": "minato",
+          "text": "So we can split a long story into files. Look at that sunset!"
+        },
+        {
+          "kind": "line",
+          "line": 7,
+          "speaker": "chinatsu",
+          "text": "Good eye. Want a closer look?"
+        },
+        {
+          "kind": "command",
+          "line": 8,
+          "name": "camera",
+          "args": [
+            "zoom=1.3",
+            "x=-0.1",
+            "y=0.15",
+            "time=1.2"
+          ]
+        },
+        {
+          "kind": "line",
+          "line": 9,
+          "speaker": "minato",
+          "text": "Whoa! Just like a movie close-up!"
+        },
+        {
+          "kind": "line",
+          "line": 10,
+          "speaker": "chinatsu",
+          "text": "I can zoom in anywhere. Let's pull back."
+        },
+        {
+          "kind": "command",
+          "line": 11,
+          "name": "camera",
+          "args": [
+            "zoom=1.0",
+            "x=0",
+            "y=0",
+            "time=0.8"
+          ]
+        },
+        {
+          "kind": "if",
+          "line": 12,
+          "clauses": [
+            {
+              "line": 12,
+              "condition": {
+                "kind": ">",
+                "args": [
+                  {
+                    "kind": "variable",
+                    "name": "$trust"
+                  },
+                  {
+                    "kind": "value",
+                    "value": 0
+                  }
+                ]
+              },
+              "body": [
+                {
+                  "kind": "line",
+                  "line": 13,
+                  "speaker": "chinatsu",
+                  "text": "Good call on the flashlight. You earned {$trust} point!",
+                  "parts": [
+                    {
+                      "text": "Good call on the flashlight! You earned "
+                    },
+                    {
+                      "expr": {
+                        "kind": "variable",
+                        "name": "$trust"
+                      }
+                    },
+                    {
+                      "text": " point!"
+                    }
+                  ]
+                },
+                {
+                  "kind": "set",
+                  "line": 14,
+                  "name": "$told",
+                  "expr": {
+                    "kind": "value",
+                    "value": true
+                  }
+                }
+              ]
+            },
+            {
+              "line": 15,
+              "body": [
+                {
+                  "kind": "line",
+                  "line": 16,
+                  "speaker": "chinatsu",
+                  "text": "Roasted sweet potatoes at sunset? Now I'm hungry!"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "line",
+          "line": 18,
+          "speaker": "minato",
+          "text": "You remembered my choice! What if I'd picked the other one?"
+        },
+        {
+          "kind": "line",
+          "line": 19,
+          "speaker": "chinatsu",
+          "text": "I saved it in a variable. Ready for the big finale?"
+        },
+        {
+          "kind": "command",
+          "line": 20,
+          "name": "audio",
+          "args": [
+            "bgm",
+            "off"
+          ]
+        },
+        {
+          "kind": "command",
+          "line": 21,
+          "name": "bg",
+          "args": [
+            "park_hill",
+            "grade=night",
+            "transition=fade",
+            "time=2.0"
+          ]
+        },
+        {
+          "kind": "line",
+          "line": 22,
+          "speaker": "minato",
+          "text": "Night already? That's the same park, isn't it?"
+        },
+        {
+          "kind": "line",
+          "line": 23,
+          "speaker": "chinatsu",
+          "text": "One daylight photo. A shader takes us from dusk to night."
+        },
+        {
+          "kind": "command",
+          "line": 24,
+          "name": "fx",
+          "args": [
+            "snow"
+          ]
+        },
+        {
+          "kind": "command",
+          "line": 25,
+          "name": "audio",
+          "args": [
+            "ambience",
+            "amb_winter_wind",
+            "fade=2"
+          ]
+        },
+        {
+          "kind": "line",
+          "line": 26,
+          "speaker": "minato",
+          "text": "Snow! That wind sounds so real, I'm getting cold!"
+        },
+        {
+          "kind": "line",
+          "line": 27,
+          "speaker": "chinatsu",
+          "text": "A few flakes and a little wind. And now, one last thing..."
+        },
+        {
+          "kind": "command",
+          "line": 28,
+          "name": "audio",
+          "args": [
+            "se",
+            "se_impact"
+          ]
+        },
+        {
+          "kind": "command",
+          "line": 29,
+          "name": "shake",
+          "args": [
+            "strong"
+          ]
+        },
+        {
+          "kind": "command",
+          "line": 30,
+          "name": "text",
+          "args": [
+            "size=huge"
+          ]
+        },
+        {
+          "kind": "line",
+          "line": 31,
+          "speaker": "chinatsu",
+          "text": "BOO!"
+        },
+        {
+          "kind": "command",
+          "line": 32,
+          "name": "text",
+          "args": [
+            "size=normal"
+          ]
+        },
+        {
+          "kind": "line",
+          "line": 33,
+          "speaker": "minato",
+          "text": "Aaah! The screen shook! Even the letters got bigger!"
+        },
+        {
+          "kind": "line",
+          "line": 34,
+          "speaker": "chinatsu",
+          "text": "It worked! Let's head back to the clubroom."
+        },
+        {
+          "kind": "command",
+          "line": 35,
+          "name": "hide",
+          "args": [
+            "all"
+          ]
+        },
+        {
+          "kind": "jump",
+          "line": 36,
+          "node": "Ending"
+        }
+      ]
+    },
+    {
+      "title": "Ending",
+      "file": "assets/talk/03_ending.yarn",
+      "line": 1,
+      "headers": [],
+      "body": [
+        {
+          "kind": "command",
+          "line": 3,
+          "name": "fx",
+          "args": [
+            "off"
+          ]
+        },
+        {
+          "kind": "command",
+          "line": 4,
+          "name": "audio",
+          "args": [
+            "ambience",
+            "off",
+            "fade=2"
+          ]
+        },
+        {
+          "kind": "command",
+          "line": 5,
+          "name": "bg",
+          "args": [
+            "club_room",
+            "grade=lamplight",
+            "transition=black",
+            "time=1.5"
+          ]
+        },
+        {
+          "kind": "command",
+          "line": 6,
+          "name": "audio",
+          "args": [
+            "se",
+            "se_pop"
+          ]
+        },
+        {
+          "kind": "command",
+          "line": 7,
+          "name": "show",
+          "args": [
+            "chinatsu",
+            "at=center"
+          ]
+        },
+        {
+          "kind": "line",
+          "line": 8,
+          "speaker": "chinatsu",
+          "text": "Home at last! Center stage suits a director, right?"
+        },
+        {
+          "kind": "command",
+          "line": 9,
+          "name": "hide",
+          "args": [
+            "chinatsu"
+          ]
+        },
+        {
+          "kind": "command",
+          "line": 10,
+          "name": "show",
+          "args": [
+            "minato",
+            "at=center"
+          ]
+        },
+        {
+          "kind": "line",
+          "line": 11,
+          "speaker": "minato",
+          "text": "Now I'm in the middle. Am I really the star?"
+        },
+        {
+          "kind": "line",
+          "line": 12,
+          "speaker": "chinatsu",
+          "text": "And the writer! Try editing your next line on the right."
+        },
+        {
+          "kind": "line",
+          "line": 13,
+          "speaker": "minato",
+          "text": "Okay! Our next film is set in outer space!"
+        },
+        {
+          "kind": "line",
+          "line": 14,
+          "speaker": "chinatsu",
+          "text": "See? No reload. Want to try the other prop?"
+        },
+        {
+          "kind": "line",
+          "line": 15,
+          "speaker": "minato",
+          "text": "Do I have to start all over?"
+        },
+        {
+          "kind": "line",
+          "line": 16,
+          "speaker": "chinatsu",
+          "text": "Click Play beside a line. Even the variables jump with you."
+        },
+        {
+          "kind": "line",
+          "line": 17,
+          "speaker": "minato",
+          "text": "Testing is easy! Let me try changing the script."
+        },
+        {
+          "kind": "line",
+          "line": 18,
+          "speaker": "chinatsu",
+          "text": "Go for it. The rest of the story is yours!"
+        },
+        {
+          "kind": "command",
+          "line": 19,
+          "name": "window",
+          "args": [
+            "off"
+          ]
+        },
+        {
+          "kind": "command",
+          "line": 20,
+          "name": "overlay",
+          "args": [
+            "1.0",
+            "color=#000000",
+            "time=2.0"
+          ]
+        },
+        {
+          "kind": "command",
+          "line": 21,
+          "name": "wait",
+          "args": [
+            "2"
+          ]
+        }
+      ]
+    }
+  ]
+}

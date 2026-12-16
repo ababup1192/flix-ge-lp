@@ -1,0 +1,120 @@
+{
+  "protocolVersion": 1,
+  "liveDemoBridge": true,
+  "gameUrl": "./game/?fge=autoplay",
+  "meta": {
+    "title": "STRATOS",
+    "designWidth": 960,
+    "designHeight": 540,
+    "live": {
+      "events": {
+        "gameplay:start": {
+          "icon": "▶",
+          "label": "スタート",
+          "tone": "default"
+        },
+        "gameplay:jump": {
+          "icon": "⬆",
+          "label": "ジャンプ",
+          "tone": "default"
+        },
+        "gameplay:landing": {
+          "icon": "▼",
+          "label": "着地",
+          "tone": "default"
+        },
+        "gameplay:fall": {
+          "icon": "⚠",
+          "label": "落下・復帰",
+          "tone": "danger"
+        },
+        "gameplay:cube": {
+          "icon": "🟨",
+          "label": "キューブ取得",
+          "tone": "default"
+        },
+        "gameplay:boost": {
+          "icon": "🚀",
+          "label": "ブースト",
+          "tone": "default"
+        },
+        "gameplay:checkpoint": {
+          "icon": "🚩",
+          "label": "チェックポイント",
+          "tone": "default"
+        },
+        "gameplay:reset": {
+          "icon": "↺",
+          "label": "リスタート",
+          "tone": "default"
+        },
+        "gameplay:finish": {
+          "icon": "🏁",
+          "label": "ゴール",
+          "tone": "default"
+        },
+        "se_ok": {
+          "icon": "🔊",
+          "label": "スタート音"
+        },
+        "se_blip": {
+          "icon": "🔔",
+          "label": "確認音"
+        }
+      },
+      "objects": {}
+    }
+  },
+  "docs": [
+    {
+      "id": "game",
+      "path": "assets/stratos.game.json",
+      "name": "文言",
+      "schemaPath": "assets/game.schema.json",
+      "role": "tuning",
+      "docUrl": "./game/docs/assets/stratos.game.json",
+      "url": "./game/docs/assets/stratos.game.json",
+      "schemaUrl": "./game/docs/assets/game.schema.json"
+    },
+    {
+      "id": "look",
+      "path": "assets/stratos.look.json",
+      "name": "昼の見た目（太陽と影・空と霞・ポストプロセス）",
+      "schemaPath": "assets/look.schema.json",
+      "role": "material",
+      "docUrl": "./game/docs/assets/stratos.look.json",
+      "url": "./game/docs/assets/stratos.look.json",
+      "schemaUrl": "./game/docs/assets/look.schema.json"
+    },
+    {
+      "id": "walk",
+      "path": "assets/stratos.walk.json",
+      "name": "歩きとカメラの手触り",
+      "schemaPath": "assets/walk.schema.json",
+      "role": "tuning",
+      "docUrl": "./game/docs/assets/stratos.walk.json",
+      "url": "./game/docs/assets/stratos.walk.json",
+      "schemaUrl": "./game/docs/assets/walk.schema.json"
+    },
+    {
+      "id": "keys",
+      "path": "assets/player.keys.json",
+      "name": "キー割り当て（どのキーで動かすか）",
+      "schemaPath": "assets/keys.schema.json",
+      "role": "tuning",
+      "docUrl": "./game/docs/assets/player.keys.json",
+      "url": "./game/docs/assets/player.keys.json",
+      "schemaUrl": "./game/docs/assets/keys.schema.json"
+    },
+    {
+      "id": "places",
+      "path": "assets/stratos.places.json",
+      "name": "場所（flow の walk の行き先）",
+      "schemaPath": "assets/places.schema.json",
+      "role": "tuning",
+      "docUrl": "./game/docs/assets/stratos.places.json",
+      "url": "./game/docs/assets/stratos.places.json",
+      "schemaUrl": "./game/docs/assets/places.schema.json"
+    }
+  ]
+}

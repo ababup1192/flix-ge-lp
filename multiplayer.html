@@ -1,0 +1,567 @@
+<!doctype html><html lang=ja><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>マルチプレイ | Flix_GE</title>
+<link rel="canonical" href="https://flixge.dev/multiplayer.html">
+<link rel="icon" href="/flix_ge_icon_64.png" type="image/png">
+<meta name="description" content="マルチプレイ | Flix_GE。Windows・macOS・Linuxで始められるオープンソースのゲームエンジン。AIと一緒にゲームを作り、Webで遊びながら調整できます。">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Flix_GE">
+<meta property="og:url" content="https://flixge.dev/multiplayer.html"><meta property="og:title" content="マルチプレイ | Flix_GE">
+<meta property="og:description" content="マルチプレイ | Flix_GE。Windows・macOS・Linuxで始められるオープンソースのゲームエンジン。AIと一緒にゲームを作り、Webで遊びながら調整できます。"><meta property="og:image" content="https://flixge.dev/assets/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+
+<style>
+*{box-sizing:border-box}html{scroll-padding-top:64px;background:#030405;color:#eef2f5;font:16px Arial,"Hiragino Sans",sans-serif;--a:#3ee6f0;--l:1px solid #ffffff20}body,h1,h2,h3{margin:0}a{color:inherit;text-decoration:none}a:hover{color:var(--a)}.w{width:min(1200px,100% - 80px);margin:auto}header{position:fixed;top:0;width:100%;z-index:10;background:#03050999;backdrop-filter:blur(16px);border-bottom:var(--l)}nav,.row,.brand{display:flex;gap:28px;align-items:center}nav{height:64px;font-size:14px}.brand{font-size:22px;letter-spacing:-1px;font-weight:bold;gap:9px}.brand img{width:32px}nav .btn{margin-left:auto;padding:11px 20px;font-size:14px}.btn,button{background:var(--a);color:#001417;padding:15px 26px;font:bold 15px Arial,sans-serif;border:0;cursor:pointer;box-shadow:0 0 24px #3ee6f044;display:inline-block}.btn:hover,button:hover{background:#9dfaff;color:black}
+#hero{min-height:100svh;display:flex;align-items:end;position:relative;isolation:isolate;padding:110px 0 10vh;background:#03050a}#hero .w{margin-block:0}#hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#03050a 0%,#03050ab0 38%,transparent 84%),linear-gradient(transparent 50%,#030405c9),var(--pic,url(crest.jpg)) center/cover}
+.switch{display:inline-flex;border-radius:40px;border:var(--l);background:#05080ccd;padding:4px;margin-bottom:24px}button{border-radius:32px;font-size:13px;padding:10px 19px}button[aria-pressed=false]{background:none;color:#ddd;box-shadow:none}small{display:flex;align-items:center;color:#8ff1f6;letter-spacing:.17em;font:500 12px monospace;letter-spacing:.17em;gap:12px;margin-bottom:18px;text-transform:uppercase}small:before{content:"";width:28px;height:1px;background:currentColor;box-shadow:0 0 8px}h1{font-size:clamp(46px,5.36vw,89px);line-height:1.13;letter-spacing:-.055em;color:white}p{color:#a3adb9;line-height:1.8}#desc{font-size:19px;max-width:32em;color:#ffffffd9;margin:24px 0 30px;line-height:1.65}.note{font-size:13px;color:#b0b6bf}.row{font-size:15px;font-weight:bold}.grid{display:grid;grid-template-columns:repeat(var(--n,2),1fr)}article{padding:28px;border-left:var(--l)}article:first-child{border:0;padding-left:0}strong{display:block;font-size:clamp(23px,2.5vw,42px);letter-spacing:-.04em;margin-bottom:12px;color:white}section,footer{border-top:var(--l);padding:90px 0}aside{border-top:var(--l);color:#a3adb9;font-size:14px;padding:12px 0}h2{font-size:clamp(32px,3.6vw,56px);letter-spacing:-.045em;line-height:1.22;margin-bottom:36px}b,.link{color:var(--a)}h3{margin-top:16px;font-size:21px}.cards{gap:22px}.cards img,video{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}.cards a:hover img{filter:brightness(1.16)}.feature{gap:5%;align-items:center}.feature img{width:100%}.feature h2{margin-bottom:18px}#end{background:#090b0e}#end{text-align:center}footer{font-size:14px;padding:48px 0}footer a{display:block;margin:14px 0;color:#a3adb9}
+@media(max-width:850px){.w{width:calc(100% - 40px)}nav>a:not(.brand,.btn){display:none}.grid{grid-template-columns:1fr 1fr}article{padding:18px 10px!important;border:0}.cards,.feature{grid-template-columns:1fr;gap:28px}section{padding:56px 0}.row{gap:16px;flex-wrap:wrap}}
+@media(max-width:600px){#hero{padding:calc(55vw + 64px) 0 36px}#hero:before{top:64px;height:66vw;background:linear-gradient(transparent 45%,#03050a),var(--pic,url(crest.jpg)) center/cover}h1{font-size:9.1vw}#desc{font-size:16px}small{font-size:10px;letter-spacing:.08em}.row .btn,.switch{width:100%;text-align:center}button{flex:1}.row{justify-content:center}nav .btn{padding:10px}.brand{font-size:19px}strong{font-size:21px}}
+#hero:before{background:linear-gradient(90deg,#03050ae0,#03050a80 47%,transparent 85%),linear-gradient(transparent 40%,#030405c9);z-index:-1}
+#film{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;object-position:center;transform:translateX(16%);mask-image:linear-gradient(90deg,transparent,black 29%)}#hero{overflow:hidden}
+#pause{position:absolute;bottom:24px;right:24px;background:#080b1199;color:white;border:var(--l);box-shadow:none;padding:10px 14px}
+#flow .grid{margin-bottom:32px}#flow video,.feature video{aspect-ratio:auto;height:auto;border:var(--l)}.under{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:18px}.under p{margin:0}.under a{color:var(--a)}
+#games .grid{--n:3}#tools a:hover h3{color:var(--a)}#tools .grid a{border-top:var(--l);padding-top:24px}#tools h3{font-size:30px}#novel{background:#090b0e}
+@media(max-width:850px){#film{transform:none;mask-image:none}#games .grid{grid-template-columns:1fr}}
+@media(max-width:600px){#film{top:64px;height:66vw}#hero:before{background:linear-gradient(transparent 40%,#03050a)}#pause{top:74px;bottom:auto;right:12px}}
+details{position:relative}summary{cursor:pointer;list-style:none}summary:after{content:" ⌄";color:#9daab7}details div{position:absolute;top:34px;width:220px;background:#090b0e;border:var(--l);padding:12px}details a{display:block;padding:10px}#hero.novel #film{object-fit:contain;object-position:78% center;transform:none}#hero.novel{background:linear-gradient(90deg,#030405,#283a53)}#live video{width:100%;aspect-ratio:5/3;display:block;border:var(--l)}#editor p{flex:1 1 480px}#flow .actions{margin-top:22px}.actions{display:flex;flex-wrap:wrap;gap:24px;align-items:center}.actions a{color:var(--a)}#novel img{border:var(--l)}#games .grid{gap:12px}#games h3{font-size:16px}#games p{font-size:14px}aside .note{border-top:var(--l);padding-top:14px}#flow article p{font-size:15px}#flow article em{font:13px monospace;color:#8ff1f6}#end p{margin-bottom:26px}#end h2{margin-bottom:12px}
+@media(max-width:850px){nav details{display:none}#hero.novel #film{object-position:center;background:#192739}}
+@media(max-width:600px){h1{font-size:7.8vw}.note{font-size:12px}aside strong{font-size:4.7vw}aside article{font-size:12px}#hero.novel #film{object-position:center 55%;object-fit:cover}nav .btn{font-size:12px}#hero .row{font-size:14px}}@media(min-width:601px){#hero.novel:before{background:linear-gradient(90deg,#030405 5%,#030405bb 42%,transparent 74%)}} #lang{margin-left:auto;background:none;border:var(--l);border-radius:4px;box-shadow:none;color:white;padding:7px 10px}nav .btn{margin-left:0}html[lang=en] #flow em{display:none}html[lang=en] h1{letter-spacing:-.04em}@media(max-width:850px){nav{gap:10px}.w{width:calc(100% - 28px)}}@media(max-width:360px){nav .btn{padding:8px 5px}.brand{font-size:16px}} 
+#tools .cards{gap:18px}#tools .cards a{padding:0;border:none}#tools img,#tools video{border:var(--l);aspect-ratio:16/9;object-fit:cover}#tools h3{font-size:24px}#tools p{margin:8px 0}#tools .actions{margin-top:26px}
+#cloud{background:linear-gradient(100deg,#07151a,#06080b)}#cloud img{border:var(--l)}#cloud h2{font-size:clamp(32px,3.25vw,52px)}
+#games img{object-position:center 35%}.os{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 20px}.os a{color:#b9dfe4;border:var(--l);padding:8px 13px;border-radius:3px;font-size:14px}.os a:hover{border-color:var(--a)}
+.guide{padding-block:150px 70px;max-width:1080px}.guide h1{font-size:clamp(37px,5vw,70px);max-width:17em}.guide p{max-width:44em;font-size:18px}.guide section{padding:44px 0;margin-top:32px}.guide h2{font-size:32px;margin-bottom:12px}.guide img,.guide video{width:100%;height:auto;margin:18px 0}.guide pre{padding:20px;background:#0d161c;border:var(--l);white-space:pre-wrap;overflow-wrap:anywhere;color:#c9f8ff;line-height:1.7}.guide .link{display:inline-block;margin:10px 16px 0 0}.guide .btn{margin-top:12px}.guide .os{margin-top:24px}
+@media(max-width:980px){nav{gap:14px}nav details{display:none}}@media(max-width:600px){.guide{padding-block:110px 30px}.guide p{font-size:16px}.os{gap:7px}.os a{font-size:12px;padding:7px 10px}#hero{padding-bottom:32px}#hero #desc{margin:16px 0 18px}#tools h3{font-size:21px}}
+.dev-footer{border-top:1px solid #ffffff24;padding:46px 0 52px;font:400 14px/1.5 system-ui,sans-serif}.foot-cols{width:94%;max-width:1440px;margin:auto;display:grid;grid-template-columns:repeat(6,1fr);gap:32px 18px}.foot-cols>div{color:#eef3f7;font-weight:600}.foot-cols a{display:block;margin:12px 0 0;color:#a3adb9;text-decoration:none;font-weight:400}.foot-cols a:hover,.foot-cols a:focus-visible{color:#93f8ff}.dev-social{display:flex;margin:1px 0 0 -11px}.dev-social a{display:grid;place-items:center;width:42px;height:42px;margin:0;border-radius:6px}.dev-social svg{width:19px;height:19px}.dev-social a:last-child svg{width:21px;height:21px}@media(max-width:1050px){.foot-cols{grid-template-columns:repeat(3,1fr);width:90%}}@media(max-width:600px){.foot-cols{grid-template-columns:repeat(2,1fr);gap:26px 14px}.dev-footer{padding:32px 0;font-size:13px}}</style><style>
+.platforms{display:flex;align-items:stretch;gap:9px;width:max-content;max-width:100%;margin:12px 0 22px}
+.platforms .platform{display:inline-flex;align-items:center;gap:9px;color:white;font-weight:600;font-size:16px}.platforms{gap:26px;margin:18px 0 24px}
+.platforms img{width:24px;height:25px;filter:brightness(0) invert(1);object-fit:contain}
+
+#hero .access{margin:25px 0 27px}
+#hero .access h3{font-size:18px;letter-spacing:0}
+#hero:not(.novel) #desc,#hero.novel .access{display:none}
+.remote{display:flex;gap:14px;width:fit-content;align-items:center;max-width:100%}
+.remote svg,.team-diagram svg{width:28px;height:28px;color:var(--a);flex-shrink:0}
+.remote svg:last-child{width:20px;transition:transform .2s}
+.remote:hover svg:last-child{transform:translateX(4px)}
+.remote span{display:block;font-size:17px;line-height:1.5;font-weight:600}
+.remote span span{color:#d2d9df;font-size:14px;font-weight:400;margin-top:3px}
+.team-diagram{display:flex;align-items:center;justify-content:space-between;gap:4px;max-width:570px;margin:28px 0}
+.team-diagram div{display:grid;justify-items:center;gap:10px;font-size:13px;font-weight:600;text-align:center}
+.team-diagram>svg{width:21px;color:#79959e;margin-bottom:27px}
+#cloud .team-diagram img{border:0}
+#end .platforms{margin:0 auto 22px}
+
+#hero:not(.novel){padding-block:94px clamp(36px,7vh,92px)}
+@media(max-width:600px){
+#hero:not(.novel){padding:calc(53vw + 64px) 0 28px}
+#hero .access{margin:21px 0 22px}
+#hero .access h3{font-size:16px}
+.platforms{display:grid;grid-template-columns:1.15fr 1fr 1fr;width:100%;gap:6px;margin:10px 0 18px}
+.platforms .platform{gap:7px;font-size:14px;min-height:32px}
+.platforms img{width:20px;height:21px}
+.remote{gap:10px}
+.remote span{font-size:15px}
+.remote span span{font-size:13px}
+.remote svg:last-child{width:16px}
+.team-diagram{gap:2px}
+.team-diagram div{font-size:12px;max-width:22%;line-height:1.5;align-self:flex-start;text-wrap:balance}
+.team-diagram>svg{width:15px;margin-bottom:36px}
+#hero:not(.novel) .row{gap:12px}
+#hero .note{line-height:1.5}
+}
+@media(max-width:365px){.platforms .platform{font-size:12px;gap:4px}.platforms img{width:17px}.remote span{font-size:14px}.remote span span{font-size:12px}}
+.globe{position:relative;display:inline-grid;place-items:center;border:1px solid #ffffff42;border-radius:6px;width:42px;height:38px;flex:none;margin-left:auto;color:white}.globe:hover,.globe:focus-within{color:#94f6ff;border-color:currentColor}.globe #lang{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;padding:0}html:lang(ko){word-break:keep-all}html:lang(es) h1,html:lang(ko) h1{font-size:clamp(30px,4.6vw,72px)}html:not(:lang(ja)) #flow em{display:none}@media(max-width:600px){html:lang(es) h1,html:lang(ko) h1{font-size:7.3vw}nav{gap:8px}.globe{width:35px;height:34px}}</style>
+<link rel="stylesheet" href="/tech.css"><header><nav class=w><a class=brand href="/"><img src="/flix_ge_icon_64.png" alt="">Flix_GE</a><details><summary>Product</summary><div><a href="/#flow">Live Editor</a><a href="/playtest.html">Web Playtesting</a><a href="/rendering.html">Rendering</a></div></details><details><summary>Games</summary><div><a href="/#tools">HD-2D & Pixel Art</a><a href="/#novel">Visual Novel</a><a href="/#games">Showcase</a></div></details><a href="/playtest.html">Playtesting</a><a href="/rendering.html">Rendering</a><a href="https://github.com/ababup1192/flix_game_engine">GitHub ↗</a><label class="globe"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20M4 6.5Q12 10 20 6.5M4 17.5Q12 14 20 17.5"/></svg><select id=lang aria-label="Language"><option value="ja">日本語</option><option value="en">English</option><option value="zh">简体中文</option><option value="ko">한국어</option><option value="es">Español</option></select></label><a class=btn href="/start.html">今すぐ始める →</a></nav></header><script src="/languages.js"></script><main class="guide w" id="multi"><style>#multi .quick-mp{display:flex;gap:4px 16px;flex-wrap:wrap;margin:4px 0 10px}#multi .quick-mp a{font-size:14px;color:var(--a);border-bottom:1px solid #cafb4355}#multi .quick-mp a:hover{color:white}#multi .mp-note{font-size:15px;line-height:1.7;color:#d1d9e3;max-width:65ch}</style>
+<style>
+#multi{max-width:1180px}#multi .labintro{display:grid;grid-template-columns:1fr 1fr;gap:4%;align-items:center}#multi h1{font-size:clamp(36px,4vw,65px);line-height:1.22;letter-spacing:-.055em}#multi .labintro video{margin:0 0 9px;aspect-ratio:auto;border:1px solid #485064}#multi .duo img{margin-bottom:8px}#multi .unit{background:#101319;padding:22px;border-top:2px solid var(--a)}#multi .unit p{font-size:16px}#multi output{display:block;color:var(--a);font:700 clamp(20px,2vw,30px) var(--mono);margin:18px 0;overflow-wrap:anywhere}#multi .meter{margin:9px 0 16px}#multi .unit h3{margin:0 0 12px}#multi .capline{font:12px var(--mono);color:var(--a);letter-spacing:.06em}#multi label{font-size:14px}#multi input{width:120px}#multi .labintro a{display:inline-block;margin-top:12px}#multi .labintro a.btn{color:#101419}#multi .lab{scroll-margin-top:12px}#multi .duo figure{min-width:0}
+@media(max-width:800px){#multi .labintro{display:block}#multi .labintro figure{margin-top:32px}#multi .unit{padding:16px}}
+</style>
+<script>
+(()=>{
+const lang=document.documentElement.lang,T=s=>s.split('|')[['ja','en','zh','ko','es'].indexOf(lang)],root=document.querySelector('#multi');
+const stats=(...rows)=>'<div class="meters">'+rows.map(([v,k])=>'<div><b>'+v+'</b>'+T(k)+'</div>').join('')+'</div>';
+const block=(tag,title,body)=>'<section class="lab" id="mp-'+tag.slice(0,2)+'"><small>'+tag+'</small><h2>'+T(title)+'</h2>'+body+'</section>';
+const p=s=>'<p>'+T(s)+'</p>',fine=s=>'<p class="fine">'+T(s)+'</p>';
+const sim=[
+ {
+  "botCount": 50,
+  "activePercent": 20,
+  "intervalSeconds": 15.0,
+  "allMatched": true,
+  "avgRecvKBps": 0.03,
+  "peakRecvKBps": 4.21,
+  "totalBroadcastBytes": 1095377
+ },
+ {
+  "botCount": 50,
+  "activePercent": 20,
+  "intervalSeconds": 6.0,
+  "allMatched": true,
+  "avgRecvKBps": 0.08,
+  "peakRecvKBps": 4.21,
+  "totalBroadcastBytes": 2700632
+ },
+ {
+  "botCount": 50,
+  "activePercent": 20,
+  "intervalSeconds": 2.0,
+  "allMatched": true,
+  "avgRecvKBps": 0.23,
+  "peakRecvKBps": 4.21,
+  "totalBroadcastBytes": 7908900
+ },
+ {
+  "botCount": 50,
+  "activePercent": 50,
+  "intervalSeconds": 15.0,
+  "allMatched": true,
+  "avgRecvKBps": 0.06,
+  "peakRecvKBps": 4.21,
+  "totalBroadcastBytes": 2317798
+ },
+ {
+  "botCount": 50,
+  "activePercent": 50,
+  "intervalSeconds": 6.0,
+  "allMatched": true,
+  "avgRecvKBps": 0.17,
+  "peakRecvKBps": 4.21,
+  "totalBroadcastBytes": 5683214
+ },
+ {
+  "botCount": 50,
+  "activePercent": 50,
+  "intervalSeconds": 2.0,
+  "allMatched": true,
+  "avgRecvKBps": 0.48,
+  "peakRecvKBps": 4.21,
+  "totalBroadcastBytes": 16037093
+ },
+ {
+  "botCount": 50,
+  "activePercent": 100,
+  "intervalSeconds": 15.0,
+  "allMatched": true,
+  "avgRecvKBps": 0.12,
+  "peakRecvKBps": 4.21,
+  "totalBroadcastBytes": 4243361
+ },
+ {
+  "botCount": 50,
+  "activePercent": 100,
+  "intervalSeconds": 6.0,
+  "allMatched": true,
+  "avgRecvKBps": 0.31,
+  "peakRecvKBps": 4.21,
+  "totalBroadcastBytes": 10313729
+ },
+ {
+  "botCount": 50,
+  "activePercent": 100,
+  "intervalSeconds": 2.0,
+  "allMatched": true,
+  "avgRecvKBps": 0.86,
+  "peakRecvKBps": 5.25,
+  "totalBroadcastBytes": 28799380
+ },
+ {
+  "botCount": 200,
+  "activePercent": 20,
+  "intervalSeconds": 15.0,
+  "allMatched": true,
+  "avgRecvKBps": 0.1,
+  "peakRecvKBps": 12.34,
+  "totalBroadcastBytes": 13236886
+ },
+ {
+  "botCount": 200,
+  "activePercent": 20,
+  "intervalSeconds": 6.0,
+  "allMatched": true,
+  "avgRecvKBps": 0.25,
+  "peakRecvKBps": 12.34,
+  "totalBroadcastBytes": 32096435
+ },
+ {
+  "botCount": 200,
+  "activePercent": 20,
+  "intervalSeconds": 2.0,
+  "allMatched": true,
+  "avgRecvKBps": 0.71,
+  "peakRecvKBps": 12.34,
+  "totalBroadcastBytes": 90065609
+ },
+ {
+  "botCount": 200,
+  "activePercent": 50,
+  "intervalSeconds": 15.0,
+  "allMatched": true,
+  "avgRecvKBps": 0.24,
+  "peakRecvKBps": 12.34,
+  "totalBroadcastBytes": 30951493
+ },
+ {
+  "botCount": 200,
+  "activePercent": 50,
+  "intervalSeconds": 6.0,
+  "allMatched": true,
+  "avgRecvKBps": 0.58,
+  "peakRecvKBps": 12.65,
+  "totalBroadcastBytes": 73882641
+ },
+ {
+  "botCount": 200,
+  "activePercent": 50,
+  "intervalSeconds": 2.0,
+  "allMatched": true,
+  "avgRecvKBps": 1.61,
+  "peakRecvKBps": 13.78,
+  "totalBroadcastBytes": 202209470
+ },
+ {
+  "botCount": 200,
+  "activePercent": 100,
+  "intervalSeconds": 15.0,
+  "allMatched": true,
+  "avgRecvKBps": 0.46,
+  "peakRecvKBps": 12.34,
+  "totalBroadcastBytes": 58547092
+ },
+ {
+  "botCount": 200,
+  "activePercent": 100,
+  "intervalSeconds": 6.0,
+  "allMatched": true,
+  "avgRecvKBps": 1.09,
+  "peakRecvKBps": 12.65,
+  "totalBroadcastBytes": 137171484
+ },
+ {
+  "botCount": 200,
+  "activePercent": 100,
+  "intervalSeconds": 2.0,
+  "allMatched": true,
+  "avgRecvKBps": 3.03,
+  "peakRecvKBps": 13.78,
+  "totalBroadcastBytes": 380733505
+ },
+ {
+  "botCount": 500,
+  "activePercent": 20,
+  "intervalSeconds": 15.0,
+  "allMatched": true,
+  "avgRecvKBps": 0.25,
+  "peakRecvKBps": 30.37,
+  "totalBroadcastBytes": 77739927
+ },
+ {
+  "botCount": 500,
+  "activePercent": 20,
+  "intervalSeconds": 6.0,
+  "allMatched": true,
+  "avgRecvKBps": 0.59,
+  "peakRecvKBps": 30.37,
+  "totalBroadcastBytes": 183932650
+ },
+ {
+  "botCount": 500,
+  "activePercent": 20,
+  "intervalSeconds": 2.0,
+  "allMatched": true,
+  "avgRecvKBps": 1.61,
+  "peakRecvKBps": 30.93,
+  "totalBroadcastBytes": 501357763
+ },
+ {
+  "botCount": 500,
+  "activePercent": 50,
+  "intervalSeconds": 15.0,
+  "allMatched": true,
+  "avgRecvKBps": 0.57,
+  "peakRecvKBps": 30.37,
+  "totalBroadcastBytes": 177832185
+ },
+ {
+  "botCount": 500,
+  "activePercent": 50,
+  "intervalSeconds": 6.0,
+  "allMatched": true,
+  "avgRecvKBps": 1.34,
+  "peakRecvKBps": 30.93,
+  "totalBroadcastBytes": 415192046
+ },
+ {
+  "botCount": 500,
+  "activePercent": 50,
+  "intervalSeconds": 2.0,
+  "allMatched": true,
+  "avgRecvKBps": 3.74,
+  "peakRecvKBps": 31.5,
+  "totalBroadcastBytes": 1160650688
+ },
+ {
+  "botCount": 500,
+  "activePercent": 100,
+  "intervalSeconds": 15.0,
+  "allMatched": true,
+  "avgRecvKBps": 1.08,
+  "peakRecvKBps": 30.37,
+  "totalBroadcastBytes": 335224153
+ },
+ {
+  "botCount": 500,
+  "activePercent": 100,
+  "intervalSeconds": 6.0,
+  "allMatched": true,
+  "avgRecvKBps": 2.53,
+  "peakRecvKBps": 32.07,
+  "totalBroadcastBytes": 783922681
+ },
+ {
+  "botCount": 500,
+  "activePercent": 100,
+  "intervalSeconds": 2.0,
+  "allMatched": true,
+  "avgRecvKBps": 7.27,
+  "peakRecvKBps": 35.46,
+  "totalBroadcastBytes": 2252612368
+ }
+];
+root.insertAdjacentHTML('beforeend',`
+<div class="labintro" id="crossing" style="scroll-margin-top:136px"><div><small>01 / MULTIPLAYER · 196</small><h1>${T('ぶつかって、<br>押し合って、<br>すり抜ける。|Meet in the middle. Find a way through.|在中心相遇，推挤，穿行。|부딪히고 밀리며 틈을 찾아요.|Chocan, se empujan y se abren paso.')}</h1>
+${p('4方向から49体ずつ、カーブを描いて中央へ。近くの相手に押されて進路が変わり、隙間を見つけたキャラクターから抜け出します。|Four groups of 49 curve toward the center. Contact with neighbors alters each path as characters squeeze through gaps.|四组各 49 个角色沿曲线向中心移动，受到周围角色的推挤后改变方向，从空隙中穿过。|네 방향에서 49개씩 곡선을 그리며 모입니다. 주변 캐릭터에 밀려 경로가 바뀌고 틈새로 빠져나옵니다.|Cuatro grupos de 49 avanzan en curva hacia el centro. Los empujones desvían sus trayectorias y los personajes se cuelan por los huecos.')}
+<div class="quick-mp"><a href="#mp-04">${T('2人プレイの通信量|Two-player traffic|双人通信量|2인 통신량|Tráfico para dos')} ↓</a><a href="#mp-05">${T('転送量を試算|Estimate data use|估算流量|전송량 계산|Calcular tráfico')} ↓</a><a href="#setup">${T('サーバーの準備|Server setup|配置服务器|서버 준비|Preparar el servidor')} ↓</a></div>
+<a class="btn" href="#formation">${T('1万接続の実測を見る|Movement and contact|移动与碰撞|이동과 충돌|Movimiento y colisiones')} ↓</a></div>
+<figure><video controls muted playsinline loop preload="metadata" poster="/lab/crossing.jpg" src="/lab/crossing.mp4"></video>
+<figcaption>${T('別試験 · 196接続。地面上の円同士の重なりを補正。CONTACT はその更新で接触したキャラクター数。実測座標を使った3Dリプレイです。|Separate run · 196 connections. Ground-plane circle overlaps are resolved. CONTACT counts characters touching on that tick. 3D replay of recorded positions.|独立测试 · 196 个连接。修正地面圆形碰撞体的重叠。CONTACT 表示该帧发生接触的角色数量。根据记录位置进行 3D 回放。|별도 실험 · 196개 연결. 평면 원형 충돌체의 겹침을 보정합니다. CONTACT는 해당 틱에 접촉한 캐릭터 수입니다. 기록된 위치의 3D 리플레이입니다.|Prueba independiente · 196 conexiones. Corrección del solapamiento de círculos en el suelo. CONTACT indica personajes en contacto en ese paso. Repetición 3D de posiciones registradas.')}</figcaption></figure></div><section class="lab" id="formation"><p class="mp-note">${T('ここからは接続規模のテストです。196体の押し合いとは条件が異なり、1万体は決められたレーンを進みます。|This separate scaling test puts 10,000 characters in fixed lanes. The 196-character crowd above uses different collision rules.|接下来的规模测试让一万个角色沿固定通道移动，与上方 196 个角色的碰撞规则不同。|이번 규모 테스트는 1만 캐릭터가 정해진 레인으로 이동합니다. 위 196개 캐릭터와 충돌 규칙이 다릅니다.|En esta prueba de escala, 10.000 personajes avanzan por carriles fijos. Las reglas de colisión difieren de las del grupo de 196.')}</p><small>02 / FORMATION · 10,000</small>
+<h2>${T('50レーン。前列から順に止まる。|50 lanes. A wave of stops.|50 条通道，逐排停下。|50개 레인, 앞줄부터 정지.|50 carriles, parada en cadena.')}</h2><figure><video controls playsinline muted loop preload="none" poster="/lab/formation.jpg" src="/lab/formation.mp4"></video><figcaption>${T('サーバーの隊列座標から計測後に作成した3Dリプレイ。|3D replay rendered after the test from recorded rank positions.|测试结束后根据队列坐标渲染的 3D 回放。|측정 후 대열 좌표로 렌더링한 3D 리플레이입니다.|Repetición 3D generada después de la prueba a partir de las posiciones registradas.')}</figcaption></figure>
+${p('片側50列×100行の隊列が正面から接近。各キャラクターは同じレーンの前方1体との距離を調べ、接触すると停止します。全員が停止するまでの動きをサーバー側で計算しました。|Two groups of 50 × 100 advance head-on. The server checks the gap to the next avatar in each lane and stops each avatar on contact.|两组各 50 列 × 100 排的角色相向移动。服务器检查同一通道内与前方角色的距离，接触即停。|양쪽 50열 × 100행이 마주 보며 전진합니다. 서버가 같은 레인 앞 캐릭터와의 거리를 계산해 접촉하면 멈춥니다.|Dos bloques de 50 × 100 avanzan de frente. El servidor calcula la distancia al personaje de delante en cada carril y lo detiene al contacto.')}
+${stats(['10,000','同時接続したキャラクター数|Connected and stopped|已连接并停止|접속 및 정지 확인|Conectados y detenidos'],['20.01 Hz','サーバーの平均更新頻度|Mean server tick rate|服务器平均更新频率|평균 서버 갱신 빈도|Frecuencia media'],['0','遅延による切断|Slow-client drops|慢连接断开|지연으로 인한 종료|Desconexiones por lentitud'])}
+<div class="unit"><h3>${T('隊列移動中のサーバー負荷|Server load during movement|移动时的服务器负载|이동 중 서버 부하|Carga durante el movimiento')}</h3>
+<div class="capline">WebSocket　/　CPU · 100% = 1 CORE　/　RSS</div>
+${[{"target": 100, "connections": 100, "ms": 6995, "ticks": 139, "min": 139, "max": 139, "payloadBytes": 142300, "serverRSSKiB": 102208, "cpuPercent": 4.5, "slowDropped": 0, "ready": 100, "contact": 100, "first": 50, "lastFrame": 138}, {"target": 500, "connections": 500, "ms": 6973, "ticks": 140, "min": 140, "max": 140, "payloadBytes": 716500, "serverRSSKiB": 186272, "cpuPercent": 7.3, "slowDropped": 0, "ready": 500, "contact": 500, "first": 50, "lastFrame": 138}, {"target": 1000, "connections": 1000, "ms": 6990, "ticks": 140, "min": 140, "max": 140, "payloadBytes": 1433000, "serverRSSKiB": 278880, "cpuPercent": 18, "slowDropped": 0, "ready": 1000, "contact": 1000, "first": 50, "lastFrame": 138}, {"target": 2500, "connections": 2500, "ms": 8965, "ticks": 180, "min": 180, "max": 180, "payloadBytes": 4582500, "serverRSSKiB": 474144, "cpuPercent": 26.9, "slowDropped": 0, "ready": 2500, "contact": 2500, "first": 50, "lastFrame": 177}, {"target": 5000, "connections": 5000, "ms": 10985, "ticks": 220, "min": 220, "max": 220, "payloadBytes": 11165000, "serverRSSKiB": 480064, "cpuPercent": 60.5, "slowDropped": 0, "ready": 5000, "contact": 5000, "first": 50, "lastFrame": 218}, {"target": 7500, "connections": 7500, "ms": 13991, "ticks": 280, "min": 280, "max": 280, "payloadBytes": 21247500, "serverRSSKiB": 568688, "cpuPercent": 66.3, "slowDropped": 0, "ready": 7500, "contact": 7500, "first": 50, "lastFrame": 278}, {"target": 10000, "connections": 10000, "ms": 16343, "ticks": 327, "min": 326, "max": 327, "payloadBytes": 33017900, "serverRSSKiB": 533456, "cpuPercent": 95.3, "slowDropped": 0, "ready": 10000, "contact": 10000, "first": 50, "lastFrame": 325}].map(r=>'<div style="display:grid;grid-template-columns:5ch 1fr 6ch 7ch;gap:9px;align-items:center;font:12px var(--mono);margin:14px 0"><span>'+r.connections+'</span><div class="meter" style="margin:0"><i style="width:'+r.cpuPercent+'%"></i></div><span>'+r.cpuPercent+'%</span><span>'+Math.round(r.serverRSSKiB/1024)+' MiB</span></div>').join('')}
+${fine('各段階の終了時点のサーバープロセス。10,000接続では16.343秒間に1接続あたり326〜327件を受信。CPU・メモリはクライアントと映像生成を除きます。|Server process at the end of each stage. 326–327 messages per connection over 16.343 s at 10,000. CPU and memory exclude clients and video rendering.|各阶段结束时的服务器进程。10,000 连接，16.343 秒内每连接收到 326–327 条消息。CPU 和内存不含客户端和视频渲染。|단계 종료 시 서버 프로세스입니다. 10,000개 연결에서 16.343초간 각각 326~327건 수신. 클라이언트와 렌더링 제외.|Servidor al final de cada etapa. 326–327 mensajes por conexión en 16.343 s con 10,000. CPU y memoria sin clientes ni vídeo.')}
+<a href="/lab/formation.json">Formation · JSON ↗</a></div>
+${p('同一Mac上でJava 25と軽量クライアントを使った短時間の実験です。各接続から参加入力を1回送り、共通の開始指示で移動します。継続的な個別操作、自由移動の物理衝突、インターネット越しのプレイは未検証です。|Short test on one Mac with Java 25 and lightweight clients. One ready input per connection, then a common start signal. Continuous individual controls, free-roaming physics and internet play remain untested.|同一台 Mac 上使用 Java 25 和轻量客户端进行短时测试。每连接一次准备输入，统一开始。未测试持续独立操作、自由移动碰撞或公网游戏。|Mac 한 대에서 Java 25와 경량 클라이언트로 단기 측정했습니다. 연결별 준비 입력 한 번 후 동시 시작합니다. 지속적인 개별 입력, 자유 이동 충돌, 인터넷 환경은 미검증입니다.|Prueba breve en un Mac con Java 25 y clientes ligeros. Una señal por conexión y una salida común. Sin pruebas de control continuo individual, física libre ni internet.')}
+${fine('映像は各行の代表座標を左右対称に展開し、Three.jsで描画。20 Hzの記録を30 fpsに補間しています。|Three.js replay mirrors one recorded sample per rank, interpolated from 20 Hz to 30 fps.|Three.js 根据每排代表坐标对称重建，20 Hz 插值至 30 fps。|각 행의 대표 좌표를 대칭으로 배치해 Three.js로 20 Hz에서 30 fps로 보간했습니다.|Repetición en Three.js con posiciones simétricas por fila, interpoladas de 20 Hz a 30 fps.')}
+</section>
+<section class="lab" id="connections"><small>03 / 5,000 WEBSOCKETS · LOCAL</small>
+<h2>${T('5,000接続へ、毎秒20回の更新。|20 updates a second to 5,000 connections.|每秒向 5,000 个连接发送 20 次更新。|5,000개 연결에 초당 20회 업데이트.|20 actualizaciones por segundo para 5.000 conexiones.')}</h2>
+${p('1台のMac上で、入力を送らないWebSocketクライアントを10から5,000まで増やしました。到達後の5.006秒間で全クライアントが100件ずつ受信しました。|On one Mac, we increased idle WebSocket clients from 10 to 5,000. Every client received 100 messages during the final 5.006 seconds.|在同一台 Mac 上将无操作的 WebSocket 客户端从 10 增至 5,000。最后 5.006 秒内每个客户端收到 100 条消息。|Mac 한 대에서 입력 없는 WebSocket 클라이언트를 10개에서 5,000개까지 늘렸습니다. 마지막 5.006초 동안 각각 100건을 수신했습니다.|En un Mac aumentamos de 10 a 5.000 clientes WebSocket sin entradas de juego. Cada uno recibió 100 mensajes en los últimos 5,006 segundos.')}
+${stats(['500,000','受信メッセージ総数|Total messages received|接收消息总数|총 수신 메시지|Mensajes recibidos'],['5.00 MB','合計ペイロード|Combined payload|总有效载荷|전체 페이로드|Datos totales'],['0','遅延による切断|Slow-client drops|慢连接断开|지연으로 인한 연결 종료|Desconexiones por lentitud'])}
+<div class="unit"><h3>${T('接続数別のサーバー負荷|Server load by connection count|不同连接数的服务器负载|접속 수에 따른 서버 부하|Carga del servidor por conexiones')}</h3>
+<div class="capline">WebSocket　/　CPU · 100% = 1 CORE　/　RSS</div>
+${[
+  {
+    "target": 10,
+    "connections": 10,
+    "ms": 2110,
+    "ticks": 42,
+    "min": 42,
+    "max": 42,
+    "payloadBytes": 4200,
+    "serverRSSKiB": 66368,
+    "cpuPercent": 2.8,
+    "slowDropped": 0
+  },
+  {
+    "target": 50,
+    "connections": 50,
+    "ms": 2106,
+    "ticks": 42,
+    "min": 42,
+    "max": 42,
+    "payloadBytes": 21000,
+    "serverRSSKiB": 87568,
+    "cpuPercent": 3.4,
+    "slowDropped": 0
+  },
+  {
+    "target": 100,
+    "connections": 100,
+    "ms": 2105,
+    "ticks": 42,
+    "min": 42,
+    "max": 42,
+    "payloadBytes": 42000,
+    "serverRSSKiB": 102528,
+    "cpuPercent": 2.7,
+    "slowDropped": 0
+  },
+  {
+    "target": 200,
+    "connections": 200,
+    "ms": 2108,
+    "ticks": 42,
+    "min": 42,
+    "max": 42,
+    "payloadBytes": 84000,
+    "serverRSSKiB": 142752,
+    "cpuPercent": 8.3,
+    "slowDropped": 0
+  },
+  {
+    "target": 350,
+    "connections": 350,
+    "ms": 2108,
+    "ticks": 43,
+    "min": 43,
+    "max": 43,
+    "payloadBytes": 150500,
+    "serverRSSKiB": 184672,
+    "cpuPercent": 9.7,
+    "slowDropped": 0
+  },
+  {
+    "target": 512,
+    "connections": 512,
+    "ms": 2105,
+    "ticks": 42,
+    "min": 42,
+    "max": 42,
+    "payloadBytes": 215040,
+    "serverRSSKiB": 185504,
+    "cpuPercent": 12.5,
+    "slowDropped": 0
+  },
+  {
+    "target": 750,
+    "connections": 750,
+    "ms": 2111,
+    "ticks": 42,
+    "min": 42,
+    "max": 42,
+    "payloadBytes": 315000,
+    "serverRSSKiB": 214880,
+    "cpuPercent": 17.2,
+    "slowDropped": 0
+  },
+  {
+    "target": 1024,
+    "connections": 1024,
+    "ms": 2108,
+    "ticks": 43,
+    "min": 42,
+    "max": 43,
+    "payloadBytes": 433880,
+    "serverRSSKiB": 252832,
+    "cpuPercent": 21.9,
+    "slowDropped": 0
+  },
+  {
+    "target": 1500,
+    "connections": 1500,
+    "ms": 2104,
+    "ticks": 42,
+    "min": 42,
+    "max": 42,
+    "payloadBytes": 630000,
+    "serverRSSKiB": 362752,
+    "cpuPercent": 13.1,
+    "slowDropped": 0
+  },
+  {
+    "target": 2000,
+    "connections": 2000,
+    "ms": 2108,
+    "ticks": 42,
+    "min": 42,
+    "max": 42,
+    "payloadBytes": 840000,
+    "serverRSSKiB": 458928,
+    "cpuPercent": 21.1,
+    "slowDropped": 0
+  },
+  {
+    "target": 2500,
+    "connections": 2500,
+    "ms": 2108,
+    "ticks": 42,
+    "min": 42,
+    "max": 42,
+    "payloadBytes": 1050000,
+    "serverRSSKiB": 473888,
+    "cpuPercent": 27.8,
+    "slowDropped": 0
+  },
+  {
+    "target": 3000,
+    "connections": 3000,
+    "ms": 2120,
+    "ticks": 42,
+    "min": 42,
+    "max": 43,
+    "payloadBytes": 1282350,
+    "serverRSSKiB": 476432,
+    "cpuPercent": 40.4,
+    "slowDropped": 0
+  },
+  {
+    "target": 4000,
+    "connections": 4000,
+    "ms": 2109,
+    "ticks": 43,
+    "min": 44,
+    "max": 44,
+    "payloadBytes": 1760000,
+    "serverRSSKiB": 478192,
+    "cpuPercent": 45.7,
+    "slowDropped": 0
+  },
+  {
+    "target": 5000,
+    "connections": 5000,
+    "ms": 5006,
+    "ticks": 100,
+    "min": 100,
+    "max": 100,
+    "payloadBytes": 5000000,
+    "serverRSSKiB": 478688,
+    "cpuPercent": 43.1,
+    "slowDropped": 0
+  }
+].filter(r=>[100,512,1024,2000,3000,4000,5000].includes(r.connections)).map(r=>'<div style="display:grid;grid-template-columns:5ch 1fr 6ch 7ch;gap:10px;align-items:center;font:12px var(--mono);margin:14px 0"><span>'+r.connections+'</span><div class="meter" style="margin:0"><i style="width:'+r.cpuPercent+'%"></i></div><span>'+r.cpuPercent+'%</span><span>'+Math.round(r.serverRSSKiB/1024)+' MiB</span></div>').join('')}
+${fine('各段階の終了時にpsで取得したサーバー単体の値。CPUは瞬間的な目安で、ピークや区間平均ではありません。|Server process sampled via ps at each stage end. CPU is indicative, not a peak or interval average.|每阶段结束时用 ps 采样服务器进程。CPU 为参考值，非峰值或区间平均值。|각 단계 끝에 ps로 서버만 측정했습니다. CPU는 참고값이며 최고치나 평균이 아닙니다.|Muestras del servidor con ps al final de cada etapa. La CPU es orientativa, no un pico ni un promedio.')}
+<a href="/lab/connections.json">14 × WebSocket · JSON ↗</a></div>
+${fine('Java 25 · MAX_CONN 512 → 5,000 · 20 Hz · 1回。1メッセージ10バイト。描画、プレイヤーの移動、回線遅延、長時間の安定性は未検証です。|Java 25 · MAX_CONN 512 → 5,000 · 20 Hz · one run. 10 bytes per message. No rendering, player movement, WAN latency or endurance testing.|Java 25 · MAX_CONN 512 → 5,000 · 20 Hz · 1 次。每条消息 10 字节。未测试渲染、玩家移动、互联网延迟或长期稳定性。|Java 25 · MAX_CONN 512 → 5,000 · 20 Hz · 1회. 메시지당 10바이트. 렌더링, 이동, 인터넷 지연, 장기 안정성은 미검증입니다.|Java 25 · MAX_CONN 512 → 5.000 · 20 Hz · una prueba. 10 bytes por mensaje. Sin renderizado, movimiento, latencia de internet ni pruebas prolongadas.')}
+</section>
+${block('04 / WEB SOCKET · LOCAL','ブラウザを2つ開いて、動いてみる。|Two browser clients, measured.|测量两个浏览器客户端的通信。|브라우저 클라이언트 2개의 통신량|Dos clientes web en cifras.',
+p('同じMacでChromeを2つ起動。片方は左右移動とジャンプ、もう片方は待機。20Hzで10秒ずつ3回測った中央値です。|Two Chrome clients on one Mac. One moved and jumped, the other stayed idle. Medians of three 10-second runs at 20 Hz.|同一台 Mac 上两个 Chrome 客户端，一方移动跳跃，另一方待机。20 Hz，3 次各 10 秒的中位数。|Mac 한 대에서 Chrome 두 개로 이동·점프와 대기를 나눠 20Hz에서 10초씩 3회 측정한 중앙값입니다.|Dos clientes Chrome en un Mac. Uno se movió y saltó, el otro esperó. Mediana de tres pruebas de 10 s a 20 Hz.')+
+stats(['3,184 B','1人の受信量 / 10秒|Received per client / 10 s|每人接收 / 10 秒|1인 수신량 / 10초|Recibido por cliente / 10 s'],['564 B','操作側の送信量 / 10秒|Active upload / 10 s|操作方发送 / 10 秒|조작 측 송신량 / 10초|Envío activo / 10 s'],['6,368 B','2人への合計送出量 / 10秒|Total server output / 10 s|服务器总发送 / 10 秒|서버 총 송신량 / 10초|Envío total / 10 s'])+
+fine('WebSocketのメッセージ本体のみ。接続処理、初回ファイル、通信ヘッダー、再送は含みません。|WebSocket payload only. Excludes connection setup, initial assets, protocol headers and retransmissions.|仅 WebSocket 消息正文，不含连接、资源下载、协议头和重传。|WebSocket 페이로드만 포함합니다. 연결, 초기 파일, 헤더, 재전송은 제외합니다.|Solo datos WebSocket. Sin conexión inicial, descargas, cabeceras ni retransmisiones.')+
+'<p class="mp-note">'+T('水色が自分、紫が相手です。左右の画面で、同じ箱のどちら側に自分がいるか見比べてください。矢印は10秒間の送信 ↑ と受信 ↓ の中央値です。|You are cyan and the other player is purple. Compare your position relative to the same boxes in each view. Arrows show median uploads ↑ and downloads ↓ over 10 seconds.|青色代表自己，紫色代表对方。比较两个画面中角色与同一组方块的位置。箭头表示 10 秒内发送 ↑ 和接收 ↓ 的中位数。|하늘색은 나, 보라색은 상대입니다. 두 화면에서 같은 상자 옆에 누가 있는지 비교하세요. 화살표는 10초간 송신 ↑ 과 수신 ↓ 의 중앙값입니다.|Tu personaje es cian y el otro es morado. Compara sus posiciones junto a las mismas cajas. Las flechas indican las medianas de subida ↑ y bajada ↓ en 10 segundos.')+'</p><div class="duo">'+[0,1].map(i=>'<figure><img loading="lazy" src="/lab/client'+i+'-first.jpg" alt="Chrome '+(i+1)+'"><figcaption>CLIENT 0'+(i+1)+'　↑ '+(i?'230':'564')+' B　↓ 3,184 B</figcaption></figure>').join('')+'</div><br><a href="/lab/websocket.json">WebSocket · JSON ↗</a>')}
+${block('05 / BANDWIDTH','この2人が遊び続けたら？|If this pair kept playing…|如果这两人继续游戏？|두 사람이 계속 플레이하면?|Si la pareja sigue jugando…',
+'<div class="unit"><label>'+T('プレイ時間（時間）|Playtime (hours)|游戏时长（小时）|플레이 시간(시간)|Duración (horas)')+'<input id="hours" type="number" min="0" max="8760" value="1" step="any"></label><label>'+T('仮の転送料金（円 / GB）|Assumed JPY / GB|假设日元 / GB|가정 요금 (엔 / GB)|Tarifa supuesta (JPY / GB)')+'<input id="rate" type="number" min="0" step="any" placeholder="—"></label><output id="cost" aria-live="polite"></output>'+
+fine('6,368 B ÷ 10秒 × 経過秒数。操作頻度が同じ場合の送出量の概算です。1 GB は10億バイト。実際の請求には通信の付加分、サーバー代、無料枠などが影響します。|6,368 B / 10 s × elapsed seconds at unchanged activity. Decimal GB. Actual bills also depend on overhead, hosting and free allowances.|按相同活动量估算，6,368 B ÷ 10 秒 × 总秒数。1 GB 为十亿字节。实际账单还受协议开销、服务器费用及免费额度影响。|같은 활동량 기준 6,368 B ÷ 10초 × 총 초. 1 GB는 10억 바이트. 실제 요금에는 부가 통신량, 서버 비용, 무료 구간이 영향을 줍니다.|6.368 B / 10 s × segundos con actividad constante. GB decimal. La factura depende también de sobrecarga, alojamiento y cuotas gratuitas.')+'</div>')}
+${block('06 / SIMULATION','人数を増やすと、どう変わる？|What changes with more players?|人数增加会怎样？|인원이 늘어나면?|¿Qué ocurre con más jugadores?',
+p('別のインメモリ実験で、50・200・500体のボットを仮想10分間動かしました。27条件ともサーバーと照合役の状態が一致しました。実接続の上限や実回線の速度は測っていません。|A separate in-memory simulation ran 50, 200 and 500 bots for 10 simulated minutes. State matched across all 27 scenarios. No network capacity or real connection limit was tested.|独立内存模拟，50、200、500 个机器人各运行虚拟 10 分钟。27 种条件下状态均一致。未测实际网络容量或连接上限。|별도 메모리 시뮬레이션에서 봇 50·200·500개를 가상 10분간 실행했습니다. 27조건 모두 상태가 일치했습니다. 실제 접속 한도는 측정하지 않았습니다.|Simulación independiente en memoria con 50, 200 y 500 bots durante 10 minutos virtuales. Coincidencia en los 27 casos. No se probó el límite de conexiones reales.')+
+'<label>'+T('操作する割合|Active share|活动比例|활성 비율|Proporción activa')+'<select id="active"><option>20%</option><option selected>50%</option><option>100%</option></select></label><label>'+T('操作間隔|Input interval|操作间隔|입력 간격|Intervalo')+'<select id="interval"><option>2 s</option><option selected>6 s</option><option>15 s</option></select></label><p class="fine">'+T('1人あたりの平均受信量|Mean receive rate per bot|每人平均接收量|1인 평균 수신량|Recepción media por bot')+' · 20 Hz</p><div id="bars" aria-live="polite"></div><a href="/lab/simulation.json">27 × Simulation · JSON ↗</a>')}
+<section class="lab" id="setup"><small>07 / SERVER</small><h2>${T('手元でサーバーを起動する。|Run the server locally.|本地启动服务器。|로컬 서버 시작하기|Inicia el servidor local.')}</h2>
+${p('サンプルにはJava 25用のDockerfileとヘルスチェックが付属。ビルド済みJARからHTTP 200を確認するまでの中央値は約92 msでした。ビルドやクラウドの準備時間は含みません。|The sample includes a Java 25 Dockerfile and health check. Median time from launching the prebuilt JAR to HTTP 200 was 92 ms. Excludes build and cloud provisioning.|示例附带 Java 25 Dockerfile 和健康检查。预构建 JAR 启动到 HTTP 200 的中位数约 92 ms，不含构建和云端准备。|Java 25 Dockerfile과 상태 확인이 포함됩니다. 빌드된 JAR 실행부터 HTTP 200까지 중앙값은 약 92 ms로 빌드와 클라우드 준비는 제외합니다.|Incluye Dockerfile de Java 25 y comprobación de estado. Mediana de 92 ms desde el JAR compilado hasta HTTP 200. No incluye compilación ni preparación en la nube.')}
+${fine('エンジンのリポジトリで必要なツールを設定後、OSに合わせて実行。Webクライアントのビルドと配信は別途必要です。|Run from the engine repository after setup. Build and serve the web client separately.|配置工具后在引擎仓库运行。Web 客户端需另行构建和部署。|도구 설정 후 엔진 저장소에서 실행하세요. 웹 클라이언트는 따로 빌드하고 배포합니다.|Ejecuta desde el repositorio tras configurar las herramientas. Compila y sirve el cliente web por separado.')}
+<pre>cd examples/netplay-demo
+# macOS / Linux
+../../bin/fge server run
+
+# Windows PowerShell
+..\\..\\bin\\fge.cmd server run</pre>
+<a href="https://github.com/ababup1192/flix_game_engine/tree/main/examples/netplay-demo">GitHub · netplay-demo ↗</a></section>`);
+const el=id=>root.querySelector('#'+id);
+function cost(){const mb=6.368*360*Math.max(0,Math.min(8760,el('hours').valueAsNumber||0))/1000;const rate=el('rate').valueAsNumber;el('cost').textContent=mb.toFixed(3)+' MB'+(rate>=0?'　≈ ¥'+(mb*rate/1000).toFixed(4):'')}
+function bars(){let rows=sim.filter(r=>r.activePercent===parseInt(el('active').value)&&r.intervalSeconds===parseInt(el('interval').value));el('bars').innerHTML=rows.map(r=>'<div>'+r.botCount+' bots　'+r.avgRecvKBps+' KB/s</div><div class="meter"><i style="width:'+r.avgRecvKBps/Math.max(...rows.map(a=>a.avgRecvKBps))*100+'%"></i></div>').join('')}
+root.addEventListener('input',()=>{cost();bars()});cost();bars();
+const videos=root.querySelectorAll('video');
+const moving=matchMedia('(prefers-reduced-motion: reduce)');
+const paused=new WeakSet(),autoPause=new WeakSet();
+const observe=new IntersectionObserver(entries=>entries.forEach(({target:v,intersectionRatio:r})=>{
+ if(r<.35&&!v.paused){autoPause.add(v);v.pause()}
+ else if(r>=.55&&!moving.matches&&!paused.has(v)&&!v.ended)v.play().catch(()=>{})
+}),{threshold:[0,.35,.55]});
+for(const v of videos){
+ v.addEventListener('pause',()=>{if(!autoPause.delete(v))paused.add(v)});
+ v.addEventListener('play',()=>{paused.delete(v);for(const other of videos)if(other!==v&&!other.paused){autoPause.add(other);other.pause()}});
+ observe.observe(v);
+}
+})();
+</script></main>
+<footer class="dev-footer"><div class="foot-cols"><div>Product<a href="/#flow">How it works</a><a href="/rendering.html">Rendering</a></div><div>Uses<a href="/#tools">HD-2D & Pixel Art</a><a href="/#novel">Visual Novel</a></div><div>Editors<a href="/live-editor/demo/">Live Editor</a><a href="/novel-editor/">Novel Editor</a></div><div>Resources<a href="/playtest.html">Playtesting</a><a href="https://flixge.dev/examples/">Examples</a></div><div>Project<a href="https://github.com/ababup1192/flix_game_engine">GitHub</a><a href="https://github.com/ababup1192/flix_game_engine/releases">Releases</a><a href="https://github.com/ababup1192/flix_game_engine/discussions">Feedback &amp; requests</a></div><div><span class="dev-caption">開発者</span><div class="dev-social"><a href="https://x.com/ababupdownba" target="_blank" rel="noopener noreferrer" title="X · @ababupdownba" aria-label="X · @ababupdownba"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.847h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.828L0 1.154h7.594l5.243 6.932zM17.61 20.644h2.039L6.486 3.24H4.298z"/></svg></a><a href="https://github.com/ababup1192" target="_blank" rel="noopener noreferrer" title="GitHub · ababup1192" aria-label="GitHub · ababup1192"><svg aria-hidden="true" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg></a></div></div></div></footer><script>
+const words={}; localize(); document.title='Flix_GE · '+(document.querySelector('main h1')?.textContent||'Flix_GE');
+document.addEventListener('click',e=>document.querySelectorAll('header details').forEach(d=>{if(!d.contains(e.target)||e.target.closest('a'))d.open=false}));
+</script><script src="/tech.js"></script></html>

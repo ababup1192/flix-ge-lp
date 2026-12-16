@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "note": "歩きとカメラの手触り。speed = 歩く速さ（m/秒。主人公の身長 1 m の 2.5 倍・2D の骨組みと同じ比）/ stride = 1 歩の長さ（m。手足の振りの周期）/ radius・height = 体の太さと高さ（壁で止まる）/ turnRate = 歩く向きへ体が回る速さ / turnDegPerSec = キーでカメラを回す速さ / mouseDegPerPx = マウス 1 px で回る角 / distance = カメラまでの距離（壁があれば寄る）/ targetHeight = カメラが見る点の高さ / yawStartDeg = 始めのカメラの向き（度。0 で +Z を見る）/ pitchStartDeg・pitchMinDeg・pitchMaxDeg = 見下ろしの角（始め・最小・最大）/ fovDeg = 縦の視野角。保存するとその場で変わる。",
+  "speed": 4.0,
+  "stride": 0.6,
+  "radius": 0.25,
+  "height": 1.7,
+  "turnRate": 14.0,
+  "turnDegPerSec": 80.0,
+  "mouseDegPerPx": 0.15,
+  "distance": 5.3,
+  "targetHeight": 1.1,
+  "yawStartDeg": 0.0,
+  "pitchStartDeg": 21.0,
+  "pitchMinDeg": 4.0,
+  "pitchMaxDeg": 70.0,
+  "fovDeg": 54.0
+}

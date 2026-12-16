@@ -1,0 +1,28 @@
+title: Start
+---
+<<declare $trust = 0>>
+<<declare $told = false>>
+<<bg school_gate grade=evening transition=black time=1.5>>
+<<window bottom>>
+<<audio se se_chime>>// @ai
+Someone tapped my shoulder at the school gate.
+<<show chinatsu at=left from=left time=0.8>>
+chinatsu: Minato, got a minute? I want you to star in my film.
+<<show minato at=right from=right time=0.8>>
+minato: A film? We run the computer club. We don't even own a camera!
+chinatsu: We're already rolling. See how you fade when I talk?
+minato: Hey, you're right! Now I'm in front, and you're fading!
+chinatsu: The speaker gets the spotlight. We're in a Flix visual novel.
+<<audio bgm bgm_cheerful>>
+minato: Even the music's started! I never said yes!
+chinatsu: Catchy, right? Let's scout some locations!
+<<audio se se_whoosh>>
+<<bg shop_street grade=evening transition=pan time=1.5>>
+minato: The whole street just slid into view. No walking required!
+chinatsu: Now for a test. Which prop would you buy?
+-> A vintage flashlight
+    <<set $trust = $trust + 1>>
+-> A bag of roasted sweet potatoes
+chinatsu: Noted! Let's head up the hill for sunset.
+<<jump Walk>>
+===

@@ -1,0 +1,78 @@
+fps 60
+start title
+mark in_sky
+wait 0.75
+tap confirm
+hold forward
+wait 0.5
+hold dash
+until z>6.35 max 1
+expect count=1
+tap jump
+until z>9 max 1
+expect y>1
+until z>14.8 max 1
+expect count=2&cp=2
+until z>15.85 max 1
+tap jump
+until z>18.1 max 1
+release dash
+until z>20.45 max 1
+expect ground=yes
+hold dash
+tap jump
+until z>22.7 max 1
+release dash
+until z>24.8 max 1
+expect ground=yes
+hold dash
+tap jump
+until z>27 max 1
+release dash
+until z>29.05 max 1
+expect ground=yes
+hold dash
+tap jump
+until z>31.1 max 1
+release dash
+until z>33.2 max 1
+expect ground=yes
+hold dash
+tap jump
+until z>39.5 max 1
+expect count=3&cp=3
+tap jump
+hold left
+until x<-1.3 max 1
+release left
+release dash
+until z>43.4 max 1
+expect ground=yes&count=4
+hold dash
+tap jump
+hold right
+until x>1.32 max 1
+release right
+release dash
+until z>47.75 max 1
+expect ground=yes&count=5
+hold dash
+tap jump
+hold left
+until x<0.1 max 1
+release left
+until z>51 max 1
+release dash
+until z>53.1 max 1
+expect ground=yes
+hold dash
+until y>5 max 1
+expect y>5
+until z>60 max 1
+expect falls=0
+until won=yes max 1
+expect count=5&won=yes&falls=0
+release forward
+release dash
+wait 1.2
+mark out_sky

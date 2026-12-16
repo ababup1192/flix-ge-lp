@@ -1,0 +1,172 @@
+<!doctype html><html lang=ja><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>ギャラリー | Flix_GE</title>
+<link rel="canonical" href="https://flixge.dev/gallery.html">
+<link rel="icon" href="/flix_ge_icon_64.png" type="image/png">
+<meta name="description" content="ギャラリー | Flix_GE。Windows・macOS・Linuxで始められるオープンソースのゲームエンジン。AIと一緒にゲームを作り、Webで遊びながら調整できます。">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Flix_GE">
+<meta property="og:url" content="https://flixge.dev/gallery.html"><meta property="og:title" content="ギャラリー | Flix_GE">
+<meta property="og:description" content="ギャラリー | Flix_GE。Windows・macOS・Linuxで始められるオープンソースのゲームエンジン。AIと一緒にゲームを作り、Webで遊びながら調整できます。"><meta property="og:image" content="https://flixge.dev/assets/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+
+<style>
+*{box-sizing:border-box}html{scroll-padding-top:64px;background:#030405;color:#eef2f5;font:16px Arial,"Hiragino Sans",sans-serif;--a:#3ee6f0;--l:1px solid #ffffff20}body,h1,h2,h3{margin:0}a{color:inherit;text-decoration:none}a:hover{color:var(--a)}.w{width:min(1200px,100% - 80px);margin:auto}header{position:fixed;top:0;width:100%;z-index:10;background:#03050999;backdrop-filter:blur(16px);border-bottom:var(--l)}nav,.row,.brand{display:flex;gap:28px;align-items:center}nav{height:64px;font-size:14px}.brand{font-size:22px;letter-spacing:-1px;font-weight:bold;gap:9px}.brand img{width:32px}nav .btn{margin-left:auto;padding:11px 20px;font-size:14px}.btn,button{background:var(--a);color:#001417;padding:15px 26px;font:bold 15px Arial,sans-serif;border:0;cursor:pointer;box-shadow:0 0 24px #3ee6f044;display:inline-block}.btn:hover,button:hover{background:#9dfaff;color:black}
+#hero{min-height:100svh;display:flex;align-items:end;position:relative;isolation:isolate;padding:110px 0 10vh;background:#03050a}#hero .w{margin-block:0}#hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#03050a 0%,#03050ab0 38%,transparent 84%),linear-gradient(transparent 50%,#030405c9),var(--pic,url(crest.jpg)) center/cover}
+.switch{display:inline-flex;border-radius:40px;border:var(--l);background:#05080ccd;padding:4px;margin-bottom:24px}button{border-radius:32px;font-size:13px;padding:10px 19px}button[aria-pressed=false]{background:none;color:#ddd;box-shadow:none}small{display:flex;align-items:center;color:#8ff1f6;letter-spacing:.17em;font:500 12px monospace;letter-spacing:.17em;gap:12px;margin-bottom:18px;text-transform:uppercase}small:before{content:"";width:28px;height:1px;background:currentColor;box-shadow:0 0 8px}h1{font-size:clamp(46px,5.36vw,89px);line-height:1.13;letter-spacing:-.055em;color:white}p{color:#a3adb9;line-height:1.8}#desc{font-size:19px;max-width:32em;color:#ffffffd9;margin:24px 0 30px;line-height:1.65}.note{font-size:13px;color:#b0b6bf}.row{font-size:15px;font-weight:bold}.grid{display:grid;grid-template-columns:repeat(var(--n,2),1fr)}article{padding:28px;border-left:var(--l)}article:first-child{border:0;padding-left:0}strong{display:block;font-size:clamp(23px,2.5vw,42px);letter-spacing:-.04em;margin-bottom:12px;color:white}section,footer{border-top:var(--l);padding:90px 0}aside{border-top:var(--l);color:#a3adb9;font-size:14px;padding:12px 0}h2{font-size:clamp(32px,3.6vw,56px);letter-spacing:-.045em;line-height:1.22;margin-bottom:36px}b,.link{color:var(--a)}h3{margin-top:16px;font-size:21px}.cards{gap:22px}.cards img,video{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}.cards a:hover img{filter:brightness(1.16)}.feature{gap:5%;align-items:center}.feature img{width:100%}.feature h2{margin-bottom:18px}#end{background:#090b0e}#end{text-align:center}footer{font-size:14px;padding:48px 0}footer a{display:block;margin:14px 0;color:#a3adb9}
+@media(max-width:850px){.w{width:calc(100% - 40px)}nav>a:not(.brand,.btn){display:none}.grid{grid-template-columns:1fr 1fr}article{padding:18px 10px!important;border:0}.cards,.feature{grid-template-columns:1fr;gap:28px}section{padding:56px 0}.row{gap:16px;flex-wrap:wrap}}
+@media(max-width:600px){#hero{padding:calc(55vw + 64px) 0 36px}#hero:before{top:64px;height:66vw;background:linear-gradient(transparent 45%,#03050a),var(--pic,url(crest.jpg)) center/cover}h1{font-size:9.1vw}#desc{font-size:16px}small{font-size:10px;letter-spacing:.08em}.row .btn,.switch{width:100%;text-align:center}button{flex:1}.row{justify-content:center}nav .btn{padding:10px}.brand{font-size:19px}strong{font-size:21px}}
+#hero:before{background:linear-gradient(90deg,#03050ae0,#03050a80 47%,transparent 85%),linear-gradient(transparent 40%,#030405c9);z-index:-1}
+#film{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;object-position:center;transform:translateX(16%);mask-image:linear-gradient(90deg,transparent,black 29%)}#hero{overflow:hidden}
+#pause{position:absolute;bottom:24px;right:24px;background:#080b1199;color:white;border:var(--l);box-shadow:none;padding:10px 14px}
+#flow .grid{margin-bottom:32px}#flow video,.feature video{aspect-ratio:auto;height:auto;border:var(--l)}.under{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:18px}.under p{margin:0}.under a{color:var(--a)}
+#games .grid{--n:3}#tools a:hover h3{color:var(--a)}#tools .grid a{border-top:var(--l);padding-top:24px}#tools h3{font-size:30px}#novel{background:#090b0e}
+@media(max-width:850px){#film{transform:none;mask-image:none}#games .grid{grid-template-columns:1fr}}
+@media(max-width:600px){#film{top:64px;height:66vw}#hero:before{background:linear-gradient(transparent 40%,#03050a)}#pause{top:74px;bottom:auto;right:12px}}
+details{position:relative}summary{cursor:pointer;list-style:none}summary:after{content:" ⌄";color:#9daab7}details div{position:absolute;top:34px;width:220px;background:#090b0e;border:var(--l);padding:12px}details a{display:block;padding:10px}#hero.novel #film{object-fit:contain;object-position:78% center;transform:none}#hero.novel{background:linear-gradient(90deg,#030405,#283a53)}#live video{width:100%;aspect-ratio:5/3;display:block;border:var(--l)}#editor p{flex:1 1 480px}#flow .actions{margin-top:22px}.actions{display:flex;flex-wrap:wrap;gap:24px;align-items:center}.actions a{color:var(--a)}#novel img{border:var(--l)}#games .grid{gap:12px}#games h3{font-size:16px}#games p{font-size:14px}aside .note{border-top:var(--l);padding-top:14px}#flow article p{font-size:15px}#flow article em{font:13px monospace;color:#8ff1f6}#end p{margin-bottom:26px}#end h2{margin-bottom:12px}
+@media(max-width:850px){nav details{display:none}#hero.novel #film{object-position:center;background:#192739}}
+@media(max-width:600px){h1{font-size:7.8vw}.note{font-size:12px}aside strong{font-size:4.7vw}aside article{font-size:12px}#hero.novel #film{object-position:center 55%;object-fit:cover}nav .btn{font-size:12px}#hero .row{font-size:14px}}@media(min-width:601px){#hero.novel:before{background:linear-gradient(90deg,#030405 5%,#030405bb 42%,transparent 74%)}} #lang{margin-left:auto;background:none;border:var(--l);border-radius:4px;box-shadow:none;color:white;padding:7px 10px}nav .btn{margin-left:0}html[lang=en] #flow em{display:none}html[lang=en] h1{letter-spacing:-.04em}@media(max-width:850px){nav{gap:10px}.w{width:calc(100% - 28px)}}@media(max-width:360px){nav .btn{padding:8px 5px}.brand{font-size:16px}} 
+#tools .cards{gap:18px}#tools .cards a{padding:0;border:none}#tools img,#tools video{border:var(--l);aspect-ratio:16/9;object-fit:cover}#tools h3{font-size:24px}#tools p{margin:8px 0}#tools .actions{margin-top:26px}
+#cloud{background:linear-gradient(100deg,#07151a,#06080b)}#cloud img{border:var(--l)}#cloud h2{font-size:clamp(32px,3.25vw,52px)}
+#games img{object-position:center 35%}.os{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 20px}.os a{color:#b9dfe4;border:var(--l);padding:8px 13px;border-radius:3px;font-size:14px}.os a:hover{border-color:var(--a)}
+.guide{padding-block:150px 70px;max-width:1080px}.guide h1{font-size:clamp(37px,5vw,70px);max-width:17em}.guide p{max-width:44em;font-size:18px}.guide section{padding:44px 0;margin-top:32px}.guide h2{font-size:32px;margin-bottom:12px}.guide img,.guide video{width:100%;height:auto;margin:18px 0}.guide pre{padding:20px;background:#0d161c;border:var(--l);white-space:pre-wrap;overflow-wrap:anywhere;color:#c9f8ff;line-height:1.7}.guide .link{display:inline-block;margin:10px 16px 0 0}.guide .btn{margin-top:12px}.guide .os{margin-top:24px}
+@media(max-width:980px){nav{gap:14px}nav details{display:none}}@media(max-width:600px){.guide{padding-block:110px 30px}.guide p{font-size:16px}.os{gap:7px}.os a{font-size:12px;padding:7px 10px}#hero{padding-bottom:32px}#hero #desc{margin:16px 0 18px}#tools h3{font-size:21px}}
+.dev-footer{border-top:1px solid #ffffff24;padding:46px 0 52px;font:400 14px/1.5 system-ui,sans-serif}.foot-cols{width:94%;max-width:1440px;margin:auto;display:grid;grid-template-columns:repeat(6,1fr);gap:32px 18px}.foot-cols>div{color:#eef3f7;font-weight:600}.foot-cols a{display:block;margin:12px 0 0;color:#a3adb9;text-decoration:none;font-weight:400}.foot-cols a:hover,.foot-cols a:focus-visible{color:#93f8ff}.dev-social{display:flex;margin:1px 0 0 -11px}.dev-social a{display:grid;place-items:center;width:42px;height:42px;margin:0;border-radius:6px}.dev-social svg{width:19px;height:19px}.dev-social a:last-child svg{width:21px;height:21px}@media(max-width:1050px){.foot-cols{grid-template-columns:repeat(3,1fr);width:90%}}@media(max-width:600px){.foot-cols{grid-template-columns:repeat(2,1fr);gap:26px 14px}.dev-footer{padding:32px 0;font-size:13px}}</style><style>
+.platforms{display:flex;align-items:stretch;gap:9px;width:max-content;max-width:100%;margin:12px 0 22px}
+.platforms .platform{display:inline-flex;align-items:center;gap:9px;color:white;font-weight:600;font-size:16px}.platforms{gap:26px;margin:18px 0 24px}
+.platforms img{width:24px;height:25px;filter:brightness(0) invert(1);object-fit:contain}
+
+#hero .access{margin:25px 0 27px}
+#hero .access h3{font-size:18px;letter-spacing:0}
+#hero:not(.novel) #desc,#hero.novel .access{display:none}
+.remote{display:flex;gap:14px;width:fit-content;align-items:center;max-width:100%}
+.remote svg,.team-diagram svg{width:28px;height:28px;color:var(--a);flex-shrink:0}
+.remote svg:last-child{width:20px;transition:transform .2s}
+.remote:hover svg:last-child{transform:translateX(4px)}
+.remote span{display:block;font-size:17px;line-height:1.5;font-weight:600}
+.remote span span{color:#d2d9df;font-size:14px;font-weight:400;margin-top:3px}
+.team-diagram{display:flex;align-items:center;justify-content:space-between;gap:4px;max-width:570px;margin:28px 0}
+.team-diagram div{display:grid;justify-items:center;gap:10px;font-size:13px;font-weight:600;text-align:center}
+.team-diagram>svg{width:21px;color:#79959e;margin-bottom:27px}
+#cloud .team-diagram img{border:0}
+#end .platforms{margin:0 auto 22px}
+
+#hero:not(.novel){padding-block:94px clamp(36px,7vh,92px)}
+@media(max-width:600px){
+#hero:not(.novel){padding:calc(53vw + 64px) 0 28px}
+#hero .access{margin:21px 0 22px}
+#hero .access h3{font-size:16px}
+.platforms{display:grid;grid-template-columns:1.15fr 1fr 1fr;width:100%;gap:6px;margin:10px 0 18px}
+.platforms .platform{gap:7px;font-size:14px;min-height:32px}
+.platforms img{width:20px;height:21px}
+.remote{gap:10px}
+.remote span{font-size:15px}
+.remote span span{font-size:13px}
+.remote svg:last-child{width:16px}
+.team-diagram{gap:2px}
+.team-diagram div{font-size:12px;max-width:22%;line-height:1.5;align-self:flex-start;text-wrap:balance}
+.team-diagram>svg{width:15px;margin-bottom:36px}
+#hero:not(.novel) .row{gap:12px}
+#hero .note{line-height:1.5}
+}
+@media(max-width:365px){.platforms .platform{font-size:12px;gap:4px}.platforms img{width:17px}.remote span{font-size:14px}.remote span span{font-size:12px}}
+.globe{position:relative;display:inline-grid;place-items:center;border:1px solid #ffffff42;border-radius:6px;width:42px;height:38px;flex:none;margin-left:auto;color:white}.globe:hover,.globe:focus-within{color:#94f6ff;border-color:currentColor}.globe #lang{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;padding:0}html:lang(ko){word-break:keep-all}html:lang(es) h1,html:lang(ko) h1{font-size:clamp(30px,4.6vw,72px)}html:not(:lang(ja)) #flow em{display:none}@media(max-width:600px){html:lang(es) h1,html:lang(ko) h1{font-size:7.3vw}nav{gap:8px}.globe{width:35px;height:34px}}</style>
+<link rel="stylesheet" href="/tech.css"><header><nav class=w><a class=brand href="/"><img src="/flix_ge_icon_64.png" alt="">Flix_GE</a><details><summary>Product</summary><div><a href="/#flow">Live Editor</a><a href="/playtest.html">Web Playtesting</a><a href="/rendering.html">Rendering</a></div></details><details><summary>Games</summary><div><a href="/#tools">HD-2D & Pixel Art</a><a href="/#novel">Visual Novel</a><a href="/#games">Showcase</a></div></details><a href="/playtest.html">Playtesting</a><a href="/rendering.html">Rendering</a><a href="https://github.com/ababup1192/flix_game_engine">GitHub ↗</a><label class="globe"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20M4 6.5Q12 10 20 6.5M4 17.5Q12 14 20 17.5"/></svg><select id=lang aria-label="Language"><option value="ja">日本語</option><option value="en">English</option><option value="zh">简体中文</option><option value="ko">한국어</option><option value="es">Español</option></select></label><a class=btn href="/start.html">今すぐ始める →</a></nav></header><script src="/languages.js"></script><main class="guide w">
+<style>
+#gallery-filters{display:flex;gap:8px;flex-wrap:wrap;margin:32px 0 22px}
+#gallery-filters button{padding:10px 15px;clip-path:none;border:1px solid #ffffff38;background:#15181e;color:#dde2ec;font-size:14px}
+#gallery-filters button:is(:hover,:focus-visible){border-color:var(--a)}
+#gallery-filters button[aria-pressed=true]{background:var(--a);color:#12171d}
+#collection{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 22px;margin-bottom:42px}
+#collection a{display:block;min-width:0}#collection figure{margin:0;aspect-ratio:16/9;overflow:hidden;background:#111419;clip-path:polygon(0 0,calc(100% - 21px) 0,100% 21px,100% 100%,0 100%);position:relative}
+#collection img{height:100%;width:100%;margin:0;display:block;object-fit:cover;transition:transform .25s}
+#collection img.tall{object-fit:contain;position:absolute;inset:0}
+#collection img.blur{filter:blur(18px) brightness(.44);transform:scale(1.2)}
+#collection a:hover img:not(.blur){transform:scale(1.028)}
+#collection h2{font-size:clamp(19px,2vw,24px);margin:7px 0 0}
+#collection p{font-size:15px;line-height:1.65;color:#c8ced9;margin:10px 0}#collection .play-note{display:inline-block;border-left:2px solid var(--a);padding-left:9px;font-size:13px;color:#aeb9c6}#collection h2 span{float:right;color:var(--a)}
+#collection b{display:block;font:12px Menlo,monospace;letter-spacing:.08em;margin-top:16px;color:var(--a)}
+@media(max-width:620px){#collection{grid-template-columns:1fr;gap:28px}#gallery-filters button{padding:9px 12px}}
+</style>
+<small>Gallery</small><h1 id="gallery-heading"></h1><p id="gallery-intro"></p><div id="gallery-filters"></div><div id="collection"></div><a class="btn" id="gallery-cta"></a>
+<script>
+(()=>{
+const l=document.documentElement.lang,t=s=>s.split('|')[['ja','en','zh','ko','es'].indexOf(l)]||s.split('|')[1],q=s=>document.querySelector(s);
+q('#gallery-heading').textContent=t('Flix_GEで作った世界を遊ぶ。|Play worlds built with Flix_GE.|畅玩 Flix_GE 创作的世界。|Flix_GE로 만든 세계를 플레이하세요.|Explora mundos creados con Flix_GE.');
+q('#gallery-intro').textContent=t('作品を選んでブラウザでプレイ。↗ は外部サイトで開きます。|Pick a title to play in your browser. ↗ opens an external site.|选择作品在浏览器中试玩。↗ 表示外部网站。|작품을 선택해 브라우저에서 플레이하세요. ↗는 외부 사이트입니다.|Elige un título para jugar en el navegador. ↗ indica un sitio externo.');
+const gh='https://ababup1192.github.io/';
+const items=[
+['Sky Relay','3D PLATFORMER','lab/gallery-relay.jpg',gh+'sky-relay/play/',2],
+[l==='ja'?'インターネット・サイハテ・ダンジョン':'Internet Saihate Dungeon','DECK BUILDER','lab/gallery-deck.webp',gh+'internet-saihate-dungeon-lp/',1],
+['Collision Lab','PHYSICS 2D','lab/gallery-collision.webp',gh+'fge-collision-sample/',4],
+['STRATOS · Skyline','3D PLATFORMER','stratos/skyline.jpg','/stratos/play/?fge=autoplay,autostart,nosw&v=skyline',2],
+['CREST Harbor','3D EXPLORATION','crest.jpg','/play/crest/?fge=nosw,autostart',2],
+['HD-2D Harbor','HD-2D','hd2d_town.webp','/play/hd2d/',1],
+[l==='ja'?'ルーネの泉':'Rune Spring','2D RPG','rpg_rune.webp','/play/rpg/',1],
+[l==='ja'?'片手間迷宮':'Stepdown','2D ROGUELIKE','stepdown.webp',gh+'stepdown/',1,true],
+['Fly!Fly!Fly!','3D ARCADE','flyflyfly.webp','https://ababup1192.itch.io/flyflyfly',2],
+[l==='ja'?'廃屋配信':'Haioku Live','HORROR NOVEL','haioku.webp',gh+'haioku-live/',3,true],
+[l==='ja'?'よその子':'Home Tape','VISUAL NOVEL','hometape.webp',gh+'home-tape-live/',3,true],
+['ASTRAL','3D BENCHMARK','astral.jpg','/play/astral/play.html?fge=nosw,autostart',4]];
+const labels=[t('すべて|All|全部|전체|Todo'),'2D / HD-2D','3D',t('ノベル|Visual novels|视觉小说|비주얼 노벨|Novelas visuales'),t('技術デモ|Tech demos|技术演示|기술 데모|Demos técnicas')];
+const notes={
+'lab/gallery-relay.jpg':['最初の谷は4.5m。動く足場を渡り、キューブを順番に集めよう。|Clear a 4.5 m gap and collect cubes in order across moving platforms.|跳过 4.5 米缺口，穿越移动平台并依次收集方块。|4.5m 간격을 뛰어넘고 움직이는 발판을 건너 큐브를 순서대로 모으세요.|Salta un hueco de 4,5 m y recoge cubos en orden sobre plataformas móviles.','Enter · WASD · Shift + Space'],
+'lab/gallery-deck.webp':['カードの組み合わせで連続攻撃を狙うデッキ構築バトル。|Build a deck and chain cards together for combos.|构筑牌组，组合卡牌打出连击。|덱을 구성하고 카드를 연결해 콤보를 만드세요.|Crea un mazo y encadena cartas para lograr combos.','カードを選択|Select cards|选择卡牌|카드 선택|Selecciona cartas'],
+'lab/gallery-collision.webp':['当たり判定の形と動きの関係を、2Dの物理サンプルで確認。|Compare collider shapes and motion in a 2D physics sample.|通过 2D 物理示例观察碰撞体形状和运动。|2D 물리 데모에서 충돌체 모양과 움직임을 비교하세요.|Compara formas y movimiento en una demostración de física 2D.','設定の即時反映|Live settings|实时设置|실시간 설정|Ajustes en vivo'],
+'stratos/skyline.jpg':['空中の足場からジャンプ台へ。金のキューブを5個集めてゲートを目指そう。|Collect five gold cubes and ride the springboard to the gate.|收集五个金色方块，借助跳板抵达大门。|황금 큐브 다섯 개를 모아 점프대로 게이트에 도달하세요.|Recoge cinco cubos dorados y usa el trampolín para llegar a la puerta.','Enter · WASD · Shift · Space · R'],
+'crest.jpg':['夜の港町を歩き、石畳と水面で変わる街灯の映り込みを探そう。|Walk the port at night and compare reflections on cobbles and water.|漫步夜港，对比石板路和水面上的灯光。|밤의 항구에서 돌길과 수면에 비친 불빛을 비교하세요.|Recorre el puerto de noche y compara reflejos en las piedras y el agua.','WASD'],
+'hd2d_town.webp':['3人で歩く港町。ドット絵の旅人と立体的な街路の重なりに注目。|Follow three pixel travelers through a town of layered 3D streets.|跟随三名像素旅人穿越立体街道。|세 명의 픽셀 여행자가 3D 거리를 지나는 모습을 보세요.|Sigue a tres viajeros pixelados por las calles en 3D.','WASD · ↑ ↓ ← →'],
+'rpg_rune.webp':['泉が枯れた村を出発。坑道を探索し、コマンドバトルに挑もう。|Leave the village with the dry spring and fight turn-based battles in the mine.|从泉水干涸的村庄出发，在矿洞中进行回合制战斗。|샘이 마른 마을에서 시작해 광산에서 턴제 전투를 즐기세요.|Sal de la aldea con el manantial seco y combate por turnos en la mina.','↑ ↓ ← → · Z / Enter · X'],
+'stepdown.webp':['スマホの縦画面で迷宮を進むローグライク。|Descend into a roguelike maze in portrait mode.|在竖屏迷宫中挑战肉鸽冒险。|세로 화면으로 미궁을 탐험하는 로그라이크입니다.|Explora un laberinto roguelike en formato vertical.','スマホ対応|Mobile|支持手机|모바일|Móvil'],
+'flyflyfly.webp':['ボタンひとつで3D空間を飛び進もう。|Fly through a 3D world with a single button.|用一个按钮在 3D 空间中飞行。|버튼 하나로 3D 공간을 날아보세요.|Vuela por un mundo 3D con un solo botón.','ワンボタン|One button|单键操作|원 버튼|Un botón'],
+'haioku.webp':['廃屋からの配信を縦画面で追うホラーノベル。|Follow a stream from an abandoned house in a vertical horror novel.|通过竖屏恐怖小说观看废屋直播。|폐가 방송을 따라가는 세로형 공포 노벨입니다.|Sigue una transmisión desde una casa abandonada en una novela de terror vertical.','縦画面|Portrait|竖屏|세로 화면|Vertical'],
+'hometape.webp':['音と文章を手がかりに読み進める、縦型サウンドノベル。|Follow a vertical story told through sound and text.|通过声音与文字阅读竖屏故事。|소리와 글을 따라 읽는 세로형 사운드 노벨입니다.|Sigue una historia vertical a través de sonidos y texto.','音声あり|With audio|含音频|오디오 포함|Con sonido'],
+'astral.jpg':['宇宙に広がる結晶の渦。中心から外側へ色の変化を追おう。|Trace changing colors from the center of a crystal spiral to its edges.|沿着宇宙中的晶体漩涡，从中心到外缘观察颜色变化。|우주 결정 나선의 중심에서 가장자리까지 색 변화를 따라가세요.|Observa cómo cambia el color desde el centro de la espiral de cristales.','描画デモ|Rendering demo|渲染演示|렌더링 데모|Demo de renderizado']};
+function display(i){
+q('#gallery-filters').querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+q('#collection').replaceChildren();
+for(const [name,category,image,url,genre,tall] of items){
+if(i&&genre!==i)continue;
+const link=document.createElement('a'),out=url.startsWith('https:');
+link.id='work-'+image.split('/').pop().split('.')[0];link.style.scrollMarginTop='96px';
+if(out){link.href=url;link.target='_blank';link.rel='noopener noreferrer'}else{const dest=new URL(url,location.href);dest.searchParams.set('lang',l);link.href=dest.href}
+link.innerHTML='<figure>'+(tall?'<img alt="" loading="lazy" class="blur" src="/'+image+'">':'')+'<img alt="" loading="lazy" class="'+(tall?'tall':'')+'" src="/'+image+'"></figure><b>'+category+'</b><h2>'+name+'<span>'+(out?'↗':'→')+'</span></h2>';
+const [description,control]=notes[image];const p=document.createElement('p'),tip=document.createElement('span');p.textContent=t(description);tip.textContent=control.includes('|')?t(control):control;tip.className='play-note';link.append(p,tip);
+q('#collection').append(link)
+}}
+labels.forEach((label,i)=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=()=>display(i);q('#gallery-filters').append(b)});display(0);
+q('#gallery-cta').href='/start.html?lang='+l;q('#gallery-cta').textContent=t('今すぐ始める →|Get started →|立即开始 →|시작하기 →|Empezar →');
+})();
+</script>
+</main>
+<footer class="dev-footer"><div class="foot-cols"><div>Product<a href="/#flow">How it works</a><a href="/rendering.html">Rendering</a></div><div>Uses<a href="/#tools">HD-2D & Pixel Art</a><a href="/#novel">Visual Novel</a></div><div>Editors<a href="/live-editor/demo/">Live Editor</a><a href="/novel-editor/">Novel Editor</a></div><div>Resources<a href="/playtest.html">Playtesting</a><a href="https://flixge.dev/examples/">Examples</a></div><div>Project<a href="https://github.com/ababup1192/flix_game_engine">GitHub</a><a href="https://github.com/ababup1192/flix_game_engine/releases">Releases</a><a href="https://github.com/ababup1192/flix_game_engine/discussions">Feedback &amp; requests</a></div><div><span class="dev-caption">開発者</span><div class="dev-social"><a href="https://x.com/ababupdownba" target="_blank" rel="noopener noreferrer" title="X · @ababupdownba" aria-label="X · @ababupdownba"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.847h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.828L0 1.154h7.594l5.243 6.932zM17.61 20.644h2.039L6.486 3.24H4.298z"/></svg></a><a href="https://github.com/ababup1192" target="_blank" rel="noopener noreferrer" title="GitHub · ababup1192" aria-label="GitHub · ababup1192"><svg aria-hidden="true" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg></a></div></div></div></footer><script>
+const words={}; localize(); document.title='Flix_GE · '+(document.querySelector('main h1')?.textContent||'Flix_GE');
+document.addEventListener('click',e=>document.querySelectorAll('header details').forEach(d=>{if(!d.contains(e.target)||e.target.closest('a'))d.open=false}));
+</script><script src="/tech.js"></script><style id="creator16">#collection .work{min-width:0;border-bottom:1px solid #ffffff21;padding-bottom:16px}#collection .visit,#collection .learn{display:inline-block;margin:16px 18px 0 0;color:var(--a);font-size:14px;font-weight:600}#collection .learn{color:#c9d4e1}#collection .learn:hover,#collection .visit:hover{text-decoration:underline}.amount{display:block;font:12px var(--mono);margin:-9px 0 15px;color:#adb9c9}</style><script>
+(()=>{
+const lang=document.documentElement.lang, t=s=>s.split('|')[['ja','en','zh','ko','es'].indexOf(lang)]||s.split('|')[1], q=s=>document.querySelector(s);
+
+const updateCount=document.createElement('span');updateCount.setAttribute('aria-live','polite');q('#gallery-filters').after(updateCount);
+const build=t('作り方を見る|Explore the workflow|了解制作方法|제작 방법 보기|Cómo se hizo');
+const other=t('エディタを開く|Open editor|打开编辑器|에디터 열기|Abrir editor');
+const play=t('遊ぶ|Play|试玩|플레이|Jugar');
+const targets={
+ '/stratos/skyline.jpg':['/stratos/editor/',other],
+ '/crest.jpg':['/crest-editor/',other],
+ '/hd2d_town.webp':['/rendering.html',t('港町の素材を見る|See the town assets|查看小镇素材|마을 에셋 보기|Ver recursos del puerto')],
+ '/rpg_rune.webp':['/start.html',t('制作を始める|Get started|开始制作|제작 시작|Empezar')],
+ '/astral.jpg':['/rendering.html',t('描画を比べる|Compare rendering|对比渲染|렌더링 비교|Comparar escenas')],
+ '/hometape.webp':['/novel-editor/',t('分岐を試す|Try a story branch|体验分支|분기 체험|Probar una elección')],
+ '/haioku.webp':['/novel-editor/demo/',other]
+};
+function enrich(){
+ const list=[...document.querySelectorAll('#collection > a')];
+ updateCount.textContent=String(list.length).padStart(2,'0')+' / '+String(document.querySelectorAll('#gallery-filters button')[0].dataset.total||list.length).padStart(2,'0');
+ updateCount.className='amount';q('#gallery-filters button').dataset.total ||=list.length;
+ for(const a of list){
+ const image=a.querySelector('img').getAttribute('src'),target=targets[image];
+ const group=document.createElement('div');group.className='work';a.replaceWith(group);group.append(a);
+ const go=document.createElement('a');go.className='visit';go.href=a.href;go.target=a.target;go.rel=a.rel;go.textContent=play+(a.target?' ↗':' →');group.append(go);
+ if(target){const link=document.createElement('a');link.className='learn';link.href=target[0]+(target[0].endsWith('/')&&target[1]===other?'?lang='+(lang==='ja'?'ja':'en')+'&lpLang='+lang:'?lang='+lang);link.textContent=target[1]+' →';group.append(link)}
+ }
+}
+q('#gallery-filters').addEventListener('click',e=>{if(e.target.closest('button'))enrich()});enrich();
+
+})();</script></html>

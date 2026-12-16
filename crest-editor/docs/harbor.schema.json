@@ -1,0 +1,34 @@
+{
+  "sections": {
+    "brightness": {
+      "kind": "field",
+      "label": "明るさ",
+      "group": "港町の色調",
+      "type": "int",
+      "min": 50,
+      "max": 150,
+      "default": 100,
+      "order": 1
+    },
+    "contrast": {
+      "kind": "field",
+      "label": "コントラスト",
+      "group": "港町の色調",
+      "type": "int",
+      "min": 60,
+      "max": 140,
+      "default": 100,
+      "order": 2
+    },
+    "saturation": {
+      "kind": "field",
+      "label": "彩度",
+      "group": "港町の色調",
+      "type": "int",
+      "min": 0,
+      "max": 180,
+      "default": 100,
+      "order": 3
+    }
+  }
+}

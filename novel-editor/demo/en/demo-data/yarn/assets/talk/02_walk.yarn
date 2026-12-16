@@ -1,0 +1,37 @@
+title: Walk
+---
+<<bg park_hill grade=evening transition=fade time=2.0>>
+minato: The street just faded into a park. What a view!
+chinatsu: You can cut, pan or fade. We even switched scripts.
+minato: So we can split a long story into files. Look at that sunset!
+chinatsu: Good eye. Want a closer look?
+<<camera zoom=1.3 x=-0.1 y=0.15 time=1.2>>
+minato: Whoa! Just like a movie close-up!
+chinatsu: I can zoom in anywhere. Let's pull back.
+<<camera zoom=1.0 x=0 y=0 time=0.8>>
+<<if $trust > 0>>
+chinatsu: Good call on the flashlight. You earned {$trust} point!
+<<set $told = true>>
+<<else>>
+chinatsu: Roasted sweet potatoes at sunset? Now I'm hungry!
+<<endif>>
+minato: You remembered my choice! What if I'd picked the other one?
+chinatsu: I saved it in a variable. Ready for the big finale?
+<<audio bgm off>>
+<<bg park_hill grade=night transition=fade time=2.0>>
+minato: Night already? That's the same park, isn't it?
+chinatsu: One daylight photo. A shader takes us from dusk to night.
+<<fx snow>>
+<<audio ambience amb_winter_wind fade=2>>
+minato: Snow! That wind sounds so real, I'm getting cold!
+chinatsu: A few flakes and a little wind. And now, one last thing...
+<<audio se se_impact>>
+<<shake strong>>
+<<text size=huge>>
+chinatsu: BOO!
+<<text size=normal>>
+minato: Aaah! The screen shook! Even the letters got bigger!
+chinatsu: It worked! Let's head back to the clubroom.
+<<hide all>>
+<<jump Ending>>
+===

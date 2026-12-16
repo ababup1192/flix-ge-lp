@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="ja" data-lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <script src="../analytics.js?v=7"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flix_GE ノベルエディタ — 書いて、動かして、AIと仕上げるノベルゲーム制作ツール</title>
+  <meta name="description" content="プロットから動く台本をAIと作り、ゲームを遊びながらセリフ・カメラ・立ち絵・BGMをその場で調整。PC・ブラウザ・スマホ、縦画面・横画面どちらにも対応するノベルゲーム制作ツール。" />
+  <link rel="canonical" href="https://flixge.dev/novel-editor/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Flix_GE" />
+  <meta property="og:url" content="https://flixge.dev/novel-editor/" />
+  <meta property="og:title" content="Flix_GE ノベルエディタ — 書いて、動かして、AIと仕上げるノベルゲーム制作ツール" />
+  <meta property="og:description" content="プロットから動く台本をAIと作り、ゲームを遊びながらその場で演出を調整。PC・ブラウザ・スマホ、縦画面・横画面に対応。インストール不要のお試し版公開中。" />
+  <meta property="og:image" content="https://flixge.dev/novel-editor/assets/ogp.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Flix_GE ノベルエディタ" />
+  <meta name="twitter:description" content="書いて、動かして、AIと仕上げるノベルゲーム制作ツール。ブラウザでそのまま試せるお試し版公開中。" />
+  <meta name="twitter:image" content="https://flixge.dev/novel-editor/assets/ogp.png" />
+  <link rel="icon" type="image/png" href="../assets/brand/flix_ge_icon_64.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css?v=16" />
+  <link rel="stylesheet" href="novel-editor.css?v=5" />
+</head>
+<body class="ne-page">
+  <!-- Background Ambient Effects -->
+  <div class="bg-ambient" aria-hidden="true">
+    <div class="glow glow-cyan"></div>
+    <div class="glow glow-violet"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <!-- Floating Glass Navbar -->
+  <header class="navbar-wrap">
+    <nav class="navbar" aria-label="Primary">
+      <div class="ne-brand-group">
+        <a href="../" class="brand" title="汎用ゲームエンジン Flix_GE トップへ">
+          <img src="../assets/brand/flix_ge_icon_128.webp" alt="Flix_GE Logo" class="brand-icon" width="32" height="32" />
+          <span class="brand-name">Flix_GE</span>
+        </a>
+        <span class="ne-brand-sep" aria-hidden="true">/</span>
+        <a href="#top" class="ne-sub-brand">Novel Editor</a>
+      </div>
+
+      <ul class="nav-links">
+        <li><a href="#ai-assist">AIサポート</a></li>
+        <li><a href="#live-preview">ライブプレビュー</a></li>
+        <li><a href="#visual-edit">カメラ・立ち絵</a></li>
+        <li><a href="#beyond-novel">拡張性</a></li>
+        <li><a href="#quickstart">始め方</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="demo/" class="btn btn-primary ne-nav-cta">▶ お試しデモ</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- Split Hero Section -->
+    <section class="ne-hero">
+      <div class="container ne-hero-grid">
+        <div class="ne-hero-copy">
+          <div class="ne-eyebrow-row">
+            <div class="hero-badge">
+              <span class="pulse-dot"></span>
+              <span>ノベルゲーム制作ツール</span>
+            </div>
+            <a href="../" class="ne-parent-chip">
+              <span>← 汎用エンジン Flix_GE へ</span>
+            </a>
+          </div>
+
+          <h1 class="hero-title ne-hero-title">
+            AIと作る、<br />ノベル制作ツール。
+          </h1>
+          <p class="hero-subtitle ne-hero-subtitle">作りたい物語を伝えると、AIが最初の台本を用意します。ゲームを遊びながら、セリフや演出を編集できます。</p>
+
+          <section id="quickstart" class="prompt-card" aria-labelledby="ne-start-title">
+            <h2 id="ne-start-title">一文で始める</h2>
+            <p class="prompt-note">Claude Code または Codex に、この一文を貼り付けてください。</p>
+            <div class="prompt-composer">
+              <p id="novel-quickstart-prompt-text" class="prompt-text">Flix Game Engine でノベルゲームを作りたいです。https://flixge.dev/novel-editor/ai-setup/ の手順でセットアップし、作りたい物語を私に聞いてから 1 本作り、ライブエディタを起動して見せてください。</p>
+            </div>
+            <button type="button" class="copy-btn prompt-copy-btn" data-copy-target="novel-quickstart-prompt-text"><span>この一文をコピー</span></button>
+          </section>
+        </div>
+
+        <!-- Auto-advancing Video & Screenshot Showcase -->
+        <div class="ne-showcase" aria-label="エディタ実画面プレビュー">
+          <div class="ne-showcase-tabs" role="tablist" aria-label="画面の切り替え">
+            <button type="button" role="tab" aria-selected="true" class="ne-tab active" data-shot="live">▶ ライブプレビュー</button>
+            <button type="button" role="tab" aria-selected="false" class="ne-tab" data-shot="rig2d">▶ 影絵 ⇄ 2Dリグ</button>
+            <button type="button" role="tab" aria-selected="false" class="ne-tab" data-shot="camera">▶ カメラ調整</button>
+            <button type="button" role="tab" aria-selected="false" class="ne-tab" data-shot="portrait">立ち絵配置</button>
+            <button type="button" role="tab" aria-selected="false" class="ne-tab" data-shot="audio">BGM・波形</button>
+          </div>
+
+          <figure class="ne-window-frame">
+            <div class="ne-window-bar">
+              <span class="ne-dot is-red"></span>
+              <span class="ne-dot is-yellow"></span>
+              <span class="ne-dot is-green"></span>
+              <span class="ne-window-title" id="ne-window-title">ゲームを遊びながら、その場でセリフと演出を編集</span>
+              <a href="demo/" class="ne-window-try" data-ga-place="showcase_bar">デモで触る ↗</a>
+            </div>
+            <a href="demo/" class="ne-stage-link" data-ga-place="showcase_video" aria-label="ブラウザでお試しデモを開く">
+              <video
+                id="ne-stage-video"
+                src="assets/live_preview.webm"
+                poster="assets/shot_overview.jpg"
+                autoplay
+                muted
+                playsinline
+                preload="auto"
+                aria-labelledby="ne-window-title"
+              ></video>
+              <img
+                id="ne-stage-img"
+                src="assets/shot_overview.jpg"
+                alt=""
+                width="1024"
+                height="608"
+                hidden
+              />
+            </a>
+            <figcaption class="ne-stage-caption" id="ne-stage-caption">
+              左のゲーム進行に合わせて台本が自動追従。セリフを直すと、その場でゲーム画面にすぐ反映されます。
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Priority 1: AI Memo & Plot-to-Playable Script (Horizontal Left -> Right Visual Diagrams) -->
+    <section id="ai-assist" class="ne-section ne-section-alt">
+      <div class="container">
+        <div class="ne-section-head">
+          <span class="ne-kicker">01 · AI CO-CREATION</span>
+          <h2>プロットから動く台本へ。<br />演出の追加も「AIメモ」でひとこと頼むだけ。</h2>
+          <p>
+            これまでのノベル制作ツールとの一番の違いは、AI が「文章の相談相手」ではなく
+            <strong>「実際に動く台本と演出を一緒に組み立てる相棒」</strong>になることです。
+          </p>
+        </div>
+
+        <div class="ne-hflows">
+          <!-- Horizontal Diagram 1: Plot -> AI -> Playable Script + Live Scene -->
+          <article class="ne-hflow-card">
+            <div class="ne-hflow-head">
+              <span class="ne-diagram-badge is-cyan">FLOW 01 · ゼロから最初の 1 シーンを作る</span>
+              <h3>プロット（あらすじ）を投げるだけで、動く台本とゲーム画面が完成</h3>
+            </div>
+
+            <div class="ne-hflow-rail" aria-label="プロットから動く台本ができる流れ">
+              <!-- Step 1: Left (Input) -->
+              <div class="ne-hflow-node is-input">
+                <div class="ne-hflow-step-tag">STEP 1 · あなたが書く</div>
+                <div class="ne-flow-label">📝 プロット（メモ書き）</div>
+                <p class="ne-flow-quote">
+                  「放課後の校門で千夏先輩に呼び止められ、映画の主役に誘われる。明るいBGMが流れて商店街へ移動するシーンにしたい」
+                </p>
+              </div>
+
+              <!-- Connector 1 -> 2 -->
+              <div class="ne-hflow-connector" aria-hidden="true">
+                <svg class="ne-arrow-svg" viewBox="0 0 64 28" fill="none">
+                  <path d="M2 14H56M56 14L46 6M56 14L46 22" stroke="url(#grad-cyan)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                  <defs>
+                    <linearGradient id="grad-cyan" x1="2" y1="14" x2="56" y2="14" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#38bdf8" stop-opacity="0.35"/>
+                      <stop offset="1" stop-color="#a78bfa"/>
+                    </linearGradient>
+                  </defs>
+                </svg>
+                <span class="ne-connector-label">✨ AI が台本化</span>
+              </div>
+
+              <!-- Step 2: Center (Generated Script) -->
+              <div class="ne-hflow-node is-middle">
+                <div class="ne-hflow-step-tag is-ai">STEP 2 · AI が組み立て</div>
+                <div class="ne-flow-label">🎬 動く台本を自動生成</div>
+                <ul class="ne-script-preview">
+                  <li><span class="ne-chip is-purple">背景</span> 放課後の校門・夕方</li>
+                  <li><span class="ne-chip is-blue">立ち絵</span> 千夏（左）・湊（右）</li>
+                  <li><span class="ne-chip is-talk">千夏</span>「湊くん、時間ある？」</li>
+                  <li><span class="ne-chip is-teal">BGM</span> 明るい曲（フェード）</li>
+                </ul>
+              </div>
+
+              <!-- Connector 2 -> 3 -->
+              <div class="ne-hflow-connector" aria-hidden="true">
+                <svg class="ne-arrow-svg" viewBox="0 0 64 28" fill="none">
+                  <path d="M2 14H56M56 14L46 6M56 14L46 22" stroke="url(#grad-teal)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                  <defs>
+                    <linearGradient id="grad-teal" x1="2" y1="14" x2="56" y2="14" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#a78bfa" stop-opacity="0.45"/>
+                      <stop offset="1" stop-color="#34d399"/>
+                    </linearGradient>
+                  </defs>
+                </svg>
+                <span class="ne-connector-label">▶ すぐ再生OK</span>
+              </div>
+
+              <!-- Step 3: Right (Playable Scene Preview) -->
+              <div class="ne-hflow-node is-result">
+                <div class="ne-hflow-step-tag is-done">STEP 3 · そのまま動く</div>
+                <div class="ne-flow-label">🎮 エディタ上で即プレイ</div>
+                <div class="ne-mini-shot">
+                  <img src="assets/shot_overview.jpg" alt="生成された台本がゲーム画面でそのまま動いている様子" width="1024" height="608" loading="lazy" />
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Horizontal Diagram 2: AI Memo -> AI Directing -> Camera + Shake + SE -->
+          <article class="ne-hflow-card">
+            <div class="ne-hflow-head">
+              <span class="ne-diagram-badge is-violet">FLOW 02 · 書いている途中で演出を足す</span>
+              <h3>台本に「AIメモ」を 1 行置くだけで、カメラや効果音をまとめて追加</h3>
+            </div>
+
+            <div class="ne-hflow-rail" aria-label="AIメモから演出が追加される流れ">
+              <!-- Step 1: Left (AI Memo) -->
+              <div class="ne-hflow-node is-input">
+                <div class="ne-hflow-step-tag">STEP 1 · メモを置く</div>
+                <div class="ne-flow-label">✨ 台本の中に「AIメモ」</div>
+                <ul class="ne-script-preview">
+                  <li><span class="ne-chip is-talk">千夏</span>「ふふ、もう回ってるよ。」</li>
+                  <li class="is-memo"><span class="ne-chip is-amber">✨ AIメモ</span> ここで驚いた感じにズームして、揺らして効果音を入れて</li>
+                  <li><span class="ne-chip is-talk">湊</span>「えっ、本当だ！」</li>
+                </ul>
+              </div>
+
+              <!-- Connector 1 -> 2 -->
+              <div class="ne-hflow-connector" aria-hidden="true">
+                <svg class="ne-arrow-svg" viewBox="0 0 64 28" fill="none">
+                  <path d="M2 14H56M56 14L46 6M56 14L46 22" stroke="url(#grad-violet)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                  <defs>
+                    <linearGradient id="grad-violet" x1="2" y1="14" x2="56" y2="14" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#f59e0b" stop-opacity="0.6"/>
+                      <stop offset="1" stop-color="#a78bfa"/>
+                    </linearGradient>
+                  </defs>
+                </svg>
+                <span class="ne-connector-label">✨ 演出を挿入</span>
+              </div>
+
+              <!-- Step 2: Center (Inserted Directing) -->
+              <div class="ne-hflow-node is-middle">
+                <div class="ne-hflow-step-tag is-ai">STEP 2 · AI が演出追加</div>
+                <div class="ne-flow-label">🎥 カメラ・揺れ・音を配置</div>
+                <ul class="ne-script-preview">
+                  <li class="is-added"><span class="ne-chip is-violet">カメラ</span> 千夏へアップ（1.8倍）</li>
+                  <li class="is-added"><span class="ne-chip is-violet">画面揺れ</span> 軽めの衝撃</li>
+                  <li class="is-added"><span class="ne-chip is-teal">効果音</span> シュッ（素早い動き）</li>
+                </ul>
+              </div>
+
+              <!-- Connector 2 -> 3 -->
+              <div class="ne-hflow-connector" aria-hidden="true">
+                <svg class="ne-arrow-svg" viewBox="0 0 64 28" fill="none">
+                  <path d="M2 14H56M56 14L46 6M56 14L46 22" stroke="url(#grad-teal2)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                  <defs>
+                    <linearGradient id="grad-teal2" x1="2" y1="14" x2="56" y2="14" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#a78bfa" stop-opacity="0.45"/>
+                      <stop offset="1" stop-color="#34d399"/>
+                    </linearGradient>
+                  </defs>
+                </svg>
+                <span class="ne-connector-label">🎛 微調整もOK</span>
+              </div>
+
+              <!-- Step 3: Right (Visual Result) -->
+              <div class="ne-hflow-node is-result">
+                <div class="ne-hflow-step-tag is-done">STEP 3 · 見た目で仕上げ</div>
+                <div class="ne-flow-label">📷 あとから手動で微調整も</div>
+                <div class="ne-mini-shot">
+                  <img src="assets/shot_camera.jpg" alt="AI が追加したカメラ演出を画面で確認・微調整している様子" width="1024" height="608" loading="lazy" />
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Priority 2: Live Preview (Real-Time WebM Video) -->
+    <section id="live-preview" class="ne-section">
+      <div class="container">
+        <div class="ne-vfeat ne-vfeat-featured">
+          <div class="ne-vfeat-media is-video">
+            <video
+              src="assets/live_preview.webm"
+              poster="assets/shot_overview.jpg"
+              autoplay
+              muted
+              loop
+              playsinline
+              preload="metadata"
+              aria-label="ゲーム画面と台本が連動し、セリフ修正がその場で反映される動画"
+            ></video>
+            <span class="ne-media-badge">LIVE MOVIE</span>
+          </div>
+          <div class="ne-vfeat-body">
+            <span class="ne-vfeat-tag is-cyan">02 · LIVE PREVIEW</span>
+            <h2>ゲームを遊びながら、その場でセリフも演出も直せる。</h2>
+            <p>
+              左のゲーム画面を読み進めると、右の台本が自動で追いかけてハイライトされます。
+              「このセリフちょっと直したいな」と思ったら、その行を書き換えるだけで左のゲーム画面にすぐ反映。
+            </p>
+            <p>
+              毎回ゲームを最初から立ち上げ直す手間がなく、好きな行の <code>▶</code> を押せばその場面からすぐ確認できます。
+            </p>
+            <div class="ne-vfeat-cta">
+              <a href="demo/" class="btn btn-primary" data-ga-place="live_preview">▶ この連動をブラウザで試す</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Priority 3: Visual Directing — Camera (Real-Time WebM) + Portrait + Audio -->
+    <section id="visual-edit" class="ne-section ne-section-alt">
+      <div class="container">
+        <div class="ne-section-head">
+          <span class="ne-kicker">03 · VISUAL DIRECTING</span>
+          <h2>カメラも立ち絵も BGM も、<br />実際の画面を見ながら直感的に調整。</h2>
+          <p>細かい数字を暗記する必要はありません。演出の行をクリックすると、専用の調整パネルがスッと開きます。</p>
+        </div>
+
+        <!-- Camera WebM Showcase -->
+        <div class="ne-vfeat is-reverse">
+          <div class="ne-vfeat-media is-video">
+            <video
+              src="assets/camera_adjust.webm"
+              poster="assets/shot_camera.jpg"
+              autoplay
+              muted
+              loop
+              playsinline
+              preload="metadata"
+              aria-label="カメラの倍率や位置を調整すると左のゲーム画面がリアルタイムにズーム・移動する動画"
+            ></video>
+            <span class="ne-media-badge">LIVE MOVIE</span>
+          </div>
+          <div class="ne-vfeat-body">
+            <span class="ne-vfeat-tag is-violet">CAMERA WORK</span>
+            <h3>画面の枠を動かして、カメラの寄り・引きを思い通りに</h3>
+            <p>
+              背景やキャラクターの上にカメラの枠を重ねて表示。
+              「標準」「寄り」「アップ」「引き」のプリセットや、枠のドラッグ・スライダー操作で、左のゲーム画面を見ながら狙い通りの画角を決められます。
+            </p>
+          </div>
+        </div>
+
+        <!-- Portrait & Audio Cards -->
+        <div class="ne-media-cards">
+          <article class="ne-media-card">
+            <div class="ne-media-card-img">
+              <img src="assets/shot_portrait.jpg" alt="立ち絵を画面上でドラッグ配置している画面" width="1024" height="608" loading="lazy" />
+            </div>
+            <div class="ne-media-card-body">
+              <span class="ne-vfeat-tag is-teal">PORTRAIT</span>
+              <h3>立ち絵はドラッグで配置・サイズ調整</h3>
+              <p>
+                背景や他のキャラとの位置関係を見ながら、立ち絵を直接動かして配置できます。キャラクターや表情の切り替えもその場で確認できます。
+              </p>
+            </div>
+          </article>
+
+          <article class="ne-media-card">
+            <div class="ne-media-card-img">
+              <img src="assets/shot_audio.jpg" alt="BGM の波形を見ながらフェードや音量を調整している画面" width="1024" height="608" loading="lazy" />
+            </div>
+            <div class="ne-media-card-body">
+              <span class="ne-vfeat-tag is-cyan">BGM &amp; SE</span>
+              <h3>BGM・効果音も波形を見ながらフェード調整</h3>
+              <p>
+                音の波形を見ながらフェードインの秒数や音量を調整でき、その場で試聴してシーンにぴったりのバランスに仕上げられます。
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Priority 4: Beyond Novel (Powered by Flix_GE) -->
+    <section id="beyond-novel" class="ne-section">
+      <div class="container">
+        <div class="ne-section-head">
+          <span class="ne-kicker">04 · POWERED BY FLIX_GE</span>
+          <h2>ノベルの枠を超えられる。<br />ミニゲームも独自演出も、あとから自由に足せる。</h2>
+          <p>
+            このエディタの土台は、2D から 3D まで作れる汎用ゲームエンジン <strong>Flix_GE</strong> です。
+            最初は手軽なノベルゲームとして作り始めても、こだわりたくなったときに限界がきません。
+          </p>
+        </div>
+
+        <div class="ne-beyond-grid">
+          <article class="ne-card">
+            <div class="ne-card-icon is-violet" aria-hidden="true">🎮</div>
+            <h3>物語の途中に、ミニゲームをそのまま挟める</h3>
+            <p>
+              シューティング、アクション、探索パート、パズルなど、ノベルの途中に好きなジャンルの遊びをそのまま組み込めます。
+              <span class="ne-muted-note">（※現在のお試しデモには未収録ですが、Flix_GE の仕組み上で動作します）</span>
+            </p>
+          </article>
+
+          <article class="ne-card">
+            <div class="ne-card-icon is-cyan" aria-hidden="true">✨</div>
+            <h3>独自 2D リグ・Live2D・リッチな演出も自在に追加</h3>
+            <p>
+              外部 SDK 不要の Flix_GE 独自 2D リグ（呼吸・瞬き・口パク・髪揺れ）と Live2D Cubism SDK の両方に対応。雪や雨、光の演出、3D 背景まで同じ土台の上で拡張できます。
+            </p>
+          </article>
+
+          <article class="ne-card">
+            <div class="ne-card-icon is-teal" aria-hidden="true">📱</div>
+            <h3>PC・ブラウザ・スマホ、縦画面も横画面も</h3>
+            <p>
+              スマホで片手で読める縦長ノベルから、PC でじっくり遊ぶ横長の大作まで。作った作品をそのまま複数の環境へ届けられます。
+            </p>
+          </article>
+        </div>
+
+        <div class="ne-engine-banner">
+          <div class="ne-engine-copy">
+            <span class="ne-kicker">GENERAL-PURPOSE GAME ENGINE</span>
+            <h3>土台のゲームエンジン「Flix_GE」について詳しく見る</h3>
+            <p>
+              2D・HD-2D・3D の作品例や、ブラウザで遊べるアクションゲームのデモも公開しています。
+            </p>
+          </div>
+          <div class="ne-engine-actions">
+            <a href="../" class="btn btn-glass">汎用エンジン Flix_GE トップへ →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="ne-section ne-section-alt" aria-label="手動セットアップ">
+      <div class="container">
+        <div class="cta-box">
+          <div class="terminal-option">
+            <div class="terminal-option-head">
+              <div>
+                <span class="terminal-option-kicker">MANUAL SETUP</span>
+                <h3>手で入れる場合</h3>
+              </div>
+              <p>ターミナル操作に慣れている方向けです。</p>
+            </div>
+            <div class="cta-terminal">
+              <div class="term-bar">
+                <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+                <span class="term-title">Terminal — novel + live editor</span>
+                <button type="button" class="copy-btn small" data-copy-target="novel-quickstart-code">
+                  <span>コピー</span>
+                </button>
+              </div>
+              <pre id="novel-quickstart-code"><code><span class="c-muted"># 1. fge をインストール（macOS / Linux）</span>
+curl -fsSL https://github.com/ababup1192/flix_game_engine/releases/latest/download/install.sh | sh
+
+<span class="c-muted"># 2. プロジェクトを作ってノベル用プラグインを追加</span>
+~/.flix_ge/bin/fge new my-novel --template game-starter
+cd my-novel &amp;&amp; bin/fge plugin add novel-stage
+
+<span class="c-muted"># 3. ブラウザのライブエディタを起動（Node.js 不要）</span>
+bin/fge live --kind novel</code></pre>
+            </div>
+          </div>
+
+          <div class="cta-links">
+            <a href="demo/" class="btn btn-primary" data-ga-place="quickstart">▶ まずはブラウザでお試しデモを触る</a>
+            <a href="https://github.com/ababup1192/flix_game_engine" target="_blank" rel="noopener noreferrer" class="btn btn-glass">GitHub で見る ↗</a>
+            <a href="https://github.com/ababup1192/flix_game_engine/discussions" target="_blank" rel="noopener noreferrer" class="btn btn-glass">質問・要望は Discussions へ</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="../" class="ne-footer-home">
+          <img src="../assets/brand/flix_ge_icon_128.webp" alt="Flix_GE" class="brand-icon small" width="24" height="24" loading="lazy" />
+          <span>Flix_GE — Flix Game Engine</span>
+        </a>
+      </div>
+      <div class="footer-meta">
+        <a href="demo/">お試しデモ</a>
+        <span>·</span>
+        <a href="../">汎用エンジン トップ</a>
+        <span>·</span>
+        <a href="#quickstart">始め方</a>
+        <span>·</span>
+        <a href="https://github.com/ababup1192/flix_game_engine" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <span>·</span>
+        <a href="https://github.com/ababup1192/flix_game_engine/discussions" target="_blank" rel="noopener noreferrer">Discussions</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Hero interactive video/screenshot switcher (auto-advances when video ends)
+    (function () {
+      var order = ["live", "rig2d", "camera", "portrait", "audio"];
+      var shots = {
+        rig2d: {
+          type: "video",
+          src: "assets/rig2d_toggle.webm",
+          poster: "assets/shot_rig2d.jpg",
+          title: "影絵 ⇄ 独自 2D リグを即時切替（Live2D Cubism にも対応）",
+          caption: "外部 SDK 不要の Flix_GE 独自 2D リグで立ち絵が呼吸・瞬き・口パク・髪揺れ。デモ内の R キーで影絵と即時切替でき、Live2D（.moc3）にも対応します。"
+        },
+        live: {
+          type: "video",
+          src: "assets/live_preview.webm",
+          poster: "assets/shot_overview.jpg",
+          title: "ゲームを遊びながら、その場でセリフと演出を編集",
+          caption: "左のゲーム進行に合わせて台本が自動追従。セリフを直すと、その場でゲーム画面にすぐ反映されます。"
+        },
+        camera: {
+          type: "video",
+          src: "assets/camera_adjust.webm",
+          poster: "assets/shot_camera.jpg",
+          title: "カメラの寄り・引き・位置を実画面を見ながら調整",
+          caption: "背景と立ち絵の上でカメラ枠を動かしたりプリセットを選ぶだけで、左のゲーム画面にすぐ反映されます。"
+        },
+        portrait: {
+          type: "image",
+          src: "assets/shot_portrait.jpg",
+          alt: "立ち絵を画面上でドラッグ配置している画面",
+          title: "立ち絵のドラッグ配置＆表情チェック",
+          caption: "背景や他キャラとの位置関係を見ながら、立ち絵を直接ドラッグで配置・サイズ調整できます。"
+        },
+        audio: {
+          type: "image",
+          src: "assets/shot_audio.jpg",
+          alt: "BGM の波形を見ながらフェードや音量を調整している画面",
+          title: "BGM・効果音の波形フェード＆試聴",
+          caption: "音の波形を見ながらフェード秒数と音量を調整。その場で聴きながらバランスを決められます。"
+        }
+      };
+
+      var videoEl = document.getElementById("ne-stage-video");
+      var imgEl = document.getElementById("ne-stage-img");
+      var titleEl = document.getElementById("ne-window-title");
+      var captionEl = document.getElementById("ne-stage-caption");
+      var tabs = document.querySelectorAll("[data-shot]");
+      var currentKey = order[0];
+      var imgTimer = null;
+
+      function clearImgTimer() {
+        if (imgTimer) {
+          clearTimeout(imgTimer);
+          imgTimer = null;
+        }
+      }
+
+      function nextKey(key) {
+        var idx = order.indexOf(key);
+        return order[(idx + 1) % order.length];
+      }
+
+      function selectShot(key) {
+        var s = shots[key];
+        if (!s || !videoEl || !imgEl) return;
+        currentKey = key;
+        clearImgTimer();
+
+        if (s.type === "video") {
+          imgEl.hidden = true;
+          videoEl.hidden = false;
+          videoEl.poster = s.poster;
+          videoEl.src = s.src;
+          videoEl.currentTime = 0;
+          videoEl.load();
+          videoEl.play().catch(function () {});
+        } else {
+          videoEl.pause();
+          videoEl.hidden = true;
+          imgEl.src = s.src;
+          imgEl.alt = s.alt || "";
+          imgEl.hidden = false;
+          imgTimer = setTimeout(function () {
+            selectShot(nextKey(currentKey));
+          }, 4200);
+        }
+
+        if (titleEl) titleEl.textContent = s.title;
+        if (captionEl) captionEl.textContent = s.caption;
+        tabs.forEach(function (el) {
+          var isMatch = el.getAttribute("data-shot") === key;
+          el.classList.toggle("active", isMatch);
+          if (el.getAttribute("role") === "tab") {
+            el.setAttribute("aria-selected", isMatch ? "true" : "false");
+          }
+        });
+      }
+
+      if (videoEl) {
+        videoEl.addEventListener("ended", function () {
+          if (shots[currentKey] && shots[currentKey].type === "video") {
+            selectShot(nextKey(currentKey));
+          }
+        });
+      }
+
+      tabs.forEach(function (el) {
+        el.addEventListener("click", function () {
+          selectShot(el.getAttribute("data-shot"));
+        });
+      });
+    })();
+
+    // Copy button handler (same UX as top LP)
+    (function () {
+      document.querySelectorAll("[data-copy-target]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var targetId = btn.getAttribute("data-copy-target");
+          var target = targetId ? document.getElementById(targetId) : null;
+          if (!target) return;
+          var text = (target.textContent || "").trim();
+          var span = btn.querySelector("span") || btn;
+          var orig = span.textContent;
+          function done() {
+            span.textContent = "コピーしました ✓";
+            btn.classList.add("copied");
+            setTimeout(function () {
+              span.textContent = orig;
+              btn.classList.remove("copied");
+            }, 1800);
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(done).catch(function () {
+              var ta = document.createElement("textarea");
+              ta.value = text;
+              document.body.appendChild(ta);
+              ta.select();
+              try { document.execCommand("copy"); } catch (e) {}
+              document.body.removeChild(ta);
+              done();
+            });
+          } else {
+            var ta = document.createElement("textarea");
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand("copy"); } catch (e) {}
+            document.body.removeChild(ta);
+            done();
+          }
+        });
+      });
+    })();
+  </script>
+<script>
+const params=new URLSearchParams(location.search),lp=params.get('lpLang')||params.get('lang');
+function inheritLinks(){if(!lp)return;for(const a of document.links){if(a.origin!==location.origin||a.getAttribute('href').startsWith('#'))continue;
+if(['/','/novel-editor/'].includes(a.pathname))a.search='?lang='+lp;
+if(a.pathname==='/novel-editor/demo/')a.search='?lang='+(lp==='ja'?'ja':'en')+'&lpLang='+lp}}
+new MutationObserver(inheritLinks).observe(document.body,{childList:true,subtree:true});inheritLinks();
+</script></body>
+</html>

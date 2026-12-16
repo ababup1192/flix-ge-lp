@@ -91,9 +91,9 @@ Move into the game folder and **read its `AGENTS.md` now**: from here on, it is 
 art, tests). Then:
 
 - `bin/fge run` opens the game in a window (Windows PowerShell: `bin\fge.cmd run`).
-- `bin/fge live` starts the browser live editor (no Node.js required; downloads the editor bundle automatically on first run) and prints its local URL (`http://127.0.0.1:.../`). For the classic novel-focused editor UI, pass `--kind novel`.
+- `bin/fge live` starts the browser live editor (no Node.js required; downloads the editor bundle automatically on first run) and prints its local URL. For the classic novel-focused editor UI, pass `--kind novel`.
 - `bin/fge render --all` writes screenshots to `gallery/`. Show one or two to the user.
-- `fge dashboard` opens a page in the browser (http://127.0.0.1:8790/) that lists the user&#x27;s games.
+- `fge dashboard` opens a page in the browser that lists the user&#x27;s games.
 
 Tell the user what they can ask for next (change the story, the look, add a stage, publish to the web).
 
@@ -120,7 +120,7 @@ In an engine checkout, run `.\bin\fge.cmd server --help` (PowerShell) or `./bin/
 .\bin\fge.cmd server run --dir examples/netplay-demo
 ```
 
-`run` builds and starts the server. Use `server build` with the same directory to produce `server/artifact/server.jar` for deployment. Check the running server at `http://127.0.0.1:8080/health`.
+`run` builds and starts the server. Use `server build` with the same directory to produce `server/artifact/server.jar` for deployment. Check the running server’s `/health` endpoint.
 
 If the CLI does not list these commands, check the README from the same engine revision before choosing a build command. On Windows, a fresh **source checkout** can build its CLI on first use with the Go version in `go/go.mod`; the released CLI is already compiled.
 </pre>

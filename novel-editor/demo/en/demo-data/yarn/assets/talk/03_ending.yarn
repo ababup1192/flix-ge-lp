@@ -1,0 +1,22 @@
+title: Ending
+---
+<<fx off>>
+<<audio ambience off fade=2>>
+<<bg club_room grade=lamplight transition=black time=1.5>>
+<<audio se se_pop>>
+<<show chinatsu at=center>>
+chinatsu: Home at last! Center stage suits a director, right?
+<<hide chinatsu>>
+<<show minato at=center>>
+minato: Now I'm in the middle. Am I really the star?
+chinatsu: And the writer! Try editing your next line on the right.
+minato: Okay! Our next film is set in outer space!
+chinatsu: See? No reload. Want to try the other prop?
+minato: Do I have to start all over?
+chinatsu: Click Play beside a line. Even the variables jump with you.
+minato: Testing is easy! Let me try changing the script.
+chinatsu: Go for it. The rest of the story is yours!
+<<window off>>
+<<overlay 1.0 color=#000000 time=2.0>>
+<<wait 2>>
+===

@@ -1,0 +1,245 @@
+[
+ {
+  "botCount": 50,
+  "activePercent": 20,
+  "intervalSeconds": 15.0,
+  "allMatched": true,
+  "avgRecvKBps": 0.03,
+  "peakRecvKBps": 4.21,
+  "totalBroadcastBytes": 1095377
+ },
+ {
+  "botCount": 50,
+  "activePercent": 20,
+  "intervalSeconds": 6.0,
+  "allMatched": true,
+  "avgRecvKBps": 0.08,
+  "peakRecvKBps": 4.21,
+  "totalBroadcastBytes": 2700632
+ },
+ {
+  "botCount": 50,
+  "activePercent": 20,
+  "intervalSeconds": 2.0,
+  "allMatched": true,
+  "avgRecvKBps": 0.23,
+  "peakRecvKBps": 4.21,
+  "totalBroadcastBytes": 7908900
+ },
+ {
+  "botCount": 50,
+  "activePercent": 50,
+  "intervalSeconds": 15.0,
+  "allMatched": true,
+  "avgRecvKBps": 0.06,
+  "peakRecvKBps": 4.21,
+  "totalBroadcastBytes": 2317798
+ },
+ {
+  "botCount": 50,
+  "activePercent": 50,
+  "intervalSeconds": 6.0,
+  "allMatched": true,
+  "avgRecvKBps": 0.17,
+  "peakRecvKBps": 4.21,
+  "totalBroadcastBytes": 5683214
+ },
+ {
+  "botCount": 50,
+  "activePercent": 50,
+  "intervalSeconds": 2.0,
+  "allMatched": true,
+  "avgRecvKBps": 0.48,
+  "peakRecvKBps": 4.21,
+  "totalBroadcastBytes": 16037093
+ },
+ {
+  "botCount": 50,
+  "activePercent": 100,
+  "intervalSeconds": 15.0,
+  "allMatched": true,
+  "avgRecvKBps": 0.12,
+  "peakRecvKBps": 4.21,
+  "totalBroadcastBytes": 4243361
+ },
+ {
+  "botCount": 50,
+  "activePercent": 100,
+  "intervalSeconds": 6.0,
+  "allMatched": true,
+  "avgRecvKBps": 0.31,
+  "peakRecvKBps": 4.21,
+  "totalBroadcastBytes": 10313729
+ },
+ {
+  "botCount": 50,
+  "activePercent": 100,
+  "intervalSeconds": 2.0,
+  "allMatched": true,
+  "avgRecvKBps": 0.86,
+  "peakRecvKBps": 5.25,
+  "totalBroadcastBytes": 28799380
+ },
+ {
+  "botCount": 200,
+  "activePercent": 20,
+  "intervalSeconds": 15.0,
+  "allMatched": true,
+  "avgRecvKBps": 0.1,
+  "peakRecvKBps": 12.34,
+  "totalBroadcastBytes": 13236886
+ },
+ {
+  "botCount": 200,
+  "activePercent": 20,
+  "intervalSeconds": 6.0,
+  "allMatched": true,
+  "avgRecvKBps": 0.25,
+  "peakRecvKBps": 12.34,
+  "totalBroadcastBytes": 32096435
+ },
+ {
+  "botCount": 200,
+  "activePercent": 20,
+  "intervalSeconds": 2.0,
+  "allMatched": true,
+  "avgRecvKBps": 0.71,
+  "peakRecvKBps": 12.34,
+  "totalBroadcastBytes": 90065609
+ },
+ {
+  "botCount": 200,
+  "activePercent": 50,
+  "intervalSeconds": 15.0,
+  "allMatched": true,
+  "avgRecvKBps": 0.24,
+  "peakRecvKBps": 12.34,
+  "totalBroadcastBytes": 30951493
+ },
+ {
+  "botCount": 200,
+  "activePercent": 50,
+  "intervalSeconds": 6.0,
+  "allMatched": true,
+  "avgRecvKBps": 0.58,
+  "peakRecvKBps": 12.65,
+  "totalBroadcastBytes": 73882641
+ },
+ {
+  "botCount": 200,
+  "activePercent": 50,
+  "intervalSeconds": 2.0,
+  "allMatched": true,
+  "avgRecvKBps": 1.61,
+  "peakRecvKBps": 13.78,
+  "totalBroadcastBytes": 202209470
+ },
+ {
+  "botCount": 200,
+  "activePercent": 100,
+  "intervalSeconds": 15.0,
+  "allMatched": true,
+  "avgRecvKBps": 0.46,
+  "peakRecvKBps": 12.34,
+  "totalBroadcastBytes": 58547092
+ },
+ {
+  "botCount": 200,
+  "activePercent": 100,
+  "intervalSeconds": 6.0,
+  "allMatched": true,
+  "avgRecvKBps": 1.09,
+  "peakRecvKBps": 12.65,
+  "totalBroadcastBytes": 137171484
+ },
+ {
+  "botCount": 200,
+  "activePercent": 100,
+  "intervalSeconds": 2.0,
+  "allMatched": true,
+  "avgRecvKBps": 3.03,
+  "peakRecvKBps": 13.78,
+  "totalBroadcastBytes": 380733505
+ },
+ {
+  "botCount": 500,
+  "activePercent": 20,
+  "intervalSeconds": 15.0,
+  "allMatched": true,
+  "avgRecvKBps": 0.25,
+  "peakRecvKBps": 30.37,
+  "totalBroadcastBytes": 77739927
+ },
+ {
+  "botCount": 500,
+  "activePercent": 20,
+  "intervalSeconds": 6.0,
+  "allMatched": true,
+  "avgRecvKBps": 0.59,
+  "peakRecvKBps": 30.37,
+  "totalBroadcastBytes": 183932650
+ },
+ {
+  "botCount": 500,
+  "activePercent": 20,
+  "intervalSeconds": 2.0,
+  "allMatched": true,
+  "avgRecvKBps": 1.61,
+  "peakRecvKBps": 30.93,
+  "totalBroadcastBytes": 501357763
+ },
+ {
+  "botCount": 500,
+  "activePercent": 50,
+  "intervalSeconds": 15.0,
+  "allMatched": true,
+  "avgRecvKBps": 0.57,
+  "peakRecvKBps": 30.37,
+  "totalBroadcastBytes": 177832185
+ },
+ {
+  "botCount": 500,
+  "activePercent": 50,
+  "intervalSeconds": 6.0,
+  "allMatched": true,
+  "avgRecvKBps": 1.34,
+  "peakRecvKBps": 30.93,
+  "totalBroadcastBytes": 415192046
+ },
+ {
+  "botCount": 500,
+  "activePercent": 50,
+  "intervalSeconds": 2.0,
+  "allMatched": true,
+  "avgRecvKBps": 3.74,
+  "peakRecvKBps": 31.5,
+  "totalBroadcastBytes": 1160650688
+ },
+ {
+  "botCount": 500,
+  "activePercent": 100,
+  "intervalSeconds": 15.0,
+  "allMatched": true,
+  "avgRecvKBps": 1.08,
+  "peakRecvKBps": 30.37,
+  "totalBroadcastBytes": 335224153
+ },
+ {
+  "botCount": 500,
+  "activePercent": 100,
+  "intervalSeconds": 6.0,
+  "allMatched": true,
+  "avgRecvKBps": 2.53,
+  "peakRecvKBps": 32.07,
+  "totalBroadcastBytes": 783922681
+ },
+ {
+  "botCount": 500,
+  "activePercent": 100,
+  "intervalSeconds": 2.0,
+  "allMatched": true,
+  "avgRecvKBps": 7.27,
+  "peakRecvKBps": 35.46,
+  "totalBroadcastBytes": 2252612368
+ }
+]

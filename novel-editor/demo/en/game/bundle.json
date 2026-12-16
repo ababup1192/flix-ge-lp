@@ -1,0 +1,658 @@
+{
+ "id": "game",
+ "title": "千夏先輩のノベル教室",
+ "files": [
+  "assets/OFL.txt",
+  "assets/novel.backdrops.json",
+  "assets/novel.cast.json",
+  "assets/novel.credits.json",
+  "assets/novel.effects.json",
+  "assets/novel.keys.json",
+  "assets/novel.kind.json",
+  "assets/novel.mixer.json",
+  "assets/novel.portrait.json",
+  "assets/novel.prompts.json",
+  "assets/novel.rail.json",
+  "assets/novel.shots.json",
+  "assets/novel.small.json",
+  "assets/novel.story.json",
+  "assets/novel.theme.json",
+  "assets/rig2d/chinatsu/rig_chinatsu.json",
+  "assets/rig2d/minato/rig_minato.json",
+  "assets/talk/dialogue.json",
+  "assets/talk/vocab.json",
+  "assets/talk/vocab.std.json",
+  "font-atlas/default.fontatlas",
+  "project.json"
+ ],
+ "images": [
+  "assets/bg/school_gate.jpg",
+  "assets/bg/shop_street.jpg",
+  "assets/bg/park_hill.jpg",
+  "assets/bg/club_room.jpg",
+  "assets/cast/chinatsu_plain.png",
+  "assets/cast/minato_plain.png",
+  "assets/cast/_sample_plain.png",
+  "assets/rig2d/chinatsu/layer_hair_back.png",
+  "assets/rig2d/chinatsu/layer_arm_l.png",
+  "assets/rig2d/chinatsu/layer_arm_r.png",
+  "assets/rig2d/chinatsu/layer_torso.png",
+  "assets/rig2d/chinatsu/layer_arms_chest.png",
+  "assets/rig2d/chinatsu/layer_ponytail.png",
+  "assets/rig2d/chinatsu/layer_face_skin.png",
+  "assets/rig2d/chinatsu/layer_hair_front.png",
+  "assets/rig2d/chinatsu/eyes_open_sclera.png",
+  "assets/rig2d/chinatsu/eyes_open_pupils.png",
+  "assets/rig2d/chinatsu/eyes_open_frame.png",
+  "assets/rig2d/chinatsu/eyes_half.png",
+  "assets/rig2d/chinatsu/eyes_closed.png",
+  "assets/rig2d/chinatsu/eyes_smile.png",
+  "assets/rig2d/chinatsu/eyes_wide.png",
+  "assets/rig2d/chinatsu/eyes_think.png",
+  "assets/rig2d/chinatsu/mouth_closed.png",
+  "assets/rig2d/chinatsu/mouth_talk.png",
+  "assets/rig2d/chinatsu/mouth_smile.png",
+  "assets/rig2d/chinatsu/mouth_surprise.png",
+  "assets/rig2d/chinatsu/mouth_think.png",
+  "assets/rig2d/minato/layer_hair_back.png",
+  "assets/rig2d/minato/layer_body.png",
+  "assets/rig2d/minato/layer_face_skin.png",
+  "assets/rig2d/minato/layer_hair_front.png",
+  "assets/rig2d/minato/eyes_open_sclera.png",
+  "assets/rig2d/minato/eyes_open_pupils.png",
+  "assets/rig2d/minato/eyes_open_frame.png",
+  "assets/rig2d/minato/eyes_half.png",
+  "assets/rig2d/minato/eyes_closed.png",
+  "assets/rig2d/minato/eyes_smile.png",
+  "assets/rig2d/minato/eyes_wide.png",
+  "assets/rig2d/minato/mouth_closed.png",
+  "assets/rig2d/minato/mouth_talk.png",
+  "assets/rig2d/minato/mouth_smile.png",
+  "assets/rig2d/minato/mouth_surprise.png"
+ ],
+ "sounds": [
+  {
+   "name": "amb_winter_wind",
+   "path": "assets/sfx/amb_winter_wind.wav",
+   "looping": true,
+   "seconds": 30
+  },
+  {
+   "name": "ui_page",
+   "path": "assets/sfx/ui_page.wav",
+   "looping": false,
+   "seconds": 0.14
+  },
+  {
+   "name": "ui_cursor",
+   "path": "assets/sfx/ui_cursor.wav",
+   "looping": false,
+   "seconds": 0.04
+  },
+  {
+   "name": "ui_choice",
+   "path": "assets/sfx/ui_choice.wav",
+   "looping": false,
+   "seconds": 1.6860997732426304
+  },
+  {
+   "name": "ui_open",
+   "path": "assets/sfx/ui_open.wav",
+   "looping": false,
+   "seconds": 0.9268253968253968
+  },
+  {
+   "name": "ui_save",
+   "path": "assets/sfx/ui_save.wav",
+   "looping": false,
+   "seconds": 2.4704308390022676
+  },
+  {
+   "name": "bgm_cheerful",
+   "path": "assets/sfx/bgm_cheerful.ogg",
+   "looping": true
+  },
+  {
+   "name": "se_pop",
+   "path": "assets/sfx/se_pop.ogg",
+   "looping": false
+  },
+  {
+   "name": "se_whoosh",
+   "path": "assets/sfx/se_whoosh.ogg",
+   "looping": false
+  },
+  {
+   "name": "se_impact",
+   "path": "assets/sfx/se_impact.ogg",
+   "looping": false
+  },
+  {
+   "name": "se_chime",
+   "path": "assets/sfx/se_chime.ogg",
+   "looping": false
+  }
+ ],
+ "design": {
+  "w": 540,
+  "h": 1170
+ },
+ "touchGestures": {
+  "longPress": "ContextMenu",
+  "swipeDown": "Numpad2",
+  "swipeLeft": "PageUp",
+  "swipeUp": "Numpad8"
+ },
+ "transcoded": {
+  "assets/bg/club_room.jpg": "assets/bg/club_room.webp",
+  "assets/bg/park_hill.jpg": "assets/bg/park_hill.webp",
+  "assets/bg/school_gate.jpg": "assets/bg/school_gate.webp",
+  "assets/bg/shop_street.jpg": "assets/bg/shop_street.webp",
+  "assets/cast/_sample_plain.png": "assets/cast/_sample_plain.webp",
+  "assets/cast/chinatsu_plain.png": "assets/cast/chinatsu_plain.webp",
+  "assets/cast/minato_plain.png": "assets/cast/minato_plain.webp",
+  "assets/rig2d/chinatsu/eyes_closed.png": "assets/rig2d/chinatsu/eyes_closed.webp",
+  "assets/rig2d/chinatsu/eyes_half.png": "assets/rig2d/chinatsu/eyes_half.webp",
+  "assets/rig2d/chinatsu/eyes_open_frame.png": "assets/rig2d/chinatsu/eyes_open_frame.webp",
+  "assets/rig2d/chinatsu/eyes_open_pupils.png": "assets/rig2d/chinatsu/eyes_open_pupils.webp",
+  "assets/rig2d/chinatsu/eyes_open_sclera.png": "assets/rig2d/chinatsu/eyes_open_sclera.webp",
+  "assets/rig2d/chinatsu/eyes_smile.png": "assets/rig2d/chinatsu/eyes_smile.webp",
+  "assets/rig2d/chinatsu/eyes_think.png": "assets/rig2d/chinatsu/eyes_think.webp",
+  "assets/rig2d/chinatsu/eyes_wide.png": "assets/rig2d/chinatsu/eyes_wide.webp",
+  "assets/rig2d/chinatsu/layer_arm_l.png": "assets/rig2d/chinatsu/layer_arm_l.webp",
+  "assets/rig2d/chinatsu/layer_arm_r.png": "assets/rig2d/chinatsu/layer_arm_r.webp",
+  "assets/rig2d/chinatsu/layer_arms_chest.png": "assets/rig2d/chinatsu/layer_arms_chest.webp",
+  "assets/rig2d/chinatsu/layer_face_skin.png": "assets/rig2d/chinatsu/layer_face_skin.webp",
+  "assets/rig2d/chinatsu/layer_hair_back.png": "assets/rig2d/chinatsu/layer_hair_back.webp",
+  "assets/rig2d/chinatsu/layer_hair_front.png": "assets/rig2d/chinatsu/layer_hair_front.webp",
+  "assets/rig2d/chinatsu/layer_ponytail.png": "assets/rig2d/chinatsu/layer_ponytail.webp",
+  "assets/rig2d/chinatsu/layer_torso.png": "assets/rig2d/chinatsu/layer_torso.webp",
+  "assets/rig2d/chinatsu/mouth_closed.png": "assets/rig2d/chinatsu/mouth_closed.webp",
+  "assets/rig2d/chinatsu/mouth_smile.png": "assets/rig2d/chinatsu/mouth_smile.webp",
+  "assets/rig2d/chinatsu/mouth_surprise.png": "assets/rig2d/chinatsu/mouth_surprise.webp",
+  "assets/rig2d/chinatsu/mouth_talk.png": "assets/rig2d/chinatsu/mouth_talk.webp",
+  "assets/rig2d/chinatsu/mouth_think.png": "assets/rig2d/chinatsu/mouth_think.webp",
+  "assets/rig2d/minato/eyes_closed.png": "assets/rig2d/minato/eyes_closed.webp",
+  "assets/rig2d/minato/eyes_half.png": "assets/rig2d/minato/eyes_half.webp",
+  "assets/rig2d/minato/eyes_open_frame.png": "assets/rig2d/minato/eyes_open_frame.webp",
+  "assets/rig2d/minato/eyes_open_pupils.png": "assets/rig2d/minato/eyes_open_pupils.webp",
+  "assets/rig2d/minato/eyes_open_sclera.png": "assets/rig2d/minato/eyes_open_sclera.webp",
+  "assets/rig2d/minato/eyes_smile.png": "assets/rig2d/minato/eyes_smile.webp",
+  "assets/rig2d/minato/eyes_wide.png": "assets/rig2d/minato/eyes_wide.webp",
+  "assets/rig2d/minato/layer_body.png": "assets/rig2d/minato/layer_body.webp",
+  "assets/rig2d/minato/layer_face_skin.png": "assets/rig2d/minato/layer_face_skin.webp",
+  "assets/rig2d/minato/layer_hair_back.png": "assets/rig2d/minato/layer_hair_back.webp",
+  "assets/rig2d/minato/layer_hair_front.png": "assets/rig2d/minato/layer_hair_front.webp",
+  "assets/rig2d/minato/mouth_closed.png": "assets/rig2d/minato/mouth_closed.webp",
+  "assets/rig2d/minato/mouth_smile.png": "assets/rig2d/minato/mouth_smile.webp",
+  "assets/rig2d/minato/mouth_surprise.png": "assets/rig2d/minato/mouth_surprise.webp",
+  "assets/rig2d/minato/mouth_talk.png": "assets/rig2d/minato/mouth_talk.webp",
+  "assets/sfx/amb_winter_wind.wav": "assets/sfx/amb_winter_wind.webm",
+  "assets/sfx/ui_choice.wav": "assets/sfx/ui_choice.webm",
+  "assets/sfx/ui_cursor.wav": "assets/sfx/ui_cursor.webm",
+  "assets/sfx/ui_open.wav": "assets/sfx/ui_open.webm",
+  "assets/sfx/ui_page.wav": "assets/sfx/ui_page.webm",
+  "assets/sfx/ui_save.wav": "assets/sfx/ui_save.webm",
+  "font-atlas/default.fontatlas": "font-atlas/default.fontatlas-webp"
+ },
+ "deferred": [
+  {
+   "path": "assets/sfx/ui_choice.wav",
+   "bytes": 29327,
+   "names": [
+    "ui_choice"
+   ],
+   "arrivalSeconds": 0.222
+  },
+  {
+   "path": "assets/sfx/se_chime.ogg",
+   "bytes": 43862,
+   "names": [
+    "se_chime"
+   ],
+   "arrivalSeconds": 0.516
+  },
+  {
+   "path": "assets/sfx/ui_page.wav",
+   "bytes": 2527,
+   "names": [
+    "ui_page"
+   ],
+   "arrivalSeconds": 0.604
+  },
+  {
+   "path": "assets/cast/chinatsu_plain.png",
+   "bytes": 37002,
+   "names": [
+    "cast_chinatsu_plain"
+   ],
+   "arrivalSeconds": 0.864
+  },
+  {
+   "path": "assets/rig2d/chinatsu/eyes_closed.png",
+   "bytes": 8078,
+   "names": [
+    "chinatsu_eyes_closed"
+   ],
+   "arrivalSeconds": 0.979
+  },
+  {
+   "path": "assets/rig2d/chinatsu/eyes_half.png",
+   "bytes": 7082,
+   "names": [
+    "chinatsu_eyes_half"
+   ],
+   "arrivalSeconds": 1.089
+  },
+  {
+   "path": "assets/rig2d/chinatsu/eyes_open_frame.png",
+   "bytes": 7870,
+   "names": [
+    "chinatsu_eyes_open_frame"
+   ],
+   "arrivalSeconds": 1.204
+  },
+  {
+   "path": "assets/rig2d/chinatsu/eyes_open_pupils.png",
+   "bytes": 1910,
+   "names": [
+    "chinatsu_eyes_open_pupils"
+   ],
+   "arrivalSeconds": 1.288
+  },
+  {
+   "path": "assets/rig2d/chinatsu/eyes_open_sclera.png",
+   "bytes": 6718,
+   "names": [
+    "chinatsu_eyes_open_sclera"
+   ],
+   "arrivalSeconds": 1.397
+  },
+  {
+   "path": "assets/rig2d/chinatsu/eyes_smile.png",
+   "bytes": 8376,
+   "names": [
+    "chinatsu_eyes_smile"
+   ],
+   "arrivalSeconds": 1.514
+  },
+  {
+   "path": "assets/rig2d/chinatsu/eyes_think.png",
+   "bytes": 8870,
+   "names": [
+    "chinatsu_eyes_think"
+   ],
+   "arrivalSeconds": 1.633
+  },
+  {
+   "path": "assets/rig2d/chinatsu/eyes_wide.png",
+   "bytes": 9224,
+   "names": [
+    "chinatsu_eyes_wide"
+   ],
+   "arrivalSeconds": 1.754
+  },
+  {
+   "path": "assets/rig2d/chinatsu/layer_arm_l.png",
+   "bytes": 9092,
+   "names": [
+    "chinatsu_arm_l"
+   ],
+   "arrivalSeconds": 1.875
+  },
+  {
+   "path": "assets/rig2d/chinatsu/layer_arm_r.png",
+   "bytes": 9092,
+   "names": [
+    "chinatsu_arm_r"
+   ],
+   "arrivalSeconds": 1.995
+  },
+  {
+   "path": "assets/rig2d/chinatsu/layer_arms_chest.png",
+   "bytes": 13606,
+   "names": [
+    "chinatsu_arms_chest"
+   ],
+   "arrivalSeconds": 2.138
+  },
+  {
+   "path": "assets/rig2d/chinatsu/layer_face_skin.png",
+   "bytes": 7418,
+   "names": [
+    "chinatsu_face_skin"
+   ],
+   "arrivalSeconds": 2.25
+  },
+  {
+   "path": "assets/rig2d/chinatsu/layer_hair_back.png",
+   "bytes": 7196,
+   "names": [
+    "chinatsu_hair_back"
+   ],
+   "arrivalSeconds": 2.361
+  },
+  {
+   "path": "assets/rig2d/chinatsu/layer_hair_front.png",
+   "bytes": 11654,
+   "names": [
+    "chinatsu_hair_front"
+   ],
+   "arrivalSeconds": 2.495
+  },
+  {
+   "path": "assets/rig2d/chinatsu/layer_ponytail.png",
+   "bytes": 5530,
+   "names": [
+    "chinatsu_ponytail"
+   ],
+   "arrivalSeconds": 2.597
+  },
+  {
+   "path": "assets/rig2d/chinatsu/layer_torso.png",
+   "bytes": 20372,
+   "names": [
+    "chinatsu_torso"
+   ],
+   "arrivalSeconds": 2.774
+  },
+  {
+   "path": "assets/rig2d/chinatsu/mouth_closed.png",
+   "bytes": 2192,
+   "names": [
+    "chinatsu_mouth_closed"
+   ],
+   "arrivalSeconds": 2.86
+  },
+  {
+   "path": "assets/rig2d/chinatsu/mouth_smile.png",
+   "bytes": 2436,
+   "names": [
+    "chinatsu_mouth_smile"
+   ],
+   "arrivalSeconds": 2.947
+  },
+  {
+   "path": "assets/rig2d/chinatsu/mouth_surprise.png",
+   "bytes": 2366,
+   "names": [
+    "chinatsu_mouth_surprise"
+   ],
+   "arrivalSeconds": 3.034
+  },
+  {
+   "path": "assets/rig2d/chinatsu/mouth_talk.png",
+   "bytes": 2434,
+   "names": [
+    "chinatsu_mouth_talk"
+   ],
+   "arrivalSeconds": 3.121
+  },
+  {
+   "path": "assets/rig2d/chinatsu/mouth_think.png",
+   "bytes": 2144,
+   "names": [
+    "chinatsu_mouth_think"
+   ],
+   "arrivalSeconds": 3.207
+  },
+  {
+   "path": "assets/cast/minato_plain.png",
+   "bytes": 24242,
+   "names": [
+    "cast_minato_plain"
+   ],
+   "arrivalSeconds": 3.403
+  },
+  {
+   "path": "assets/rig2d/minato/eyes_closed.png",
+   "bytes": 6168,
+   "names": [
+    "minato_eyes_closed"
+   ],
+   "arrivalSeconds": 3.509
+  },
+  {
+   "path": "assets/rig2d/minato/eyes_half.png",
+   "bytes": 6780,
+   "names": [
+    "minato_eyes_half"
+   ],
+   "arrivalSeconds": 3.618
+  },
+  {
+   "path": "assets/rig2d/minato/eyes_open_frame.png",
+   "bytes": 7628,
+   "names": [
+    "minato_eyes_open_frame"
+   ],
+   "arrivalSeconds": 3.731
+  },
+  {
+   "path": "assets/rig2d/minato/eyes_open_pupils.png",
+   "bytes": 1272,
+   "names": [
+    "minato_eyes_open_pupils"
+   ],
+   "arrivalSeconds": 3.812
+  },
+  {
+   "path": "assets/rig2d/minato/eyes_open_sclera.png",
+   "bytes": 6750,
+   "names": [
+    "minato_eyes_open_sclera"
+   ],
+   "arrivalSeconds": 3.921
+  },
+  {
+   "path": "assets/rig2d/minato/eyes_smile.png",
+   "bytes": 6450,
+   "names": [
+    "minato_eyes_smile"
+   ],
+   "arrivalSeconds": 4.028
+  },
+  {
+   "path": "assets/rig2d/minato/eyes_wide.png",
+   "bytes": 7080,
+   "names": [
+    "minato_eyes_wide"
+   ],
+   "arrivalSeconds": 4.139
+  },
+  {
+   "path": "assets/rig2d/minato/layer_body.png",
+   "bytes": 27434,
+   "names": [
+    "minato_body"
+   ],
+   "arrivalSeconds": 4.351
+  },
+  {
+   "path": "assets/rig2d/minato/layer_face_skin.png",
+   "bytes": 7032,
+   "names": [
+    "minato_face_skin"
+   ],
+   "arrivalSeconds": 4.461
+  },
+  {
+   "path": "assets/rig2d/minato/layer_hair_back.png",
+   "bytes": 8902,
+   "names": [
+    "minato_hair_back"
+   ],
+   "arrivalSeconds": 4.581
+  },
+  {
+   "path": "assets/rig2d/minato/layer_hair_front.png",
+   "bytes": 9804,
+   "names": [
+    "minato_hair_front"
+   ],
+   "arrivalSeconds": 4.705
+  },
+  {
+   "path": "assets/rig2d/minato/mouth_closed.png",
+   "bytes": 1840,
+   "names": [
+    "minato_mouth_closed"
+   ],
+   "arrivalSeconds": 4.789
+  },
+  {
+   "path": "assets/rig2d/minato/mouth_smile.png",
+   "bytes": 2072,
+   "names": [
+    "minato_mouth_smile"
+   ],
+   "arrivalSeconds": 4.874
+  },
+  {
+   "path": "assets/rig2d/minato/mouth_surprise.png",
+   "bytes": 1980,
+   "names": [
+    "minato_mouth_surprise"
+   ],
+   "arrivalSeconds": 4.959
+  },
+  {
+   "path": "assets/rig2d/minato/mouth_talk.png",
+   "bytes": 2064,
+   "names": [
+    "minato_mouth_talk"
+   ],
+   "arrivalSeconds": 5.044
+  },
+  {
+   "path": "assets/sfx/bgm_cheerful.ogg",
+   "bytes": 872640,
+   "names": [
+    "bgm_cheerful"
+   ],
+   "arrivalSeconds": 9.483
+  },
+  {
+   "path": "assets/sfx/se_whoosh.ogg",
+   "bytes": 12987,
+   "names": [
+    "se_whoosh"
+   ],
+   "arrivalSeconds": 9.623
+  },
+  {
+   "path": "assets/bg/shop_street.jpg",
+   "bytes": 195272,
+   "names": [
+    "bg_shop_street"
+   ],
+   "arrivalSeconds": 10.674
+  },
+  {
+   "path": "assets/bg/park_hill.jpg",
+   "bytes": 220676,
+   "names": [
+    "bg_park_hill"
+   ],
+   "arrivalSeconds": 11.852
+  },
+  {
+   "path": "assets/bg/club_room.jpg",
+   "bytes": 70416,
+   "names": [
+    "bg_club_room"
+   ],
+   "arrivalSeconds": 12.279
+  },
+  {
+   "path": "assets/sfx/se_pop.ogg",
+   "bytes": 7923,
+   "names": [
+    "se_pop"
+   ],
+   "arrivalSeconds": 12.394
+  },
+  {
+   "path": "assets/sfx/se_impact.ogg",
+   "bytes": 26058,
+   "names": [
+    "se_impact"
+   ],
+   "arrivalSeconds": 12.599
+  },
+  {
+   "path": "assets/sfx/ui_open.wav",
+   "bytes": 15487,
+   "names": [
+    "ui_open"
+   ],
+   "arrivalSeconds": 12.752
+  },
+  {
+   "path": "assets/sfx/ui_save.wav",
+   "bytes": 43531,
+   "names": [
+    "ui_save"
+   ],
+   "arrivalSeconds": 13.044
+  },
+  {
+   "path": "assets/cast/_sample_plain.png",
+   "bytes": 5346,
+   "names": [
+    "cast__sample_plain"
+   ],
+   "arrivalSeconds": 13.146
+  },
+  {
+   "path": "assets/sfx/amb_winter_wind.wav",
+   "bytes": 170631,
+   "names": [
+    "amb_winter_wind"
+   ],
+   "arrivalSeconds": 14.074
+  }
+ ],
+ "splash": {
+  "startPrompt": "タッチして開始",
+  "logo": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAFRElEQVR42uRbXWgcVRT+ZrJNYrNp6MZVWpAWQ30TTNH6VMXG1q2UFgz44EOrUVEQWqg/GPClUKi0KlgQLGo0PhQUfBCKTdPUB/NmwRakL5aKUrBo6BZNUpM0ycoZe6d3Z+/M3J8zm+zmg6HLZtid7+eec+ZONwcD5LvuroAZlcUF7o/E9OQNT/dcv9nIA0BH51rta/WWgniW5E3T4NWbeD3J6wjhrwTyScvCXwnkBdpXd1YSBWhm8gsL80oR/Hp8+XIhn7gEGr3am5CXU+CvVOerBGikIYeLvEiBtxzJe36L0+foOJ/ZEuAgn+ssBIfnt4TvZ0GeXQAu8gLy6yzIswrAtebX9vTihTMXg3/l5ZAFeTYBOMhH3c/f/0CmzrMJwFntyfX1L30IANi07/XMyTsLwEleuL9l8xoAwIZia7gMsiLvJAAnebHO6xV7ZwE4yQv3ye0n3xisK3krAbjJp7kfbYWc5GE6CSaRv2fzDuzsLhlfQGtbB8qtQPdbu2r+dv3oKRTmgLnZ6ar3T18fwbXz3/Gkz4X8vu0fYCkQCF26I/bQyP5sBYiSD4lXgOGxg07xLz7Uh95DJ9AN4PeJuaD6C1zwf8bV8a9w6++J2OgPPHUcA6Xj1kL4tuSHzx50Ji/WtyCd/3zU+HOGzuwPiQsh2ARIIs8FKn7kvHDcFrYi+LrkV3UVWcmL1icmvrH3jiSmxUSE9sI6NwGi5AHguS2D+PLcmyzkVa1v6tdfas7THYdlkEF0rdYCJLU6rhkg6v6fV2eUIuiMw1E47QfEEeRsd6o4//HpAdy4cgGc0K0Fvq67nIWPXKXWp4IoiC4waYe+bbRf3nXCOv5y7C8Pv1/jflQE1c4QFbpX93wWHrbw08gnVWDRGUzjL+75SQRV8dPB81sP4+NvXwyOOORWtZkXwSj29h2rmfnpAIDdDx8IX5sUPxnk/vxk2XgpEHHhfvnfidoTKsDebcfcBQCAkz/e6dF71vcHBwAU7ioGr3WKpKr1UfFLAokgzm9pySlFoIOuI7oUTp4/omeKzkk0iwt8cuqVsAZ8Mf5O1d903F+z7bWq98l9l/a67pGnqxIhMFO+pl8EbaGKrm4d+ef7j8Li53KPL26LbQthzvaLRRJ0IW94Qhp6OIarpEKYaQJ03Y97wEEJSnNfTIs2T4kyTYApZPd7xn5Az8Z+5LtLNTtDUzHpmbh4rjEFULW+8d++Cda/XKhosNnddziYDe69r71evmS7BERsC48fRbT4qQooCQNpSmx4Ach9clUGZ/GrmwAm0x5ut7WkoqVT/KIpMH1SLOYDZwFoC9pku5uIiamN3L+04VEAwMzl2fC2V9d9l6Wws1DC6fKIuwB//TRqRF7gmScOJdYGulGRjyRs3djvNCSx1IC0eV+QJ/f7ad13FUP3VbUhelCnUD0dEimgGy/V/UDcVrkuPN3/WZ20Iyw7TzsxU50dQUWXq7+M9k1tRk5S5+hdfBD5yenUzQ5BnrbLWQWAwdYY3T32DJxNPMdEBKofV4a2/7/ZqXG1uuSNBYgTY2rxJr4efTuIKG2SUJzj3LdNwaXBx6qeED27413kvdVWpGVYT4JJUdR5zk+umooggwTngFUC4nq4SABuz++mUAknBqfo6MwFYwHSBhjR0kwHlzTQ8DR/a5ZfABj8xkZ340K3XXF+pw1mbk56HgDoiJDlhSwFiDx0B6FmIy/DBwAk/KioGckL91MT0MzOKwWQU9Cs5GX3Efe7QdWvq5qRfOwSUJ3YjOSh89PZRk9DmpnaTjeaELop9rk/sJHIA8B/AwBTpJ1ZVnsZCgAAAABJRU5ErkJggg==",
+  "font": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAAEUUlEQVR42uyc626kOhAGPUe8/ytztNKyQo67+2sbbJhU/ZmEgK/lCw2T/wr8alIC7Pu+nz/vwkp/Vv4IEHSE0inn3/e/9KR/Pvfz+XxKKeXP52oJeupXn7dXROlb12fP6x6Jrc62jh1YBfBGs9qYPTJeLUCrLazOUevnXavWKSqfNAP0NsJ5pB6fx889nXFO86A1CxzH6nPv6Pw6D6sNzmVT0rPKbw0iSw61DbZMxVsde2SmGtu61spnZEpulclKtyVSjxB1HRV5lAFRn1/3g1c3tVzSEmBZ6a1FynSt5KMeH91rZNvEEz+zFNXtEe0r1OVlaAmIjKlNtK49m9oqhJJPq2KtafgJG8SeZeNc19YIX1Zo9ZyWwdaMYV3bO/LurpsyE6kbO3WHrqz30d1DlMdScUbSndH5M+sFsAxCwQgAv16AKzYJyi1OfSyzsfFuMzPntTZjPbezSnlKInpqpVuS0Ua1Td0Mr+z8jCBq5a86FgmaaSv1AZYaMLNC6Ve0gbwEqLcndaTqTCmllOQDnNHZ6O5QcC9qiFYNfV/Blm1IKyypNH4r/KuEg5XQcs+M1crDCtbMDMooYd2r2EYStTpUFSaKz3sRMSUO3iu21+iKCJ7Udz+syg6MzauUF261KqV0qNLo5Uu5W4JsuptnTdT5aqWsv1kyKZWxni5aI9Wapa6Ybs8briOWr45Etb5e+ZRl99sHFoiSwS+WABGgpOIAbzA62o2PvJD61hGTqm8UPrTCpcqzfSt6lb3Wy0/prMwLqTMkUdPN1KmXH7eB1o6+PqcsCIpckV/r9fLoTmD27nlmntubprVslDESqnS+AFqEKKJ3LEovGvHKLW507MdUk3nl2PtZXQJK4hWx0Zc/Z38vYPSY8hQyuxy2jplLQBkMtXqjs/4sjQCKGi5eMWVnZcqM7LJg2dlWTdlv5I79z+o22iIre8KMV3e+Wp67R5AVHlbC0t43maK6jYSlwzq9eTRaDdf6foDyXOEpo1KdhWZcBw/q+N6YAyFg+L5Q8BtG6CXf0Z9RcLVCbyj309owOrb6v56YMwAbhvvxQu9LBFCfrEVfBM2+r65ECKPzVj6Y6iV6jW7q9JX9kkK24TIN3DO9zhDAy0spo3LNkhngSfeI1vvwdzbaOQ8ldOu9x6hO+48S4Kn/VOHcyCNltB4B159RHt8YTNlqk9U3gaPRVIJHkmqHWtG8Oh8vTNvTaV561mwFQif2/P3p5S9vjgMgQK5TAb4KQsEIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAP/4fwBnLGeVAc6dEAAAAABJRU5ErkJggg==",
+  "glyphs": "0020000000050500210050000505002200a0000505002300f00005050024014000050500250190000505002601e00005050027023000050500280280000505002902d0000505002a0320000505002b0370000505002c03c0000505002d0410000505002e0460000505002f04b00005050030050000050500310550000505003205a0000505003305f00005050034064000050500350690000505003606e00005050037073000050500380780000505003900000b0505003a00500b0505003b00a00b0505003c00f00b0505003d01400b0505003e01900b0505003f01e00b0505004002300b0505004102800b0505004202d00b0505004303200b0505004403700b0505004503c00b0505004604100b0505004704600b0505004804b00b0505004905000b0505004a05500b0505004b05a00b0505004c05f00b0505004d06400b0505004e06900b0505004f06e00b0505005007300b0505005107800b05050052000016050500530050160505005400a0160505005500f01605050056014016050500570190160505005801e016050500590230160505005a0280160505005b02d0160505005c0320160505005d0370160505005e03c0160505005f041016050500600460160505006104b01605050062050016050500630550160505006405a0160505006505f01605050066064016050500670690160505006806e016050500690730160505006a0780160505006b0000210505006c0050210505006d00a0210505006e00f0210505006f014021050500700190210505007101e02105050072023021050500730280210505007402d02105050075032021050500760370210505007703c02105050078041021050500790460210505007a04b0210505007b0500210505007c0550210505007d05a0210505007e05f0210505",
+  "fontSize": 10,
+  "ascent": 9,
+  "descent": 2,
+  "cellH": 11,
+  "portraitDesign": {
+   "width": 540,
+   "minHeight": 960,
+   "maxHeight": 1296
+  },
+  "afterTap": {
+   "mode": "engine",
+   "minSeconds": 1.2,
+   "maxSeconds": 3
+  }
+ },
+ "wasmBrotli": "classes.wasm.br",
+ "boot": {
+  "assets": 957046,
+  "assetsWire": 770644,
+  "wasm": 1475772,
+  "wasmWire": 1544395
+ },
+ "startupBudget": {
+  "seconds": 16,
+  "why": ""
+ },
+ "engineVersion": "0.131.0",
+ "checks": {
+  "title4g": "skipped",
+  "skippedWhy": "--no-browser-check",
+  "tapSkippedWhy": "--no-browser-check"
+ },
+ "draft": true,
+ "draftReasons": [
+  "telemetry の書き出し"
+ ],
+ "telemetry": true
+}
