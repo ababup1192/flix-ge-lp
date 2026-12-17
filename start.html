@@ -159,4 +159,4 @@ for(const [label,example] of examples){
 copy.onclick=async()=>{try{await navigator.clipboard.writeText(prompt.textContent);status.textContent=t('コピーしました。AIに貼り付けてください。|Copied. Paste it into your agent.|已复制，请粘贴到 AI。|복사했습니다. AI에 붙여 넣으세요.|Copiado. Pégalo en tu agente.')}catch{getSelection().selectAllChildren(prompt);status.textContent=t('選択した依頼文をコピーしてください。|Copy the selected prompt.|请复制选中的提示词。|선택한 요청문을 복사하세요.|Copia el texto seleccionado.')}};
 update()
 })();
-</script><script src="/tech.js"></script></html>
+</script><link rel="stylesheet" href="/assets/start/tour.css"><script src="/assets/start/tour.js"></script><script src="/tech.js"></script></html>
