@@ -32,3 +32,62 @@
 .tour-info{gap:14px}
 #tour .tour-info p{font-size:15px}
 }
+main.guide.w{padding:clamp(85px,12vh,125px) 0 24px;min-height:100svh;box-sizing:border-box}
+.tour-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:clamp(15px,3vh,30px)}
+.guide .tour-heading h1{font-size:clamp(25px,3.4vw,42px);margin:0;line-height:1.25}
+.tour-heading .platforms{display:flex;gap:16px;margin:0;width:auto}
+.tour-heading .platform{font-size:14px;gap:6px}
+.tour-heading .platform img{width:20px;height:21px}
+#tour{margin:0}
+#tour [hidden]{display:none}
+#tour .idea-grid{display:flex;flex-direction:column;justify-content:center;min-width:0;background:#0c1016;padding:clamp(16px,2vw,28px);margin:0;gap:12px}
+#tour .idea-grid label,#tour summary{color:var(--a);font-size:14px;font-weight:600;margin-bottom:8px}
+#tour summary{cursor:pointer}
+#tour textarea,#tour pre{height:clamp(72px,11vh,108px);min-height:0;padding:10px 14px;font:15px/1.5 system-ui;resize:none;overflow:auto;border-radius:8px}
+#tour #samples-title,#tour .idea-help{font:13px/1.55 system-ui;color:#b8c2cf;margin:10px 0 0}
+#tour .examples button{border:var(--edge);border-radius:8px;text-align:left;font-size:14px}
+#tour .examples button:hover{border-color:var(--a)}
+#tour .examples img{width:100%;height:clamp(48px,9vh,90px)}
+#tour .examples span{padding:4px 8px}
+#tour .agents{display:flex;margin:0 0 12px}
+#tour #copy{color:#101510;background:var(--a);font-weight:700;padding:13px 20px;border-radius:8px;width:100%}
+#tour #copy:hover,#tour .tour-controls button:last-child:hover{background:#e2ff94}
+#tour #copy-status{font-size:13px}
+#tour #copy-status:empty{display:none}
+#tour .tour-info{padding:clamp(16px,2vw,28px)}
+#tour .screen{aspect-ratio:auto;min-height:clamp(310px,54vh,480px)}
+#tour .tour-controls{border-top:var(--edge);padding-top:15px}
+@media(max-width:800px){
+main.guide.w{padding-top:80px}
+.tour-heading{margin-bottom:10px;gap:4px}
+.tour-heading .platform{font-size:12px}
+#tour .steps button{padding:7px 2px}
+#tour .steps span{display:inline;margin-right:4px}
+#tour .idea-grid{gap:6px;padding:12px}
+#tour .idea-help,#tour #samples-title,#tour .agents,#tour output{display:none}
+#tour textarea{font-size:16px;height:64px}
+#tour summary{margin:0}
+#tour .examples img{height:46px}
+#tour .examples span{font-size:12px;padding:3px}
+#tour .screen{min-height:0;aspect-ratio:1.6}
+#tour .tour-info{gap:10px;padding:14px}
+#tour .tour-info h3{font-size:18px;margin:0 0 4px}
+#tour .tour-info p{font-size:14px;line-height:1.5}
+#tour .tour-controls{padding-top:8px}
+}
+#tour{padding:0;border:0;scroll-margin-top:190px}
+@media(min-width:801px) and (max-height:780px){
+#tour .idea-grid,#tour .tour-info{padding:16px;gap:10px}
+#tour .idea-help,#tour #samples-title{margin-top:5px}
+#tour .tour-info p{font-size:15px;line-height:1.6}
+#tour .tour-info h3{font-size:21px}
+#tour .steps button{padding:10px 4px}
+}
+@media(max-width:800px) and (max-height:750px){
+.tour-heading .platforms{display:none}
+#tour .examples img{height:34px}
+#tour .idea-grid,#tour .tour-info{padding:10px}
+#tour .tour-controls button{height:38px}
+#tour .tour-info{gap:6px}
+}
+#tour .idea-grid[hidden],#tour .screen[hidden]{display:none}
