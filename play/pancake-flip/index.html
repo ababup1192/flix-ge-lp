@@ -140,8 +140,8 @@
   }
 </style>
 <meta name="apple-mobile-web-app-title" content="Pancake Flip">
-<link rel="manifest" href="manifest.webmanifest?v=216d9fc6a0ab">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=216d9fc6a0ab">
+<link rel="manifest" href="manifest.webmanifest?v=da9302d71083">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=da9302d71083">
 <script>
 // fge-switches.js — 頁の旗の読み手。URL の ?fge=<語>,<語>,… と、道具が頁より先に入れる window.fgeDev と、前の鍵（?fps=1 など）を 1 つの形にする。
 // 書き出し（bin/fge export-web）が index.html の頭と sw.js に中身を埋める。字の決まりは docs/web-export.md の「頁の旗」。
@@ -277,7 +277,7 @@ function fgePageSwitches() {
 </script>
 <script>
 (function () {
-  var baked = "216d9fc6a0ab";
+  var baked = "da9302d71083";
   var preload = [["bundle.json", "fetch"], ["classes.wasm.br", "fetch"], ["brotli-decode.js", "script"], ["wasm-gc-runtime.js", "script"], ["fge-web.js", "script"]];
   var warmed = "";
   function warm(v) {
@@ -381,6 +381,8 @@ fgeBootVersion.then(function (v) {
 (() => {
   const canvas = document.getElementById('fge-canvas');
   const nav = document.getElementById('pancake-links');
+  // The browser runtime only lowers resolution after sustained slow touch frames.
+  canvas.setAttribute('data-adaptive-resolution', '');
   // Route one finger through the game's drag input. Otherwise vertical
   // touches become scroll wheel events before the game can measure them.
   let finger = null;
