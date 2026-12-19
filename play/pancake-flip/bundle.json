@@ -25,6 +25,7 @@
   "assets/timer.png",
   "assets/twitter.png",
   "assets/wisp.png",
+  "assets/x-white.png",
   "assets/youtube.png",
   "font-atlas/default.fontatlas",
   "project.json"
@@ -39,7 +40,7 @@
   "assets/home.png",
   "assets/pause.png",
   "assets/resume.png",
-  "assets/twitter.png",
+  "assets/x-white.png",
   "assets/youtube.png",
   "assets/finger.png",
   "assets/engine.png",
@@ -146,12 +147,12 @@
    "arrivalSeconds": 0.958
   },
   {
-   "path": "assets/twitter.png",
-   "bytes": 512,
+   "path": "assets/x-white.png",
+   "bytes": 5873,
    "names": [
     "twitter"
    ],
-   "arrivalSeconds": 1.036
+   "arrivalSeconds": 1.063
   },
   {
    "path": "assets/badge.png",
@@ -159,7 +160,7 @@
    "names": [
     "badge"
    ],
-   "arrivalSeconds": 1.113
+   "arrivalSeconds": 1.14
   },
   {
    "path": "atelier/sfx/kettle.wav",
@@ -167,7 +168,7 @@
    "names": [
     "kettle"
    ],
-   "arrivalSeconds": 1.416
+   "arrivalSeconds": 1.443
   },
   {
    "path": "atelier/sfx/porcelain.wav",
@@ -175,7 +176,7 @@
    "names": [
     "porcelain"
    ],
-   "arrivalSeconds": 1.669
+   "arrivalSeconds": 1.696
   },
   {
    "path": "atelier/sfx/waltz.wav",
@@ -183,7 +184,7 @@
    "names": [
     "waltz"
    ],
-   "arrivalSeconds": 23.66
+   "arrivalSeconds": 23.687
   }
  ],
  "splash": {
@@ -208,10 +209,10 @@
  },
  "wasmBrotli": "classes.wasm.br",
  "boot": {
-  "assets": 1151285,
-  "assetsWire": 810201,
-  "wasm": 1757864,
-  "wasmWire": 1826135
+  "assets": 1152167,
+  "assetsWire": 811087,
+  "wasm": 1759262,
+  "wasmWire": 1827533
  },
  "serviceWorker": true,
  "startupBudget": {

@@ -20,7 +20,7 @@
     {"name":"home","path":"assets/home.png","hasAlpha":true},
     {"name":"pause","path":"assets/pause.png","hasAlpha":true},
     {"name":"resume","path":"assets/resume.png","hasAlpha":true},
-    {"name":"twitter","path":"assets/twitter.png","hasAlpha":true},
+    {"name":"twitter","path":"assets/x-white.png","hasAlpha":true},
     {"name":"youtube","path":"assets/youtube.png","hasAlpha":true},
     {"name":"finger","path":"assets/finger.png","hasAlpha":true},
     {"name":"engine","path":"assets/engine.png","hasAlpha":true},
@@ -30,7 +30,7 @@
   "fonts": [
     {"name": "default", "path": "assets/ZenMaruGothic-Bold.ttf", "fontSize": 22.0}
   ],
-  "web": {"portraitDesign":{"width":480,"minHeight":600,"maxHeight":1200},"deferred":["atelier/sfx/splat.wav","atelier/sfx/piano.wav","assets/engine.png","assets/kofi.png","assets/retry.png","assets/youtube.png","assets/twitter.png","assets/badge.png","atelier/sfx/kettle.wav","atelier/sfx/porcelain.wav","atelier/sfx/waltz.wav"]},
+  "web": {"portraitDesign":{"width":480,"minHeight":600,"maxHeight":1200},"deferred":["atelier/sfx/splat.wav","atelier/sfx/piano.wav","assets/engine.png","assets/kofi.png","assets/retry.png","assets/youtube.png","assets/x-white.png","assets/badge.png","atelier/sfx/kettle.wav","atelier/sfx/porcelain.wav","atelier/sfx/waltz.wav"]},
   "sounds": [
     {"name":"waltz","path":"atelier/sfx/waltz.wav","looping":true},
     {"name":"kettle","path":"atelier/sfx/kettle.wav","looping":false},
