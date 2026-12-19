@@ -65,6 +65,12 @@
    "seconds": 0.87
   },
   {
+   "name": "splat",
+   "path": "atelier/sfx/splat.wav",
+   "looping": false,
+   "seconds": 0.52
+  },
+  {
    "name": "piano",
    "path": "atelier/sfx/piano.wav",
    "looping": false,
@@ -92,12 +98,20 @@
  },
  "deferred": [
   {
+   "path": "atelier/sfx/splat.wav",
+   "bytes": 25004,
+   "names": [
+    "splat"
+   ],
+   "arrivalSeconds": 0.193
+  },
+  {
    "path": "atelier/sfx/piano.wav",
    "bytes": 74924,
    "names": [
     "piano"
    ],
-   "arrivalSeconds": 0.412
+   "arrivalSeconds": 0.605
   },
   {
    "path": "assets/engine.png",
@@ -105,7 +119,7 @@
    "names": [
     "engine"
    ],
-   "arrivalSeconds": 0.516
+   "arrivalSeconds": 0.709
   },
   {
    "path": "assets/kofi.png",
@@ -113,7 +127,7 @@
    "names": [
     "kofi"
    ],
-   "arrivalSeconds": 0.611
+   "arrivalSeconds": 0.804
   },
   {
    "path": "assets/retry.png",
@@ -121,7 +135,7 @@
    "names": [
     "retry"
    ],
-   "arrivalSeconds": 0.689
+   "arrivalSeconds": 0.881
   },
   {
    "path": "assets/youtube.png",
@@ -129,7 +143,7 @@
    "names": [
     "youtube"
    ],
-   "arrivalSeconds": 0.766
+   "arrivalSeconds": 0.958
   },
   {
    "path": "assets/twitter.png",
@@ -137,7 +151,7 @@
    "names": [
     "twitter"
    ],
-   "arrivalSeconds": 0.843
+   "arrivalSeconds": 1.036
   },
   {
    "path": "assets/badge.png",
@@ -145,7 +159,7 @@
    "names": [
     "badge"
    ],
-   "arrivalSeconds": 0.92
+   "arrivalSeconds": 1.113
   },
   {
    "path": "atelier/sfx/kettle.wav",
@@ -153,7 +167,7 @@
    "names": [
     "kettle"
    ],
-   "arrivalSeconds": 1.224
+   "arrivalSeconds": 1.416
   },
   {
    "path": "atelier/sfx/porcelain.wav",
@@ -161,7 +175,7 @@
    "names": [
     "porcelain"
    ],
-   "arrivalSeconds": 1.476
+   "arrivalSeconds": 1.669
   },
   {
    "path": "atelier/sfx/waltz.wav",
@@ -169,7 +183,7 @@
    "names": [
     "waltz"
    ],
-   "arrivalSeconds": 23.467
+   "arrivalSeconds": 23.66
   }
  ],
  "splash": {
@@ -194,10 +208,10 @@
  },
  "wasmBrotli": "classes.wasm.br",
  "boot": {
-  "assets": 1151192,
-  "assetsWire": 810185,
-  "wasm": 1755961,
-  "wasmWire": 1824232
+  "assets": 1151285,
+  "assetsWire": 810201,
+  "wasm": 1757864,
+  "wasmWire": 1826135
  },
  "serviceWorker": true,
  "startupBudget": {
