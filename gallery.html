@@ -106,6 +106,7 @@ q('#gallery-heading').textContent=t('Flix_GEで作った世界を遊ぶ。|Play 
 q('#gallery-intro').textContent=t('作品を選んでブラウザでプレイ。↗ は外部サイトで開きます。|Pick a title to play in your browser. ↗ opens an external site.|选择作品在浏览器中试玩。↗ 表示外部网站。|작품을 선택해 브라우저에서 플레이하세요. ↗는 외부 사이트입니다.|Elige un título para jugar en el navegador. ↗ indica un sitio externo.');
 const gh='https://ababup1192.github.io/';
 const items=[
+['Pancake Flip','3D COOKING','lab/gallery-pancake-flip.jpg','/play/pancake-flip/',2],
 ['Sky Relay','3D PLATFORMER','lab/gallery-relay.jpg',gh+'sky-relay/play/',2],
 [l==='ja'?'インターネット・サイハテ・ダンジョン':'Internet Saihate Dungeon','DECK BUILDER','lab/gallery-deck.webp',gh+'internet-saihate-dungeon-lp/',1],
 ['Collision Lab','PHYSICS 2D','lab/gallery-collision.webp',gh+'fge-collision-sample/',4],
@@ -120,6 +121,7 @@ const items=[
 ['ASTRAL','3D BENCHMARK','astral.jpg','/play/astral/play.html?fge=nosw,autostart',4]];
 const labels=[t('すべて|All|全部|전체|Todo'),'2D / HD-2D','3D',t('ノベル|Visual novels|视觉小说|비주얼 노벨|Novelas visuales'),t('技術デモ|Tech demos|技术演示|기술 데모|Demos técnicas')];
 const notes={
+'lab/gallery-pancake-flip.jpg':['フライパンでパンケーキをひっくり返して、5匹の子豚のお皿に届けよう。|Flip pancakes and land one on each of five piglets’ plates.|用平底锅给松饼翻面，再把它们送到五只小猪的盘子里。|팬케이크를 뒤집어 아기 돼지 다섯 마리의 접시에 하나씩 올려 주세요.|Dale la vuelta a las tortitas y sirve una en el plato de cada uno de los cinco cerditos.','マウス移動・スワイプ|Move the mouse or swipe|移动鼠标或滑动屏幕|마우스 이동 또는 스와이프|Mueve el ratón o desliza el dedo'],
 'lab/gallery-relay.jpg':['最初の谷は4.5m。動く足場を渡り、キューブを順番に集めよう。|Clear a 4.5 m gap and collect cubes in order across moving platforms.|跳过 4.5 米缺口，穿越移动平台并依次收集方块。|4.5m 간격을 뛰어넘고 움직이는 발판을 건너 큐브를 순서대로 모으세요.|Salta un hueco de 4,5 m y recoge cubos en orden sobre plataformas móviles.','Enter · WASD · Shift + Space'],
 'lab/gallery-deck.webp':['カードの組み合わせで連続攻撃を狙うデッキ構築バトル。|Build a deck and chain cards together for combos.|构筑牌组，组合卡牌打出连击。|덱을 구성하고 카드를 연결해 콤보를 만드세요.|Crea un mazo y encadena cartas para lograr combos.','カードを選択|Select cards|选择卡牌|카드 선택|Selecciona cartas'],
 'lab/gallery-collision.webp':['当たり判定の形と動きの関係を、2Dの物理サンプルで確認。|Compare collider shapes and motion in a 2D physics sample.|通过 2D 物理示例观察碰撞体形状和运动。|2D 물리 데모에서 충돌체 모양과 움직임을 비교하세요.|Compara formas y movimiento en una demostración de física 2D.','設定の即時反映|Live settings|实时设置|실시간 설정|Ajustes en vivo'],

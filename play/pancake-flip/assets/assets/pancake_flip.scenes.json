@@ -1,0 +1,127 @@
+{
+  "version": 1,
+  "title": "場面の説明",
+  "note": "描き出しの場面（make render SHOT=<name>・make render-all）の説明。name は Shots.names() の名前とそろえる。ここを直すと Studio のギャラリーのカードの題と一言が変わる（絵そのものは変わらない）。",
+  "rows": [
+    {
+      "name": "title",
+      "title": "開始時",
+      "desc": "開始時",
+      "tags": []
+    },
+    {
+      "name": "main",
+      "title": "フライパンとホットケーキ",
+      "desc": "フライパンとホットケーキ",
+      "tags": []
+    },
+    {
+      "name": "walk",
+      "title": "空中で回転",
+      "desc": "空中で回転",
+      "tags": []
+    },
+    {
+      "name": "ramp",
+      "title": "裏面でキャッチ",
+      "desc": "裏面でキャッチ",
+      "tags": []
+    },
+    {
+      "name": "spill",
+      "title": "こぼれた後",
+      "desc": "コンロに落ちたホットケーキ",
+      "tags": []
+    },
+    {
+      "name": "splash",
+      "title": "生地が飛び散る",
+      "desc": "生地が飛び散る",
+      "tags": []
+    },
+    {
+      "name": "smoke",
+      "title": "焦げ始め",
+      "desc": "動きが止まり、煙が立ち上る",
+      "tags": []
+    },
+    {
+      "name": "burnt",
+      "title": "焦げた生地",
+      "desc": "焦げた生地",
+      "tags": []
+    },
+    {
+      "name": "peek",
+      "title": "裏面の焼き色",
+      "desc": "裏面の焼き色",
+      "tags": []
+    },
+    {
+      "name": "serve",
+      "title": "皿に向けて投げる",
+      "desc": "皿に向けて投げる",
+      "tags": []
+    },
+    {
+      "name": "clear",
+      "title": "両面焼き上がり",
+      "desc": "両面焼き上がり",
+      "tags": []
+    },
+    {
+      "name": "spin",
+      "title": "回転する子豚",
+      "desc": "回転する子豚",
+      "tags": []
+    },
+    {
+      "name": "dance",
+      "title": "踊る子豚",
+      "desc": "踊る子豚",
+      "tags": []
+    },
+    {
+      "name": "angry",
+      "title": "怒る子豚",
+      "desc": "怒る子豚",
+      "tags": []
+    },
+    {
+      "name": "break",
+      "title": "皿割り",
+      "desc": "皿割り",
+      "tags": []
+    },
+    {
+      "name": "over",
+      "title": "ゲームオーバー",
+      "desc": "ゲームオーバー",
+      "tags": []
+    },
+    {
+      "name": "quit",
+      "title": "一時停止",
+      "desc": "Esc",
+      "tags": []
+    },
+    {
+      "name": "credits",
+      "title": "クレジット",
+      "desc": "クレジット",
+      "tags": []
+    },
+    {
+      "name": "dinner",
+      "title": "食卓",
+      "desc": "食卓",
+      "tags": []
+    },
+    {
+      "name": "final",
+      "title": "完食",
+      "desc": "完食",
+      "tags": []
+    }
+  ]
+}

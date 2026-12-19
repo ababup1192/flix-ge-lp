@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "title": "Pancake Flip",
+  "quitPrompt": "PAUSE",
+  "over": "GAME OVER",
+  "served": "SERVED",
+  "retry": "Retry"
+}
