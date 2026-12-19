@@ -6,15 +6,12 @@
   "assets/badge.png",
   "assets/engine.png",
   "assets/finger.png",
-  "assets/flix_kun.bbmodel",
-  "assets/flix_kun.glb",
   "assets/home.png",
   "assets/info.png",
   "assets/kofi.png",
   "assets/pancake_flip.game.json",
   "assets/pancake_flip.look.json",
   "assets/pancake_flip.places.json",
-  "assets/pancake_flip.scenes.json",
   "assets/pancake_flip.walk.json",
   "assets/pause.png",
   "assets/pig.glb",
@@ -23,7 +20,6 @@
   "assets/retry.png",
   "assets/timed.png",
   "assets/timer.png",
-  "assets/twitter.png",
   "assets/wisp.png",
   "assets/x-white.png",
   "assets/youtube.png",
@@ -95,96 +91,117 @@
   "h": 300
  },
  "transcoded": {
-  "font-atlas/default.fontatlas": "font-atlas/default.fontatlas.gz"
+  "assets/badge.png": "assets/badge.webp",
+  "assets/engine.png": "assets/engine.webp",
+  "assets/finger.png": "assets/finger.webp",
+  "assets/home.png": "assets/home.webp",
+  "assets/info.png": "assets/info.webp",
+  "assets/kofi.png": "assets/kofi.webp",
+  "assets/pause.png": "assets/pause.webp",
+  "assets/resume.png": "assets/resume.webp",
+  "assets/retry.png": "assets/retry.webp",
+  "assets/timed.png": "assets/timed.webp",
+  "assets/timer.png": "assets/timer.webp",
+  "assets/wisp.png": "assets/wisp.webp",
+  "assets/x-white.png": "assets/x-white.webp",
+  "assets/youtube.png": "assets/youtube.webp",
+  "atelier/sfx/frying.wav": "atelier/sfx/frying.webm",
+  "atelier/sfx/kettle.wav": "atelier/sfx/kettle.webm",
+  "atelier/sfx/piano.wav": "atelier/sfx/piano.webm",
+  "atelier/sfx/porcelain.wav": "atelier/sfx/porcelain.webm",
+  "atelier/sfx/se_blip.wav": "atelier/sfx/se_blip.webm",
+  "atelier/sfx/splat.wav": "atelier/sfx/splat.webm",
+  "atelier/sfx/waltz.wav": "atelier/sfx/waltz.webm",
+  "font-atlas/default.fontatlas": "font-atlas/default.fontatlas-webp"
  },
  "deferred": [
   {
    "path": "atelier/sfx/splat.wav",
-   "bytes": 25004,
+   "bytes": 3818,
    "names": [
     "splat"
    ],
-   "arrivalSeconds": 0.193
+   "arrivalSeconds": 0.094
   },
   {
    "path": "atelier/sfx/piano.wav",
-   "bytes": 74924,
+   "bytes": 11598,
    "names": [
     "piano"
    ],
-   "arrivalSeconds": 0.605
+   "arrivalSeconds": 0.227
   },
   {
    "path": "assets/engine.png",
-   "bytes": 5724,
+   "bytes": 2894,
    "names": [
     "engine"
    ],
-   "arrivalSeconds": 0.709
+   "arrivalSeconds": 0.317
   },
   {
    "path": "assets/kofi.png",
-   "bytes": 4064,
+   "bytes": 2246,
    "names": [
     "kofi"
    ],
-   "arrivalSeconds": 0.804
+   "arrivalSeconds": 0.403
   },
   {
    "path": "assets/retry.png",
-   "bytes": 475,
+   "bytes": 362,
    "names": [
     "retry"
    ],
-   "arrivalSeconds": 0.881
+   "arrivalSeconds": 0.48
   },
   {
    "path": "assets/youtube.png",
-   "bytes": 403,
+   "bytes": 296,
    "names": [
     "youtube"
    ],
-   "arrivalSeconds": 0.958
+   "arrivalSeconds": 0.556
   },
   {
    "path": "assets/x-white.png",
-   "bytes": 5873,
+   "bytes": 2798,
    "names": [
     "twitter"
    ],
-   "arrivalSeconds": 1.063
+   "arrivalSeconds": 0.645
   },
   {
    "path": "assets/badge.png",
-   "bytes": 339,
+   "bytes": 252,
    "names": [
     "badge"
    ],
-   "arrivalSeconds": 1.14
+   "arrivalSeconds": 0.721
   },
   {
    "path": "atelier/sfx/kettle.wav",
-   "bytes": 49964,
+   "bytes": 7735,
    "names": [
     "kettle"
    ],
-   "arrivalSeconds": 1.443
+   "arrivalSeconds": 0.835
   },
   {
    "path": "atelier/sfx/porcelain.wav",
-   "bytes": 41804,
+   "bytes": 5818,
    "names": [
     "porcelain"
    ],
-   "arrivalSeconds": 1.696
+   "arrivalSeconds": 0.939
   },
   {
    "path": "atelier/sfx/waltz.wav",
-   "bytes": 4689280,
+   "bytes": 807329,
    "names": [
     "waltz"
    ],
-   "arrivalSeconds": 23.687
+   "arrivalSeconds": 5.051
   }
  ],
  "splash": {
@@ -209,10 +226,10 @@
  },
  "wasmBrotli": "classes.wasm.br",
  "boot": {
-  "assets": 1152167,
-  "assetsWire": 811087,
-  "wasm": 1759262,
-  "wasmWire": 1827533
+  "assets": 806673,
+  "assetsWire": 657694,
+  "wasm": 1757958,
+  "wasmWire": 1826229
  },
  "serviceWorker": true,
  "startupBudget": {
@@ -222,7 +239,7 @@
  "engineVersion": "0.143.0",
  "checks": {
   "title4g": "ok",
-  "tapNoRecord": true
+  "tapSkippedWhy": "タイトルで押せたのが開始から 0.9 秒後で、待つ後回しの最後（0.7 秒目）が届いた後だった（headless が遅い）ので測れなかった"
  },
  "glbImages": {
   "assets/pig.glb": [
