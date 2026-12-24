@@ -10,7 +10,7 @@
   "windowScale": 1,
   "clearColor": {"r": 0.93, "g": 0.89, "b": 0.80},
   "maxDeltaTime": 0.05,
-  "// deferred": "始めた後に裏で取る音。使う敵の順（浪人 → 槍兵 → 鎖鎌 → 鬼面 → 剣聖）。届く前の音は鳴らないだけで、画面は待たない",
+  "// deferred": "始めた後に裏で取る音。使う敵の順（浪人 → 槍兵 → 鬼面 → 剣聖）。届く前の音は鳴らないだけで、画面は待たない",
   "web": {
     "deviceGravity": true, "orientation": "portrait", "portraitDesign": { "width": 540, "minHeight": 960 },
     "compress": { "audioBitrateKbps": 96 },
@@ -26,13 +26,6 @@
       "atelier/sfx/se_clash.wav",
       "atelier/sfx/se_push.wav",
       "atelier/sfx/amb_grind.wav",
-      "atelier/sfx/amb_dusk.wav",
-      "atelier/sfx/se_chain_sign.wav",
-      "atelier/sfx/se_chain.wav",
-      "atelier/sfx/se_dodge.wav",
-      "atelier/sfx/se_bind.wav",
-      "atelier/sfx/se_tug.wav",
-      "atelier/sfx/se_free.wav",
       "atelier/sfx/se_mask.wav",
       "atelier/sfx/amb_rain.wav",
       "atelier/sfx/se_thunder.wav",
@@ -54,7 +47,8 @@
   "// glyphs": "起動時に焼く字。auto=出た字から順に焼く / used=ソースとアセットにある字を先に焼く / all=フォントの全字",
   "glyphs": "auto",
   "fonts": [
-    {"name": "default", "path": "assets/YujiBoku-Regular.ttf", "fontSize": 72.0}
+    {"name": "default", "path": "assets/YujiBoku-Regular.ttf", "fontSize": 72.0},
+    {"name": "zh", "path": "assets/MaShanZheng-Regular.ttf", "fontSize": 72.0}
   ],
   "sounds": [
     {"name": "bgm_title", "path": "atelier/sfx/bgm_title.wav", "looping": true},
@@ -63,7 +57,6 @@
     {"name": "amb_bamboo", "path": "atelier/sfx/amb_bamboo.wav", "looping": true},
     {"name": "amb_grind", "path": "atelier/sfx/amb_grind.wav", "looping": true},
     {"name": "amb_wind", "path": "atelier/sfx/amb_wind.wav", "looping": true},
-    {"name": "amb_dusk", "path": "atelier/sfx/amb_dusk.wav", "looping": true},
     {"name": "amb_rain", "path": "atelier/sfx/amb_rain.wav", "looping": true},
     {"name": "amb_night", "path": "atelier/sfx/amb_night.wav", "looping": true},
     {"name": "se_thunder", "path": "atelier/sfx/se_thunder.wav", "looping": false},
@@ -88,8 +81,6 @@
     {"name": "se_win", "path": "atelier/sfx/se_win.wav", "looping": false},
     {"name": "se_lose", "path": "atelier/sfx/se_lose.wav", "looping": false},
     {"name": "se_spear", "path": "atelier/sfx/se_spear.wav", "looping": false},
-    {"name": "se_chain_sign", "path": "atelier/sfx/se_chain_sign.wav", "looping": false},
-    {"name": "se_chain", "path": "atelier/sfx/se_chain.wav", "looping": false},
     {"name": "se_finish_a", "path": "atelier/sfx/se_finish_a.wav", "looping": false},
     {"name": "se_finish_b", "path": "atelier/sfx/se_finish_b.wav", "looping": false},
     {"name": "se_finish_c", "path": "atelier/sfx/se_finish_c.wav", "looping": false},
@@ -103,15 +94,11 @@
     {"name": "se_delay", "path": "atelier/sfx/se_delay.wav", "looping": false},
     {"name": "se_release", "path": "atelier/sfx/se_release.wav", "looping": false},
     {"name": "se_parry", "path": "atelier/sfx/se_parry.wav", "looping": false},
-    {"name": "se_dodge", "path": "atelier/sfx/se_dodge.wav", "looping": false},
-    {"name": "se_bind", "path": "atelier/sfx/se_bind.wav", "looping": false},
-    {"name": "se_tug", "path": "atelier/sfx/se_tug.wav", "looping": false},
-    {"name": "se_free", "path": "atelier/sfx/se_free.wav", "looping": false},
     {"name": "se_vanish", "path": "atelier/sfx/se_vanish.wav", "looping": false},
     {"name": "ui_tap", "path": "atelier/sfx/ui_tap.wav", "looping": false}
   ],
   "// shots": "render の場面の名前（source of truth は Shots.names。ここは bin/fge render の使い方に出す写し）。場面を足したら Shots.names と一緒にここも足す",
-  "shots": ["title", "ready", "sign", "guard", "perfect", "cut", "break", "focus", "issen", "issen-split", "strike", "hurt", "win", "saint-sign", "saint-load", "saint-strike", "ogre-strike", "rise", "spear-load", "spear-strike", "chain-sign", "chain-strike", "armor-break", "mask-break", "frenzy", "iai", "iai-draw", "clash", "clash-saint", "thrust-now", "parry", "throw-sign", "throw", "dodge", "bind", "swift-sign", "swift-gone", "swift-strike", "delay", "delay-hold", "flurry", "flurry-pause", "flurry-burst", "flurry-name", "cross", "sever", "sever-half", "sever-saint", "lose-slash", "lose-fall", "lose-close", "danger", "lose", "air-yari", "air-yari-low", "air-kama", "air-kama-mist", "air-oni", "air-oni-high", "air-oni-storm", "air-moon", "air-moon-still", "air-moon-full", "curtain", "storm-sign", "ranking", "naming", "credits"],
+  "shots": ["title", "ready", "sign", "guard", "perfect", "cut", "break", "focus", "issen", "issen-split", "strike", "hurt", "win", "saint-sign", "saint-load", "saint-strike", "ogre-strike", "rise", "spear-load", "spear-strike", "armor-break", "mask-break", "frenzy", "iai", "iai-draw", "clash", "clash-saint", "thrust-now", "parry", "swift-sign", "swift-gone", "swift-strike", "delay", "delay-hold", "flurry", "flurry-pause", "flurry-burst", "flurry-name", "cross", "sever", "sever-half", "sever-saint", "lose-slash", "lose-fall", "lose-close", "danger", "lose", "air-yari", "air-yari-low", "air-oni", "air-oni-high", "air-oni-storm", "air-moon", "air-moon-still", "air-moon-full", "curtain", "storm-sign", "ranking", "naming", "credits", "lesson-guard", "lesson-upright", "lesson-cut", "lesson-finish", "lesson-thrust", "lesson-feint", "lesson-clash", "lesson-delay", "lesson-iai", "lesson-swift", "title-en", "title-zh", "ready-en", "ready-zh", "lesson-guard-en", "lesson-guard-zh", "lesson-thrust-en", "lesson-thrust-zh", "lesson-swift-en", "lesson-swift-zh", "win-en", "win-zh", "lose-en", "lose-zh", "ranking-en", "ranking-zh", "naming-en", "naming-zh"],
   "// tasks": "ゲーム固有の作業（bin/fge task <名前> [K=V…]・Makefile に別名があれば make <名前> も）。entry はヘッドレスの入口・cmd はコマンドの並び・env は K=V の既定",
   "tasks": {
     "doc-schema": {"entry": "DocSchemas.write", "about": "欄の宣言（DocSpec）で読む Doc の schema（assets/*.schema.json）を spec の出力で書き直す"}
@@ -132,8 +119,22 @@
       {
         "id": "game",
         "pattern": "assets/sumi_senkou.game.json",
-        "title": "文言",
+        "title": "文言（日本語）",
         "schema": "assets/game.schema.json",
+        "role": "tuning"
+      },
+      {
+        "id": "game-en",
+        "pattern": "assets/sumi_senkou.game-en.json",
+        "title": "文言（英語）",
+        "schema": "assets/game-en.schema.json",
+        "role": "tuning"
+      },
+      {
+        "id": "game-zh",
+        "pattern": "assets/sumi_senkou.game-zh.json",
+        "title": "文言（中国語）",
+        "schema": "assets/game-zh.schema.json",
         "role": "tuning"
       },
       {

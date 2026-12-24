@@ -140,8 +140,8 @@
   }
 </style>
 <meta name="apple-mobile-web-app-title" content="剣豪">
-<link rel="manifest" href="manifest.webmanifest?v=45ee40de6fc5">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=45ee40de6fc5">
+<link rel="manifest" href="manifest.webmanifest?v=d068303adbfe">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=d068303adbfe">
 <script>
 // fge-switches.js — 頁の旗の読み手。URL の ?fge=<語>,<語>,… と、道具が頁より先に入れる window.fgeDev と、前の鍵（?fps=1 など）を 1 つの形にする。
 // 書き出し（bin/fge export-web）が index.html の頭と sw.js に中身を埋める。字の決まりは docs/web-export.md の「頁の旗」。
@@ -277,7 +277,7 @@ function fgePageSwitches() {
 </script>
 <script>
 (function () {
-  var baked = "45ee40de6fc5";
+  var baked = "d068303adbfe";
   var preload = [["bundle.json", "fetch"], ["classes.wasm.br", "fetch"], ["wasm-gc-runtime.js", "script"], ["fge-web.js", "script"]];
   var warmed = "";
   function warm(v) {
@@ -366,11 +366,55 @@ fgeBootVersion.then(function (v) {
   });
 });
 </script>
+<script>
+// The game reads saves/lang.txt when it starts, so this must be written before that.
+const kengoLang = (() => {
+  // Not fgeGameId: it still holds a placeholder until bundle.json arrives.
+  const file = name => 'sumi-senkou/saves/' + name;
+  const read = name => { try { return localStorage.getItem(file(name)) || ''; } catch { return ''; } };
+  const write = (name, text) => { try { localStorage.setItem(file(name), text); } catch {} };
+  // Other languages fall back to English.
+  const known = code => { const c = (code || '').trim().toLowerCase().split(/[-_]/)[0]; return !c ? '' : ['ja','en','zh'].includes(c) ? c : 'en'; };
+  const words = {
+    ja:{title:'剣豪', end:'おわり', again:'もう一度遊ぶ', portrait:'画面を縦にしてください', landscape:'画面を横にしてください', anyway:'このまま遊ぶ'},
+    en:{title:'KENGO', end:'The end', again:'Play again', portrait:'Please turn your phone upright', landscape:'Please turn your phone sideways', anyway:'Play anyway'},
+    zh:{title:'剑豪', end:'结束', again:'再玩一次', portrait:'请将手机竖过来', landscape:'请将手机横过来', anyway:'继续游戏'},
+  };
+  const query = new URLSearchParams(location.search);
+  let now = known(query.get('lang')) || known(read('lang.txt')) || known(navigator.language) || 'ja';
+  write('lang.txt', now);
+  // ?guide=1 shows the first-time explanations again.
+  if (query.get('guide') === '1') try { localStorage.removeItem(file('learned.txt')); } catch {}
+  const listeners = [];
+  // Find each page text once, while it is still in Japanese.
+  const places = [...document.querySelectorAll('div, button, span')].filter(e => !e.children.length)
+    .flatMap(e => Object.keys(words.ja).filter(k => words.ja[k] === e.textContent.trim()).map(k => [e, k]));
+  function apply() {
+    document.documentElement.lang = now === 'zh' ? 'zh-Hans' : now;
+    document.title = words[now].title;
+    for (const [e, k] of places) e.textContent = words[now][k];
+    for (const f of listeners) f(now);
+  }
+  apply();
+  setInterval(() => {
+    // bundle.json puts the Japanese title back when it arrives.
+    if (document.title !== words[now].title) document.title = words[now].title;
+    const next = known(read('lang.txt')) || now;
+    if (next === now) return;
+    now = next;
+    const url = new URL(location.href);
+    url.searchParams.set('lang', now);
+    history.replaceState(history.state, '', url);
+    apply();
+  }, 250);
+  return { get now() { return now; }, onChange(f) { listeners.push(f); f(now); } };
+})();
+</script>
 <nav id="game-links" aria-label="リンク" hidden>
   <a style="--x:16;--w:136" id="share-x" aria-label="Xで結果をシェア" title="Xで結果をシェア" href="https://x.com/intent/tweet" target="_blank" rel="noopener noreferrer"></a>
   <a style="--x:162;--w:64" href="https://www.youtube.com/@ababba" aria-label="YouTube @ababba" title="YouTube @ababba" target="_blank" rel="noopener noreferrer"></a>
   <a style="--x:236;--w:64" href="https://flixge.dev/" aria-label="Flix_GE" title="Flix_GE" target="_blank" rel="noopener noreferrer"></a>
-  <a style="--x:310;--w:214" href="https://ko-fi.com/ababup1192" aria-label="Ko-fi で作者を応援する" title="Ko-fi" target="_blank" rel="noopener noreferrer"></a>
+  <a style="--x:310;--w:214" id="ko-fi" href="https://ko-fi.com/ababup1192" aria-label="Ko-fi で作者を応援する" title="Ko-fi" target="_blank" rel="noopener noreferrer"></a>
 </nav>
 <style>
 #game-links { position:fixed; z-index:8; width:0; height:0; }
@@ -387,9 +431,16 @@ fgeBootVersion.then(function (v) {
     try { text = localStorage.getItem(fgeGameId + '/saves/share.txt') || ''; } catch {}
     const url = new URL('https://x.com/intent/tweet');
     url.searchParams.set('text', text || '#FlixGE_剣豪');
-    url.searchParams.set('url', 'https://flixge.dev/play/kengo/');
+    url.searchParams.set('url', 'https://flixge.dev/play/kengo/?lang=' + kengoLang.now);
     share.href = url.href;
   }
+  const labels = {ja:['リンク','Xで結果をシェア','Ko-fi で作者を応援する'], en:['Links','Share your result on X','Support me on Ko-fi'], zh:['链接','在 X 上分享成绩','在 Ko-fi 上支持作者']};
+  kengoLang.onChange(lang => {
+    const [links, x, coffee] = labels[lang];
+    nav.setAttribute('aria-label', links);
+    share.title = x; share.setAttribute('aria-label', x);
+    document.getElementById('ko-fi').setAttribute('aria-label', coffee);
+  });
   // The result may be saved after the links appear, so read it again on press.
   for (const type of ['pointerdown','focus','click']) share.addEventListener(type, setShareText);
   function place() {
@@ -413,12 +464,12 @@ fgeBootVersion.then(function (v) {
 })();
 </script>
 <div id="online" hidden>
-  <button id="online-toggle" type="button">みんな</button>
-  <section id="online-board" aria-label="みんなのランキング" hidden>
+  <button id="online-toggle" type="button"></button>
+  <section id="online-board" hidden>
     <ol id="online-rows"></ol>
     <p id="online-note" role="status"></p>
     <button id="online-send" type="button"></button>
-    <p id="online-public">登録すると、名前と記録がほかの人にも見えます</p>
+    <p id="online-public"></p>
   </section>
 </div>
 <style>
@@ -453,7 +504,19 @@ fgeBootVersion.then(function (v) {
   const send = document.getElementById('online-send');
   const read = name => { try { return localStorage.getItem(fgeGameId + '/saves/' + name) || ''; } catch { return ''; } };
   const commas = n => Number(n).toLocaleString('en-US');
-  const clock = ms => { const s = Math.round(ms/1000); return s < 60 ? s + '秒' : Math.floor(s/60) + '分' + s%60 + '秒'; };
+  const words = {
+    ja:{board:'みんなのランキング', all:'みんな', here:'端末', notice:'登録すると、名前と記録がほかの人にも見えます', loading:'読み込み中', empty:'まだ記録がありません',
+      loadError:'読み込めませんでした。後で開き直してください', sending:'登録中', sendError:'登録できませんでした。後でもう一度押してください', sent:'登録しました', below:'登録しました（10 位より下です）', noName:'名無し',
+      time:(m, s) => m ? `${m}分${s}秒` : `${s}秒`, row:(n, time, tries) => `${n}人　${time}　再挑戦${tries}回`, send:(name, score) => `「${name}」${score}点を登録`},
+    en:{board:'Online ranking', all:'Online', here:'Local', notice:'Your name and record will be visible to everyone', loading:'Loading', empty:'No records yet',
+      loadError:'Could not load. Please try again later', sending:'Submitting', sendError:'Could not submit. Please try again later', sent:'Submitted', below:'Submitted (outside the top 10)', noName:'No name',
+      time:(m, s) => m ? `${m}m ${s}s` : `${s}s`, row:(n, time, tries) => `${n} foes　${time}　Retries ${tries}`, send:(name, score) => `Submit ${name}: ${score} pts`},
+    zh:{board:'在线排行榜', all:'在线', here:'本机', notice:'提交后，其他人也能看到你的名字和记录', loading:'加载中', empty:'还没有记录',
+      loadError:'加载失败，请稍后再试', sending:'提交中', sendError:'提交失败，请稍后再试', sent:'已提交', below:'已提交（未进入前 10 名）', noName:'无名',
+      time:(m, s) => m ? `${m}分${s}秒` : `${s}秒`, row:(n, time, tries) => `${n}人　${time}　重试${tries}次`, send:(name, score) => `提交“${name}”${score}分`},
+  };
+  let say = words.ja;
+  const clock = ms => { const s = Math.round(ms/1000); return say.time(Math.floor(s/60), s%60); };
   let state = null, record = null, rows = null, loadedAt = 0, busy = false, sentId = '';
 
   async function call(path, body) {
@@ -472,29 +535,29 @@ fgeBootVersion.then(function (v) {
       li.className = row.id === sentId ? 'mine' : '';
       const cell = (tag, text) => { const e = document.createElement(tag); e.textContent = text; return e; };
       const who = cell('span', row.name);
-      who.append(cell('small', `${row.beaten}人　${clock(row.ms)}　再挑戦${row.retries}回`));
+      who.append(cell('small', say.row(row.beaten, clock(row.ms), row.retries)));
       li.append(cell('span', i + 1), who, cell('b', commas(row.score)));
       return li;
     }));
     const sent = record && read('sent.txt').split('\n').includes(record.mark);
     send.hidden = !record || sent;
     send.disabled = busy;
-    if (record) send.textContent = `「${record.name}」${commas(record.score)}点を登録`;
+    if (record) send.textContent = say.send(record.name || say.noName, commas(record.score));
   }
 
   async function load(force) {
     // Every row read counts against the free quota, so reuse the last answer for a minute.
     if (!force && rows && Date.now() - loadedAt < 60000) return draw();
-    note.textContent = '読み込み中';
+    note.textContent = say.loading;
     try {
       const answer = await call(':runQuery', {structuredQuery:{from:[{collectionId:'scores'}], orderBy:[{field:{fieldPath:'score'}, direction:'DESCENDING'}], limit:10}});
       rows = answer.filter(a => a.document).map(({document:{name, fields:f}}) => ({id:name.split('/').pop(), name:f.name.stringValue,
         score:+f.score.integerValue, beaten:+f.beaten.integerValue, ms:+f.ms.integerValue, retries:+f.retries.integerValue}));
       loadedAt = Date.now();
-      note.textContent = rows.length ? '' : 'まだ記録がありません';
+      note.textContent = rows.length ? '' : say.empty;
     } catch (error) {
       console.warn('ranking:', error);
-      note.textContent = '読み込めませんでした。後で開き直してください';
+      note.textContent = say.loadError;
     }
     draw();
   }
@@ -502,24 +565,26 @@ fgeBootVersion.then(function (v) {
   async function submit() {
     if (busy || !record) return;
     const target = record, id = crypto.randomUUID().replaceAll('-', '').slice(0, 20);
-    busy = true; note.textContent = '登録中'; draw();
+    busy = true; note.textContent = say.sending; draw();
     let done = false;
     try {
       const int = n => ({integerValue:String(n)});
-      await call(':commit', {writes:[{update:{name:database + '/scores/' + id, fields:{name:{stringValue:target.name}, score:int(target.score),
+      await call(':commit', {writes:[{update:{name:database + '/scores/' + id, fields:{name:{stringValue:target.name || words.ja.noName}, score:int(target.score),
         beaten:int(target.beaten), ms:int(target.ms), retries:int(target.retries)}}, currentDocument:{exists:false},
         updateTransforms:[{fieldPath:'at', setToServerValue:'REQUEST_TIME'}]}]});
       done = true; sentId = id;
       try { localStorage.setItem(fgeGameId + '/saves/sent.txt', (read('sent.txt') + '\n' + target.mark).split('\n').slice(-50).join('\n')); } catch {}
     } catch (error) {
       console.warn('ranking:', error);
-      note.textContent = '登録できませんでした。後でもう一度押してください';
+      note.textContent = say.sendError;
     }
     busy = false;
     if (!done) return draw();
     await load(true);
-    if (!note.textContent) note.textContent = rows.some(r => r.id === id) ? '登録しました' : '登録しました（10 位より下です）';
+    if (!note.textContent) note.textContent = rows.some(r => r.id === id) ? say.sent : say.below;
   }
+
+  function label() { toggle.textContent = board.hidden ? say.all : say.here; }
 
   function place() {
     const r = canvas.getBoundingClientRect();
@@ -540,16 +605,23 @@ fgeBootVersion.then(function (v) {
     state = next;
     const [page, line = ''] = next.split('\n');
     const [attempt, score, beaten, ms, retries, name = '@'] = line.split(' ');
-    record = line ? {mark:`${attempt}:${score}`, score:+score, beaten:+beaten, ms:+ms, retries:+retries, name:name.slice(1) || '名無し'} : null;
+    record = line ? {mark:`${attempt}:${score}`, score:+score, beaten:+beaten, ms:+ms, retries:+retries, name:name.slice(1)} : null;
     root.hidden = page !== 'Ranking';
-    if (root.hidden) { board.hidden = true; toggle.textContent = 'みんな'; }
+    if (root.hidden) { board.hidden = true; label(); }
     else place();
     draw();
   }
 
+  kengoLang.onChange(lang => {
+    say = words[lang];
+    board.setAttribute('aria-label', say.board);
+    document.getElementById('online-public').textContent = say.notice;
+    label();
+    draw();
+  });
   toggle.addEventListener('click', () => {
     board.hidden = !board.hidden;
-    toggle.textContent = board.hidden ? 'みんな' : '端末';
+    label();
     if (!board.hidden) load(false);
   });
   send.addEventListener('click', submit);

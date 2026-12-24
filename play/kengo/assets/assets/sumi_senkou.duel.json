@@ -1,7 +1,5 @@
 {
   "note": "決闘の手応え。秒の欄を延ばすと受けやすく、*Posture を増やすと体幹が速く崩れる。guardDegrees は受けの向きが何度までずれてよいか。",
-  "bindSeconds": 2.6,
-  "bindSwings": 3,
   "clashDegrees": 23.0,
   "clashLose": 0.4,
   "clashWin": 0.32,
@@ -11,8 +9,9 @@
   "cutStopSeconds": 0.06,
   "delayShowSeconds": 0.3,
   "delayWindow": 0.62,
-  "dodgeTilt": 0.35,
   "downSeconds": 2.4,
+  "resultDelay": 1.8,
+  "loseDelay": 1.5,
   "feintAt": 0.55,
   "finishArmSeconds": 0.4,
   "finishGapSeconds": 0.12,
@@ -47,16 +46,6 @@
     "posture": 140,
     "recover": 12,
     "signSeconds": 0.85
-  },
-  "kusarigama": {
-    "combo": 2,
-    "comboSignSeconds": 0.62,
-    "feintEvery": 4,
-    "health": 6,
-    "lives": 2,
-    "posture": 125,
-    "recover": 9,
-    "signSeconds": 0.95
   },
   "parrySeconds": 0.25,
   "perfectOpenSeconds": 1.2,

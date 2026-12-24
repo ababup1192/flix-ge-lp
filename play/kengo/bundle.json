@@ -2,10 +2,13 @@
  "id": "sumi-senkou",
  "title": "剣豪",
  "files": [
+  "assets/MaShanZheng-OFL.txt",
   "assets/YujiBoku-OFL.txt",
   "assets/engine.png",
   "assets/kofi.png",
   "assets/sumi_senkou.duel.json",
+  "assets/sumi_senkou.game-en.json",
+  "assets/sumi_senkou.game-zh.json",
   "assets/sumi_senkou.game.json",
   "assets/sumi_senkou.input.json",
   "assets/sumi_senkou.look.json",
@@ -13,6 +16,7 @@
   "assets/x-white.png",
   "assets/youtube.png",
   "font-atlas/default.fontatlas",
+  "font-atlas/zh.fontatlas",
   "project.json"
  ],
  "images": [
@@ -55,12 +59,6 @@
   {
    "name": "amb_wind",
    "path": "atelier/sfx/amb_wind.wav",
-   "looping": true,
-   "seconds": 16
-  },
-  {
-   "name": "amb_dusk",
-   "path": "atelier/sfx/amb_dusk.wav",
    "looping": true,
    "seconds": 16
   },
@@ -209,18 +207,6 @@
    "seconds": 0.45
   },
   {
-   "name": "se_chain_sign",
-   "path": "atelier/sfx/se_chain_sign.wav",
-   "looping": false,
-   "seconds": 0.6
-  },
-  {
-   "name": "se_chain",
-   "path": "atelier/sfx/se_chain.wav",
-   "looping": false,
-   "seconds": 0.5
-  },
-  {
    "name": "se_finish_a",
    "path": "atelier/sfx/se_finish_a.wav",
    "looping": false,
@@ -299,30 +285,6 @@
    "seconds": 0.6
   },
   {
-   "name": "se_dodge",
-   "path": "atelier/sfx/se_dodge.wav",
-   "looping": false,
-   "seconds": 0.5
-  },
-  {
-   "name": "se_bind",
-   "path": "atelier/sfx/se_bind.wav",
-   "looping": false,
-   "seconds": 0.8
-  },
-  {
-   "name": "se_tug",
-   "path": "atelier/sfx/se_tug.wav",
-   "looping": false,
-   "seconds": 0.35
-  },
-  {
-   "name": "se_free",
-   "path": "atelier/sfx/se_free.wav",
-   "looping": false,
-   "seconds": 0.7
-  },
-  {
    "name": "se_vanish",
    "path": "atelier/sfx/se_vanish.wav",
    "looping": false,
@@ -347,7 +309,6 @@
   "assets/x-white.png": "assets/x-white.webp",
   "assets/youtube.png": "assets/youtube.webp",
   "atelier/sfx/amb_bamboo.wav": "atelier/sfx/amb_bamboo.webm",
-  "atelier/sfx/amb_dusk.wav": "atelier/sfx/amb_dusk.webm",
   "atelier/sfx/amb_grind.wav": "atelier/sfx/amb_grind.webm",
   "atelier/sfx/amb_night.wav": "atelier/sfx/amb_night.webm",
   "atelier/sfx/amb_rain.wav": "atelier/sfx/amb_rain.webm",
@@ -356,16 +317,12 @@
   "atelier/sfx/bgm_final.wav": "atelier/sfx/bgm_final.webm",
   "atelier/sfx/bgm_title.wav": "atelier/sfx/bgm_title.webm",
   "atelier/sfx/se_armor.wav": "atelier/sfx/se_armor.webm",
-  "atelier/sfx/se_bind.wav": "atelier/sfx/se_bind.webm",
   "atelier/sfx/se_blocked.wav": "atelier/sfx/se_blocked.webm",
   "atelier/sfx/se_break.wav": "atelier/sfx/se_break.webm",
-  "atelier/sfx/se_chain.wav": "atelier/sfx/se_chain.webm",
-  "atelier/sfx/se_chain_sign.wav": "atelier/sfx/se_chain_sign.webm",
   "atelier/sfx/se_clash.wav": "atelier/sfx/se_clash.webm",
   "atelier/sfx/se_cut_a.wav": "atelier/sfx/se_cut_a.webm",
   "atelier/sfx/se_cut_b.wav": "atelier/sfx/se_cut_b.webm",
   "atelier/sfx/se_delay.wav": "atelier/sfx/se_delay.webm",
-  "atelier/sfx/se_dodge.wav": "atelier/sfx/se_dodge.webm",
   "atelier/sfx/se_draw.wav": "atelier/sfx/se_draw.webm",
   "atelier/sfx/se_enemy_swing.wav": "atelier/sfx/se_enemy_swing.webm",
   "atelier/sfx/se_feint.wav": "atelier/sfx/se_feint.webm",
@@ -374,7 +331,6 @@
   "atelier/sfx/se_finish_c.wav": "atelier/sfx/se_finish_c.webm",
   "atelier/sfx/se_flurry.wav": "atelier/sfx/se_flurry.webm",
   "atelier/sfx/se_focus.wav": "atelier/sfx/se_focus.webm",
-  "atelier/sfx/se_free.wav": "atelier/sfx/se_free.webm",
   "atelier/sfx/se_guard_a.wav": "atelier/sfx/se_guard_a.webm",
   "atelier/sfx/se_guard_b.wav": "atelier/sfx/se_guard_b.webm",
   "atelier/sfx/se_guard_c.wav": "atelier/sfx/se_guard_c.webm",
@@ -394,11 +350,11 @@
   "atelier/sfx/se_swing_b.wav": "atelier/sfx/se_swing_b.webm",
   "atelier/sfx/se_swing_c.wav": "atelier/sfx/se_swing_c.webm",
   "atelier/sfx/se_thunder.wav": "atelier/sfx/se_thunder.webm",
-  "atelier/sfx/se_tug.wav": "atelier/sfx/se_tug.webm",
   "atelier/sfx/se_vanish.wav": "atelier/sfx/se_vanish.webm",
   "atelier/sfx/se_win.wav": "atelier/sfx/se_win.webm",
   "atelier/sfx/ui_tap.wav": "atelier/sfx/ui_tap.webm",
-  "font-atlas/default.fontatlas": "font-atlas/default.fontatlas-webp"
+  "font-atlas/default.fontatlas": "font-atlas/default.fontatlas-webp",
+  "font-atlas/zh.fontatlas": "font-atlas/zh.fontatlas-webp"
  },
  "deferred": [
   {
@@ -490,68 +446,12 @@
    "arrivalSeconds": 7.391
   },
   {
-   "path": "atelier/sfx/amb_dusk.wav",
-   "bytes": 92083,
-   "names": [
-    "amb_dusk"
-   ],
-   "arrivalSeconds": 7.926
-  },
-  {
-   "path": "atelier/sfx/se_chain_sign.wav",
-   "bytes": 4787,
-   "names": [
-    "se_chain_sign"
-   ],
-   "arrivalSeconds": 8.025
-  },
-  {
-   "path": "atelier/sfx/se_chain.wav",
-   "bytes": 3203,
-   "names": [
-    "se_chain"
-   ],
-   "arrivalSeconds": 8.116
-  },
-  {
-   "path": "atelier/sfx/se_dodge.wav",
-   "bytes": 3608,
-   "names": [
-    "se_dodge"
-   ],
-   "arrivalSeconds": 8.209
-  },
-  {
-   "path": "atelier/sfx/se_bind.wav",
-   "bytes": 6558,
-   "names": [
-    "se_bind"
-   ],
-   "arrivalSeconds": 8.317
-  },
-  {
-   "path": "atelier/sfx/se_tug.wav",
-   "bytes": 2407,
-   "names": [
-    "se_tug"
-   ],
-   "arrivalSeconds": 8.404
-  },
-  {
-   "path": "atelier/sfx/se_free.wav",
-   "bytes": 5010,
-   "names": [
-    "se_free"
-   ],
-   "arrivalSeconds": 8.504
-  },
-  {
    "path": "atelier/sfx/se_mask.wav",
    "bytes": 7253,
    "names": [
     "se_mask"
    ],
-   "arrivalSeconds": 8.615
+   "arrivalSeconds": 7.502
   },
   {
    "path": "atelier/sfx/amb_rain.wav",
@@ -559,7 +459,7 @@
    "names": [
     "amb_rain"
    ],
-   "arrivalSeconds": 9.15
+   "arrivalSeconds": 8.036
   },
   {
    "path": "atelier/sfx/se_thunder.wav",
@@ -567,7 +467,7 @@
    "names": [
     "se_thunder"
    ],
-   "arrivalSeconds": 9.297
+   "arrivalSeconds": 8.183
   },
   {
    "path": "atelier/sfx/se_delay.wav",
@@ -575,7 +475,7 @@
    "names": [
     "se_delay"
    ],
-   "arrivalSeconds": 9.395
+   "arrivalSeconds": 8.282
   },
   {
    "path": "atelier/sfx/se_flurry.wav",
@@ -583,7 +483,7 @@
    "names": [
     "se_flurry"
    ],
-   "arrivalSeconds": 9.562
+   "arrivalSeconds": 8.448
   },
   {
    "path": "atelier/sfx/bgm_final.wav",
@@ -591,7 +491,7 @@
    "names": [
     "bgm_final"
    ],
-   "arrivalSeconds": 12.953
+   "arrivalSeconds": 11.84
   },
   {
    "path": "atelier/sfx/amb_night.wav",
@@ -599,7 +499,7 @@
    "names": [
     "amb_night"
    ],
-   "arrivalSeconds": 13.489
+   "arrivalSeconds": 12.376
   },
   {
    "path": "atelier/sfx/se_draw.wav",
@@ -607,7 +507,7 @@
    "names": [
     "se_draw"
    ],
-   "arrivalSeconds": 13.577
+   "arrivalSeconds": 12.463
   },
   {
    "path": "atelier/sfx/se_vanish.wav",
@@ -615,7 +515,7 @@
    "names": [
     "se_vanish"
    ],
-   "arrivalSeconds": 13.702
+   "arrivalSeconds": 12.588
   },
   {
    "path": "atelier/sfx/se_release.wav",
@@ -623,7 +523,7 @@
    "names": [
     "se_release"
    ],
-   "arrivalSeconds": 13.788
+   "arrivalSeconds": 12.675
   }
  ],
  "splash": {
@@ -648,10 +548,10 @@
  },
  "wasmBrotli": "classes.wasm.br",
  "boot": {
-  "assets": 1511230,
-  "assetsWire": 1464002,
-  "wasm": 1886473,
-  "wasmWire": 1955096
+  "assets": 2729400,
+  "assetsWire": 2647028,
+  "wasm": 1902690,
+  "wasmWire": 1971313
  },
  "serviceWorker": true,
  "startupBudget": {
