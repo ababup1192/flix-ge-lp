@@ -1,0 +1,417 @@
+{
+  "version": 1,
+  "title": "場面の説明",
+  "note": "描き出しの場面（make render SHOT=<name>・make render-all）の説明。name は Shots.names() の名前とそろえる。ここを直すと Studio のギャラリーのカードの題と一言が変わる（絵そのものは変わらない）。",
+  "rows": [
+    {
+      "name": "title",
+      "title": "表紙",
+      "desc": "題と、始める案内。",
+      "tags": []
+    },
+    {
+      "name": "ready",
+      "title": "構えの確認",
+      "desc": "いつもの持ち方で画面に触れて始める。",
+      "tags": []
+    },
+    {
+      "name": "sign",
+      "title": "予兆",
+      "desc": "敵の太刀筋の赤い線が伸びる。",
+      "tags": []
+    },
+    {
+      "name": "guard",
+      "title": "防御",
+      "desc": "刀を交差させて受けた瞬間。",
+      "tags": []
+    },
+    {
+      "name": "perfect",
+      "title": "見切り",
+      "desc": "当たる直前に交差させた瞬間。",
+      "tags": [
+        "顔"
+      ]
+    },
+    {
+      "name": "cut",
+      "title": "斬撃",
+      "desc": "隙を斬った瞬間。",
+      "tags": []
+    },
+    {
+      "name": "break",
+      "title": "体幹崩し",
+      "desc": "体幹が 0 になった瞬間。",
+      "tags": []
+    },
+    {
+      "name": "focus",
+      "title": "一閃の静止",
+      "desc": "時間が止まり、金の線が出る。",
+      "tags": []
+    },
+    {
+      "name": "issen",
+      "title": "一閃",
+      "desc": "金の線に沿って斬った瞬間。",
+      "tags": []
+    },
+    {
+      "name": "issen-split",
+      "title": "一閃の後",
+      "desc": "画面が割れ、花びらが舞う。",
+      "tags": []
+    },
+    {
+      "name": "strike",
+      "title": "敵の太刀",
+      "desc": "太刀筋の赤い筆が走る。",
+      "tags": []
+    },
+    {
+      "name": "hurt",
+      "title": "被弾",
+      "desc": "斬られた瞬間。",
+      "tags": []
+    },
+    {
+      "name": "win",
+      "title": "勝ち",
+      "desc": "3 人抜きの結果。",
+      "tags": []
+    },
+    {
+      "name": "saint-sign",
+      "title": "剣聖の予備動作",
+      "desc": "影が左右に分かれる。",
+      "tags": []
+    },
+    {
+      "name": "saint-load",
+      "title": "剣聖の溜め",
+      "desc": "切っ先が光る。",
+      "tags": []
+    },
+    {
+      "name": "saint-strike",
+      "title": "剣聖の太刀",
+      "desc": "残像が重なる。",
+      "tags": []
+    },
+    {
+      "name": "ogre-strike",
+      "title": "鬼面の太刀",
+      "desc": "残像が続く。",
+      "tags": []
+    },
+    {
+      "name": "rise",
+      "title": "立ち上がる敵",
+      "desc": "とどめの後にもう一度。",
+      "tags": []
+    },
+    {
+      "name": "spear-load",
+      "title": "槍の溜め",
+      "desc": "突きの前。",
+      "tags": []
+    },
+    {
+      "name": "spear-strike",
+      "title": "槍の突き",
+      "desc": "突きが伸びる。",
+      "tags": []
+    },
+    {
+      "name": "chain-sign",
+      "title": "鎖鎌の予兆",
+      "desc": "分銅を回す。",
+      "tags": []
+    },
+    {
+      "name": "chain-strike",
+      "title": "鎖鎌の分銅",
+      "desc": "分銅が飛ぶ。",
+      "tags": []
+    },
+    {
+      "name": "armor-break",
+      "title": "鎧が割れる",
+      "desc": "槍兵の 1 回目のとどめ。",
+      "tags": []
+    },
+    {
+      "name": "mask-break",
+      "title": "仮面が割れる",
+      "desc": "鬼面の 2 回目のとどめ。",
+      "tags": []
+    },
+    {
+      "name": "frenzy",
+      "title": "発狂",
+      "desc": "仮面の割れた鬼面。",
+      "tags": []
+    },
+    {
+      "name": "iai",
+      "title": "居合",
+      "desc": "剣聖の 2 つ目の構え。",
+      "tags": []
+    },
+    {
+      "name": "iai-draw",
+      "title": "居合の抜き始め",
+      "desc": "ここで初めて太刀筋が見える。",
+      "tags": []
+    },
+    {
+      "name": "clash",
+      "title": "鍔迫り合い",
+      "desc": "鬼面と押し合う。",
+      "tags": []
+    },
+    {
+      "name": "clash-saint",
+      "title": "鍔迫り合い（剣聖）",
+      "desc": "合わせる向きが速く動く。",
+      "tags": []
+    },
+    {
+      "name": "thrust-now",
+      "title": "突きを払う時",
+      "desc": "輪が金に変わる。",
+      "tags": []
+    },
+    {
+      "name": "parry",
+      "title": "突きを払う",
+      "desc": "振って払った。",
+      "tags": []
+    },
+    {
+      "name": "throw-sign",
+      "title": "分銅の予兆",
+      "desc": "逆へ傾けて避ける。",
+      "tags": []
+    },
+    {
+      "name": "throw",
+      "title": "分銅が届く",
+      "desc": "避けないと鎖が絡む。",
+      "tags": []
+    },
+    {
+      "name": "dodge",
+      "title": "分銅を避ける",
+      "desc": "体ごと横へ動く。",
+      "tags": []
+    },
+    {
+      "name": "bind",
+      "title": "鎖がらみ",
+      "desc": "振ってほどく。",
+      "tags": []
+    },
+    {
+      "name": "swift-sign",
+      "title": "神速の予兆",
+      "desc": "太刀筋を先に見せる。",
+      "tags": []
+    },
+    {
+      "name": "swift-gone",
+      "title": "神速で消える",
+      "desc": "次の太刀までの間。",
+      "tags": []
+    },
+    {
+      "name": "swift-strike",
+      "title": "神速の太刀",
+      "desc": "現れて斬る。",
+      "tags": []
+    },
+    {
+      "name": "delay",
+      "title": "ディレイ技が動く",
+      "desc": "溜めが解けて、ここから構える。",
+      "tags": []
+    },
+    {
+      "name": "delay-hold",
+      "title": "ディレイ技の溜め",
+      "desc": "まだ構えてはいけない。",
+      "tags": []
+    },
+    {
+      "name": "flurry",
+      "title": "乱れ斬り",
+      "desc": "連撃の途中。",
+      "tags": []
+    },
+    {
+      "name": "flurry-pause",
+      "title": "乱れ斬りの間",
+      "desc": "斬り終えて止まる一拍。",
+      "tags": []
+    },
+    {
+      "name": "flurry-burst",
+      "title": "乱れ斬りの最後",
+      "desc": "全部の線が弾ける。",
+      "tags": []
+    },
+    {
+      "name": "flurry-name",
+      "title": "乱れ斬りの字",
+      "desc": "1 字ずつ打ち付ける。",
+      "tags": []
+    },
+    {
+      "name": "cross",
+      "title": "十字斬り",
+      "desc": "1 太刀目。",
+      "tags": []
+    },
+    {
+      "name": "sever",
+      "title": "両断（斜め）",
+      "desc": "浪人の最後。",
+      "tags": []
+    },
+    {
+      "name": "sever-half",
+      "title": "両断（縦）",
+      "desc": "鬼面の最後。",
+      "tags": []
+    },
+    {
+      "name": "sever-saint",
+      "title": "両断（横）",
+      "desc": "剣聖の最後。",
+      "tags": []
+    },
+    {
+      "name": "lose-slash",
+      "title": "致命の一太刀",
+      "desc": "負けた直後。",
+      "tags": []
+    },
+    {
+      "name": "lose-fall",
+      "title": "倒れる",
+      "desc": "刀が落ち、視界が横へ倒れる。",
+      "tags": []
+    },
+    {
+      "name": "lose-close",
+      "title": "墨が閉じる",
+      "desc": "上下から墨が閉じる。",
+      "tags": []
+    },
+    {
+      "name": "danger",
+      "title": "残り 1",
+      "desc": "端が朱に脈打つ。",
+      "tags": []
+    },
+    {
+      "name": "lose",
+      "title": "負け",
+      "desc": "敗北の結果。",
+      "tags": []
+    },
+    {
+      "name": "air-yari",
+      "title": "昼の参道",
+      "desc": "石灯籠の並ぶ道で槍兵と向き合う。",
+      "tags": []
+    },
+    {
+      "name": "air-yari-low",
+      "title": "槍兵が低く構える",
+      "desc": "とどめを 1 回受け、風が強まり砂が舞う。",
+      "tags": []
+    },
+    {
+      "name": "air-kama",
+      "title": "夕暮れの紅葉",
+      "desc": "大きな夕日を背にした鎖鎌。",
+      "tags": []
+    },
+    {
+      "name": "air-kama-mist",
+      "title": "霧の夕闇",
+      "desc": "とどめを 1 回受けた鎖鎌が霧の中で体を揺らす。",
+      "tags": []
+    },
+    {
+      "name": "air-oni",
+      "title": "雨の鳥居",
+      "desc": "鳥居の前に立つ鬼面。",
+      "tags": []
+    },
+    {
+      "name": "air-oni-high",
+      "title": "鬼面の大上段",
+      "desc": "雨が強まり、刀を高く掲げる。",
+      "tags": []
+    },
+    {
+      "name": "air-oni-storm",
+      "title": "嵐",
+      "desc": "空が赤く染まり、目が光る。",
+      "tags": []
+    },
+    {
+      "name": "air-moon",
+      "title": "雲間の月",
+      "desc": "すすき野に立つ剣聖。",
+      "tags": []
+    },
+    {
+      "name": "air-moon-still",
+      "title": "風が止まる",
+      "desc": "剣聖が腰を落とし、月が陰る。",
+      "tags": []
+    },
+    {
+      "name": "air-moon-full",
+      "title": "満月",
+      "desc": "雲が晴れ、剣聖が刀を下げて立つ。",
+      "tags": []
+    },
+    {
+      "name": "curtain",
+      "title": "景色の変わり目",
+      "desc": "墨が払われて次の敵が現れる。",
+      "tags": []
+    },
+    {
+      "name": "storm-sign",
+      "title": "嵐の中の予兆",
+      "desc": "赤い空でも、予兆の線が読める。",
+      "tags": []
+    },
+    {
+      "name": "ranking",
+      "title": "ランキング",
+      "desc": "点の高い順に 10 件まで。今の挑戦に色が付く。",
+      "tags": []
+    },
+    {
+      "name": "naming",
+      "title": "名前の入力",
+      "desc": "10 文字まで。かな・カナ・英数字。",
+      "tags": []
+    },
+    {
+      "name": "credits",
+      "title": "クレジット",
+      "desc": "制作・エンジン・音・書体。",
+      "tags": []
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "note": "傾きと振りの読み方。tiltDegrees を減らすと少しの傾きで構えが動き、slashDegreesPerSecond を減らすと弱い振りでも斬れる。",
+  "cooldownSeconds": 0.35,
+  "guardSlashDegreesPerSecond": 420,
+  "slashDegreesPerSecond": 260,
+  "stickDeadzone": 0.2,
+  "swingDegrees": 12,
+  "swipeDistance": 0.3,
+  "swipePerSecond": 2,
+  "tiltDegrees": 35,
+  "version": 1
+}

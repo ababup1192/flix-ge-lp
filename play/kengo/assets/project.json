@@ -1,0 +1,176 @@
+{
+  "version": 1,
+  "agentDocs": { "topics": ["3d", "web"] },
+  "plugins": [],
+  "title": "剣豪",
+  "designWidth": 540,
+  "designHeight": 1170,
+  "windowWidth": 360,
+  "windowHeight": 780,
+  "windowScale": 1,
+  "clearColor": {"r": 0.93, "g": 0.89, "b": 0.80},
+  "maxDeltaTime": 0.05,
+  "// deferred": "始めた後に裏で取る音。使う敵の順（浪人 → 槍兵 → 鎖鎌 → 鬼面 → 剣聖）。届く前の音は鳴らないだけで、画面は待たない",
+  "web": {
+    "deviceGravity": true, "orientation": "portrait", "portraitDesign": { "width": 540, "minHeight": 960 },
+    "compress": { "audioBitrateKbps": 96 },
+    "deferred": [
+      "atelier/sfx/bgm_title.wav",
+      "atelier/sfx/bgm_duel.wav",
+      "atelier/sfx/amb_bamboo.wav",
+      "atelier/sfx/se_win.wav",
+      "atelier/sfx/amb_wind.wav",
+      "atelier/sfx/se_spear.wav",
+      "atelier/sfx/se_parry.wav",
+      "atelier/sfx/se_armor.wav",
+      "atelier/sfx/se_clash.wav",
+      "atelier/sfx/se_push.wav",
+      "atelier/sfx/amb_grind.wav",
+      "atelier/sfx/amb_dusk.wav",
+      "atelier/sfx/se_chain_sign.wav",
+      "atelier/sfx/se_chain.wav",
+      "atelier/sfx/se_dodge.wav",
+      "atelier/sfx/se_bind.wav",
+      "atelier/sfx/se_tug.wav",
+      "atelier/sfx/se_free.wav",
+      "atelier/sfx/se_mask.wav",
+      "atelier/sfx/amb_rain.wav",
+      "atelier/sfx/se_thunder.wav",
+      "atelier/sfx/se_delay.wav",
+      "atelier/sfx/se_flurry.wav",
+      "atelier/sfx/bgm_final.wav",
+      "atelier/sfx/amb_night.wav",
+      "atelier/sfx/se_draw.wav",
+      "atelier/sfx/se_vanish.wav",
+      "atelier/sfx/se_release.wav"
+    ]
+  },
+  "textures": [
+    {"name": "x", "path": "assets/x-white.png", "hasAlpha": true},
+    {"name": "youtube", "path": "assets/youtube.png", "hasAlpha": true},
+    {"name": "engine", "path": "assets/engine.png", "hasAlpha": true},
+    {"name": "kofi", "path": "assets/kofi.png", "hasAlpha": true}
+  ],
+  "// glyphs": "起動時に焼く字。auto=出た字から順に焼く / used=ソースとアセットにある字を先に焼く / all=フォントの全字",
+  "glyphs": "auto",
+  "fonts": [
+    {"name": "default", "path": "assets/YujiBoku-Regular.ttf", "fontSize": 72.0}
+  ],
+  "sounds": [
+    {"name": "bgm_title", "path": "atelier/sfx/bgm_title.wav", "looping": true},
+    {"name": "bgm_duel", "path": "atelier/sfx/bgm_duel.wav", "looping": true},
+    {"name": "bgm_final", "path": "atelier/sfx/bgm_final.wav", "looping": true},
+    {"name": "amb_bamboo", "path": "atelier/sfx/amb_bamboo.wav", "looping": true},
+    {"name": "amb_grind", "path": "atelier/sfx/amb_grind.wav", "looping": true},
+    {"name": "amb_wind", "path": "atelier/sfx/amb_wind.wav", "looping": true},
+    {"name": "amb_dusk", "path": "atelier/sfx/amb_dusk.wav", "looping": true},
+    {"name": "amb_rain", "path": "atelier/sfx/amb_rain.wav", "looping": true},
+    {"name": "amb_night", "path": "atelier/sfx/amb_night.wav", "looping": true},
+    {"name": "se_thunder", "path": "atelier/sfx/se_thunder.wav", "looping": false},
+    {"name": "se_ready", "path": "atelier/sfx/se_ready.wav", "looping": false},
+    {"name": "se_sign", "path": "atelier/sfx/se_sign.wav", "looping": false},
+    {"name": "se_feint", "path": "atelier/sfx/se_feint.wav", "looping": false},
+    {"name": "se_enemy_swing", "path": "atelier/sfx/se_enemy_swing.wav", "looping": false},
+    {"name": "se_swing_a", "path": "atelier/sfx/se_swing_a.wav", "looping": false},
+    {"name": "se_swing_b", "path": "atelier/sfx/se_swing_b.wav", "looping": false},
+    {"name": "se_swing_c", "path": "atelier/sfx/se_swing_c.wav", "looping": false},
+    {"name": "se_guard_a", "path": "atelier/sfx/se_guard_a.wav", "looping": false},
+    {"name": "se_guard_b", "path": "atelier/sfx/se_guard_b.wav", "looping": false},
+    {"name": "se_guard_c", "path": "atelier/sfx/se_guard_c.wav", "looping": false},
+    {"name": "se_perfect", "path": "atelier/sfx/se_perfect.wav", "looping": false},
+    {"name": "se_cut_a", "path": "atelier/sfx/se_cut_a.wav", "looping": false},
+    {"name": "se_cut_b", "path": "atelier/sfx/se_cut_b.wav", "looping": false},
+    {"name": "se_blocked", "path": "atelier/sfx/se_blocked.wav", "looping": false},
+    {"name": "se_hurt", "path": "atelier/sfx/se_hurt.wav", "looping": false},
+    {"name": "se_break", "path": "atelier/sfx/se_break.wav", "looping": false},
+    {"name": "se_focus", "path": "atelier/sfx/se_focus.wav", "looping": false},
+    {"name": "se_issen", "path": "atelier/sfx/se_issen.wav", "looping": false},
+    {"name": "se_win", "path": "atelier/sfx/se_win.wav", "looping": false},
+    {"name": "se_lose", "path": "atelier/sfx/se_lose.wav", "looping": false},
+    {"name": "se_spear", "path": "atelier/sfx/se_spear.wav", "looping": false},
+    {"name": "se_chain_sign", "path": "atelier/sfx/se_chain_sign.wav", "looping": false},
+    {"name": "se_chain", "path": "atelier/sfx/se_chain.wav", "looping": false},
+    {"name": "se_finish_a", "path": "atelier/sfx/se_finish_a.wav", "looping": false},
+    {"name": "se_finish_b", "path": "atelier/sfx/se_finish_b.wav", "looping": false},
+    {"name": "se_finish_c", "path": "atelier/sfx/se_finish_c.wav", "looping": false},
+    {"name": "se_armor", "path": "atelier/sfx/se_armor.wav", "looping": false},
+    {"name": "se_mask", "path": "atelier/sfx/se_mask.wav", "looping": false},
+    {"name": "se_sever", "path": "atelier/sfx/se_sever.wav", "looping": false},
+    {"name": "se_draw", "path": "atelier/sfx/se_draw.wav", "looping": false},
+    {"name": "se_clash", "path": "atelier/sfx/se_clash.wav", "looping": false},
+    {"name": "se_push", "path": "atelier/sfx/se_push.wav", "looping": false},
+    {"name": "se_flurry", "path": "atelier/sfx/se_flurry.wav", "looping": false},
+    {"name": "se_delay", "path": "atelier/sfx/se_delay.wav", "looping": false},
+    {"name": "se_release", "path": "atelier/sfx/se_release.wav", "looping": false},
+    {"name": "se_parry", "path": "atelier/sfx/se_parry.wav", "looping": false},
+    {"name": "se_dodge", "path": "atelier/sfx/se_dodge.wav", "looping": false},
+    {"name": "se_bind", "path": "atelier/sfx/se_bind.wav", "looping": false},
+    {"name": "se_tug", "path": "atelier/sfx/se_tug.wav", "looping": false},
+    {"name": "se_free", "path": "atelier/sfx/se_free.wav", "looping": false},
+    {"name": "se_vanish", "path": "atelier/sfx/se_vanish.wav", "looping": false},
+    {"name": "ui_tap", "path": "atelier/sfx/ui_tap.wav", "looping": false}
+  ],
+  "// shots": "render の場面の名前（source of truth は Shots.names。ここは bin/fge render の使い方に出す写し）。場面を足したら Shots.names と一緒にここも足す",
+  "shots": ["title", "ready", "sign", "guard", "perfect", "cut", "break", "focus", "issen", "issen-split", "strike", "hurt", "win", "saint-sign", "saint-load", "saint-strike", "ogre-strike", "rise", "spear-load", "spear-strike", "chain-sign", "chain-strike", "armor-break", "mask-break", "frenzy", "iai", "iai-draw", "clash", "clash-saint", "thrust-now", "parry", "throw-sign", "throw", "dodge", "bind", "swift-sign", "swift-gone", "swift-strike", "delay", "delay-hold", "flurry", "flurry-pause", "flurry-burst", "flurry-name", "cross", "sever", "sever-half", "sever-saint", "lose-slash", "lose-fall", "lose-close", "danger", "lose", "air-yari", "air-yari-low", "air-kama", "air-kama-mist", "air-oni", "air-oni-high", "air-oni-storm", "air-moon", "air-moon-still", "air-moon-full", "curtain", "storm-sign", "ranking", "naming", "credits"],
+  "// tasks": "ゲーム固有の作業（bin/fge task <名前> [K=V…]・Makefile に別名があれば make <名前> も）。entry はヘッドレスの入口・cmd はコマンドの並び・env は K=V の既定",
+  "tasks": {
+    "doc-schema": {"entry": "DocSchemas.write", "about": "欄の宣言（DocSpec）で読む Doc の schema（assets/*.schema.json）を spec の出力で書き直す"}
+  },
+  "// precommit": "pre-commit で流す物の名前（tasks の名前か engine の検査の名前）",
+  "precommit": ["lint-flixlint"],
+  "editor": {
+    "live": {
+      "gameKeys": [],
+      "events": {},
+      "objects": {
+        "stage": { "label": "画面上の位置" },
+        "sprite": { "label": "スプライト" },
+        "text": { "label": "HUD / テキスト" }
+      }
+    },
+    "resources": [
+      {
+        "id": "game",
+        "pattern": "assets/sumi_senkou.game.json",
+        "title": "文言",
+        "schema": "assets/game.schema.json",
+        "role": "tuning"
+      },
+      {
+        "id": "look",
+        "pattern": "assets/sumi_senkou.look.json",
+        "title": "見た目（太陽と影・空と霞・ポストプロセス）",
+        "schema": "assets/look.schema.json",
+        "role": "material"
+      },
+      {
+        "id": "duel",
+        "pattern": "assets/sumi_senkou.duel.json",
+        "title": "決闘の数値（敵・判定・ヒットストップ）",
+        "schema": "assets/duel.schema.json",
+        "role": "tuning"
+      },
+      {
+        "id": "input",
+        "pattern": "assets/sumi_senkou.input.json",
+        "title": "操作の数値（傾き・払い）",
+        "schema": "assets/input.schema.json",
+        "role": "tuning"
+      },
+      {
+        "id": "scenes",
+        "pattern": "assets/*.scenes.json",
+        "title": "場面の説明（ギャラリーに出る題と一言）",
+        "schema": "assets/scenes.schema.json",
+        "role": "tuning"
+      },
+      {
+        "id": "project",
+        "pattern": "project.json",
+        "schema": "project.schema.json",
+        "title": "ゲームの題・画面",
+        "role": "tuning"
+      }
+    ]
+  }
+}

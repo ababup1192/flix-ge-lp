@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "title": "墨絵の見た目（光と影・空と霞・ポストプロセス）",
+  "note": "太陽（sunElevation・sunAzimuth = 高さと方位（度。0 で -Z 側・増えると +X 側）・sunIntensity・sunColor）・影（shadowStrength = 濃さ・shadowDistance = 描く奥行き m・shadowMapSize = 影の地図の一辺（0 で影なし））・ambient = どこにでも当たる光・hemisphere = 上を向く面ほど明るく・霞（fogNear・fogFar・fog）・空（skyTop・skyHorizon・skyGround）・ポストプロセス（view = agx か standard・exposure = 露出（段）・saturation・gain = 明るい所の掛け目・bloom = 明るい所のにじみ・vignette = 周りを暗く・fxaa）・psx = true で PS1 風（粗い画素・頂点の揺れ・色数を落とす）。保存するとその場で変わる。",
+  "sunElevation": 48.0,
+  "sunAzimuth": 150.0,
+  "sunIntensity": 1.05,
+  "sunColor": "#ffffff",
+  "shadowStrength": 0.85,
+  "shadowDistance": 30.0,
+  "shadowMapSize": 2048,
+  "ambient": "#7a7a7a",
+  "hemisphere": 0.25,
+  "fogNear": 9.0,
+  "fogFar": 220.0,
+  "fog": "#f0e8d5",
+  "skyTop": "#e3d8c0",
+  "skyHorizon": "#f0e8d5",
+  "skyGround": "#d9cfb9",
+  "view": "standard",
+  "exposure": 0.0,
+  "saturation": 1.0,
+  "gain": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "bloom": 0.45,
+  "vignette": 0.35,
+  "fxaa": true,
+  "psx": false
+}
