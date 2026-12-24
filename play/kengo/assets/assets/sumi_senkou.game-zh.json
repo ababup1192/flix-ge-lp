@@ -80,6 +80,8 @@
   "lessonVerticalText": "面对竖的红线，\n把手机横过来，\n与红线十字相交",
   "lessonHorizontal": "防御",
   "lessonHorizontalText": "面对横的红线，\n把手机竖直，\n与红线十字相交",
+  "lessonSlant": "防御",
+  "lessonSlantText": "面对斜的红线，\n把手机斜过来，\n与红线十字相交",
   "lessonCut": "反击",
   "lessonCutText": "挡住后，敌人露出破绽\n快速挥动手机\n出刀斩击",
   "lessonFinish": "终结",

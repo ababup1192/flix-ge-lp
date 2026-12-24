@@ -17,6 +17,7 @@
   "finishGapSeconds": 0.12,
   "flurryPause": 0.4,
   "guardDegrees": 60,
+  "sideGuardDegrees": 48,
   "guardOpenSeconds": 0.7,
   "guardPosture": 10,
   "healBetween": 2,

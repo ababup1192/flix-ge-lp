@@ -140,8 +140,8 @@
   }
 </style>
 <meta name="apple-mobile-web-app-title" content="剣豪">
-<link rel="manifest" href="manifest.webmanifest?v=d068303adbfe">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=d068303adbfe">
+<link rel="manifest" href="manifest.webmanifest?v=e370202cae0e">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=e370202cae0e">
 <script>
 // fge-switches.js — 頁の旗の読み手。URL の ?fge=<語>,<語>,… と、道具が頁より先に入れる window.fgeDev と、前の鍵（?fps=1 など）を 1 つの形にする。
 // 書き出し（bin/fge export-web）が index.html の頭と sw.js に中身を埋める。字の決まりは docs/web-export.md の「頁の旗」。
@@ -277,7 +277,7 @@ function fgePageSwitches() {
 </script>
 <script>
 (function () {
-  var baked = "d068303adbfe";
+  var baked = "e370202cae0e";
   var preload = [["bundle.json", "fetch"], ["classes.wasm.br", "fetch"], ["wasm-gc-runtime.js", "script"], ["fge-web.js", "script"]];
   var warmed = "";
   function warm(v) {
@@ -332,6 +332,26 @@ function fgePageSwitches() {
   });
 })();
 </script>
+<link rel="canonical" href="https://flixge.dev/play/kengo/">
+<meta name="description" content="スマホを傾けて防ぎ、振って斬る。墨絵の世界で四人の剣豪に挑む、ブラウザで遊べる一人称の決闘。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Flix_GE">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:url" content="https://flixge.dev/play/kengo/">
+<meta property="og:title" content="剣豪 | Flix_GE">
+<meta property="og:description" content="スマホを傾けて防ぎ、振って斬る。墨絵の世界で四人の剣豪に挑む、ブラウザで遊べる一人称の決闘。">
+<meta property="og:image" content="https://flixge.dev/play/kengo/ogp.jpg">
+<meta property="og:image:secure_url" content="https://flixge.dev/play/kengo/ogp.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="剣豪のタイトル画面。朱い日と竹林の前に、筆で書いた「剣豪」の題。">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@ababupdownba">
+<meta name="twitter:title" content="剣豪 | Flix_GE">
+<meta name="twitter:description" content="スマホを傾けて防ぎ、振って斬る。墨絵の世界で四人の剣豪に挑む、ブラウザで遊べる一人称の決闘。">
+<meta name="twitter:image" content="https://flixge.dev/play/kengo/ogp.jpg">
+<meta name="twitter:image:alt" content="剣豪のタイトル画面。朱い日と竹林の前に、筆で書いた「剣豪」の題。">
 </head>
 <body>
 <canvas id="fge-canvas" tabindex="0"></canvas>
@@ -466,17 +486,17 @@ const kengoLang = (() => {
 <div id="online" hidden>
   <button id="online-toggle" type="button"></button>
   <section id="online-board" hidden>
-    <ol id="online-rows"></ol>
-    <p id="online-note" role="status"></p>
     <button id="online-send" type="button"></button>
     <p id="online-public"></p>
+    <p id="online-note" role="status"></p>
+    <ol id="online-rows"></ol>
   </section>
 </div>
 <style>
 #online { position:fixed; z-index:9; width:0; height:0; font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP",serif; color:#f0e8d5; }
 #online button { font:inherit; color:#f0e8d5; border:calc(3*var(--unit)) solid #f0e8d5; border-radius:calc(14*var(--unit)); background:#16130f; cursor:pointer; touch-action:manipulation; }
 #online-toggle { position:absolute; left:calc(410*var(--unit)); top:calc(20*var(--unit)); width:calc(114*var(--unit)); height:calc(60*var(--unit)); font-size:calc(24*var(--unit)) !important; }
-#online-board { position:absolute; left:0; top:calc(166*var(--unit)); width:calc(540*var(--unit)); height:calc((var(--tall) - 166)*var(--unit)); box-sizing:border-box; padding:0 calc(20*var(--unit)); background:#1a1714; overflow-y:auto; }
+#online-board { position:absolute; left:0; top:calc(166*var(--unit)); width:calc(540*var(--unit)); height:calc((var(--tall) - 276)*var(--unit)); box-sizing:border-box; padding:0 calc(20*var(--unit)); background:#1a1714; overflow-y:auto; }
 #online-rows { list-style:none; margin:0; padding:0; }
 #online-rows li { display:grid; grid-template-columns:12% 1fr 27%; align-items:center; height:calc(56*var(--unit)); border-bottom:1px solid #3a352e; font-size:calc(25*var(--unit)); line-height:1.1; }
 #online-rows li:first-child, #online-rows li.mine { color:#ffb92e; }
@@ -524,7 +544,7 @@ const kengoLang = (() => {
     const timer = setTimeout(() => abort.abort(), 10000);
     try {
       const answer = await fetch(service + path + '?key=' + key, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body), signal:abort.signal});
-      if (!answer.ok) throw new Error('HTTP ' + answer.status);
+      if (!answer.ok) throw Object.assign(new Error('HTTP ' + answer.status + ' ' + await answer.text()), {code:answer.status});
       return await answer.json();
     } finally { clearTimeout(timer); }
   }
@@ -576,7 +596,7 @@ const kengoLang = (() => {
       try { localStorage.setItem(fgeGameId + '/saves/sent.txt', (read('sent.txt') + '\n' + target.mark).split('\n').slice(-50).join('\n')); } catch {}
     } catch (error) {
       console.warn('ranking:', error);
-      note.textContent = say.sendError;
+      note.textContent = say.sendError + (error.code ? ` (${error.code})` : '');
     }
     busy = false;
     if (!done) return draw();
@@ -606,9 +626,12 @@ const kengoLang = (() => {
     const [page, line = ''] = next.split('\n');
     const [attempt, score, beaten, ms, retries, name = '@'] = line.split(' ');
     record = line ? {mark:`${attempt}:${score}`, score:+score, beaten:+beaten, ms:+ms, retries:+retries, name:name.slice(1)} : null;
+    const opened = root.hidden !== (page !== 'Ranking');
     root.hidden = page !== 'Ranking';
-    if (root.hidden) { board.hidden = true; label(); }
-    else place();
+    // Open the shared ranking first: behind a button, nobody found where to submit.
+    if (opened) { board.hidden = root.hidden; label(); }
+    if (!root.hidden) place();
+    if (opened && !root.hidden) load(false);
     draw();
   }
 
@@ -630,7 +653,8 @@ const kengoLang = (() => {
     root.addEventListener(type, event => event.stopPropagation(), {passive:true});
   new ResizeObserver(place).observe(canvas);
   window.addEventListener('resize', place);
-  try { localStorage.removeItem(fgeGameId + '/saves/online.txt'); } catch {}
+  // Not fgeGameId: it still holds a placeholder until bundle.json arrives.
+  try { localStorage.removeItem('sumi-senkou/saves/online.txt'); } catch {}
   setInterval(follow, 250);
 })();
 </script>

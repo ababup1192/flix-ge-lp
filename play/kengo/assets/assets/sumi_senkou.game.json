@@ -80,6 +80,8 @@
   "lessonVerticalText": "縦の赤い線には、\nスマホを横に傾けて\n十字に重ねて受ける",
   "lessonHorizontal": "防御",
   "lessonHorizontalText": "横の赤い線には、\nスマホをまっすぐ立てて\n十字に重ねて受ける",
+  "lessonSlant": "防御",
+  "lessonSlantText": "斜めの赤い線には、\nスマホを斜めに傾けて\n十字に重ねて受ける",
   "lessonCut": "反撃",
   "lessonCutText": "防ぐと、敵に隙ができる\nスマホを素早く振って\n斬る",
   "lessonFinish": "とどめ",

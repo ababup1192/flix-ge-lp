@@ -365,8 +365,9 @@
       "desc": "制作・エンジン・音・書体。",
       "tags": []
     },
-    {"name": "lesson-guard", "title": "説明: 縦の線の受け方", "desc": "初めての時に時間を止めて出す説明。", "tags": []},
-    {"name": "lesson-upright", "title": "説明: 横の線の受け方", "desc": "初めての時に時間を止めて出す説明。", "tags": []},
+    {"name": "lesson-guard", "title": "説明: 横の線の受け方", "desc": "初めての時に時間を止めて出す説明。", "tags": []},
+    {"name": "lesson-sideways", "title": "説明: 縦の線の受け方", "desc": "初めての時に時間を止めて出す説明。", "tags": []},
+    {"name": "lesson-slant", "title": "説明: 斜めの線の受け方", "desc": "初めての時に時間を止めて出す説明。", "tags": []},
     {"name": "lesson-cut", "title": "説明: 反撃", "desc": "初めての時に時間を止めて出す説明。", "tags": []},
     {"name": "lesson-finish", "title": "説明: とどめ", "desc": "初めての時に時間を止めて出す説明。", "tags": []},
     {"name": "lesson-thrust", "title": "説明: 突きの払い方", "desc": "初めての時に時間を止めて出す説明。", "tags": []},

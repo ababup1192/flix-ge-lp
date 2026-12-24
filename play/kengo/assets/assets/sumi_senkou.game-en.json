@@ -80,6 +80,8 @@
   "lessonVerticalText": "A vertical red line:\ntilt your phone sideways\nso the blades cross",
   "lessonHorizontal": "Block",
   "lessonHorizontalText": "A horizontal red line:\nhold your phone upright\nso the blades cross",
+  "lessonSlant": "Block",
+  "lessonSlantText": "A slanted red line:\ntilt the other way\nso the blades cross",
   "lessonCut": "Strike back",
   "lessonCutText": "A block leaves an opening.\nSwing your phone fast\nto cut",
   "lessonFinish": "Finish",
