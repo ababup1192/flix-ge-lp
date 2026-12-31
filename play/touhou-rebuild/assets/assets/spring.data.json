@@ -400,9 +400,78 @@
       "price": 0,
       "energy": 0,
       "desc": "速く 歩ける"
+    },
+    "grass": {
+      "name": "草の たば",
+      "price": 2,
+      "energy": 0,
+      "desc": "畑の草。育つ薬の もとに なる"
+    },
+    "chest": {
+      "name": "物入れ",
+      "price": 30,
+      "energy": 0,
+      "desc": "いらない物を しまえる。おいて つかう"
+    },
+    "barrel": {
+      "name": "つけもの だる",
+      "price": 40,
+      "energy": 0,
+      "desc": "野菜を 入れて ねると つけものに"
+    },
+    "log": {
+      "name": "キノコの 原木",
+      "price": 40,
+      "energy": 0,
+      "desc": "おくと 毎晩 キノコが 生える"
+    },
+    "pickles": {
+      "name": "つけもの",
+      "price": 45,
+      "energy": 30,
+      "desc": "元気がもどる。野菜より 高く 売れる"
     }
   },
   "recipes": [
+    {
+      "at": "bench",
+      "out": "chest",
+      "count": 1,
+      "money": 0,
+      "needs": {
+        "wood": 4
+      }
+    },
+    {
+      "at": "bench",
+      "out": "barrel",
+      "count": 1,
+      "money": 0,
+      "needs": {
+        "wood": 3,
+        "stone": 2
+      }
+    },
+    {
+      "at": "bench",
+      "out": "log",
+      "count": 1,
+      "money": 0,
+      "needs": {
+        "wood": 3,
+        "mushroom": 1
+      }
+    },
+    {
+      "at": "bench",
+      "out": "sprinkler",
+      "count": 1,
+      "money": 0,
+      "needs": {
+        "copper": 2,
+        "star": 1
+      }
+    },
     {
       "at": "bench",
       "out": "plank",
@@ -441,16 +510,6 @@
       }
     },
     {
-      "at": "bench",
-      "out": "sprinkler",
-      "count": 1,
-      "money": 0,
-      "needs": {
-        "copper": 2,
-        "star": 1
-      }
-    },
-    {
       "at": "pot",
       "out": "skewer",
       "count": 1,
@@ -485,7 +544,7 @@
       "count": 2,
       "money": 0,
       "needs": {
-        "mushroom": 1,
+        "grass": 3,
         "rapeseed": 1
       }
     },
@@ -604,22 +663,22 @@
       "reward": 30
     },
     {
-      "stat": "clear",
-      "need": 3,
-      "text": "畑の 草や木を どかそう",
+      "stat": "clear_stump",
+      "need": 2,
+      "text": "切りかぶを 2つ どかして 木を とろう",
       "reward": 20
     },
     {
-      "stat": "craft",
+      "stat": "craft_chest",
       "need": 1,
-      "text": "作業台で 作ろう",
+      "text": "作業台で『物入れ』を 作ろう",
       "reward": 20
     },
     {
-      "stat": "place",
+      "stat": "store",
       "need": 1,
-      "text": "作った物を 畑に おこう",
-      "reward": 20
+      "text": "物入れを 畑に おいて、しまおう",
+      "reward": 40
     },
     {
       "stat": "harvest",
@@ -790,8 +849,14 @@
       "place": "farm",
       "x": 432,
       "y": 160,
-      "party": { "x": 206, "y": 358 },
-      "festival": { "x": 414, "y": 322 },
+      "party": {
+        "x": 206,
+        "y": 358
+      },
+      "festival": {
+        "x": 414,
+        "y": 322
+      },
       "likes": [
         "potato",
         "turnip",
@@ -852,7 +917,10 @@
       "place": "lake",
       "x": 358,
       "y": 250,
-      "party": { "x": 562, "y": 394 },
+      "party": {
+        "x": 562,
+        "y": 394
+      },
       "likes": [
         "icefish",
         "strawberry",
@@ -901,8 +969,14 @@
       "place": "village",
       "x": 972,
       "y": 172,
-      "party": { "x": 616, "y": 476 },
-      "festival": { "x": 664, "y": 462 },
+      "party": {
+        "x": 616,
+        "y": 476
+      },
+      "festival": {
+        "x": 664,
+        "y": 462
+      },
       "likes": [
         "trout",
         "catfish",
@@ -956,7 +1030,10 @@
       "place": "farm",
       "x": 760,
       "y": 150,
-      "party": { "x": 940, "y": 310 },
+      "party": {
+        "x": 940,
+        "y": 310
+      },
       "likes": [
         "cucumber",
         "copper",
@@ -1021,7 +1098,10 @@
       "place": "shrine",
       "x": 600,
       "y": 244,
-      "party": { "x": 480, "y": 268 },
+      "party": {
+        "x": 480,
+        "y": 268
+      },
       "likes": [
         "onigiri",
         "daifuku",
@@ -1078,8 +1158,14 @@
       "place": "forest",
       "x": 1046,
       "y": 234,
-      "party": { "x": 648, "y": 246 },
-      "festival": { "x": 910, "y": 330 },
+      "party": {
+        "x": 648,
+        "y": 246
+      },
+      "festival": {
+        "x": 910,
+        "y": 330
+      },
       "likes": [
         "amethyst",
         "strawberry",
@@ -1129,8 +1215,14 @@
       "place": "village",
       "x": 594,
       "y": 172,
-      "party": { "x": 286, "y": 356 },
-      "festival": { "x": 284, "y": 356 },
+      "party": {
+        "x": 286,
+        "y": 356
+      },
+      "festival": {
+        "x": 284,
+        "y": 356
+      },
       "likes": [
         "bamboorice",
         "soup",
@@ -1173,8 +1265,14 @@
       "place": "lake",
       "x": 168,
       "y": 426,
-      "party": { "x": 662, "y": 402 },
-      "festival": { "x": 500, "y": 440 },
+      "party": {
+        "x": 662,
+        "y": 402
+      },
+      "festival": {
+        "x": 500,
+        "y": 440
+      },
       "likes": [
         "rapeseed",
         "mushroom",
@@ -1232,7 +1330,10 @@
       "place": "forest",
       "x": 256,
       "y": 234,
-      "party": { "x": 352, "y": 330 },
+      "party": {
+        "x": 352,
+        "y": 330
+      },
       "likes": [
         "amethyst",
         "soup",
@@ -1277,7 +1378,10 @@
       "place": "farm",
       "x": 540,
       "y": 160,
-      "party": { "x": 810, "y": 226 },
+      "party": {
+        "x": 810,
+        "y": 226
+      },
       "likes": [
         "rapeseed",
         "strawberry",
@@ -1330,7 +1434,10 @@
       "place": "mine",
       "x": 360,
       "y": 226,
-      "party": { "x": 892, "y": 386 },
+      "party": {
+        "x": 892,
+        "y": 386
+      },
       "likes": [
         "smallfish",
         "trout",
@@ -1377,7 +1484,10 @@
       "place": "village",
       "x": 203,
       "y": 172,
-      "party": { "x": 500, "y": 352 },
+      "party": {
+        "x": 500,
+        "y": 352
+      },
       "likes": [
         "rapeseed",
         "mushroom",
@@ -1419,7 +1529,10 @@
       "place": "mansion",
       "x": 220,
       "y": 284,
-      "party": { "x": 842, "y": 304 },
+      "party": {
+        "x": 842,
+        "y": 304
+      },
       "likes": [
         "soup",
         "bamboorice",
@@ -1491,7 +1604,10 @@
       "place": "mansion",
       "x": 696,
       "y": 290,
-      "party": { "x": 742, "y": 336 },
+      "party": {
+        "x": 742,
+        "y": 336
+      },
       "likes": [
         "daifuku",
         "amethyst",
@@ -1542,7 +1658,10 @@
       "place": "library",
       "x": 204,
       "y": 250,
-      "party": { "x": 754, "y": 252 },
+      "party": {
+        "x": 754,
+        "y": 252
+      },
       "likes": [
         "potion",
         "amethyst",
@@ -1605,7 +1724,10 @@
       "place": "library",
       "x": 794,
       "y": 250,
-      "party": { "x": 690, "y": 324 },
+      "party": {
+        "x": 690,
+        "y": 324
+      },
       "likes": [
         "daifuku",
         "strawberry",
@@ -1675,7 +1797,10 @@
       "place": "shrine",
       "x": 600,
       "y": 410,
-      "party": { "x": 566, "y": 280 },
+      "party": {
+        "x": 566,
+        "y": 280
+      },
       "likes": [
         "onigiri",
         "grilledfish",

@@ -58,6 +58,16 @@
       "hasAlpha": true
     },
     {
+      "name": "icons_box",
+      "path": "assets/img/icons_box.png",
+      "hasAlpha": true
+    },
+    {
+      "name": "goods",
+      "path": "assets/img/goods.png",
+      "hasAlpha": true
+    },
+    {
       "name": "icons_d",
       "path": "assets/img/icons_d.png",
       "hasAlpha": true
@@ -505,6 +515,15 @@
     "library",
     "throne",
     "fly",
+    "fly_ready",
+    "ask_list",
+    "goods",
+    "box_in",
+    "box_out",
+    "barrel",
+    "errand",
+    "village_ready",
+    "duel_free",
     "tag",
     "tag_dash",
     "tag_giant",
