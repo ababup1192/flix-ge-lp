@@ -33,6 +33,11 @@
       "hasAlpha": true
     },
     {
+      "name": "threads",
+      "path": "assets/img/threads.png",
+      "hasAlpha": true
+    },
+    {
       "name": "bg_title",
       "path": "assets/img/bg_title.png",
       "hasAlpha": false
@@ -495,6 +500,10 @@
         {
           "glob": "assets/img/balls.png",
           "why": "小さいドット絵。劣化ありだとふちの紺がにじむ"
+        },
+        {
+          "glob": "assets/img/threads.png",
+          "why": "光の段と白い芯。劣化ありだとふちがにじむ"
         }
       ]
     },

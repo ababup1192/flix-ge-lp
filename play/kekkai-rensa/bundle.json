@@ -15,6 +15,7 @@
  "images": [
   "assets/img/cast.png",
   "assets/img/balls.png",
+  "assets/img/threads.png",
   "assets/img/bg_title.png",
   "assets/img/bg_snow.png",
   "assets/img/bg_market.png",
@@ -319,6 +320,7 @@
   "assets/img/bg_title.png": "assets/img/bg_title.webp",
   "assets/img/bg_works.png": "assets/img/bg_works.webp",
   "assets/img/cast.png": "assets/img/cast.webp",
+  "assets/img/threads.png": "assets/img/threads.webp",
   "atelier/bgm/bgm_calm.wav": "atelier/bgm/bgm_calm.webm",
   "atelier/bgm/bgm_field.wav": "atelier/bgm/bgm_field.webm",
   "atelier/bgm/bgm_final.wav": "atelier/bgm/bgm_final.webm",
@@ -479,10 +481,10 @@
  },
  "wasmBrotli": "classes.wasm.br",
  "boot": {
-  "assets": 831091,
-  "assetsWire": 801553,
-  "wasm": 1214232,
-  "wasmWire": 1282503
+  "assets": 832369,
+  "assetsWire": 802629,
+  "wasm": 1217914,
+  "wasmWire": 1286185
  },
  "serviceWorker": true,
  "startupBudget": {
