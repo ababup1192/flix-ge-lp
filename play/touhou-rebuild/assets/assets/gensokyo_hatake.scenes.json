@@ -1,0 +1,415 @@
+{
+  "version": 1,
+  "title": "場面の説明",
+  "note": "描き出しの場面（make render SHOT=<name>・make render-all）の説明。name は Shots.names() の名前とそろえる。ここを直すと Studio のギャラリーのカードの題と一言が変わる（絵そのものは変わらない）。",
+  "rows": [
+    {
+      "name": "title",
+      "title": "題名",
+      "desc": "起動すると出る。",
+      "tags": []
+    },
+    {
+      "name": "title_ask",
+      "title": "はじめからの確認",
+      "desc": "記録がある時に「はじめから」を押す。",
+      "tags": []
+    },
+    {
+      "name": "opening",
+      "title": "ムービー・空",
+      "desc": "「はじめから」を押す。",
+      "tags": []
+    },
+    {
+      "name": "film_tree",
+      "title": "ムービー・大ざくら",
+      "desc": "「はじめから」を押して待つ。",
+      "tags": []
+    },
+    {
+      "name": "film_shard",
+      "title": "ムービー・かけらがわれる",
+      "desc": "「はじめから」を押して待つ。",
+      "tags": []
+    },
+    {
+      "name": "film_giggle",
+      "title": "ムービー・笑い声",
+      "desc": "「はじめから」を押して待つ。",
+      "tags": []
+    },
+    {
+      "name": "film_map",
+      "title": "ムービー・5 か所へ",
+      "desc": "「はじめから」を押して待つ。",
+      "tags": []
+    },
+    {
+      "name": "film_friends",
+      "title": "ムービー・星を拾った 3 人",
+      "desc": "「はじめから」を押して待つ。",
+      "tags": []
+    },
+    {
+      "name": "film_garden",
+      "title": "ムービー・リリーの話",
+      "desc": "「はじめから」を押して待つ。",
+      "tags": []
+    },
+    {
+      "name": "film_grow",
+      "title": "ムービー・野菜が育つ",
+      "desc": "「はじめから」を押して待つ。",
+      "tags": []
+    },
+    {
+      "name": "film_logo",
+      "title": "ムービー・題名",
+      "desc": "「はじめから」を押して待つ。",
+      "tags": []
+    },
+    {
+      "name": "cough",
+      "title": "パチュリーのせき",
+      "desc": "大図書館でパチュリーと話す。",
+      "tags": []
+    },
+    {
+      "name": "bloom",
+      "title": "さくらがさく",
+      "desc": "かけらを見つけた後の話。",
+      "tags": []
+    },
+    {
+      "name": "piece",
+      "title": "かけらが見つかった",
+      "desc": "野菜を 15 ことる。",
+      "tags": []
+    },
+    {
+      "name": "ending",
+      "title": "春の部の終わり",
+      "desc": "お花見で霊夢と話す。",
+      "tags": []
+    },
+    {
+      "name": "start",
+      "title": "1 日目の土地",
+      "desc": "始まりの言葉を読み終える。",
+      "tags": []
+    },
+    {
+      "name": "farm",
+      "title": "育った畑",
+      "desc": "何日か畑しごとをする。",
+      "tags": []
+    },
+    {
+      "name": "walk_right",
+      "title": "右へ歩く",
+      "desc": "左のスティックを右へ倒す。",
+      "tags": []
+    },
+    {
+      "name": "walk_left",
+      "title": "左へ歩く",
+      "desc": "左のスティックを左へ倒す。",
+      "tags": []
+    },
+    {
+      "name": "rain",
+      "title": "雨の日",
+      "desc": "5・9・12 日目。",
+      "tags": []
+    },
+    {
+      "name": "night",
+      "title": "夜",
+      "desc": "夕方をすぎる。",
+      "tags": []
+    },
+    {
+      "name": "village",
+      "title": "人間の里",
+      "desc": "土地の右のはしから出る。",
+      "tags": []
+    },
+    {
+      "name": "festival",
+      "title": "春よこい えんにち",
+      "desc": "7 日目から後の神社。",
+      "tags": []
+    },
+    {
+      "name": "party",
+      "title": "お花見",
+      "desc": "おにごっこに勝った後の神社。",
+      "tags": []
+    },
+    {
+      "name": "forest",
+      "title": "魔法の森・香霖堂",
+      "desc": "土地の右のはしから出る。",
+      "tags": []
+    },
+    {
+      "name": "forest_alice",
+      "title": "魔法の森・アリスの家",
+      "desc": "森の道を右へ進む。",
+      "tags": []
+    },
+    {
+      "name": "shrine",
+      "title": "博麗神社",
+      "desc": "里の右下の赤い橋をわたる。",
+      "tags": []
+    },
+    {
+      "name": "shrine_tree",
+      "title": "大ざくら",
+      "desc": "神社の右の方へ歩く。",
+      "tags": []
+    },
+    {
+      "name": "suika_story",
+      "title": "きりから現れる萃香",
+      "desc": "かけらを 5 つ集めて神社へ入る。",
+      "tags": []
+    },
+    {
+      "name": "gather",
+      "title": "春を集める",
+      "desc": "おにごっこに初めて勝つ。",
+      "tags": []
+    },
+    {
+      "name": "mansion",
+      "title": "紅魔館の門",
+      "desc": "湖の石の橋をわたる。",
+      "tags": []
+    },
+    {
+      "name": "mansion_door",
+      "title": "紅魔館の玄関",
+      "desc": "門番の頼みをかなえて庭へ入る。",
+      "tags": []
+    },
+    {
+      "name": "library",
+      "title": "大図書館",
+      "desc": "紅魔館の扉から入る。",
+      "tags": []
+    },
+    {
+      "name": "throne",
+      "title": "レミリアの広間",
+      "desc": "図書館の右へ進む。",
+      "tags": []
+    },
+    {
+      "name": "fly",
+      "title": "空から見た幻想郷",
+      "desc": "外でほうきのボタンを押す。",
+      "tags": []
+    },
+    {
+      "name": "tag",
+      "title": "おにごっこ",
+      "desc": "萃香と話して「おにごっこ」。",
+      "tags": []
+    },
+    {
+      "name": "tag_dash",
+      "title": "まとめて体当たり",
+      "desc": "おにごっこで、集まった所へボタンを押す。",
+      "tags": []
+    },
+    {
+      "name": "tag_giant",
+      "title": "とびかかる萃香",
+      "desc": "おにごっこで、のこりが 3 分の 2 になる。",
+      "tags": []
+    },
+    {
+      "name": "tag_dizzy",
+      "title": "目を回した萃香",
+      "desc": "とびかかりをよける。",
+      "tags": []
+    },
+    {
+      "name": "ask",
+      "title": "たのみごと",
+      "desc": "人と話して「たのみごと」。",
+      "tags": []
+    },
+    {
+      "name": "lake",
+      "title": "霧の湖",
+      "desc": "土地の下の道から出る。",
+      "tags": []
+    },
+    {
+      "name": "mine_top",
+      "title": "地下の入口",
+      "desc": "土地の右上のほら穴に入る。",
+      "tags": []
+    },
+    {
+      "name": "mine",
+      "title": "地下",
+      "desc": "はしごを見つけて下へ進む。",
+      "tags": []
+    },
+    {
+      "name": "mine_deep",
+      "title": "水晶の階",
+      "desc": "11 階から下。",
+      "tags": []
+    },
+    {
+      "name": "den",
+      "title": "地底の駅",
+      "desc": "16 階まで進む。",
+      "tags": []
+    },
+    {
+      "name": "bedtime",
+      "title": "ねる前の確認",
+      "desc": "家の戸を押す。",
+      "tags": []
+    },
+    {
+      "name": "swipe",
+      "title": "畑をなぞる",
+      "desc": "畑のマスを指でなぞる。",
+      "tags": []
+    },
+    {
+      "name": "swipe_hint",
+      "title": "なぞり方の案内",
+      "desc": "1 日目に穣子と話した後。",
+      "tags": []
+    },
+    {
+      "name": "lift",
+      "title": "リフト",
+      "desc": "5 階まで行った後に、ほら穴へ入る。",
+      "tags": []
+    },
+    {
+      "name": "offer",
+      "title": "大ざくらへの奉納",
+      "desc": "神社の霊夢と話して「おそなえ」。",
+      "tags": []
+    },
+    {
+      "name": "talk",
+      "title": "会話",
+      "desc": "人の前でボタンを押す。",
+      "tags": []
+    },
+    {
+      "name": "choices",
+      "title": "話した後の選び",
+      "desc": "会話を読み終える。",
+      "tags": []
+    },
+    {
+      "name": "shop",
+      "title": "種の店",
+      "desc": "里の花屋のおばさんと話して「買い物」。",
+      "tags": []
+    },
+    {
+      "name": "sell",
+      "title": "売る箱",
+      "desc": "家の前の箱でボタンを押す。",
+      "tags": []
+    },
+    {
+      "name": "bag",
+      "title": "持ち物",
+      "desc": "リュックのボタンを押す。",
+      "tags": []
+    },
+    {
+      "name": "bench",
+      "title": "作業台",
+      "desc": "作業台の前でボタンを押す。",
+      "tags": []
+    },
+    {
+      "name": "tools",
+      "title": "道具を強くする",
+      "desc": "香霖堂の霖之助と話して「道具」。",
+      "tags": []
+    },
+    {
+      "name": "fishing",
+      "title": "つり",
+      "desc": "湖のさん橋の先でボタンを押す。",
+      "tags": []
+    },
+    {
+      "name": "duel",
+      "title": "氷づけ落とし",
+      "desc": "チルノと話して「勝負！」。",
+      "tags": []
+    },
+    {
+      "name": "duel_mid",
+      "title": "氷づけ落としの中ほど",
+      "desc": "玉を落として、くっつけていく。",
+      "tags": []
+    },
+    {
+      "name": "duel_full",
+      "title": "あふれそうな箱",
+      "desc": "線の上まで積もらせる。",
+      "tags": []
+    },
+    {
+      "name": "race",
+      "title": "トロッコ競走の始まり",
+      "desc": "地下 16 階のお燐と話して「競走」。",
+      "tags": []
+    },
+    {
+      "name": "race_jump",
+      "title": "切れ目をとぶ",
+      "desc": "競走の間にボタンを押す。",
+      "tags": []
+    },
+    {
+      "name": "race_dash",
+      "title": "花びらの加速",
+      "desc": "花びらを 12 枚集める。",
+      "tags": []
+    },
+    {
+      "name": "race_fire",
+      "title": "火の道",
+      "desc": "競走の終わりの方まで走る。",
+      "tags": []
+    },
+    {
+      "name": "quiz",
+      "title": "寺子屋の問題",
+      "desc": "慧音と話して「問題」。",
+      "tags": []
+    },
+    {
+      "name": "morning",
+      "title": "朝",
+      "desc": "ねる。",
+      "tags": []
+    },
+    {
+      "name": "quit",
+      "title": "終了の確認",
+      "desc": "Esc か、ウィンドウの閉じるボタンで出る。",
+      "tags": []
+    }
+  ]
+}

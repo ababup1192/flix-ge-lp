@@ -1,0 +1,832 @@
+{
+  "version": 1,
+  "agentDocs": {
+    "topics": [
+      "2d-pixel",
+      "web"
+    ]
+  },
+  "plugins": [
+    "save"
+  ],
+  "title": "東方リビルド",
+  "designWidth": 480,
+  "designHeight": 222,
+  "windowWidth": 960,
+  "windowHeight": 444,
+  "windowScale": 2,
+  "clearColor": {
+    "r": 0.03137254901960784,
+    "g": 0.09411764705882353,
+    "b": 0.12549019607843137
+  },
+  "maxDeltaTime": 0.05,
+  "textures": [
+    {
+      "name": "snow_farm",
+      "path": "assets/img/snow_farm.png",
+      "hasAlpha": false
+    },
+    {
+      "name": "bg_farm",
+      "path": "assets/img/bg_farm.png",
+      "hasAlpha": false
+    },
+    {
+      "name": "snow_village",
+      "path": "assets/img/snow_village.png",
+      "hasAlpha": false
+    },
+    {
+      "name": "bg_village",
+      "path": "assets/img/bg_village.png",
+      "hasAlpha": false
+    },
+    {
+      "name": "snow_lake",
+      "path": "assets/img/snow_lake.png",
+      "hasAlpha": false
+    },
+    {
+      "name": "bg_lake",
+      "path": "assets/img/bg_lake.png",
+      "hasAlpha": false
+    },
+    {
+      "name": "bg_title",
+      "path": "assets/img/bg_title.png",
+      "hasAlpha": false
+    },
+    {
+      "name": "marisa",
+      "path": "assets/img/marisa.png",
+      "hasAlpha": true
+    },
+    {
+      "name": "npcs",
+      "path": "assets/img/npcs.png",
+      "hasAlpha": true
+    },
+    {
+      "name": "portraits",
+      "path": "assets/img/portraits.png",
+      "hasAlpha": true
+    },
+    {
+      "name": "crops",
+      "path": "assets/img/crops.png",
+      "hasAlpha": true
+    },
+    {
+      "name": "icons_a",
+      "path": "assets/img/icons_a.png",
+      "hasAlpha": true
+    },
+    {
+      "name": "icons_b",
+      "path": "assets/img/icons_b.png",
+      "hasAlpha": true
+    },
+    {
+      "name": "icons_c",
+      "path": "assets/img/icons_c.png",
+      "hasAlpha": true
+    },
+    {
+      "name": "icons_d",
+      "path": "assets/img/icons_d.png",
+      "hasAlpha": true
+    },
+    {
+      "name": "blocks",
+      "path": "assets/img/blocks.png",
+      "hasAlpha": true
+    },
+    {
+      "name": "foes",
+      "path": "assets/img/foes.png",
+      "hasAlpha": true
+    },
+    {
+      "name": "props",
+      "path": "assets/img/props.png",
+      "hasAlpha": true
+    },
+    {
+      "name": "tiles",
+      "path": "assets/img/tiles.png",
+      "hasAlpha": true
+    },
+    {
+      "name": "cave_a",
+      "path": "assets/img/cave_a.png",
+      "hasAlpha": false
+    },
+    {
+      "name": "cave_b",
+      "path": "assets/img/cave_b.png",
+      "hasAlpha": false
+    },
+    {
+      "name": "cave_c",
+      "path": "assets/img/cave_c.png",
+      "hasAlpha": false
+    },
+    {
+      "name": "cave_d",
+      "path": "assets/img/cave_d.png",
+      "hasAlpha": false
+    },
+    {
+      "name": "bg_frost",
+      "path": "assets/img/bg_frost.png",
+      "hasAlpha": false
+    },
+    {
+      "name": "bg_cart",
+      "path": "assets/img/bg_cart.png",
+      "hasAlpha": false
+    },
+    {
+      "name": "cart",
+      "path": "assets/img/cart.png",
+      "hasAlpha": true
+    },
+    {
+      "name": "frost",
+      "path": "assets/img/frost.png",
+      "hasAlpha": true
+    },
+    {
+      "name": "story_bloom",
+      "path": "assets/img/story_bloom.png",
+      "hasAlpha": false
+    },
+    {
+      "name": "ice",
+      "path": "assets/img/ice.png",
+      "hasAlpha": true
+    },
+    {
+      "name": "ores",
+      "path": "assets/img/ores.png",
+      "hasAlpha": true
+    },
+    {
+      "name": "snow_forest",
+      "path": "assets/img/snow_forest.png",
+      "hasAlpha": false
+    },
+    {
+      "name": "bg_forest",
+      "path": "assets/img/bg_forest.png",
+      "hasAlpha": false
+    },
+    {
+      "name": "snow_shrine",
+      "path": "assets/img/snow_shrine.png",
+      "hasAlpha": false
+    },
+    {
+      "name": "bg_shrine",
+      "path": "assets/img/bg_shrine.png",
+      "hasAlpha": false
+    },
+    {
+      "name": "snow_mansion",
+      "path": "assets/img/snow_mansion.png",
+      "hasAlpha": false
+    },
+    {
+      "name": "bg_mansion",
+      "path": "assets/img/bg_mansion.png",
+      "hasAlpha": false
+    },
+    {
+      "name": "bg_library",
+      "path": "assets/img/bg_library.png",
+      "hasAlpha": false
+    },
+    {
+      "name": "film_moon",
+      "path": "assets/img/film_moon.png",
+      "hasAlpha": false
+    },
+    {
+      "name": "film_sky",
+      "path": "assets/img/film_sky.png",
+      "hasAlpha": false
+    },
+    {
+      "name": "film_snow",
+      "path": "assets/img/film_snow.png",
+      "hasAlpha": false
+    },
+    {
+      "name": "film_lake",
+      "path": "assets/img/film_lake.png",
+      "hasAlpha": false
+    },
+    {
+      "name": "film_hall",
+      "path": "assets/img/film_hall.png",
+      "hasAlpha": false
+    },
+    {
+      "name": "film_cave",
+      "path": "assets/img/film_cave.png",
+      "hasAlpha": false
+    },
+    {
+      "name": "film_title",
+      "path": "assets/img/film_title.png",
+      "hasAlpha": false
+    },
+    {
+      "name": "film_face",
+      "path": "assets/img/film_face.png",
+      "hasAlpha": false
+    },
+    {
+      "name": "film_shadow",
+      "path": "assets/img/film_shadow.png",
+      "hasAlpha": false
+    },
+    {
+      "name": "film_night",
+      "path": "assets/img/film_night.png",
+      "hasAlpha": false
+    },
+    {
+      "name": "film_night_snow",
+      "path": "assets/img/film_night_snow.png",
+      "hasAlpha": false
+    },
+    {
+      "name": "film_farm",
+      "path": "assets/img/film_farm.png",
+      "hasAlpha": false
+    },
+    {
+      "name": "film_farm_snow",
+      "path": "assets/img/film_farm_snow.png",
+      "hasAlpha": false
+    },
+    {
+      "name": "film_vista",
+      "path": "assets/img/film_vista.png",
+      "hasAlpha": false
+    },
+    {
+      "name": "film_hills",
+      "path": "assets/img/film_hills.png",
+      "hasAlpha": true
+    },
+    {
+      "name": "film_tops",
+      "path": "assets/img/film_tops.png",
+      "hasAlpha": true
+    },
+    {
+      "name": "film_marisa",
+      "path": "assets/img/film_marisa.png",
+      "hasAlpha": true
+    },
+    {
+      "name": "film_hoe",
+      "path": "assets/img/film_hoe.png",
+      "hasAlpha": true
+    },
+    {
+      "name": "film_cast",
+      "path": "assets/img/film_cast.png",
+      "hasAlpha": true
+    },
+    {
+      "name": "film_heroes",
+      "path": "assets/img/film_heroes.png",
+      "hasAlpha": true
+    },
+    {
+      "name": "film_dark",
+      "path": "assets/img/film_dark.png",
+      "hasAlpha": true
+    },
+    {
+      "name": "film_props",
+      "path": "assets/img/film_props.png",
+      "hasAlpha": true
+    },
+    {
+      "name": "film_logo",
+      "path": "assets/img/film_logo.png",
+      "hasAlpha": true
+    },
+    {
+      "name": "map",
+      "path": "assets/img/map.png",
+      "hasAlpha": false
+    },
+    {
+      "name": "snow_map",
+      "path": "assets/img/snow_map.png",
+      "hasAlpha": false
+    },
+    {
+      "name": "story_suika",
+      "path": "assets/img/story_suika.png",
+      "hasAlpha": false
+    },
+    {
+      "name": "npcs_b",
+      "path": "assets/img/npcs_b.png",
+      "hasAlpha": true
+    },
+    {
+      "name": "portraits_b",
+      "path": "assets/img/portraits_b.png",
+      "hasAlpha": true
+    },
+    {
+      "name": "suika",
+      "path": "assets/img/suika.png",
+      "hasAlpha": true
+    },
+    {
+      "name": "suika_s",
+      "path": "assets/img/suika_s.png",
+      "hasAlpha": true
+    }
+  ],
+  "// glyphs": "起動時に焼く字。auto=出た字から順に焼く / used=ソースとアセットにある字を先に焼く / all=フォントの全字",
+  "glyphs": "auto",
+  "fonts": [
+    {
+      "name": "default",
+      "path": "assets/PixelMplus10-Regular.ttf",
+      "fontSize": 10.0,
+      "antialias": false
+    }
+  ],
+  "sounds": [
+    {
+      "name": "se_blip",
+      "path": "atelier/sfx/se_blip.wav",
+      "looping": false
+    },
+    {
+      "name": "se_ok",
+      "path": "atelier/sfx/se_ok.wav",
+      "looping": false
+    },
+    {
+      "name": "bgm_mine",
+      "path": "atelier/bgm/bgm_mine.wav",
+      "looping": true
+    },
+    {
+      "name": "se_till",
+      "path": "atelier/sfx/se_till.wav",
+      "looping": false
+    },
+    {
+      "name": "se_water",
+      "path": "atelier/sfx/se_water.wav",
+      "looping": false
+    },
+    {
+      "name": "se_pick",
+      "path": "atelier/sfx/se_pick.wav",
+      "looping": false
+    },
+    {
+      "name": "se_coin",
+      "path": "atelier/sfx/se_coin.wav",
+      "looping": false
+    },
+    {
+      "name": "se_dig",
+      "path": "atelier/sfx/se_dig.wav",
+      "looping": false
+    },
+    {
+      "name": "se_hit",
+      "path": "atelier/sfx/se_hit.wav",
+      "looping": false
+    },
+    {
+      "name": "se_kick",
+      "path": "atelier/sfx/se_kick.wav",
+      "looping": false
+    },
+    {
+      "name": "se_sweep",
+      "path": "atelier/sfx/se_sweep.wav",
+      "looping": false
+    },
+    {
+      "name": "se_combo",
+      "path": "atelier/sfx/se_combo.wav",
+      "looping": false
+    },
+    {
+      "name": "se_goal",
+      "path": "atelier/sfx/se_goal.wav",
+      "looping": false
+    },
+    {
+      "name": "se_bite",
+      "path": "atelier/sfx/se_bite.wav",
+      "looping": false
+    },
+    {
+      "name": "se_night",
+      "path": "atelier/sfx/se_night.wav",
+      "looping": false
+    },
+    {
+      "name": "bgm_title",
+      "path": "atelier/bgm/bgm_title.wav",
+      "looping": true
+    },
+    {
+      "name": "bgm_film",
+      "path": "atelier/bgm/bgm_film.wav",
+      "looping": true
+    },
+    {
+      "name": "bgm_farm",
+      "path": "atelier/bgm/bgm_farm.wav",
+      "looping": true
+    },
+    {
+      "name": "bgm_village",
+      "path": "atelier/bgm/bgm_village.wav",
+      "looping": true
+    },
+    {
+      "name": "bgm_duel",
+      "path": "atelier/bgm/bgm_duel.wav",
+      "looping": true
+    },
+    {
+      "name": "bgm_cart",
+      "path": "atelier/bgm/bgm_cart.wav",
+      "looping": true
+    },
+    {
+      "name": "bgm_shrine",
+      "path": "atelier/bgm/bgm_shrine.wav",
+      "looping": true
+    },
+    {
+      "name": "bgm_mansion",
+      "path": "atelier/bgm/bgm_mansion.wav",
+      "looping": true
+    },
+    {
+      "name": "bgm_oni",
+      "path": "atelier/bgm/bgm_oni.wav",
+      "looping": true
+    }
+  ],
+  "// shots": "render の場面の名前（source of truth は Shots.names。ここは bin/fge render の使い方に出す写し）。場面を足したら Shots.names と一緒にここも足す",
+  "shots": [
+    "title",
+    "title_ask",
+    "opening",
+    "film_tree",
+    "film_shard",
+    "film_giggle",
+    "film_map",
+    "film_friends",
+    "film_garden",
+    "film_grow",
+    "film_logo",
+    "cough",
+    "bloom",
+    "piece",
+    "ending",
+    "start",
+    "farm",
+    "walk_right",
+    "walk_left",
+    "rain",
+    "night",
+    "village",
+    "festival",
+    "party",
+    "forest",
+    "forest_alice",
+    "shrine",
+    "shrine_tree",
+    "suika_story",
+    "gather",
+    "mansion",
+    "mansion_door",
+    "library",
+    "throne",
+    "fly",
+    "tag",
+    "tag_dash",
+    "tag_giant",
+    "tag_dizzy",
+    "ask",
+    "lake",
+    "mine_top",
+    "mine",
+    "mine_deep",
+    "den",
+    "bedtime",
+    "swipe",
+    "swipe_hint",
+    "lift",
+    "offer",
+    "talk",
+    "choices",
+    "shop",
+    "sell",
+    "bag",
+    "bench",
+    "tools",
+    "fishing",
+    "duel",
+    "duel_mid",
+    "duel_full",
+    "race",
+    "race_jump",
+    "race_dash",
+    "race_fire",
+    "quiz",
+    "morning",
+    "quit"
+  ],
+  "// tasks": "ゲーム固有の作業（bin/fge task <名前> [K=V…]・Makefile に別名があれば make <名前> も）。entry はヘッドレスの入口・cmd はコマンドの並び・env は K=V の既定",
+  "tasks": {
+    "doc-schema": {
+      "entry": "DocSchemas.write",
+      "about": "欄の宣言（DocSpec）で読む Doc の schema（assets/*.schema.json）を spec の出力で書き直す"
+    },
+    "catalog": {
+      "entry": "CatalogBook.write",
+      "about": "ゲームのカタログ（部品・ルール・敵・道具の名前と絵）を書く。流すのは bin/fge catalog build"
+    }
+  },
+  "// precommit": "pre-commit で流す物の名前（tasks の名前か engine の検査の名前）",
+  "precommit": [
+    "lint-flixlint"
+  ],
+  "editor": {
+    "resources": [
+      {
+        "id": "game",
+        "pattern": "assets/gensokyo_hatake.game.json",
+        "title": "遊びの調整値と文言",
+        "schema": "assets/game.schema.json",
+        "role": "tuning"
+      },
+      {
+        "id": "words",
+        "pattern": "assets/words.data.json",
+        "title": "画面の言葉",
+        "schema": "assets/words.schema.json",
+        "role": "tuning"
+      },
+      {
+        "id": "spring",
+        "pattern": "assets/spring.data.json",
+        "title": "作物・持ち物・人・目標の表",
+        "schema": "assets/spring.schema.json",
+        "role": "tuning"
+      },
+      {
+        "id": "theme",
+        "pattern": "assets/gensokyo_hatake.theme.json",
+        "title": "見本の基本色",
+        "schema": "assets/theme.schema.json",
+        "role": "material"
+      },
+      {
+        "id": "keys",
+        "pattern": "assets/player.keys.json",
+        "title": "キー割り当て（どのキーで動かすか）",
+        "schema": "assets/keys.schema.json",
+        "role": "tuning"
+      },
+      {
+        "id": "scenes",
+        "pattern": "assets/*.scenes.json",
+        "title": "場面の説明（ギャラリーに出る題と一言）",
+        "schema": "assets/scenes.schema.json",
+        "role": "tuning"
+      },
+      {
+        "id": "project",
+        "pattern": "project.json",
+        "schema": "project.schema.json",
+        "title": "ゲームの題・画面",
+        "role": "tuning"
+      }
+    ],
+    "live": {
+      "gameKeys": [],
+      "events": {
+        "move:start": {
+          "icon": "▶",
+          "label": "移動入力開始"
+        },
+        "move:stop": {
+          "icon": "■",
+          "label": "移動入力終了"
+        },
+        "action": {
+          "icon": "⚡",
+          "label": "アクション"
+        },
+        "clear": {
+          "icon": "🏆",
+          "label": "クリア",
+          "tone": "success"
+        },
+        "miss": {
+          "icon": "💀",
+          "label": "ミス",
+          "tone": "danger"
+        }
+      },
+      "objects": {
+        "sprite": {
+          "label": "スプライト",
+          "doc": "game",
+          "tab": "game"
+        },
+        "text": {
+          "label": "HUD / テキスト",
+          "doc": "game",
+          "tab": "text"
+        }
+      }
+    }
+  },
+  "web": {
+    "keysDoc": "assets/player.keys.json",
+    "virtualPad": {
+      "stick": {
+        "size": 96,
+        "anchor": "BottomLeft",
+        "offset": {
+          "x": 62,
+          "y": 60
+        },
+        "visible": false
+      },
+      "buttons": [
+        {
+          "label": "する",
+          "action": "act",
+          "size": 60,
+          "anchor": "BottomRight",
+          "offset": {
+            "x": 52,
+            "y": 44
+          },
+          "visible": false
+        },
+        {
+          "label": "持ち物",
+          "action": "bag",
+          "size": 34,
+          "anchor": "BottomRight",
+          "offset": {
+            "x": 103,
+            "y": 21
+          },
+          "visible": false
+        }
+      ]
+    },
+    "deferred": [
+      "atelier/bgm/bgm_film.wav",
+      "assets/img/snow_map.png",
+      "assets/img/snow_farm.png",
+      "assets/img/marisa.png",
+      "assets/img/props.png",
+      "assets/img/crops.png",
+      "assets/img/npcs.png",
+      "assets/img/portraits.png",
+      "assets/img/tiles.png",
+      "atelier/bgm/bgm_farm.wav",
+      "assets/img/snow_village.png",
+      "assets/img/ice.png",
+      "assets/img/bg_farm.png",
+      "assets/img/cave_a.png",
+      "assets/img/ores.png",
+      "assets/img/blocks.png",
+      "assets/img/snow_lake.png",
+      "assets/img/bg_lake.png",
+      "assets/img/foes.png",
+      "atelier/bgm/bgm_village.wav",
+      "atelier/bgm/bgm_mine.wav",
+      "atelier/bgm/bgm_duel.wav",
+      "assets/img/bg_frost.png",
+      "assets/img/frost.png",
+      "atelier/bgm/bgm_cart.wav",
+      "assets/img/bg_cart.png",
+      "assets/img/cart.png",
+      "assets/img/bg_village.png",
+      "assets/img/cave_b.png",
+      "assets/img/cave_c.png",
+      "assets/img/cave_d.png",
+      "assets/img/story_bloom.png",
+      "assets/img/npcs_b.png",
+      "assets/img/portraits_b.png",
+      "assets/img/snow_forest.png",
+      "assets/img/bg_forest.png",
+      "assets/img/snow_shrine.png",
+      "assets/img/map.png",
+      "assets/img/bg_shrine.png",
+      "atelier/bgm/bgm_shrine.wav",
+      "assets/img/suika_s.png",
+      "assets/img/snow_mansion.png",
+      "assets/img/bg_mansion.png",
+      "assets/img/bg_library.png",
+      "atelier/bgm/bgm_mansion.wav",
+      "assets/img/story_suika.png",
+      "assets/img/suika.png",
+      "atelier/bgm/bgm_oni.wav"
+    ],
+    "compress": {
+      "losslessImages": [
+        { "glob": "assets/img/film_*.png", "why": "1 ドットの大きい、色数を決めた絵。劣化ありだとにじむ" },
+        {
+          "glob": "assets/img/icons_*.png",
+          "why": "小さいドット絵。劣化ありだと細い線の赤と橙がくすむ"
+        },
+        {
+          "glob": "assets/img/npcs.png",
+          "why": "小さいドット絵。劣化ありだと細い線の赤と橙がくすむ"
+        },
+        {
+          "glob": "assets/img/blocks.png",
+          "why": "小さいドット絵。劣化ありだと細い線の赤と橙がくすむ"
+        },
+        {
+          "glob": "assets/img/marisa.png",
+          "why": "小さいドット絵。劣化ありだと細い線の赤と橙がくすむ"
+        },
+        {
+          "glob": "assets/img/props.png",
+          "why": "小さいドット絵。劣化ありだと細い線の赤と橙がくすむ"
+        },
+        {
+          "glob": "assets/img/foes.png",
+          "why": "小さいドット絵。劣化ありだと細い線の赤と橙がくすむ"
+        },
+        {
+          "glob": "assets/img/portraits.png",
+          "why": "小さいドット絵。劣化ありだと細い線の赤と橙がくすむ"
+        },
+        {
+          "glob": "assets/img/crops.png",
+          "why": "小さいドット絵。劣化ありだと細い線の赤と橙がくすむ"
+        },
+        {
+          "glob": "assets/img/tiles.png",
+          "why": "小さいドット絵。劣化ありだと細い線の赤と橙がくすむ"
+        },
+        {
+          "glob": "assets/img/ice.png",
+          "why": "小さいドット絵。劣化ありだと細い線の赤と橙がくすむ"
+        },
+        {
+          "glob": "assets/img/ores.png",
+          "why": "小さいドット絵。劣化ありだと細い線の赤と橙がくすむ"
+        },
+        {
+          "glob": "assets/img/frost.png",
+          "why": "小さいドット絵。劣化ありだと細い線の赤と橙がくすむ"
+        },
+        {
+          "glob": "assets/img/cart.png",
+          "why": "小さいドット絵。劣化ありだと細い線の赤と橙がくすむ"
+        },
+        {
+          "glob": "assets/img/npcs_b.png",
+          "why": "小さいドット絵。劣化ありだと細い線の赤と橙がくすむ"
+        },
+        {
+          "glob": "assets/img/portraits_b.png",
+          "why": "小さいドット絵。劣化ありだと細い線の赤と橙がくすむ"
+        },
+        {
+          "glob": "assets/img/suika.png",
+          "why": "小さいドット絵。劣化ありだと細い線の赤と橙がくすむ"
+        },
+        {
+          "glob": "assets/img/suika_s.png",
+          "why": "小さいドット絵。劣化ありだと細い線の赤と橙がくすむ"
+        }
+      ]
+    }
+  }
+}

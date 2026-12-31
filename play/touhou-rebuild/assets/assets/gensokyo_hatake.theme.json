@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "title": "色",
+  "note": "見本の基本色。作品の配色は自由。スプライトの陰影や質感には独自の色を追加する。",
+  "bg": "#2b2440",
+  "accent": "#f2b63c",
+  "accentLight": "#fff3d6",
+  "accentDark": "#7a4a2c",
+  "paperDark": "#ecd5a4",
+  "leaf": "#5da345",
+  "alarm": "#d8483f",
+  "night": "#241f55",
+  "sky": "#5aa9e6"
+}
