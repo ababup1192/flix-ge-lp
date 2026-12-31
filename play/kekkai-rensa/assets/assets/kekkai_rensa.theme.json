@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "title": "色",
+  "ink": "#2b2440",
+  "paper": "#fff3d6",
+  "shade": "#ecd5a4",
+  "wood": "#7a4a2c",
+  "gold": "#f6b92e",
+  "night": "#1d1a3e",
+  "alarm": "#e8443a",
+  "good": "#48b84e",
+  "red": "#e8443a",
+  "yellow": "#f6b92e",
+  "blue": "#3b8ef0",
+  "green": "#48b84e"
+}

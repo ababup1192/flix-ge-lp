@@ -1,0 +1,508 @@
+{
+  "version": 1,
+  "agentDocs": {
+    "topics": [
+      "2d-pixel",
+      "web"
+    ]
+  },
+  "plugins": [
+    "save"
+  ],
+  "title": "結界れんさ",
+  "designWidth": 480,
+  "designHeight": 222,
+  "windowWidth": 960,
+  "windowHeight": 444,
+  "windowScale": 2,
+  "clearColor": {
+    "r": 0.03137254901960784,
+    "g": 0.09411764705882353,
+    "b": 0.12549019607843137
+  },
+  "maxDeltaTime": 0.05,
+  "textures": [
+    {
+      "name": "cast",
+      "path": "assets/img/cast.png",
+      "hasAlpha": true
+    },
+    {
+      "name": "balls",
+      "path": "assets/img/balls.png",
+      "hasAlpha": true
+    },
+    {
+      "name": "bg_title",
+      "path": "assets/img/bg_title.png",
+      "hasAlpha": false
+    },
+    {
+      "name": "bg_snow",
+      "path": "assets/img/bg_snow.png",
+      "hasAlpha": false
+    },
+    {
+      "name": "bg_market",
+      "path": "assets/img/bg_market.png",
+      "hasAlpha": false
+    },
+    {
+      "name": "bg_sewing",
+      "path": "assets/img/bg_sewing.png",
+      "hasAlpha": false
+    },
+    {
+      "name": "bg_works",
+      "path": "assets/img/bg_works.png",
+      "hasAlpha": false
+    },
+    {
+      "name": "bg_clock",
+      "path": "assets/img/bg_clock.png",
+      "hasAlpha": false
+    },
+    {
+      "name": "bg_tent",
+      "path": "assets/img/bg_tent.png",
+      "hasAlpha": false
+    },
+    {
+      "name": "bg_summit",
+      "path": "assets/img/bg_summit.png",
+      "hasAlpha": false
+    },
+    {
+      "name": "bg_mist",
+      "path": "assets/img/bg_mist.png",
+      "hasAlpha": false
+    }
+  ],
+  "// glyphs": "起動時に焼く字。auto=出た字から順に焼く / used=ソースとアセットにある字を先に焼く / all=フォントの全字",
+  "glyphs": "auto",
+  "fonts": [
+    {
+      "name": "default",
+      "path": "assets/PixelMplus10-Regular.ttf",
+      "fontSize": 10.0,
+      "antialias": false
+    }
+  ],
+  "sounds": [
+    {
+      "name": "se_blip",
+      "path": "atelier/sfx/se_blip.wav",
+      "looping": false
+    },
+    {
+      "name": "se_ok",
+      "path": "atelier/sfx/se_ok.wav",
+      "looping": false
+    },
+    {
+      "name": "bgm_title",
+      "path": "atelier/bgm/bgm_title.wav",
+      "looping": true
+    },
+    {
+      "name": "bgm_talk",
+      "path": "atelier/bgm/bgm_talk.wav",
+      "looping": true
+    },
+    {
+      "name": "bgm_field",
+      "path": "atelier/bgm/bgm_field.wav",
+      "looping": true
+    },
+    {
+      "name": "bgm_rival",
+      "path": "atelier/bgm/bgm_rival.wav",
+      "looping": true
+    },
+    {
+      "name": "bgm_final",
+      "path": "atelier/bgm/bgm_final.wav",
+      "looping": true
+    },
+    {
+      "name": "bgm_calm",
+      "path": "atelier/bgm/bgm_calm.wav",
+      "looping": true
+    },
+    {
+      "name": "se_no",
+      "path": "atelier/sfx/se_no.wav",
+      "looping": false
+    },
+    {
+      "name": "se_move",
+      "path": "atelier/sfx/se_move.wav",
+      "looping": false
+    },
+    {
+      "name": "se_spin",
+      "path": "atelier/sfx/se_spin.wav",
+      "looping": false
+    },
+    {
+      "name": "se_land",
+      "path": "atelier/sfx/se_land.wav",
+      "looping": false
+    },
+    {
+      "name": "se_chain1",
+      "path": "atelier/sfx/se_chain1.wav",
+      "looping": false
+    },
+    {
+      "name": "se_chain2",
+      "path": "atelier/sfx/se_chain2.wav",
+      "looping": false
+    },
+    {
+      "name": "se_chain3",
+      "path": "atelier/sfx/se_chain3.wav",
+      "looping": false
+    },
+    {
+      "name": "se_chain4",
+      "path": "atelier/sfx/se_chain4.wav",
+      "looping": false
+    },
+    {
+      "name": "se_chain5",
+      "path": "atelier/sfx/se_chain5.wav",
+      "looping": false
+    },
+    {
+      "name": "se_burst",
+      "path": "atelier/sfx/se_burst.wav",
+      "looping": false
+    },
+    {
+      "name": "se_shot",
+      "path": "atelier/sfx/se_shot.wav",
+      "looping": false
+    },
+    {
+      "name": "se_rain",
+      "path": "atelier/sfx/se_rain.wav",
+      "looping": false
+    },
+    {
+      "name": "se_trick",
+      "path": "atelier/sfx/se_trick.wav",
+      "looping": false
+    },
+    {
+      "name": "se_clear",
+      "path": "atelier/sfx/se_clear.wav",
+      "looping": false
+    },
+    {
+      "name": "se_lose",
+      "path": "atelier/sfx/se_lose.wav",
+      "looping": false
+    },
+    {
+      "name": "se_win",
+      "path": "atelier/sfx/se_win.wav",
+      "looping": false
+    },
+    {
+      "name": "se_count",
+      "path": "atelier/sfx/se_count.wav",
+      "looping": false
+    },
+    {
+      "name": "se_go",
+      "path": "atelier/sfx/se_go.wav",
+      "looping": false
+    }
+  ],
+  "// shots": "render の場面の名前（source of truth は Shots.names。ここは bin/fge render の使い方に出す写し）。場面を足したら Shots.names と一緒にここも足す",
+  "shots": [
+    "title",
+    "choose_story",
+    "choose_free",
+    "choose_first",
+    "levels",
+    "talk",
+    "talk_foe",
+    "ready",
+    "duel",
+    "chain",
+    "trick",
+    "dark",
+    "halt",
+    "versus",
+    "solo",
+    "lesson",
+    "problem",
+    "problems",
+    "records",
+    "won",
+    "lost",
+    "paused",
+    "ending",
+    "quit"
+  ],
+  "// tasks": "ゲーム固有の作業（bin/fge task <名前> [K=V…]・Makefile に別名があれば make <名前> も）。entry はヘッドレスの入口・cmd はコマンドの並び・env は K=V の既定",
+  "tasks": {
+    "doc-schema": {
+      "entry": "DocSchemas.write",
+      "about": "欄の宣言（DocSpec）で読む Doc の schema（assets/*.schema.json）を spec の出力で書き直す"
+    },
+    "catalog": {
+      "entry": "CatalogBook.write",
+      "about": "ゲームのカタログ（部品・ルール・敵・道具の名前と絵）を書く。流すのは bin/fge catalog build"
+    },
+    "strength": {
+      "entry": "Strength.play",
+      "about": "お話の 8 人の強さを、腕前の違う 3 人の代わりに戦わせて測る"
+    }
+  },
+  "// precommit": "pre-commit で流す物の名前（tasks の名前か engine の検査の名前）",
+  "precommit": [
+    "lint-flixlint"
+  ],
+  "editor": {
+    "resources": [
+      {
+        "id": "game",
+        "pattern": "assets/kekkai_rensa.game.json",
+        "title": "遊びの調整値と文言",
+        "schema": "assets/game.schema.json",
+        "role": "tuning"
+      },
+      {
+        "id": "duel",
+        "pattern": "assets/kekkai.duel.json",
+        "title": "速さ・人・台詞・相手の強さ・れんさ問題",
+        "role": "tuning",
+        "schema": "assets/duel.schema.json"
+      },
+      {
+        "id": "words",
+        "pattern": "assets/words.data.json",
+        "title": "画面の言葉",
+        "role": "tuning",
+        "schema": "assets/words.schema.json"
+      },
+      {
+        "id": "theme",
+        "pattern": "assets/kekkai_rensa.theme.json",
+        "title": "見本の基本色",
+        "schema": "assets/theme.schema.json",
+        "role": "material"
+      },
+      {
+        "id": "keys",
+        "pattern": "assets/player.keys.json",
+        "title": "キー割り当て（どのキーで動かすか）",
+        "schema": "assets/keys.schema.json",
+        "role": "tuning"
+      },
+      {
+        "id": "scenes",
+        "pattern": "assets/*.scenes.json",
+        "title": "場面の説明（ギャラリーに出る題と一言）",
+        "schema": "assets/scenes.schema.json",
+        "role": "tuning"
+      },
+      {
+        "id": "project",
+        "pattern": "project.json",
+        "schema": "project.schema.json",
+        "title": "ゲームの題・画面",
+        "role": "tuning"
+      }
+    ],
+    "live": {
+      "gameKeys": [],
+      "events": {
+        "move:start": {
+          "icon": "▶",
+          "label": "移動入力開始"
+        },
+        "move:stop": {
+          "icon": "■",
+          "label": "移動入力終了"
+        },
+        "action": {
+          "icon": "⚡",
+          "label": "アクション"
+        },
+        "clear": {
+          "icon": "🏆",
+          "label": "クリア",
+          "tone": "success"
+        },
+        "miss": {
+          "icon": "💀",
+          "label": "ミス",
+          "tone": "danger"
+        }
+      },
+      "objects": {
+        "sprite": {
+          "label": "スプライト",
+          "doc": "game",
+          "tab": "game"
+        },
+        "text": {
+          "label": "HUD / テキスト",
+          "doc": "game",
+          "tab": "text"
+        }
+      }
+    }
+  },
+  "web": {
+    "keysDoc": "assets/player.keys.json",
+    "virtualPad": {
+      "buttons": [
+        {
+          "label": "左",
+          "action": "left",
+          "size": 46,
+          "anchor": "BottomLeft",
+          "offset": {
+            "x": 28,
+            "y": 72
+          },
+          "visible": false
+        },
+        {
+          "label": "右",
+          "action": "right",
+          "size": 46,
+          "anchor": "BottomLeft",
+          "offset": {
+            "x": 78,
+            "y": 72
+          },
+          "visible": false
+        },
+        {
+          "label": "下",
+          "action": "down",
+          "size": 46,
+          "anchor": "BottomLeft",
+          "offset": {
+            "x": 53,
+            "y": 27
+          },
+          "visible": false
+        },
+        {
+          "label": "回す",
+          "action": "spin",
+          "size": 60,
+          "anchor": "BottomRight",
+          "offset": {
+            "x": 40,
+            "y": 68
+          },
+          "visible": false
+        }
+      ],
+      "presets": {
+        "duo": {
+          "buttons": [
+            {
+              "label": "←",
+              "action": "aLeft",
+              "size": 42,
+              "anchor": "BottomLeft",
+              "offset": {
+                "x": 27,
+                "y": 64
+              },
+              "visible": false
+            },
+            {
+              "label": "→",
+              "action": "aRight",
+              "size": 42,
+              "anchor": "BottomLeft",
+              "offset": {
+                "x": 77,
+                "y": 64
+              },
+              "visible": false
+            },
+            {
+              "label": "→",
+              "action": "bRight",
+              "size": 42,
+              "anchor": "BottomRight",
+              "offset": {
+                "x": 27,
+                "y": 64
+              },
+              "visible": false
+            },
+            {
+              "label": "←",
+              "action": "bLeft",
+              "size": 42,
+              "anchor": "BottomRight",
+              "offset": {
+                "x": 77,
+                "y": 64
+              },
+              "visible": false
+            }
+          ]
+        },
+        "none": {
+          "buttons": [
+            {
+              "label": "次へ",
+              "action": "next",
+              "size": 1,
+              "anchor": "TopRight",
+              "offset": {
+                "x": 1,
+                "y": 1
+              },
+              "visible": false
+            }
+          ]
+        }
+      }
+    },
+    "deferred": [
+      "atelier/bgm/bgm_title.wav",
+      "atelier/bgm/bgm_talk.wav",
+      "atelier/bgm/bgm_field.wav",
+      "atelier/bgm/bgm_calm.wav",
+      "atelier/bgm/bgm_rival.wav",
+      "atelier/bgm/bgm_final.wav",
+      "assets/img/bg_snow.png",
+      "assets/img/bg_market.png",
+      "assets/img/bg_sewing.png",
+      "assets/img/bg_works.png",
+      "assets/img/bg_clock.png",
+      "assets/img/bg_tent.png",
+      "assets/img/bg_summit.png",
+      "assets/img/bg_mist.png"
+    ],
+    "compress": {
+      "fontAtlasScale": 1,
+      "losslessImages": [
+        {
+          "glob": "assets/img/balls.png",
+          "why": "小さいドット絵。劣化ありだとふちの紺がにじむ"
+        }
+      ]
+    },
+    "appIcon": "art/src/app_icon.png",
+    "orientation": "landscape",
+    "startPrompt": "スマホは 横向きが おすすめ ・ タップで はじめる",
+    "splash": {
+      "afterTap": "none"
+    }
+  }
+}

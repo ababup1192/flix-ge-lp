@@ -1,0 +1,151 @@
+{
+  "version": 1,
+  "title": "場面の説明",
+  "note": "描き出しの場面（make render SHOT=<name>・make render-all）の説明。name は Shots.names() の名前とそろえる。ここを直すと Studio のギャラリーのカードの題と一言が変わる（絵そのものは変わらない）。",
+  "rows": [
+    {
+      "name": "title",
+      "title": "題名",
+      "desc": "題名。",
+      "tags": []
+    },
+    {
+      "name": "choose_story",
+      "title": "お話の人を選ぶ",
+      "desc": "お話の人を選ぶ。",
+      "tags": []
+    },
+    {
+      "name": "choose_free",
+      "title": "相手を選ぶ",
+      "desc": "相手を選ぶ。",
+      "tags": []
+    },
+    {
+      "name": "choose_first",
+      "title": "初めの、ふたりの人の選び",
+      "desc": "初めの、ふたりの人の選び。",
+      "tags": []
+    },
+    {
+      "name": "levels",
+      "title": "強さを選ぶ",
+      "desc": "強さを選ぶ。",
+      "tags": []
+    },
+    {
+      "name": "talk",
+      "title": "自分の台詞",
+      "desc": "自分の台詞。",
+      "tags": []
+    },
+    {
+      "name": "talk_foe",
+      "title": "相手の台詞",
+      "desc": "相手の台詞。",
+      "tags": []
+    },
+    {
+      "name": "ready",
+      "title": "始まりの合図",
+      "desc": "始まりの合図。",
+      "tags": []
+    },
+    {
+      "name": "duel",
+      "title": "勝負の途中",
+      "desc": "勝負の途中。",
+      "tags": []
+    },
+    {
+      "name": "chain",
+      "title": "2 連鎖",
+      "desc": "2 連鎖。",
+      "tags": []
+    },
+    {
+      "name": "trick",
+      "title": "技の絵",
+      "desc": "技の絵。",
+      "tags": []
+    },
+    {
+      "name": "dark",
+      "title": "夜のとばりの中",
+      "desc": "夜のとばりの中。",
+      "tags": []
+    },
+    {
+      "name": "halt",
+      "title": "止められた所",
+      "desc": "止められた所。",
+      "tags": []
+    },
+    {
+      "name": "versus",
+      "title": "ふたりの勝負",
+      "desc": "ふたりの勝負。",
+      "tags": []
+    },
+    {
+      "name": "solo",
+      "title": "ひとりの遊び",
+      "desc": "ひとりの遊び。",
+      "tags": []
+    },
+    {
+      "name": "lesson",
+      "title": "遊び方の 1 つ目",
+      "desc": "遊び方の 1 つ目。",
+      "tags": []
+    },
+    {
+      "name": "problem",
+      "title": "れんさ問題",
+      "desc": "れんさ問題。",
+      "tags": []
+    },
+    {
+      "name": "problems",
+      "title": "れんさ問題の一覧",
+      "desc": "れんさ問題の一覧。",
+      "tags": []
+    },
+    {
+      "name": "records",
+      "title": "記録",
+      "desc": "記録。",
+      "tags": []
+    },
+    {
+      "name": "won",
+      "title": "勝った後",
+      "desc": "勝った後。",
+      "tags": []
+    },
+    {
+      "name": "lost",
+      "title": "負けた後",
+      "desc": "負けた後。",
+      "tags": []
+    },
+    {
+      "name": "paused",
+      "title": "一時停止",
+      "desc": "一時停止。",
+      "tags": []
+    },
+    {
+      "name": "ending",
+      "title": "お話の終わり",
+      "desc": "お話の終わり。",
+      "tags": []
+    },
+    {
+      "name": "quit",
+      "title": "終了の確認",
+      "desc": "終了の確認。",
+      "tags": []
+    }
+  ]
+}
