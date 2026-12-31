@@ -281,6 +281,11 @@
       "name": "acts",
       "path": "assets/img/acts.png",
       "hasAlpha": true
+    },
+    {
+      "name": "critters",
+      "path": "assets/img/critters.png",
+      "hasAlpha": true
     }
   ],
   "// glyphs": "起動時に焼く字。auto=出た字から順に焼く / used=ソースとアセットにある字を先に焼く / all=フォントの全字",
@@ -668,6 +673,7 @@
       "assets/img/scenery.png",
       "assets/img/folk.png",
       "assets/img/acts.png",
+      "assets/img/critters.png",
       "assets/img/marisa.png",
       "assets/img/props.png",
       "assets/img/crops.png",
@@ -777,6 +783,10 @@
         },
         {
           "glob": "assets/img/acts.png",
+          "why": "小さいドット絵。劣化ありだと細い線の赤と橙がくすむ"
+        },
+        {
+          "glob": "assets/img/critters.png",
           "why": "小さいドット絵。劣化ありだと細い線の赤と橙がくすむ"
         }
       ]

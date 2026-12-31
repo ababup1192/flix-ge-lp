@@ -65,7 +65,8 @@
   "assets/img/chips.png",
   "assets/img/scenery.png",
   "assets/img/folk.png",
-  "assets/img/acts.png"
+  "assets/img/acts.png",
+  "assets/img/critters.png"
  ],
  "sounds": [
   {
@@ -285,6 +286,7 @@
   "assets/img/bg_title.png": "assets/img/bg_title.webp",
   "assets/img/blocks.png": "assets/img/blocks.webp",
   "assets/img/cart.png": "assets/img/cart.webp",
+  "assets/img/critters.png": "assets/img/critters.webp",
   "assets/img/crops.png": "assets/img/crops.webp",
   "assets/img/film_cast.png": "assets/img/film_cast.webp",
   "assets/img/film_cave.png": "assets/img/film_cave.webp",
@@ -406,12 +408,20 @@
    "arrivalSeconds": 16.56
   },
   {
+   "path": "assets/img/critters.png",
+   "bytes": 17024,
+   "names": [
+    "critters"
+   ],
+   "arrivalSeconds": 16.721
+  },
+  {
    "path": "assets/img/marisa.png",
    "bytes": 39944,
    "names": [
     "marisa"
    ],
-   "arrivalSeconds": 16.835
+   "arrivalSeconds": 16.995
   },
   {
    "path": "assets/img/props.png",
@@ -419,7 +429,7 @@
    "names": [
     "props"
    ],
-   "arrivalSeconds": 17.075
+   "arrivalSeconds": 17.235
   },
   {
    "path": "assets/img/crops.png",
@@ -427,7 +437,7 @@
    "names": [
     "crops"
    ],
-   "arrivalSeconds": 17.232
+   "arrivalSeconds": 17.392
   },
   {
    "path": "assets/img/portraits.png",
@@ -435,7 +445,7 @@
    "names": [
     "portraits"
    ],
-   "arrivalSeconds": 17.643
+   "arrivalSeconds": 17.803
   },
   {
    "path": "assets/img/tiles.png",
@@ -443,7 +453,7 @@
    "names": [
     "tiles"
    ],
-   "arrivalSeconds": 17.72
+   "arrivalSeconds": 17.88
   },
   {
    "path": "atelier/bgm/bgm_farm.wav",
@@ -451,7 +461,7 @@
    "names": [
     "bgm_farm"
    ],
-   "arrivalSeconds": 20.167
+   "arrivalSeconds": 20.328
   },
   {
    "path": "assets/img/ice.png",
@@ -459,7 +469,7 @@
    "names": [
     "ice"
    ],
-   "arrivalSeconds": 20.376
+   "arrivalSeconds": 20.536
   },
   {
    "path": "assets/img/ores.png",
@@ -467,7 +477,7 @@
    "names": [
     "ores"
    ],
-   "arrivalSeconds": 20.512
+   "arrivalSeconds": 20.673
   },
   {
    "path": "assets/img/blocks.png",
@@ -475,7 +485,7 @@
    "names": [
     "blocks"
    ],
-   "arrivalSeconds": 20.692
+   "arrivalSeconds": 20.852
   },
   {
    "path": "assets/img/foes.png",
@@ -483,7 +493,7 @@
    "names": [
     "foes"
    ],
-   "arrivalSeconds": 20.967
+   "arrivalSeconds": 21.127
   },
   {
    "path": "atelier/bgm/bgm_village.wav",
@@ -491,7 +501,7 @@
    "names": [
     "bgm_village"
    ],
-   "arrivalSeconds": 23.143
+   "arrivalSeconds": 23.303
   },
   {
    "path": "atelier/bgm/bgm_mine.wav",
@@ -499,7 +509,7 @@
    "names": [
     "bgm_mine"
    ],
-   "arrivalSeconds": 26.743
+   "arrivalSeconds": 26.903
   },
   {
    "path": "atelier/bgm/bgm_duel.wav",
@@ -507,7 +517,7 @@
    "names": [
     "bgm_duel"
    ],
-   "arrivalSeconds": 29.445
+   "arrivalSeconds": 29.605
   },
   {
    "path": "assets/img/bg_frost.png",
@@ -515,7 +525,7 @@
    "names": [
     "bg_frost"
    ],
-   "arrivalSeconds": 29.676
+   "arrivalSeconds": 29.836
   },
   {
    "path": "assets/img/frost.png",
@@ -523,7 +533,7 @@
    "names": [
     "frost"
    ],
-   "arrivalSeconds": 30.083
+   "arrivalSeconds": 30.243
   },
   {
    "path": "atelier/bgm/bgm_cart.wav",
@@ -531,7 +541,7 @@
    "names": [
     "bgm_cart"
    ],
-   "arrivalSeconds": 31.792
+   "arrivalSeconds": 31.952
   },
   {
    "path": "assets/img/bg_cart.png",
@@ -539,7 +549,7 @@
    "names": [
     "bg_cart"
    ],
-   "arrivalSeconds": 31.986
+   "arrivalSeconds": 32.146
   },
   {
    "path": "assets/img/cart.png",
@@ -547,7 +557,7 @@
    "names": [
     "cart"
    ],
-   "arrivalSeconds": 32.281
+   "arrivalSeconds": 32.441
   },
   {
    "path": "assets/img/story_bloom.png",
@@ -555,7 +565,7 @@
    "names": [
     "story_bloom"
    ],
-   "arrivalSeconds": 32.738
+   "arrivalSeconds": 32.898
   },
   {
    "path": "assets/img/portraits_b.png",
@@ -563,7 +573,7 @@
    "names": [
     "portraits_b"
    ],
-   "arrivalSeconds": 32.99
+   "arrivalSeconds": 33.15
   },
   {
    "path": "assets/img/map.png",
@@ -571,7 +581,7 @@
    "names": [
     "map"
    ],
-   "arrivalSeconds": 33.416
+   "arrivalSeconds": 33.576
   },
   {
    "path": "atelier/bgm/bgm_shrine.wav",
@@ -579,7 +589,7 @@
    "names": [
     "bgm_shrine"
    ],
-   "arrivalSeconds": 36.844
+   "arrivalSeconds": 37.004
   },
   {
    "path": "assets/img/suika_s.png",
@@ -587,7 +597,7 @@
    "names": [
     "suika_s"
    ],
-   "arrivalSeconds": 36.961
+   "arrivalSeconds": 37.121
   },
   {
    "path": "atelier/bgm/bgm_mansion.wav",
@@ -595,7 +605,7 @@
    "names": [
     "bgm_mansion"
    ],
-   "arrivalSeconds": 39.076
+   "arrivalSeconds": 39.236
   },
   {
    "path": "assets/img/story_suika.png",
@@ -603,7 +613,7 @@
    "names": [
     "story_suika"
    ],
-   "arrivalSeconds": 39.509
+   "arrivalSeconds": 39.669
   },
   {
    "path": "assets/img/suika.png",
@@ -611,7 +621,7 @@
    "names": [
     "suika"
    ],
-   "arrivalSeconds": 39.754
+   "arrivalSeconds": 39.914
   },
   {
    "path": "atelier/bgm/bgm_oni.wav",
@@ -619,7 +629,7 @@
    "names": [
     "bgm_oni"
    ],
-   "arrivalSeconds": 41.373
+   "arrivalSeconds": 41.534
   }
  ],
  "splash": {
@@ -639,10 +649,10 @@
  },
  "wasmBrotli": "classes.wasm.br",
  "boot": {
-  "assets": 1180453,
-  "assetsWire": 1066824,
-  "wasm": 1389695,
-  "wasmWire": 1457966
+  "assets": 1183563,
+  "assetsWire": 1067177,
+  "wasm": 1402218,
+  "wasmWire": 1470489
  },
  "serviceWorker": true,
  "startupBudget": {
