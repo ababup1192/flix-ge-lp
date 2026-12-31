@@ -253,6 +253,11 @@
       "hasAlpha": true
     },
     {
+      "name": "portraits_sad",
+      "path": "assets/img/portraits_sad.png",
+      "hasAlpha": true
+    },
+    {
       "name": "suika",
       "path": "assets/img/suika.png",
       "hasAlpha": true
@@ -307,6 +312,41 @@
     {
       "name": "se_ok",
       "path": "atelier/sfx/se_ok.wav",
+      "looping": false
+    },
+    {
+      "name": "se_splash",
+      "path": "atelier/sfx/se_splash.wav",
+      "looping": false
+    },
+    {
+      "name": "se_sow",
+      "path": "atelier/sfx/se_sow.wav",
+      "looping": false
+    },
+    {
+      "name": "se_weed",
+      "path": "atelier/sfx/se_weed.wav",
+      "looping": false
+    },
+    {
+      "name": "se_chop",
+      "path": "atelier/sfx/se_chop.wav",
+      "looping": false
+    },
+    {
+      "name": "se_place",
+      "path": "atelier/sfx/se_place.wav",
+      "looping": false
+    },
+    {
+      "name": "se_eat",
+      "path": "atelier/sfx/se_eat.wav",
+      "looping": false
+    },
+    {
+      "name": "se_fly",
+      "path": "atelier/sfx/se_fly.wav",
       "looping": false
     },
     {
@@ -616,7 +656,7 @@
     "keysDoc": "assets/player.keys.json",
     "virtualPad": {
       "stick": {
-        "size": 96,
+        "size": 84,
         "anchor": "BottomLeft",
         "offset": {
           "x": 62,
@@ -663,6 +703,32 @@
               "visible": false
             }
           ]
+        },
+        "calm": {
+          "buttons": [
+            {
+              "label": "する",
+              "action": "act",
+              "size": 1,
+              "anchor": "TopRight",
+              "offset": {
+                "x": 1,
+                "y": 1
+              },
+              "visible": false
+            },
+            {
+              "label": "持ち物",
+              "action": "bag",
+              "size": 34,
+              "anchor": "BottomRight",
+              "offset": {
+                "x": 103,
+                "y": 21
+              },
+              "visible": false
+            }
+          ]
         }
       }
     },
@@ -694,6 +760,7 @@
       "assets/img/cart.png",
       "assets/img/story_bloom.png",
       "assets/img/portraits_b.png",
+      "assets/img/portraits_sad.png",
       "assets/img/map.png",
       "atelier/bgm/bgm_shrine.wav",
       "assets/img/suika_s.png",
@@ -758,6 +825,10 @@
           "why": "小さいドット絵。劣化ありだと細い線の赤と橙がくすむ"
         },
         {
+          "glob": "assets/img/portraits_sad.png",
+          "why": "小さいドット絵。劣化ありだと細い線の赤と橙がくすむ"
+        },
+        {
           "glob": "assets/img/portraits_b.png",
           "why": "小さいドット絵。劣化ありだと細い線の赤と橙がくすむ"
         },
@@ -790,6 +861,9 @@
           "why": "小さいドット絵。劣化ありだと細い線の赤と橙がくすむ"
         }
       ]
-    }
+    },
+    "appIcon": "art/src/app_icon.png",
+    "orientation": "landscape",
+    "startPrompt": "スマホは 横向きが おすすめ ・ タップで はじめる"
   }
 }

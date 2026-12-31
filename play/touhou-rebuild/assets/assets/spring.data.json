@@ -2,7 +2,7 @@
   "title": "春の遊びの値",
   "note": "作物・持ち物・作り方・目標・人の表。crops: seed=種の値段 sell=売値 days=育つ日数 regrow=次に採れるまでの日数(0は1回だけ) count=1株の数 unlock=店に出る日。items: price=売値(種は買値) energy=食べて戻る元気。recipes: at=bench(作業台)/pot(大なべ)/nitori(にとり)。goals: 上から順に出る目標。people: x,y=立つ所(地図のpx)。",
   "tuning": {
-    "walkSpeed": 112.0,
+    "walkSpeed": 132.0,
     "daySeconds": 420.0,
     "startMoney": 60,
     "maxEnergy": 100,
@@ -357,7 +357,7 @@
       "name": "木の板",
       "price": 12,
       "energy": 0,
-      "desc": "おける。歩ける"
+      "desc": "畑の かざり。上を 歩ける"
     },
     "brick": {
       "name": "石の道",
@@ -381,10 +381,10 @@
       "name": "星の水まき",
       "price": 90,
       "energy": 0,
-      "desc": "毎朝まわりに水をまく"
+      "desc": "毎日まわりに水をまく"
     },
     "can": {
-      "name": "星の雨雲",
+      "name": "雨雲の じょうろ",
       "price": 0,
       "energy": 0,
       "desc": "1回で まわりの 9マスに 水を まける"
@@ -582,13 +582,13 @@
     {
       "stat": "talk_rinnosuke",
       "need": 1,
-      "text": "右の 道で 店の りんのすけへ",
+      "text": "右の 道の 先で りんのすけに 話そう",
       "reward": 20
     },
     {
       "stat": "talk_granny",
       "need": 1,
-      "text": "森の 右の 里で 花屋へ",
+      "text": "森の 右の 里で 花屋に 話そう",
       "reward": 20
     },
     {
@@ -600,7 +600,7 @@
     {
       "stat": "talk_reimu",
       "need": 1,
-      "text": "里の 赤い橋から 神社の れいむへ",
+      "text": "赤い橋の 先で れいむに 話そう",
       "reward": 30
     },
     {
@@ -634,6 +634,12 @@
       "reward": 30
     },
     {
+      "stat": "visit_ranch",
+      "need": 1,
+      "text": "左の 道から 大きな のうじょうへ",
+      "reward": 30
+    },
+    {
       "stat": "fish",
       "need": 1,
       "text": "下の 道から 湖で つろう",
@@ -648,7 +654,7 @@
     {
       "stat": "harvest",
       "need": 15,
-      "text": "花や 野菜を 15こ とって かけらを 出そう",
+      "text": "花や 野菜で かけらを 出そう",
       "reward": 0
     },
     {
@@ -684,7 +690,7 @@
     {
       "stat": "talk_patchouli",
       "need": 1,
-      "text": "扉の 中へ。図書館の パチュリーに 会おう",
+      "text": "図書館の パチュリーに 会おう",
       "reward": 0
     },
     {
@@ -718,6 +724,12 @@
       "reward": 100
     },
     {
+      "stat": "cook_daifuku",
+      "need": 1,
+      "text": "大なべで いちご大福を 作ろう",
+      "reward": 0
+    },
+    {
       "stat": "ask_remilia",
       "need": 1,
       "text": "レミリアに いちご大福を 渡そう",
@@ -732,7 +744,7 @@
     {
       "stat": "furnace",
       "need": 1,
-      "text": "香霖堂の『道具』で 八卦炉を 強く（鉄5 石炭5 500円）",
+      "text": "りんのすけの 店で 八卦炉を 強く",
       "reward": 50
     },
     {
@@ -778,6 +790,8 @@
       "place": "farm",
       "x": 432,
       "y": 160,
+      "party": { "x": 206, "y": 358 },
+      "festival": { "x": 414, "y": 322 },
       "likes": [
         "potato",
         "turnip",
@@ -836,8 +850,9 @@
     "cirno": {
       "name": "チルノ",
       "place": "lake",
-      "x": 262,
+      "x": 358,
       "y": 250,
+      "party": { "x": 562, "y": 394 },
       "likes": [
         "icefish",
         "strawberry",
@@ -884,8 +899,10 @@
     "mystia": {
       "name": "ミスティア",
       "place": "village",
-      "x": 780,
+      "x": 972,
       "y": 172,
+      "party": { "x": 616, "y": 476 },
+      "festival": { "x": 664, "y": 462 },
       "likes": [
         "trout",
         "catfish",
@@ -939,6 +956,7 @@
       "place": "farm",
       "x": 760,
       "y": 150,
+      "party": { "x": 940, "y": 310 },
       "likes": [
         "cucumber",
         "copper",
@@ -966,7 +984,7 @@
         "item": "cucumber",
         "count": 2,
         "text": [
-          "[しょんぼり]きゅうりが 無くて、力が 出ない… 2本 ちょうだい！"
+          "[しょんぼり]きゅうりが 1本しか 無くて、力が 出ない… 2本 ちょうだい！"
         ],
         "thanks": [
           "[♪]シャキシャキ！ 元気が 出た！ お礼に、これを あげるよ"
@@ -1001,8 +1019,9 @@
     "reimu": {
       "name": "博麗 霊夢（れいむ）",
       "place": "shrine",
-      "x": 480,
+      "x": 600,
       "y": 244,
+      "party": { "x": 480, "y": 268 },
       "likes": [
         "onigiri",
         "daifuku",
@@ -1057,8 +1076,10 @@
     "alice": {
       "name": "アリス",
       "place": "forest",
-      "x": 806,
+      "x": 1046,
       "y": 234,
+      "party": { "x": 648, "y": 246 },
+      "festival": { "x": 910, "y": 330 },
       "likes": [
         "amethyst",
         "strawberry",
@@ -1106,8 +1127,10 @@
     "keine": {
       "name": "慧音（けいね）先生",
       "place": "village",
-      "x": 498,
+      "x": 594,
       "y": 172,
+      "party": { "x": 286, "y": 356 },
+      "festival": { "x": 284, "y": 356 },
       "likes": [
         "bamboorice",
         "soup",
@@ -1149,7 +1172,9 @@
       "name": "大妖精（だいようせい）",
       "place": "lake",
       "x": 168,
-      "y": 330,
+      "y": 426,
+      "party": { "x": 662, "y": 402 },
+      "festival": { "x": 500, "y": 440 },
       "likes": [
         "rapeseed",
         "mushroom",
@@ -1207,6 +1232,7 @@
       "place": "forest",
       "x": 256,
       "y": 234,
+      "party": { "x": 352, "y": 330 },
       "likes": [
         "amethyst",
         "soup",
@@ -1251,6 +1277,7 @@
       "place": "farm",
       "x": 540,
       "y": 160,
+      "party": { "x": 810, "y": 226 },
       "likes": [
         "rapeseed",
         "strawberry",
@@ -1303,6 +1330,7 @@
       "place": "mine",
       "x": 360,
       "y": 226,
+      "party": { "x": 892, "y": 386 },
       "likes": [
         "smallfish",
         "trout",
@@ -1349,6 +1377,7 @@
       "place": "village",
       "x": 203,
       "y": 172,
+      "party": { "x": 500, "y": 352 },
       "likes": [
         "rapeseed",
         "mushroom",
@@ -1360,7 +1389,7 @@
         "毎日、新しい しゅるいの たねが ふえるよ。見て おいき"
       ],
       "lines": [
-        "野菜は 家の前の 箱で 売れるよ。里の者が 毎朝 とりに 行くからね",
+        "野菜は 家の前の 箱で 売れるよ。里の者が 毎日 とりに 行くからね",
         "料理に すると、もっと 高く 売れるよ",
         "[？]花屋の となりの 道具屋は、まりさちゃんの 生まれた 家だろう？ お父さんが 会いたがってたよ"
       ],
@@ -1388,8 +1417,9 @@
       "title": "ねむたい 門番",
       "name": "紅 美鈴（ほん めいりん）",
       "place": "mansion",
-      "x": 124,
+      "x": 220,
       "y": 284,
+      "party": { "x": 842, "y": 304 },
       "likes": [
         "soup",
         "bamboorice",
@@ -1403,7 +1433,7 @@
       ],
       "lines": [
         "花にも『気』が あるんですよ",
-        "朝の たいそう、いっしょに どうです？",
+        "あさの たいそう、いっしょに どうです？",
         "[ねむい]今日も あやしい 人は いません。…ふわあ",
         "お花見ですか？ 門番は 休めないので、毎年 へいの 上から 見て います"
       ],
@@ -1459,8 +1489,9 @@
       "title": "紅魔館の メイド長",
       "name": "十六夜 咲夜（さくや）",
       "place": "mansion",
-      "x": 600,
+      "x": 696,
       "y": 290,
+      "party": { "x": 742, "y": 336 },
       "likes": [
         "daifuku",
         "amethyst",
@@ -1511,6 +1542,7 @@
       "place": "library",
       "x": 204,
       "y": 250,
+      "party": { "x": 754, "y": 252 },
       "likes": [
         "potion",
         "amethyst",
@@ -1531,8 +1563,8 @@
       "friend": [
         "お花見？ …本を 持って いって いいなら、行くわ"
       ],
-      "present": "potion",
-      "presentCount": 3,
+      "present": "amethyst",
+      "presentCount": 2,
       "ask": {
         "item": "potion",
         "count": 1,
@@ -1554,7 +1586,7 @@
         {
           "stat": "ask_patchouli",
           "lines": [
-            "[♪]これなら 今夜は、朝まで 本が 読めそうだわ",
+            "[♪]これなら 今夜は、あさまで 本が 読めそうだわ",
             "[？]外の きりは、まほうじゃ ないわ。だれかが きりに ばけて いるのよ",
             "かりた 本は？ …お花見の 日までに 返しなさい"
           ]
@@ -1573,6 +1605,7 @@
       "place": "library",
       "x": 794,
       "y": 250,
+      "party": { "x": 690, "y": 324 },
       "likes": [
         "daifuku",
         "strawberry",
@@ -1640,8 +1673,9 @@
       "title": "小さな おにの 大行列",
       "name": "伊吹 萃香（すいか）",
       "place": "shrine",
-      "x": 480,
-      "y": 290,
+      "x": 600,
+      "y": 410,
+      "party": { "x": 566, "y": 280 },
       "likes": [
         "onigiri",
         "grilledfish",
