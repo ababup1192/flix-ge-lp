@@ -1,11 +1,13 @@
 <!doctype html><html lang=ja><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name=robots content=noindex><title>2台のせつぞくテスト</title>
-<style>body{font:17px/1.6 -apple-system,"Hiragino Sans",sans-serif;margin:0 auto;max-width:480px;padding:14px;background:#f6f3ea;color:#2a2640}h1{font-size:21px;margin:0 0 6px}button{font:inherit;font-weight:700;padding:13px 18px;border:0;border-radius:10px;background:#d8343a;color:#fff;width:100%;margin:8px 0}button.sub{background:#ddd6c4;color:#2a2640;font-weight:400;padding:8px}canvas.qr{width:100%;max-width:min(100%,60vh);display:block;margin:8px auto;image-rendering:pixelated}video{width:100%;border-radius:10px;background:#222}#big{font-size:20px;font-weight:700;padding:12px;border-radius:10px;background:#fff}#big.ok{background:#bfe8c4}#big.ng{background:#ffd3d0}pre{font-size:12px;white-space:pre-wrap;word-break:break-all;color:#665}textarea{font-size:16px;width:100%;box-sizing:border-box;height:60px}[hidden]{display:none}</style>
+<style>body{font:17px/1.6 -apple-system,"Hiragino Sans",sans-serif;margin:0 auto;max-width:480px;padding:14px;background:#f6f3ea;color:#2a2640}h1{font-size:21px;margin:0 0 6px}button{font:inherit;font-weight:700;padding:13px 18px;border:0;border-radius:10px;background:#d8343a;color:#fff;width:100%;margin:8px 0}button.sub{background:#ddd6c4;color:#2a2640;font-weight:400;padding:8px}canvas.qr{width:100%;max-width:min(100%,46vh);display:block;margin:8px auto;image-rendering:pixelated}video{width:100%;border-radius:10px;background:#222}#big{font-size:20px;font-weight:700;padding:12px;border-radius:10px;background:#fff}#big.ok{background:#bfe8c4}#big.ng{background:#ffd3d0}pre{font-size:12px;white-space:pre-wrap;word-break:break-all;color:#665}textarea{font-size:16px;width:100%;box-sizing:border-box;height:60px}[hidden]{display:none}</style>
 <h1>2台の せつぞくテスト</h1>
 <div id=big>1台目は「はじめる」を おしてください。2台とも 同じ Wi-Fi に つないでおきます。</div>
 <button id=start>はじめる（1台目）</button>
-<div id=show hidden><canvas class=qr id=q></canvas><button id=copy class=sub>カメラが使えない時：合言葉をコピー</button></div>
-<button id=scan hidden>2台目の QRコードを 読む</button>
-<video id=v playsinline muted hidden></video>
+<div id=show hidden><canvas class=qr id=q></canvas></div>
+<video id=v style="max-height:22vh;object-fit:cover" playsinline muted hidden></video>
+<button id=scan hidden>カメラを つける</button>
+<button id=copy hidden class=sub>カメラが使えない時：合言葉をコピー</button>
+<button id=again hidden>もう一度 はじめから</button>
 <div id=paste hidden><button class=sub id=pb>カメラが使えない時：合言葉をはりつけて つなぐ</button><textarea id=ta></textarea></div>
 <pre id=o></pre>
 <script src=qr.js></script>
@@ -18,24 +20,32 @@ function pack(sdp){const g=r=>sdp.match(r)[1].trim(),u=g(/a=ice-ufrag:(.*)/),p=g
 function unpack(code,setup){const a=[...un(code)],take=n=>{if(a.length<n)throw Error("合言葉が短い");return a.splice(0,n)},str=()=>{const s=String.fromCharCode(...take(take(1)[0]));if(!/^[\w+\/=-]+$/.test(s))throw Error("合言葉がちがう");return s},hx=x=>x.toString(16).padStart(2,"0"),u=str(),p=str(),f=take(32).map(x=>hx(x).toUpperCase()).join(":");let c="",n=0;
  while(a.length){const k=take(1)[0];if(k!=4&&k!=16)throw Error("合言葉がちがう");const h=take(k),[x,y]=take(2);c+=`a=candidate:${++n} 1 udp ${2122260223-n} ${k==4?h.join("."):h.map(hx).join("").replace(/(.{8})(.{4})(.{4})(.{4})(.{12})/,"$1-$2-$3-$4-$5")+".local"} ${x*256+y} typ host\r\n`}
  return `v=0\r\no=- 1 1 IN IP4 127.0.0.1\r\ns=-\r\nt=0 0\r\na=group:BUNDLE 0\r\nm=application 9 UDP/DTLS/SCTP webrtc-datachannel\r\nc=IN IP4 0.0.0.0\r\na=ice-ufrag:${u}\r\na=ice-pwd:${p}\r\na=fingerprint:sha-256 ${f}\r\na=setup:${setup}\r\na=mid:0\r\na=sctp-port:5000\r\n${c}`}
-const guest=location.hash.slice(1),kinds=s=>[...s.matchAll(/a=candidate:.*? (\S+) \d+ typ (\w+)/g)].map(m=>/local$/.test(m[1])?"かくした名前":/:/.test(m[1])?"IPv6":"IPv4").join("・");
+const hash=location.hash.slice(1),back=hash.startsWith("a.")?hash.slice(2):"",guest=back?"":hash,KEY="p2p-test-answer",kinds=s=>[...s.matchAll(/a=candidate:.*? (\S+) \d+ typ (\w+)/g)].map(m=>/local$/.test(m[1])?"かくした名前":/:/.test(m[1])?"IPv6":"IPv4").join("・");
 let pc,ch,code,stream,t0,timer,link;
 function draw(text){const m=QR.encode(text),s=8,c=$("q"),n=(QR.N+8)*s;c.width=c.height=n;const g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,n,n);g.fillStyle="#000";m.forEach((r,y)=>r.forEach((v,x)=>v&&g.fillRect((x+4)*s,(y+4)*s,s,s)))}
 function open(){pc=new RTCPeerConnection({iceServers:[]});ch=pc.createDataChannel("g",{negotiated:true,id:0});ch.binaryType="arraybuffer";
- pc.onconnectionstatechange=()=>{say("状態: "+pc.connectionState);if(pc.connectionState=="failed")big("つながりませんでした。2台が同じ Wi-Fi か たしかめてください。","ng");if(pc.connectionState=="disconnected")big("とちゅうで 切れました。","ng")};
- ch.onopen=()=>{clearTimeout(timer);$("show").hidden=$("scan").hidden=$("paste").hidden=true;big("つながりました！ 速さを はかっています…","ok");const rt=[];let n=0;
+ pc.onconnectionstatechange=()=>{say("状態: "+pc.connectionState);if(pc.connectionState=="failed")fail("つながりませんでした。");if(pc.connectionState=="disconnected")big("とちゅうで 切れました。","ng")};
+ ch.onopen=()=>{clearTimeout(timer);$("copy").hidden=$("again").hidden=$("show").hidden=$("scan").hidden=$("paste").hidden=true;big("つながりました！ 速さを はかっています…","ok");const rt=[];let n=0;
   ch.onmessage=e=>{const d=new Float64Array(e.data);if(d[0]==0){ch.send(new Float64Array([1,d[1]]));return}rt.push(performance.now()-d[1]);if(rt.length==300){rt.sort((a,b)=>a-b);const f=x=>x.toFixed(1)+"ミリ秒";big("つながりました！ 往復 "+f(rt[150]),"ok");say(`300回の往復: まん中 ${f(rt[150])} / おそい方の5% ${f(rt[285])} / 一番おそい ${f(rt[299])}`)}};
   const iv=setInterval(()=>{if(ch.readyState!="open")return clearInterval(iv);ch.send(new Float64Array([0,performance.now()]));if(++n==300)clearInterval(iv)},16)}}
 const gathered=()=>new Promise(r=>{if(pc.iceGatheringState=="complete")return r();pc.addEventListener("icegatheringstatechange",()=>pc.iceGatheringState=="complete"&&r());setTimeout(r,3000)});
 async function ready(){await gathered();const s=pc.localDescription.sdp;code=pack(s);say("自分の住所: "+(kinds(s)||"なし"));say("合言葉 "+code.length+"文字");if(!kinds(s))big("このブラウザは 同じ Wi-Fi の住所を 出してくれません。","ng")}
-async function host(){$("start").hidden=true;big("じゅんび中…");open();await pc.setLocalDescription(await pc.createOffer());await ready();link=location.href.split("#")[0]+"#"+code;draw(link);$("show").hidden=$("scan").hidden=$("paste").hidden=false;big("① 2台目の ふつうのカメラで、このQRコードを 読みます。② 2台目にも QRコードが 出たら、下の 赤いボタンを おします。")}
-async function join(){$("start").hidden=true;big("じゅんび中…");open();await pc.setRemoteDescription({type:"offer",sdp:unpack(guest,"actpass")});await pc.setLocalDescription(await pc.createAnswer());await ready();link=code;draw(code);$("show").hidden=false;big("このQRコードを、1台目の「2台目のQRコードを読む」で 読みます。この画面は とじないでください。")}
-async function accept(c){c=c.trim();const sdp=unpack(c,"active");stop();big("つないでいます…");$("show").hidden=true;await pc.setRemoteDescription({type:"answer",sdp});timer=setTimeout(()=>ch.readyState!="open"&&big("20秒 たっても つながりません。この Wi-Fi は 端末どうしの通信を 止めているかもしれません。","ng"),20000)}
+async function host(){$("start").hidden=true;big("カメラを 許可してください…");localStorage.removeItem(KEY);await camera();open();await pc.setLocalDescription(await pc.createOffer());await ready();link=location.href.split("#")[0]+"#"+code;draw(link);$("copy").hidden=$("show").hidden=$("paste").hidden=false;$("scan").hidden=!!stream;
+ big(stream?"① 2台目の ふつうのカメラで、下のQRコードを 読みます。② 2台目に出たQRコードに、この画面のまま このスマホを 向けます。（ボタンは おしません）":"カメラが 使えません。2台目の合言葉を コピーして送り、下に はりつけてください。",stream?"":"ng");if(stream)look();
+ // ふつうのカメラで読んで別のタブが開いた時は、そのタブが置いた合言葉を受け取る
+ setInterval(()=>{const c=localStorage.getItem(KEY);if(c&&pc.signalingState=="have-local-offer"){localStorage.removeItem(KEY);say("別のタブから 合言葉を 受け取りました");run(()=>accept(c))()}},500)}
+async function join(){$("start").hidden=true;big("じゅんび中…");open();await pc.setRemoteDescription({type:"offer",sdp:unpack(guest,"actpass")});await pc.setLocalDescription(await pc.createAnswer());await ready();link=location.href.split("#")[0]+"#a."+code;draw(link);$("copy").hidden=$("show").hidden=false;big("このQRコードを、1台目の画面の カメラに 見せてください。この画面は とじないでください。")}
+const strip=c=>c.trim().replace(/^.*#/,"").replace(/^a\./,"");
+async function accept(c){if(pc.signalingState!="have-local-offer"){say("合言葉は もう 受け取っています");return}
+ const sdp=unpack(strip(c),"active");$("copy").hidden=$("show").hidden=$("paste").hidden=$("scan").hidden=true;big("合言葉を 読みました。つないでいます…");await pc.setRemoteDescription({type:"answer",sdp});stop();timer=setTimeout(()=>ch.readyState!="open"&&fail("25秒 たっても つながりません。"),25000)}
 function stop(){if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;$("v").hidden=true}
-async function scan(){try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"environment",width:{ideal:1280},height:{ideal:720}}})}catch(e){say("カメラ: "+e.name);return big("カメラが 使えません。下の「はりつけて つなぐ」を 使ってください。","ng")}
- const v=$("v");v.srcObject=stream;v.hidden=false;await v.play();$("show").hidden=true;v.scrollIntoView();big("2台目の QRコードを 大きく うつしてください");const c=document.createElement("canvas"),g=c.getContext("2d",{willReadFrequently:true});
- const step=async()=>{if(!stream)return;if(v.videoWidth){const k=Math.min(1,960/Math.max(v.videoWidth,v.videoHeight));c.width=v.videoWidth*k;c.height=v.videoHeight*k;g.drawImage(v,0,0,c.width,c.height);const s=QR.decode(g.getImageData(0,0,c.width,c.height));if(s&&!s.includes("#")){try{await accept(s);return}catch(e){say(String(e))}}}setTimeout(step,60)};step()}
-const run=f=>()=>f().catch(e=>{say(e.name+": "+e.message);big("うまくいきませんでした。ページを 開き直してください。","ng")});
-$("start").onclick=run(host);$("scan").onclick=run(scan);$("pb").onclick=run(()=>accept($("ta").value));$("copy").onclick=run(async()=>{await navigator.clipboard.writeText(link);say("コピーしました")});
-say(navigator.userAgent.match(/iPhone|iPad|Android|Mac|Windows/)?.[0]+" / "+(navigator.userAgent.match(/(CriOS|Chrome|Version)\/[\d]+/)?.[0]||""));if(guest)run(join)();
+async function fail(why){clearTimeout(timer);let sent=0,got=0,pairs=0;try{(await pc.getStats()).forEach(x=>{if(x.type=="candidate-pair"){pairs++;sent+=x.requestsSent||0;got+=(x.responsesReceived||0)+(x.requestsReceived||0)}})}catch(e){}
+ say(`調べた道 ${pairs}本 / 送った ${sent}回 / 届いた ${got}回 / ${pc.iceConnectionState}`);big(why+(got?" 相手の声は 届いています。もう一度 ためしてください。":" 相手に まったく 届いていません。この Wi-Fi が 端末どうしの通信を 止めているかもしれません。"),"ng");$("again").hidden=false}
+async function camera(){try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"environment",width:{ideal:1280},height:{ideal:720}}});const v=$("v");v.srcObject=stream;v.hidden=false;await v.play()}catch(e){say("カメラ: "+e.name);stop()}}
+async function scan(){await camera();if(!stream)return big("カメラが 使えません。2台目の合言葉を コピーして送り、下に はりつけてください。","ng");$("scan").hidden=true;look()}
+function look(){const v=$("v"),c=document.createElement("canvas"),g=c.getContext("2d",{willReadFrequently:true});
+ const step=async()=>{if(!stream||pc.signalingState!="have-local-offer")return;if(v.videoWidth){const k=Math.min(1,960/Math.max(v.videoWidth,v.videoHeight));c.width=v.videoWidth*k;c.height=v.videoHeight*k;g.drawImage(v,0,0,c.width,c.height);const s=QR.decode(g.getImageData(0,0,c.width,c.height));if(s&&s.includes("#a.")){try{await accept(s);return}catch(e){say(String(e))}}}setTimeout(step,80)};step()}
+const run=f=>()=>f().catch(e=>{say(e.name+": "+e.message);big("うまくいきませんでした。","ng");$("again").hidden=false});
+$("start").onclick=run(host);$("scan").onclick=run(scan);$("again").onclick=()=>{location.href=location.href.split("#")[0]};$("pb").onclick=run(()=>accept($("ta").value));$("copy").onclick=run(async()=>{await navigator.clipboard.writeText(link);say("コピーしました")});
+say(navigator.userAgent.match(/iPhone|iPad|Android|Mac|Windows/)?.[0]+" / "+(navigator.userAgent.match(/(CriOS|Chrome|Version)\/[\d]+/)?.[0]||""));if(back){$("start").hidden=true;localStorage.setItem(KEY,back);big("合言葉を 受け取りました。このタブを とじて、さっきの「2台の せつぞくテスト」のタブに もどってください。","ok")}else if(guest)run(join)();
 </script></html>
