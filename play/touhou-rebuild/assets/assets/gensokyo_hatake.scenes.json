@@ -106,6 +106,54 @@
       "tags": []
     },
     {
+      "name": "act_hoe",
+      "title": "くわをふる",
+      "desc": "土をたがやす。",
+      "tags": []
+    },
+    {
+      "name": "act_can",
+      "title": "じょうろで水をやる",
+      "desc": "育てている所に水をやる。",
+      "tags": []
+    },
+    {
+      "name": "act_sow",
+      "title": "種をまく",
+      "desc": "たがやした所に種をまく。",
+      "tags": []
+    },
+    {
+      "name": "act_pick",
+      "title": "とった物をかかげる",
+      "desc": "育った野菜をとる。",
+      "tags": []
+    },
+    {
+      "name": "act_broom",
+      "title": "ほうきではらう",
+      "desc": "地下で敵をはらう。",
+      "tags": []
+    },
+    {
+      "name": "act_furnace",
+      "title": "八卦炉を使う",
+      "desc": "岩や切り株をこわす。",
+      "tags": []
+    },
+    {
+      "name": "act_eat",
+      "title": "おにぎりを食べる",
+      "desc": "食べ物を持ってボタンを押す。",
+      "tags": []
+    },
+    {
+      "name": "act_pray",
+      "title": "おいのりする",
+      "desc": "さいせん箱の前でボタンを押す。",
+      "tags": []
+    },
+    {
       "name": "walk_right",
       "title": "右へ歩く",
       "desc": "左のスティックを右へ倒す。",
