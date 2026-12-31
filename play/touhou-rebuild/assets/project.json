@@ -756,6 +756,7 @@
       "atelier/bgm/bgm_oni.wav"
     ],
     "compress": {
+      "fontAtlasScale": 1,
       "losslessImages": [
         { "glob": "assets/img/film_*.png", "why": "1 ドットの大きい、色数を決めた絵。劣化ありだとにじむ" },
         {
