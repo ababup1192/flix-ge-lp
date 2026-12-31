@@ -42,8 +42,6 @@
         {"kind": "cherry", "x": 416, "y": 106},
         {"kind": "cherry", "x": 1062, "y": 112},
         {"kind": "cherry", "x": 34, "y": 190},
-        {"kind": "purple_cap", "x": 318, "y": 114},
-        {"kind": "purple_cap", "x": 612, "y": 112},
         {"kind": "azalea", "x": 514, "y": 112},
         {"kind": "azalea", "x": 748, "y": 114},
         {"kind": "bush", "x": 262, "y": 112},
@@ -78,8 +76,6 @@
         {"kind": "flowers", "x": 470, "y": 550},
         {"kind": "flowers", "x": 560, "y": 554},
         {"kind": "flowers", "x": 810, "y": 552},
-        {"kind": "red_cap", "x": 650, "y": 554},
-        {"kind": "red_cap", "x": 130, "y": 550},
         {"kind": "tree", "x": 966, "y": 130},
         {"kind": "tree", "x": 1010, "y": 560},
         {"kind": "cherry", "x": 1030, "y": 150},
@@ -101,8 +97,7 @@
         {"kind": "flowers", "x": 60, "y": 470},
         {"kind": "flowers", "x": 110, "y": 520},
         {"kind": "flowers", "x": 900, "y": 560},
-        {"kind": "stones", "x": 70, "y": 430},
-        {"kind": "red_cap", "x": 40, "y": 540}
+        {"kind": "stones", "x": 70, "y": 430}
       ],
       "animals": [
         {"kind": "sparrow", "x": 640, "y": 146, "reach": 14},
@@ -904,7 +899,6 @@
         {"kind": "tree", "x": 34, "y": 560},
         {"kind": "tree", "x": 34, "y": 420},
         {"kind": "tree", "x": 1390, "y": 770},
-        {"kind": "red_cap", "x": 200, "y": 380},
         {"kind": "stone_lantern", "x": 1290, "y": 232}
       ],
       "animals": [
@@ -1170,15 +1164,8 @@
         {"kind": "roots", "x": 284, "y": 62},
         {"kind": "roots", "x": 438, "y": 62},
         {"kind": "roots", "x": 650, "y": 62},
-        {"kind": "cave_cap", "x": 64, "y": 104},
-        {"kind": "cave_cap", "x": 178, "y": 102},
-        {"kind": "cave_cap", "x": 318, "y": 100},
-        {"kind": "cave_cap", "x": 456, "y": 102},
-        {"kind": "cave_cap", "x": 652, "y": 104},
-        {"kind": "cave_cap", "x": 56, "y": 280},
-        {"kind": "cave_cap", "x": 664, "y": 286},
-        {"kind": "rubble", "x": 668, "y": 110},
-        {"kind": "old_crate", "x": 92, "y": 108}
+        {"kind": "rubble", "x": 668, "y": 97},
+        {"kind": "old_crate", "x": 92, "y": 97}
       ],
       "animals": []
     },
@@ -1203,18 +1190,12 @@
       "props": [
         {"kind": "mine_lamp", "x": 180, "y": 66},
         {"kind": "mine_lamp", "x": 540, "y": 66},
-        {"kind": "stalagmite", "x": 80, "y": 108},
-        {"kind": "stalagmite", "x": 250, "y": 102},
-        {"kind": "stalagmite", "x": 470, "y": 102},
-        {"kind": "stalagmite", "x": 640, "y": 110},
+        {"kind": "stalagmite", "x": 80, "y": 97},
+        {"kind": "stalagmite", "x": 250, "y": 97},
+        {"kind": "stalagmite", "x": 470, "y": 97},
+        {"kind": "stalagmite", "x": 640, "y": 97},
         {"kind": "stalagmite", "x": 34, "y": 200},
         {"kind": "stalagmite", "x": 690, "y": 240},
-        {"kind": "blue_crystal", "x": 140, "y": 104},
-        {"kind": "blue_crystal", "x": 590, "y": 104},
-        {"kind": "blue_crystal", "x": 300, "y": 98},
-        {"kind": "cave_cap", "x": 420, "y": 100},
-        {"kind": "cave_cap", "x": 60, "y": 284},
-        {"kind": "cave_cap", "x": 660, "y": 284},
         {"kind": "roots", "x": 110, "y": 60},
         {"kind": "roots", "x": 410, "y": 60},
         {"kind": "roots", "x": 620, "y": 60}
@@ -1240,22 +1221,14 @@
         "##############################"
       ],
       "props": [
-        {"kind": "blue_crystal", "x": 90, "y": 106},
-        {"kind": "blue_crystal", "x": 250, "y": 102},
-        {"kind": "blue_crystal", "x": 470, "y": 104},
-        {"kind": "blue_crystal", "x": 646, "y": 108},
-        {"kind": "blue_crystal", "x": 30, "y": 180},
-        {"kind": "blue_crystal", "x": 692, "y": 220},
-        {"kind": "violet_crystal", "x": 130, "y": 102},
-        {"kind": "violet_crystal", "x": 210, "y": 100},
-        {"kind": "violet_crystal", "x": 300, "y": 98},
-        {"kind": "violet_crystal", "x": 430, "y": 98},
-        {"kind": "violet_crystal", "x": 520, "y": 102},
-        {"kind": "violet_crystal", "x": 600, "y": 104},
-        {"kind": "violet_crystal", "x": 56, "y": 284},
-        {"kind": "violet_crystal", "x": 664, "y": 284},
-        {"kind": "stalagmite", "x": 170, "y": 102},
-        {"kind": "stalagmite", "x": 560, "y": 102}
+        {"kind": "stalagmite", "x": 170, "y": 97},
+        {"kind": "stalagmite", "x": 560, "y": 97},
+        {"kind": "stalagmite", "x": 90, "y": 97},
+        {"kind": "stalagmite", "x": 300, "y": 97},
+        {"kind": "stalagmite", "x": 430, "y": 97},
+        {"kind": "stalagmite", "x": 646, "y": 97},
+        {"kind": "stalagmite", "x": 30, "y": 190},
+        {"kind": "stalagmite", "x": 692, "y": 230}
       ],
       "animals": []
     },
@@ -1282,17 +1255,17 @@
         {"kind": "red_lanterns", "x": 270, "y": 64},
         {"kind": "red_lanterns", "x": 450, "y": 64},
         {"kind": "red_lanterns", "x": 570, "y": 64},
-        {"kind": "gate_post", "x": 90, "y": 106},
-        {"kind": "gate_post", "x": 210, "y": 104},
-        {"kind": "gate_post", "x": 510, "y": 104},
-        {"kind": "gate_post", "x": 630, "y": 106},
+        {"kind": "gate_post", "x": 90, "y": 97},
+        {"kind": "gate_post", "x": 210, "y": 97},
+        {"kind": "gate_post", "x": 510, "y": 97},
+        {"kind": "gate_post", "x": 630, "y": 97},
         {"kind": "timber", "x": 360, "y": 96},
-        {"kind": "rail_stop", "x": 300, "y": 102},
-        {"kind": "rail_stop", "x": 420, "y": 102},
+        {"kind": "rail_stop", "x": 300, "y": 97},
+        {"kind": "rail_stop", "x": 420, "y": 97},
         {"kind": "mine_lamp", "x": 56, "y": 70},
         {"kind": "mine_lamp", "x": 664, "y": 70},
-        {"kind": "rubble", "x": 60, "y": 110},
-        {"kind": "rubble", "x": 664, "y": 112}
+        {"kind": "rubble", "x": 60, "y": 97},
+        {"kind": "rubble", "x": 664, "y": 97}
       ],
       "animals": []
     }
