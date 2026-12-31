@@ -726,20 +726,21 @@
       }
     },
     "deferred": [
+      "assets/img/film_*.png",
+      "atelier/bgm/bgm_title.wav",
       "atelier/bgm/bgm_film.wav",
-      "assets/img/snow_map.png",
       "assets/img/chips.png",
+      "assets/img/marisa.png",
+      "assets/img/props.png",
+      "assets/img/tiles.png",
+      "assets/img/critters.png",
+      "assets/img/crops.png",
+      "assets/img/ice.png",
       "assets/img/scenery.png",
       "assets/img/folk.png",
       "assets/img/acts.png",
-      "assets/img/critters.png",
-      "assets/img/marisa.png",
-      "assets/img/props.png",
-      "assets/img/crops.png",
       "assets/img/portraits.png",
-      "assets/img/tiles.png",
       "atelier/bgm/bgm_farm.wav",
-      "assets/img/ice.png",
       "assets/img/ores.png",
       "assets/img/blocks.png",
       "assets/img/foes.png",
@@ -754,6 +755,7 @@
       "assets/img/story_bloom.png",
       "assets/img/portraits_b.png",
       "assets/img/portraits_sad.png",
+      "assets/img/snow_map.png",
       "assets/img/map.png",
       "atelier/bgm/bgm_shrine.wav",
       "assets/img/suika_s.png",
@@ -857,6 +859,61 @@
     },
     "appIcon": "art/src/app_icon.png",
     "orientation": "landscape",
-    "startPrompt": "スマホは 横向きが おすすめ ・ タップで はじめる"
+    "startPrompt": "スマホは 横向きが おすすめ ・ タップで はじめる",
+    "deferredPolicy": [
+      {
+        "match": "assets/img/film_*.png",
+        "onMissing": "wait",
+        "group": "film"
+      },
+      {
+        "match": "assets/img/chips.png",
+        "onMissing": "wait",
+        "group": "field"
+      },
+      {
+        "match": "assets/img/marisa.png",
+        "onMissing": "wait",
+        "group": "field"
+      },
+      {
+        "match": "assets/img/props.png",
+        "onMissing": "wait",
+        "group": "field"
+      },
+      {
+        "match": "assets/img/tiles.png",
+        "onMissing": "wait",
+        "group": "field"
+      },
+      {
+        "match": "assets/img/critters.png",
+        "onMissing": "wait",
+        "group": "field"
+      },
+      {
+        "match": "assets/img/crops.png",
+        "onMissing": "wait",
+        "group": "field"
+      },
+      {
+        "match": "assets/img/ice.png",
+        "onMissing": "wait",
+        "group": "field"
+      },
+      {
+        "match": "assets/img/scenery.png",
+        "onMissing": "wait",
+        "group": "field"
+      },
+      {
+        "match": "assets/img/folk.png",
+        "onMissing": "wait",
+        "group": "field"
+      }
+    ],
+    "splash": {
+      "afterTap": "none"
+    }
   }
 }
