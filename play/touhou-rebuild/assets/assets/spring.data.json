@@ -10,7 +10,8 @@
     "waterEnergy": 1,
     "clearEnergy": 3,
     "digEnergy": 1,
-    "bumpEnergy": 6
+    "bumpEnergy": 6,
+    "openGoals": 14
   },
   "crops": {
     "turnip": {
