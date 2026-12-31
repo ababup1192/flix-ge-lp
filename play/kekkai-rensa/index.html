@@ -140,8 +140,8 @@
   }
 </style>
 <meta name="apple-mobile-web-app-title" content="結界れんさ">
-<link rel="manifest" href="manifest.webmanifest?v=c9bb4a9468dd">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=c9bb4a9468dd">
+<link rel="manifest" href="manifest.webmanifest?v=dfa0ee229b1c">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=dfa0ee229b1c">
 <script>
 // fge-switches.js — 頁の旗の読み手。URL の ?fge=<語>,<語>,… と、道具が頁より先に入れる window.fgeDev と、前の鍵（?fps=1 など）を 1 つの形にする。
 // 書き出し（bin/fge export-web）が index.html の頭と sw.js に中身を埋める。字の決まりは docs/web-export.md の「頁の旗」。
@@ -277,7 +277,7 @@ function fgePageSwitches() {
 </script>
 <script>
 (function () {
-  var baked = "c9bb4a9468dd";
+  var baked = "dfa0ee229b1c";
   var preload = [["bundle.json", "fetch"], ["classes.wasm.br", "fetch"], ["wasm-gc-runtime.js", "script"], ["fge-web.js", "script"]];
   var warmed = "";
   function warm(v) {
@@ -332,6 +332,7 @@ function fgePageSwitches() {
   });
 })();
 </script>
+<script>(function(){var W=window.WebSocket;window.WebSocket=class extends W{constructor(u,p){if(p===undefined&&/\/mqtt$/.test(u))super(u,"mqtt");else super(u,p||[])}}})();</script>
 </head>
 <body>
 <canvas id="fge-canvas" tabindex="0"></canvas>

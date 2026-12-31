@@ -28,6 +28,48 @@
       "tags": []
     },
     {
+      "name": "devices",
+      "title": "1 台か 2 台か",
+      "desc": "ふたりの遊びを、1 台でするか 2 台でするかを選ぶ。",
+      "tags": []
+    },
+    {
+      "name": "room",
+      "title": "部屋の入口",
+      "desc": "部屋を作るか、番号を入れるかを選ぶ。",
+      "tags": []
+    },
+    {
+      "name": "room_number",
+      "title": "番号を出す",
+      "desc": "4 けたの番号を出して相手を待つ。",
+      "tags": []
+    },
+    {
+      "name": "room_typing",
+      "title": "番号を入れる",
+      "desc": "相手の番号を入れている途中。",
+      "tags": []
+    },
+    {
+      "name": "room_gone",
+      "title": "相手がいなくなった",
+      "desc": "つながりが切れた時の案内。",
+      "tags": []
+    },
+    {
+      "name": "online",
+      "title": "2 台の対戦",
+      "desc": "相手の声が少し聞こえない時の、2 台の対戦。",
+      "tags": []
+    },
+    {
+      "name": "online_paused",
+      "title": "2 台の対戦の窓",
+      "desc": "2 台の対戦で一時停止を押した所。相手は止まらない。",
+      "tags": []
+    },
+    {
       "name": "levels",
       "title": "強さを選ぶ",
       "desc": "強さを選ぶ。",
