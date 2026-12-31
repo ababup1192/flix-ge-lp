@@ -30,23 +30,33 @@ function open(){pc=new RTCPeerConnection({iceServers:[]});ch=pc.createDataChanne
   const iv=setInterval(()=>{if(ch.readyState!="open")return clearInterval(iv);ch.send(new Float64Array([0,performance.now()]));if(++n==300)clearInterval(iv)},16)}}
 const gathered=()=>new Promise(r=>{if(pc.iceGatheringState=="complete")return r();pc.addEventListener("icegatheringstatechange",()=>pc.iceGatheringState=="complete"&&r());setTimeout(r,3000)});
 async function ready(){await gathered();const s=pc.localDescription.sdp;code=pack(s);mine=kinds(s)||"なし";say("自分の住所: "+mine+net());watch();say("合言葉 "+code.length+"文字");if(!kinds(s))big("このブラウザは 同じ Wi-Fi の住所を 出してくれません。","ng")}
-async function host(){$("start").hidden=true;big("カメラを 許可してください…");localStorage.removeItem(KEY);await camera();open();await pc.setLocalDescription(await pc.createOffer());await ready();link=location.href.split("#")[0]+"#"+code;draw(link);$("copy").hidden=$("show").hidden=$("paste").hidden=false;$("scan").hidden=!!stream;
+// 近くの機器と通信する許可（Chrome だけ）。ページから聞く専用の命令は無く、近くの住所へ読みに行くと Chrome が聞く
+let near="";const nearState=async()=>{for(const name of ["local-network","local-network-access"])try{return (await navigator.permissions.query({name})).state}catch(e){}return ""};
+const ips=sdp=>[...new Set([...sdp.matchAll(/ (\d+\.\d+\.\d+\.\d+) \d+ typ host/g)].map(m=>m[1]))];
+async function askNear(list){near=await nearState();if(!near)return;say("近くの機器の許可: "+near);if(near!="prompt")return;
+ big("「近くの機器」や「ローカルネットワーク」の 許可の画面が 出たら、「許可」を おしてください…");
+ const to=[...new Set([...list,...list.map(x=>x.replace(/\d+$/,"1")),"192.168.0.1","192.168.1.1"])].slice(0,8),stop=new AbortController();
+ const all=Promise.allSettled(to.map(x=>fetch(`http://${x}/`,{mode:"no-cors",cache:"no-store",targetAddressSpace:"local",signal:stop.signal})));
+ // 答えが出るまで待つ。画面が出ないまま 12 秒たったら先へ進む
+ for(let i=0;i<24&&near=="prompt";i++){await new Promise(r=>setTimeout(r,500));near=await nearState();if(await Promise.race([all.then(()=>true),Promise.resolve(false)]))break}
+ near=await nearState();stop.abort();say("近くの機器の許可（聞いた後）: "+near)}
+async function host(){$("start").hidden=true;big("カメラを 許可してください…");localStorage.removeItem(KEY);await camera();open();await pc.setLocalDescription(await pc.createOffer());await ready();await askNear(ips(pc.localDescription.sdp));link=location.href.split("#")[0]+"#"+code;draw(link);$("copy").hidden=$("show").hidden=$("paste").hidden=false;$("scan").hidden=!!stream;
  big(stream?"① 2台目の ふつうのカメラで、下のQRコードを 読みます。② 2台目に出たQRコードに、この画面のまま このスマホを 向けます。（ボタンは おしません）":"カメラが 使えません。2台目の合言葉を コピーして送り、下に はりつけてください。",stream?"":"ng");if(stream)look();
  // ふつうのカメラで読んで別のタブが開いた時は、そのタブが置いた合言葉を受け取る
  setInterval(()=>{const c=localStorage.getItem(KEY);if(c&&pc.signalingState=="have-local-offer"){localStorage.removeItem(KEY);say("別のタブから 合言葉を 受け取りました");run(()=>accept(c))()}},500)}
-async function join(){$("start").hidden=true;big("じゅんび中…");open();const off=unpack(guest,"actpass");theirs=kinds(off);await pc.setRemoteDescription({type:"offer",sdp:off});await pc.setLocalDescription(await pc.createAnswer());await ready();link=location.href.split("#")[0]+"#a."+code;draw(link);$("copy").hidden=$("show").hidden=false;big("このQRコードを、1台目の画面の カメラに 見せてください。この画面は とじないでください。")}
+async function join(){$("start").hidden=true;big("じゅんび中…");open();const off=unpack(guest,"actpass");theirs=kinds(off);await askNear(ips(off));big("じゅんび中…");await pc.setRemoteDescription({type:"offer",sdp:off});await pc.setLocalDescription(await pc.createAnswer());await ready();link=location.href.split("#")[0]+"#a."+code;draw(link);$("copy").hidden=$("show").hidden=false;big("このQRコードを、1台目の画面の カメラに 見せてください。この画面は とじないでください。")}
 const strip=c=>c.trim().replace(/^.*#/,"").replace(/^a\./,"");
 async function accept(c){if(pc.signalingState!="have-local-offer"){say("合言葉は もう 受け取っています");return}
  const sdp=unpack(strip(c),"active");theirs=kinds(sdp);$("copy").hidden=$("show").hidden=$("paste").hidden=$("scan").hidden=true;big("合言葉を 読みました。つないでいます…");await pc.setRemoteDescription({type:"answer",sdp});stop();timer=setTimeout(()=>ch.readyState!="open"&&fail("25秒 たっても つながりません。"),25000)}
 function stop(){if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;$("v").hidden=true}
 // 失敗した後は記録が消えるので、つないでいる間に数えておく
 function watch(){const iv=setInterval(async()=>{if(pc.connectionState=="failed"||pc.connectionState=="connected")return clearInterval(iv);let a=0,b=0,c=0;try{(await pc.getStats()).forEach(x=>{if(x.type=="candidate-pair"){a++;b+=x.requestsSent||0;c+=(x.responsesReceived||0)+(x.requestsReceived||0)}})}catch(e){}seen={pairs:Math.max(a,seen.pairs),sent:Math.max(b,seen.sent),got:Math.max(c,seen.got)}},700)}
-function fail(why){clearTimeout(timer);const {pairs,sent,got}=seen;big(`${why}\n\n【しらべた結果】\n自分: ${mine}${net()}\n相手: ${theirs}\n道 ${pairs}本・送った ${sent}回・届いた ${got}回\n\n`+(got?"相手の声は 届いています。もう一度 ためしてください。":"相手から 何も 届きません。この Wi-Fi が スマホどうしの通信を 止めているようです。片方の テザリングに もう片方を つないで、ためしてください。"),"ng");$("again").hidden=false}
+function fail(why){clearTimeout(timer);const {pairs,sent,got}=seen;big(`${why}\n\n【しらべた結果】\n自分: ${mine}${net()}\n相手: ${theirs}\n道 ${pairs}本・送った ${sent}回・届いた ${got}回${near?"\n近くの機器の許可: "+near:""}\n\n`+(got?"相手の声は 届いています。もう一度 ためしてください。":/Android/.test(navigator.userAgent)?"相手から 何も 届きません。2台とも、スマホの「設定 → アプリ → Chrome → 権限 → 付近のデバイス」を「許可」にして、ためしてください。":"相手から 何も 届きません。Wi-Fi が スマホどうしの通信を 止めているか、スマホの許可が 足りないようです。"),"ng");$("again").hidden=false}
 async function camera(){try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"environment",width:{ideal:1280},height:{ideal:720}}});const v=$("v");v.srcObject=stream;v.hidden=false;await v.play()}catch(e){say("カメラ: "+e.name);stop()}}
 async function scan(){await camera();if(!stream)return big("カメラが 使えません。2台目の合言葉を コピーして送り、下に はりつけてください。","ng");$("scan").hidden=true;look()}
 function look(){const v=$("v"),c=document.createElement("canvas"),g=c.getContext("2d",{willReadFrequently:true});
  const step=async()=>{if(!stream||pc.signalingState!="have-local-offer")return;if(v.videoWidth){const k=Math.min(1,960/Math.max(v.videoWidth,v.videoHeight));c.width=v.videoWidth*k;c.height=v.videoHeight*k;g.drawImage(v,0,0,c.width,c.height);const s=QR.decode(g.getImageData(0,0,c.width,c.height));if(s&&s.includes("#a.")){try{await accept(s);return}catch(e){say(String(e))}}}setTimeout(step,80)};step()}
 const run=f=>()=>f().catch(e=>{say(e.name+": "+e.message);big("うまくいきませんでした。","ng");$("again").hidden=false});
 $("start").onclick=run(host);$("scan").onclick=run(scan);$("again").onclick=()=>{location.href=location.href.split("#")[0]};$("pb").onclick=run(()=>accept($("ta").value));$("copy").onclick=run(async()=>{await navigator.clipboard.writeText(link);say("コピーしました")});
-say(navigator.userAgent.match(/iPhone|iPad|Android|Mac|Windows/)?.[0]+" / "+(navigator.userAgent.match(/(CriOS|Chrome|Version)\/[\d]+/)?.[0]||""));if(back){$("start").hidden=true;localStorage.setItem(KEY,back);big("合言葉を 受け取りました。このタブを とじて、さっきの「2台の せつぞくテスト」のタブに もどってください。","ok")}else if(guest)run(join)();
+say(navigator.userAgent.match(/iPhone|iPad|Android|Mac|Windows/)?.[0]+" / "+(navigator.userAgent.match(/(CriOS|Chrome|Version)\/[\d]+/)?.[0]||""));if(back){$("start").hidden=true;localStorage.setItem(KEY,back);big("合言葉を 受け取りました。このタブを とじて、さっきの「2台の せつぞくテスト」のタブに もどってください。","ok")}else if(guest){$("start").textContent="つなぐ（2台目）";$("start").onclick=run(join);big("下の「つなぐ（2台目）」を おしてください。")}
 </script></html>
