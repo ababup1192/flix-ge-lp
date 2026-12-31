@@ -100,6 +100,12 @@
    "seconds": 0.1
   },
   {
+   "name": "se_swap",
+   "path": "atelier/sfx/se_swap.wav",
+   "looping": false,
+   "seconds": 0.2
+  },
+  {
    "name": "se_land",
    "path": "atelier/sfx/se_land.wav",
    "looping": false,
@@ -345,6 +351,7 @@
   "atelier/sfx/se_rain.wav": "atelier/sfx/se_rain.webm",
   "atelier/sfx/se_shot.wav": "atelier/sfx/se_shot.webm",
   "atelier/sfx/se_spin.wav": "atelier/sfx/se_spin.webm",
+  "atelier/sfx/se_swap.wav": "atelier/sfx/se_swap.webm",
   "atelier/sfx/se_trick.wav": "atelier/sfx/se_trick.webm",
   "atelier/sfx/se_win.wav": "atelier/sfx/se_win.webm",
   "font-atlas/default.fontatlas": "font-atlas/default.fontatlas.gz",
@@ -481,10 +488,10 @@
  },
  "wasmBrotli": "classes.wasm.br",
  "boot": {
-  "assets": 837276,
-  "assetsWire": 805843,
-  "wasm": 1263147,
-  "wasmWire": 1331418
+  "assets": 839979,
+  "assetsWire": 808085,
+  "wasm": 1269558,
+  "wasmWire": 1337829
  },
  "serviceWorker": true,
  "startupBudget": {

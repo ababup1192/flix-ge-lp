@@ -27,6 +27,10 @@
     "E",
     "C"
   ],
+  "hold": [
+    "LeftShift",
+    "V"
+  ],
   "next": [
     "Enter",
     "Space",
@@ -49,6 +53,9 @@
     "Q",
     "E"
   ],
+  "aHold": [
+    "F"
+  ],
   "bLeft": [
     "Left"
   ],
@@ -64,5 +71,8 @@
   "bTrick": [
     "Enter",
     "P"
+  ],
+  "bHold": [
+    "O"
   ]
 }

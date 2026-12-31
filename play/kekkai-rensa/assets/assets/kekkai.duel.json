@@ -109,7 +109,9 @@
    ],
    "win": [
     {"who": "cirno", "face": "beaten", "text": "うわーん！ あたい、さいきょうなのにー！"},
-    {"who": "cirno", "face": "calm", "text": "糸なら、くらーい 道の 方にも のびてたよ。"}
+    {"who": "cirno", "face": "calm", "text": "糸なら、くらーい 道の 方にも のびてたよ。"},
+    {"who": "cirno", "face": "calm", "text": "いい こと 教えて あげる！「ホールド」を おすと、今の 玉を しまって おけるよ。"},
+    {"who": "cirno", "face": "calm", "text": "次に おすと、しまった 玉と 入れかわるんだ！"}
    ]
   },
   {

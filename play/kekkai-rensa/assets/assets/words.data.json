@@ -84,6 +84,7 @@
     "troubleNoRoom": "その 番号の 部屋が 見つからないよ",
     "troubleFull": "その 部屋は もう いっぱいだよ",
     "troubleOld": "2台とも ページを 開き直してね",
-    "troubleGone": "相手が いなくなったよ"
+    "troubleGone": "相手が いなくなったよ",
+    "hold": "ホールド"
   }
 }

@@ -150,6 +150,11 @@
       "looping": false
     },
     {
+      "name": "se_swap",
+      "path": "atelier/sfx/se_swap.wav",
+      "looping": false
+    },
+    {
       "name": "se_land",
       "path": "atelier/sfx/se_land.wav",
       "looping": false
