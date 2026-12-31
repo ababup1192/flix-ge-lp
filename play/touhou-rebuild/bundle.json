@@ -277,7 +277,7 @@
    "anchor": "BottomLeft",
    "x": 62,
    "y": 60,
-   "size": 84,
+   "size": 96,
    "visible": false
   },
   "buttons": [
@@ -305,32 +305,6 @@
    }
   ],
   "presets": {
-   "calm": {
-    "buttons": [
-     {
-      "label": "する",
-      "code": "KeyJ",
-      "place": {
-       "anchor": "TopRight",
-       "x": 1,
-       "y": 1,
-       "size": 1,
-       "visible": false
-      }
-     },
-     {
-      "label": "持ち物",
-      "code": "KeyE",
-      "place": {
-       "anchor": "BottomRight",
-       "x": 103,
-       "y": 21,
-       "size": 34,
-       "visible": false
-      }
-     }
-    ]
-   },
    "none": {
     "buttons": [
      {
@@ -735,10 +709,10 @@
  },
  "wasmBrotli": "classes.wasm.br",
  "boot": {
-  "assets": 1272361,
-  "assetsWire": 1124203,
-  "wasm": 1429891,
-  "wasmWire": 1498162
+  "assets": 1271738,
+  "assetsWire": 1124162,
+  "wasm": 1432363,
+  "wasmWire": 1500634
  },
  "serviceWorker": true,
  "startupBudget": {

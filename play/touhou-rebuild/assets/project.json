@@ -656,7 +656,7 @@
     "keysDoc": "assets/player.keys.json",
     "virtualPad": {
       "stick": {
-        "size": 84,
+        "size": 96,
         "anchor": "BottomLeft",
         "offset": {
           "x": 62,
@@ -699,32 +699,6 @@
               "offset": {
                 "x": 1,
                 "y": 1
-              },
-              "visible": false
-            }
-          ]
-        },
-        "calm": {
-          "buttons": [
-            {
-              "label": "する",
-              "action": "act",
-              "size": 1,
-              "anchor": "TopRight",
-              "offset": {
-                "x": 1,
-                "y": 1
-              },
-              "visible": false
-            },
-            {
-              "label": "持ち物",
-              "action": "bag",
-              "size": 34,
-              "anchor": "BottomRight",
-              "offset": {
-                "x": 103,
-                "y": 21
               },
               "visible": false
             }
