@@ -1,0 +1,20 @@
+{
+  "chainMass": 24,
+  "clearBonus": 3000,
+  "fastest": 24,
+  "gravity": 11,
+  "hitStop": 0.09,
+  "ice": 34,
+  "keep": 0.82,
+  "perMass": 10,
+  "pull": 20,
+  "push": 0.07,
+  "ridge": 170,
+  "rushPower": 9,
+  "rushSnow": 34,
+  "rushTime": 60,
+  "sneezeHold": 0.22,
+  "sneezeNeed": 0.5,
+  "sneezeTime": 0.7,
+  "version": 1
+}

@@ -1,0 +1,327 @@
+{
+  "version": 1,
+  "agentDocs": {
+    "topics": [
+      "3d",
+      "3d-perf",
+      "web"
+    ]
+  },
+  "plugins": [
+    "save"
+  ],
+  "title": "ドサドサ雪おろし",
+  "designWidth": 540,
+  "designHeight": 960,
+  "windowWidth": 450,
+  "windowHeight": 800,
+  "clearColor": {
+    "r": 0.72,
+    "g": 0.86,
+    "b": 0.97
+  },
+  "maxDeltaTime": 0.05,
+  "textures": [],
+  "// glyphs": "起動時に焼く字。auto=出た字から順に焼く / used=ソースとアセットにある字を先に焼く / all=フォントの全字",
+  "glyphs": "auto",
+  "fonts": [
+    {
+      "name": "default",
+      "path": "assets/fonts/zenmarugothic-bold/ZenMaruGothic-Bold.ttf",
+      "fontSize": 48.0,
+      "antialias": true,
+      "license": "assets/fonts/zenmarugothic-bold/OFL.txt",
+      "licenseSha256": "2a20cf7ce1909d8ee1e949095d340f7d7656705f7c810a2d6faf56800ad0cb3d",
+      "source": "file",
+      "sha256": "fe24426b9c8b5523a0146a8235c8674eccf0493af354a53ec895c3596d9eb745",
+      "reason": "丸く太い字で、小学生にも読みやすくギャグの擬音にも合う",
+      "effectRange": 0.3
+    }
+  ],
+  "sounds": [
+    {
+      "name": "se_dosa1",
+      "path": "atelier/sfx/se_dosa1.wav",
+      "looping": false
+    },
+    {
+      "name": "se_dosa2",
+      "path": "atelier/sfx/se_dosa2.wav",
+      "looping": false
+    },
+    {
+      "name": "se_dosa3",
+      "path": "atelier/sfx/se_dosa3.wav",
+      "looping": false
+    },
+    {
+      "name": "se_dosa4",
+      "path": "atelier/sfx/se_dosa4.wav",
+      "looping": false
+    },
+    {
+      "name": "se_dosa5",
+      "path": "atelier/sfx/se_dosa5.wav",
+      "looping": false
+    },
+    {
+      "name": "se_chain1",
+      "path": "atelier/sfx/se_chain1.wav",
+      "looping": false
+    },
+    {
+      "name": "se_chain2",
+      "path": "atelier/sfx/se_chain2.wav",
+      "looping": false
+    },
+    {
+      "name": "se_chain3",
+      "path": "atelier/sfx/se_chain3.wav",
+      "looping": false
+    },
+    {
+      "name": "se_chain4",
+      "path": "atelier/sfx/se_chain4.wav",
+      "looping": false
+    },
+    {
+      "name": "se_chain5",
+      "path": "atelier/sfx/se_chain5.wav",
+      "looping": false
+    },
+    {
+      "name": "se_chain6",
+      "path": "atelier/sfx/se_chain6.wav",
+      "looping": false
+    },
+    {
+      "name": "se_chain7",
+      "path": "atelier/sfx/se_chain7.wav",
+      "looping": false
+    },
+    {
+      "name": "se_chain8",
+      "path": "atelier/sfx/se_chain8.wav",
+      "looping": false
+    },
+    {
+      "name": "se_cut",
+      "path": "atelier/sfx/se_cut.wav",
+      "looping": false
+    },
+    {
+      "name": "se_creak",
+      "path": "atelier/sfx/se_creak.wav",
+      "looping": false
+    },
+    {
+      "name": "se_slide",
+      "path": "atelier/sfx/se_slide.wav",
+      "looping": false
+    },
+    {
+      "name": "se_break",
+      "path": "atelier/sfx/se_break.wav",
+      "looping": false
+    },
+    {
+      "name": "se_ice",
+      "path": "atelier/sfx/se_ice.wav",
+      "looping": false
+    },
+    {
+      "name": "se_bounce",
+      "path": "atelier/sfx/se_bounce.wav",
+      "looping": false
+    },
+    {
+      "name": "se_stuck",
+      "path": "atelier/sfx/se_stuck.wav",
+      "looping": false
+    },
+    {
+      "name": "se_sneeze",
+      "path": "atelier/sfx/se_sneeze.wav",
+      "looping": false
+    },
+    {
+      "name": "se_horn",
+      "path": "atelier/sfx/se_horn.wav",
+      "looping": false
+    },
+    {
+      "name": "se_bonus",
+      "path": "atelier/sfx/se_bonus.wav",
+      "looping": false
+    },
+    {
+      "name": "se_bad",
+      "path": "atelier/sfx/se_bad.wav",
+      "looping": false
+    },
+    {
+      "name": "se_star",
+      "path": "atelier/sfx/se_star.wav",
+      "looping": false
+    },
+    {
+      "name": "se_fanfare",
+      "path": "atelier/sfx/se_fanfare.wav",
+      "looping": false
+    },
+    {
+      "name": "se_tap",
+      "path": "atelier/sfx/se_tap.wav",
+      "looping": false
+    },
+    {
+      "name": "se_ready",
+      "path": "atelier/sfx/se_ready.wav",
+      "looping": false
+    },
+    {
+      "name": "bgm_title",
+      "path": "atelier/bgm/bgm_title.wav",
+      "looping": true
+    },
+    {
+      "name": "bgm_play",
+      "path": "atelier/bgm/bgm_play.wav",
+      "looping": true
+    },
+    {
+      "name": "bgm_rush",
+      "path": "atelier/bgm/bgm_rush.wav",
+      "looping": true
+    }
+  ],
+  "// shots": "render の場面の名前（source of truth は Shots.names。ここは bin/fge render の使い方に出す写し）。場面を足したら Shots.names と一緒にここも足す",
+  "shots": [
+    "title",
+    "select",
+    "house1",
+    "cutting",
+    "slide",
+    "thud",
+    "talk",
+    "flat",
+    "side",
+    "low",
+    "folk",
+    "boss",
+    "kid",
+    "officer",
+    "surf",
+    "stuck",
+    "sneeze",
+    "ice",
+    "castle",
+    "rush",
+    "result",
+    "paused",
+    "quit"
+  ],
+  "// tasks": "ゲーム固有の作業（bin/fge task <名前> [K=V…]・Makefile に別名があれば make <名前> も）。entry はヘッドレスの入口・cmd はコマンドの並び・env は K=V の既定",
+  "tasks": {
+    "doc-schema": {
+      "entry": "DocSchemas.write",
+      "about": "欄の宣言（DocSpec）で読む Doc の schema（assets/*.schema.json）を spec の出力で書き直す"
+    },
+    "catalog": {
+      "entry": "CatalogBook.write",
+      "about": "ゲームのカタログ（部品・ルール・敵・道具の名前と絵）を書く。流すのは bin/fge catalog build"
+    },
+    "bot": {
+      "entry": "Bot.measure",
+      "about": "屋根 HOUSE（0 から）を TRIES 通りの遊び方で試して、点の幅を出す",
+      "env": {
+        "HOUSE": "0",
+        "TRIES": "60"
+      }
+    }
+  },
+  "// precommit": "pre-commit で流す物の名前（tasks の名前か engine の検査の名前）",
+  "precommit": [
+    "lint-flixlint"
+  ],
+  "editor": {
+    "live": {
+      "gameKeys": [],
+      "events": {},
+      "objects": {}
+    },
+    "resources": [
+      {
+        "id": "words",
+        "pattern": "assets/words.data.json",
+        "title": "画面の言葉",
+        "role": "tuning"
+      },
+      {
+        "id": "look",
+        "pattern": "assets/look.data.json",
+        "title": "見た目（太陽と影・空と霞・仕上げ）",
+        "role": "material",
+        "schema": "assets/look.schema.json"
+      },
+      {
+        "id": "feel",
+        "pattern": "assets/feel.data.json",
+        "title": "雪の手触りと点",
+        "role": "tuning",
+        "schema": "assets/feel.schema.json"
+      },
+      {
+        "id": "stages",
+        "pattern": "assets/stages.data.json",
+        "title": "屋根の表",
+        "role": "tuning"
+      },
+      {
+        "id": "keys",
+        "pattern": "assets/player.keys.json",
+        "title": "キー割り当て",
+        "role": "tuning",
+        "schema": "assets/keys.schema.json"
+      },
+      {
+        "id": "scenes",
+        "pattern": "assets/*.scenes.json",
+        "title": "場面の説明",
+        "role": "tuning",
+        "schema": "assets/scenes.schema.json"
+      },
+      {
+        "id": "project",
+        "pattern": "project.json",
+        "title": "ゲームの題・画面",
+        "role": "tuning",
+        "schema": "project.schema.json"
+      }
+    ]
+  },
+  "web": {
+    "keysDoc": "assets/player.keys.json",
+    "portraitDesign": {
+      "width": 540,
+      "minHeight": 960
+    },
+    "orientation": "any",
+    "appIcon": "art/app_icon.png",
+    "startPrompt": "たて向きで タップ！",
+    "startupBudget": {
+      "seconds": 120,
+      "why": "写真に近い 3D の人と家と雪を、始まる前に全部読む"
+    },
+    "splash": {
+      "afterTap": "none"
+    },
+    "deferred": [
+      "atelier/bgm/bgm_play.wav",
+      "atelier/bgm/bgm_rush.wav"
+    ]
+  },
+  "gltf": {
+    "vertexColors": true
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "version": 1,
+  "title": "場面の説明",
+  "note": "描き出しの場面（make render SHOT=<name>・make render-all）の説明。name は Shots.names() の名前とそろえる。ここを直すと Studio のギャラリーのカードの題と一言が変わる（絵そのものは変わらない）。",
+  "rows": [
+    {
+      "name": "title",
+      "title": "表紙",
+      "desc": "表紙。",
+      "tags": []
+    },
+    {
+      "name": "select",
+      "title": "屋根えらび",
+      "desc": "屋根えらび。",
+      "tags": []
+    },
+    {
+      "name": "house1",
+      "title": "1 軒目の始まり",
+      "desc": "1 軒目の始まり。",
+      "tags": []
+    },
+    {
+      "name": "cutting",
+      "title": "雪を切っている途中",
+      "desc": "雪を切っている途中。",
+      "tags": []
+    },
+    {
+      "name": "slide",
+      "title": "かたまりが滑り出した所",
+      "desc": "かたまりが滑り出した所。",
+      "tags": []
+    },
+    {
+      "name": "thud",
+      "title": "軒の下へ落ちた所",
+      "desc": "軒の下へ落ちた所。",
+      "tags": [
+        "顔"
+      ]
+    },
+    {
+      "name": "surf",
+      "title": "動く雪に乗った所",
+      "desc": "動く雪に乗った所。",
+      "tags": []
+    },
+    {
+      "name": "stuck",
+      "title": "頭から刺さった所",
+      "desc": "頭から刺さった所。",
+      "tags": []
+    },
+    {
+      "name": "sneeze",
+      "title": "くしゃみ",
+      "desc": "くしゃみ。",
+      "tags": []
+    },
+    {
+      "name": "ice",
+      "title": "氷のある屋根",
+      "desc": "氷のある屋根。",
+      "tags": []
+    },
+    {
+      "name": "castle",
+      "title": "最後の屋根",
+      "desc": "最後の屋根。",
+      "tags": []
+    },
+    {
+      "name": "rush",
+      "title": "ふぶきタイム",
+      "desc": "ふぶきタイム。",
+      "tags": []
+    },
+    {
+      "name": "result",
+      "title": "結果",
+      "desc": "結果。",
+      "tags": []
+    },
+    {
+      "name": "paused",
+      "title": "一時停止",
+      "desc": "一時停止。",
+      "tags": []
+    },
+    {
+      "name": "quit",
+      "title": "終了の確認",
+      "desc": "終了の確認。",
+      "tags": []
+    }
+  ]
+}
