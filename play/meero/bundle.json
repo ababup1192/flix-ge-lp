@@ -26,19 +26,19 @@
    "name": "se_bark1",
    "path": "atelier/sfx/se_bark1.wav",
    "looping": false,
-   "seconds": 0.34997732426303857
+   "seconds": 0.3249886621315193
   },
   {
    "name": "se_bark2",
    "path": "atelier/sfx/se_bark2.wav",
    "looping": false,
-   "seconds": 0.22
+   "seconds": 0.20498866213151928
   },
   {
    "name": "se_bark3",
    "path": "atelier/sfx/se_bark3.wav",
    "looping": false,
-   "seconds": 0.22
+   "seconds": 0.22299319727891156
   },
   {
    "name": "se_startle",
@@ -239,10 +239,10 @@
  },
  "wasmBrotli": "classes.wasm.br",
  "boot": {
-  "assets": 1350552,
-  "assetsWire": 1296207,
-  "wasm": 2080743,
-  "wasmWire": 2149014
+  "assets": 1349746,
+  "assetsWire": 1295401,
+  "wasm": 2079578,
+  "wasmWire": 2147849
  },
  "serviceWorker": true,
  "startupBudget": {
