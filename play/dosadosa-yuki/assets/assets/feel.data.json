@@ -1,5 +1,5 @@
 {
-  "chainMass": 24,
+  "chainMass": 60,
   "clearBonus": 3000,
   "fastest": 24,
   "gravity": 11,
@@ -16,5 +16,7 @@
   "sneezeHold": 0.22,
   "sneezeNeed": 0.5,
   "sneezeTime": 0.7,
-  "version": 1
+  "version": 1,
+  "stick": 170,
+  "warm": 0.65
 }

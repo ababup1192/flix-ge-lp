@@ -42,12 +42,6 @@
       ]
     },
     {
-      "name": "surf",
-      "title": "動く雪に乗った所",
-      "desc": "動く雪に乗った所。",
-      "tags": []
-    },
-    {
       "name": "stuck",
       "title": "頭から刺さった所",
       "desc": "頭から刺さった所。",
@@ -93,6 +87,84 @@
       "name": "quit",
       "title": "終了の確認",
       "desc": "終了の確認。",
+      "tags": []
+    },
+    {
+      "name": "talk",
+      "title": "talk",
+      "desc": "終了の確認。",
+      "tags": []
+    },
+    {
+      "name": "flat",
+      "title": "flat",
+      "desc": "終了の確認。",
+      "tags": []
+    },
+    {
+      "name": "ready",
+      "title": "切り分けた雪",
+      "desc": "切り分けた雪。",
+      "tags": []
+    },
+    {
+      "name": "lesson",
+      "title": "2 軒目の手本",
+      "desc": "2 軒目の手本。",
+      "tags": []
+    },
+    {
+      "name": "stomp",
+      "title": "ドスン",
+      "desc": "ドスン。",
+      "tags": []
+    },
+    {
+      "name": "hang",
+      "title": "命綱",
+      "desc": "命綱。",
+      "tags": []
+    },
+    {
+      "name": "old",
+      "title": "古い家の傾き",
+      "desc": "古い家の傾き。",
+      "tags": []
+    },
+    {
+      "name": "side",
+      "title": "軒の横",
+      "desc": "軒の横。",
+      "tags": []
+    },
+    {
+      "name": "low",
+      "title": "見上げ",
+      "desc": "見上げ。",
+      "tags": []
+    },
+    {
+      "name": "folk",
+      "title": "ばあちゃんへ寄り",
+      "desc": "ばあちゃんへ寄り。",
+      "tags": []
+    },
+    {
+      "name": "boss",
+      "title": "町内会長",
+      "desc": "町内会長。",
+      "tags": []
+    },
+    {
+      "name": "kid",
+      "title": "子ども",
+      "desc": "子ども。",
+      "tags": []
+    },
+    {
+      "name": "officer",
+      "title": "おまわりさん",
+      "desc": "おまわりさん。",
       "tags": []
     }
   ]

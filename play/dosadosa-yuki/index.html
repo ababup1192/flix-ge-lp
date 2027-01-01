@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ja">
-<head>
+<head><script>(function(){var r=window.devicePixelRatio||1;try{Object.defineProperty(window,"devicePixelRatio",{configurable:true,get:function(){return Math.min(r,1.5)}})}catch(e){}})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <!-- ホーム画面に追加した時にアドレスバーの無いアプリとして開く。manifest とアイコンの行は書き出しが版を付けて足す。 -->
@@ -140,8 +140,8 @@
   }
 </style>
 <meta name="apple-mobile-web-app-title" content="ドサドサ雪おろし">
-<link rel="manifest" href="manifest.webmanifest?v=50dc2281028b">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=50dc2281028b">
+<link rel="manifest" href="manifest.webmanifest?v=2a64436fc9e2">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2a64436fc9e2">
 <script>
 // fge-switches.js — 頁の旗の読み手。URL の ?fge=<語>,<語>,… と、道具が頁より先に入れる window.fgeDev と、前の鍵（?fps=1 など）を 1 つの形にする。
 // 書き出し（bin/fge export-web）が index.html の頭と sw.js に中身を埋める。字の決まりは docs/web-export.md の「頁の旗」。
@@ -277,7 +277,7 @@ function fgePageSwitches() {
 </script>
 <script>
 (function () {
-  var baked = "50dc2281028b";
+  var baked = "2a64436fc9e2";
   var preload = [["bundle.json", "fetch"], ["classes.wasm.br", "fetch"], ["wasm-gc-runtime.js", "script"], ["fge-web.js", "script"]];
   var warmed = "";
   function warm(v) {

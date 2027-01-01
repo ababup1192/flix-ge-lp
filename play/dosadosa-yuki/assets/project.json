@@ -211,7 +211,11 @@
     "boss",
     "kid",
     "officer",
-    "surf",
+    "ready",
+    "lesson",
+    "stomp",
+    "hang",
+    "old",
     "stuck",
     "sneeze",
     "ice",
@@ -233,10 +237,10 @@
     },
     "bot": {
       "entry": "Bot.measure",
-      "about": "屋根 HOUSE（0 から）を TRIES 通りの遊び方で試して、点の幅を出す",
+      "about": "屋根 HOUSE（0 から）から MANY 軒を、決まった切り方の全部で試して、点の幅を出す",
       "env": {
         "HOUSE": "0",
-        "TRIES": "60"
+        "MANY": "1"
       }
     }
   },

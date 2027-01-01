@@ -328,10 +328,10 @@
  },
  "wasmBrotli": "classes.wasm.br",
  "boot": {
-  "assets": 25185531,
-  "assetsWire": 15549952,
-  "wasm": 2126716,
-  "wasmWire": 2194987
+  "assets": 25270382,
+  "assetsWire": 15619989,
+  "wasm": 2144956,
+  "wasmWire": 2213227
  },
  "serviceWorker": true,
  "startupBudget": {
