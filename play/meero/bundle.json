@@ -7,6 +7,9 @@
   "assets/fonts/zenmarugothic-bold/OFL.txt",
   "assets/game.scenes.json",
   "assets/look.data.json",
+  "assets/models/CREDITS.md",
+  "assets/models/dog.glb",
+  "assets/models/sheep.glb",
   "assets/player.keys.json",
   "assets/stages.data.json",
   "assets/words.data.json",
@@ -239,10 +242,10 @@
  },
  "wasmBrotli": "classes.wasm.br",
  "boot": {
-  "assets": 1349746,
-  "assetsWire": 1295401,
-  "wasm": 2079578,
-  "wasmWire": 2147849
+  "assets": 1829342,
+  "assetsWire": 1593463,
+  "wasm": 2112215,
+  "wasmWire": 2180486
  },
  "serviceWorker": true,
  "startupBudget": {
