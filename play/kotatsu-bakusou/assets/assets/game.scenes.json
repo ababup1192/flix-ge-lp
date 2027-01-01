@@ -208,6 +208,30 @@
       "tags": []
     },
     {
+      "name": "morph1",
+      "title": "変身: 羊",
+      "desc": "変身: 羊。",
+      "tags": []
+    },
+    {
+      "name": "morph2",
+      "title": "変身: ロケット",
+      "desc": "変身: ロケット。",
+      "tags": []
+    },
+    {
+      "name": "morph3",
+      "title": "変身: ご近所",
+      "desc": "変身: ご近所。",
+      "tags": []
+    },
+    {
+      "name": "morph4",
+      "title": "変身: 大凧",
+      "desc": "変身: 大凧。",
+      "tags": []
+    },
+    {
       "name": "nasubi",
       "title": "初夢",
       "desc": "初夢。",
