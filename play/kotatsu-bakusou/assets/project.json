@@ -190,6 +190,56 @@
       "looping": false
     },
     {
+      "name": "se_sheep",
+      "path": "atelier/sfx/se_sheep.wav",
+      "looping": false
+    },
+    {
+      "name": "se_flock",
+      "path": "atelier/sfx/se_flock.wav",
+      "looping": false
+    },
+    {
+      "name": "se_mochi",
+      "path": "atelier/sfx/se_mochi.wav",
+      "looping": false
+    },
+    {
+      "name": "se_secret",
+      "path": "atelier/sfx/se_secret.wav",
+      "looping": false
+    },
+    {
+      "name": "se_warp",
+      "path": "atelier/sfx/se_warp.wav",
+      "looping": false
+    },
+    {
+      "name": "se_meow",
+      "path": "atelier/sfx/se_meow.wav",
+      "looping": false
+    },
+    {
+      "name": "se_gabu",
+      "path": "atelier/sfx/se_gabu.wav",
+      "looping": false
+    },
+    {
+      "name": "se_gongon",
+      "path": "atelier/sfx/se_gongon.wav",
+      "looping": false
+    },
+    {
+      "name": "se_jara",
+      "path": "atelier/sfx/se_jara.wav",
+      "looping": false
+    },
+    {
+      "name": "se_rocket",
+      "path": "atelier/sfx/se_rocket.wav",
+      "looping": false
+    },
+    {
       "name": "se_tap",
       "path": "atelier/sfx/se_tap.wav",
       "looping": false
@@ -253,6 +303,21 @@
     "goal",
     "result",
     "cats",
+    "dream",
+    "osechi",
+    "sky",
+    "neko",
+    "wool",
+    "rocket",
+    "team",
+    "kite",
+    "nasubi",
+    "flock",
+    "shishi",
+    "gate1",
+    "ready",
+    "stone",
+    "book",
     "light",
     "paused",
     "quit"

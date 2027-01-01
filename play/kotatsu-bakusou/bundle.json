@@ -7,14 +7,12 @@
   "assets/fonts/zenmarugothic-bold/OFL.txt",
   "assets/game.scenes.json",
   "assets/look.data.json",
-  "assets/models/boss.glb",
   "assets/models/boss_far.glb",
   "assets/models/course.glb",
   "assets/models/extras.glb",
   "assets/models/far.glb",
   "assets/models/granny.glb",
   "assets/models/granny_far.glb",
-  "assets/models/hero.glb",
   "assets/models/hero_far.glb",
   "assets/models/kid.glb",
   "assets/models/kid_far.glb",
@@ -23,11 +21,12 @@
   "assets/models/mama.glb",
   "assets/models/mama_far.glb",
   "assets/models/newyear.glb",
-  "assets/models/officer.glb",
   "assets/models/officer_far.glb",
   "assets/models/papa.glb",
   "assets/models/papa_far.glb",
+  "assets/models/secret.glb",
   "assets/player.keys.json",
+  "assets/secret.data.json",
   "assets/textures/boss_beard.png",
   "assets/textures/boss_brow.png",
   "assets/textures/boss_hair.png",
@@ -273,6 +272,66 @@
    "seconds": 4.61
   },
   {
+   "name": "se_sheep",
+   "path": "atelier/sfx/se_sheep.wav",
+   "looping": false,
+   "seconds": 1.12
+  },
+  {
+   "name": "se_flock",
+   "path": "atelier/sfx/se_flock.wav",
+   "looping": false,
+   "seconds": 1.64
+  },
+  {
+   "name": "se_mochi",
+   "path": "atelier/sfx/se_mochi.wav",
+   "looping": false,
+   "seconds": 0.96
+  },
+  {
+   "name": "se_secret",
+   "path": "atelier/sfx/se_secret.wav",
+   "looping": false,
+   "seconds": 3.285
+  },
+  {
+   "name": "se_warp",
+   "path": "atelier/sfx/se_warp.wav",
+   "looping": false,
+   "seconds": 3.05
+  },
+  {
+   "name": "se_meow",
+   "path": "atelier/sfx/se_meow.wav",
+   "looping": false,
+   "seconds": 1.42
+  },
+  {
+   "name": "se_gabu",
+   "path": "atelier/sfx/se_gabu.wav",
+   "looping": false,
+   "seconds": 1.83996875
+  },
+  {
+   "name": "se_gongon",
+   "path": "atelier/sfx/se_gongon.wav",
+   "looping": false,
+   "seconds": 5.2
+  },
+  {
+   "name": "se_jara",
+   "path": "atelier/sfx/se_jara.wav",
+   "looping": false,
+   "seconds": 0.4978125
+  },
+  {
+   "name": "se_rocket",
+   "path": "atelier/sfx/se_rocket.wav",
+   "looping": false,
+   "seconds": 1.6
+  },
+  {
    "name": "se_tap",
    "path": "atelier/sfx/se_tap.wav",
    "looping": false,
@@ -336,10 +395,16 @@
   "atelier/sfx/se_coin.wav": "atelier/sfx/se_coin.webm",
   "atelier/sfx/se_crash.wav": "atelier/sfx/se_crash.webm",
   "atelier/sfx/se_fanfare.wav": "atelier/sfx/se_fanfare.webm",
+  "atelier/sfx/se_flock.wav": "atelier/sfx/se_flock.webm",
   "atelier/sfx/se_full.wav": "atelier/sfx/se_full.webm",
+  "atelier/sfx/se_gabu.wav": "atelier/sfx/se_gabu.webm",
   "atelier/sfx/se_go.wav": "atelier/sfx/se_go.webm",
   "atelier/sfx/se_goal.wav": "atelier/sfx/se_goal.webm",
+  "atelier/sfx/se_gongon.wav": "atelier/sfx/se_gongon.webm",
+  "atelier/sfx/se_jara.wav": "atelier/sfx/se_jara.webm",
   "atelier/sfx/se_land.wav": "atelier/sfx/se_land.webm",
+  "atelier/sfx/se_meow.wav": "atelier/sfx/se_meow.webm",
+  "atelier/sfx/se_mochi.wav": "atelier/sfx/se_mochi.webm",
   "atelier/sfx/se_paper.wav": "atelier/sfx/se_paper.webm",
   "atelier/sfx/se_pick1.wav": "atelier/sfx/se_pick1.webm",
   "atelier/sfx/se_pick10.wav": "atelier/sfx/se_pick10.webm",
@@ -351,12 +416,16 @@
   "atelier/sfx/se_pick7.wav": "atelier/sfx/se_pick7.webm",
   "atelier/sfx/se_pick8.wav": "atelier/sfx/se_pick8.webm",
   "atelier/sfx/se_pick9.wav": "atelier/sfx/se_pick9.webm",
+  "atelier/sfx/se_rocket.wav": "atelier/sfx/se_rocket.webm",
   "atelier/sfx/se_scream.wav": "atelier/sfx/se_scream.webm",
+  "atelier/sfx/se_secret.wav": "atelier/sfx/se_secret.webm",
+  "atelier/sfx/se_sheep.wav": "atelier/sfx/se_sheep.webm",
   "atelier/sfx/se_snow.wav": "atelier/sfx/se_snow.webm",
   "atelier/sfx/se_spin.wav": "atelier/sfx/se_spin.webm",
   "atelier/sfx/se_stuck.wav": "atelier/sfx/se_stuck.webm",
   "atelier/sfx/se_sunrise.wav": "atelier/sfx/se_sunrise.webm",
   "atelier/sfx/se_tap.wav": "atelier/sfx/se_tap.webm",
+  "atelier/sfx/se_warp.wav": "atelier/sfx/se_warp.webm",
   "font-atlas/default.fontatlas": "font-atlas/default.fontatlas-webp",
   "font-atlas/default.fontmetrics": "font-atlas/default.fontmetrics.gz"
  },
@@ -400,10 +469,10 @@
  },
  "wasmBrotli": "classes.wasm.br",
  "boot": {
-  "assets": 30718771,
-  "assetsWire": 21368204,
-  "wasm": 2164005,
-  "wasmWire": 2232276
+  "assets": 29619332,
+  "assetsWire": 20385535,
+  "wasm": 2220687,
+  "wasmWire": 2288958
  },
  "serviceWorker": true,
  "startupBudget": {
