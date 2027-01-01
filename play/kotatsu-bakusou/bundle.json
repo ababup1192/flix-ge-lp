@@ -1,0 +1,417 @@
+{
+ "id": "kotatsu-bakusou",
+ "title": "こたつ爆走！初詣",
+ "files": [
+  "assets/course.data.json",
+  "assets/feel.data.json",
+  "assets/fonts/zenmarugothic-bold/OFL.txt",
+  "assets/game.scenes.json",
+  "assets/look.data.json",
+  "assets/models/boss.glb",
+  "assets/models/course.glb",
+  "assets/models/extras.glb",
+  "assets/models/granny.glb",
+  "assets/models/hero.glb",
+  "assets/models/kid.glb",
+  "assets/models/kotatsu.glb",
+  "assets/models/kotatsu_parts.glb",
+  "assets/models/mama.glb",
+  "assets/models/newyear.glb",
+  "assets/models/officer.glb",
+  "assets/models/papa.glb",
+  "assets/player.keys.json",
+  "assets/textures/boss_beard.png",
+  "assets/textures/boss_brow.png",
+  "assets/textures/boss_hair.png",
+  "assets/textures/boss_skin.jpg",
+  "assets/textures/boss_skin_n.jpg",
+  "assets/textures/boss_suit.jpg",
+  "assets/textures/cloth_n.jpg",
+  "assets/textures/eye.png",
+  "assets/textures/fuji.jpg",
+  "assets/textures/futon.jpg",
+  "assets/textures/granny_brow.png",
+  "assets/textures/granny_hair.png",
+  "assets/textures/granny_skin.jpg",
+  "assets/textures/granny_skin_n.jpg",
+  "assets/textures/hanten.jpg",
+  "assets/textures/hanten_kid.jpg",
+  "assets/textures/hanten_mama.jpg",
+  "assets/textures/hanten_papa.jpg",
+  "assets/textures/hero_brow.png",
+  "assets/textures/hero_skin.jpg",
+  "assets/textures/hero_skin_n.jpg",
+  "assets/textures/kasuri.jpg",
+  "assets/textures/kid_brow.png",
+  "assets/textures/kid_hair.png",
+  "assets/textures/kid_skin.jpg",
+  "assets/textures/kid_skin_n.jpg",
+  "assets/textures/knit_n.jpg",
+  "assets/textures/mama_brow.png",
+  "assets/textures/mama_hair.png",
+  "assets/textures/mama_skin.jpg",
+  "assets/textures/mama_skin_n.jpg",
+  "assets/textures/metal_d.jpg",
+  "assets/textures/needle.png",
+  "assets/textures/nobori.png",
+  "assets/textures/nylon_n.jpg",
+  "assets/textures/officer_brow.png",
+  "assets/textures/officer_hair.png",
+  "assets/textures/officer_skin.jpg",
+  "assets/textures/officer_skin_n.jpg",
+  "assets/textures/papa_brow.png",
+  "assets/textures/papa_hair.png",
+  "assets/textures/papa_skin.jpg",
+  "assets/textures/papa_skin_n.jpg",
+  "assets/textures/piste_n.jpg",
+  "assets/textures/puff.png",
+  "assets/textures/ridge.jpg",
+  "assets/textures/rough_d.jpg",
+  "assets/textures/rough_n.jpg",
+  "assets/textures/sash.png",
+  "assets/textures/sky.hdr",
+  "assets/textures/sky_day.hdr",
+  "assets/textures/snow_n.jpg",
+  "assets/textures/teeth.jpg",
+  "assets/textures/treecard.png",
+  "assets/textures/valley.jpg",
+  "assets/textures/wood_d.jpg",
+  "assets/textures/wood_n.jpg",
+  "assets/words.data.json",
+  "font-atlas/default.fontatlas",
+  "font-atlas/default.fontmetrics",
+  "project.json"
+ ],
+ "images": [],
+ "sounds": [
+  {
+   "name": "se_pick1",
+   "path": "atelier/sfx/se_pick1.wav",
+   "looping": false,
+   "seconds": 0.26
+  },
+  {
+   "name": "se_pick2",
+   "path": "atelier/sfx/se_pick2.wav",
+   "looping": false,
+   "seconds": 0.26
+  },
+  {
+   "name": "se_pick3",
+   "path": "atelier/sfx/se_pick3.wav",
+   "looping": false,
+   "seconds": 0.26
+  },
+  {
+   "name": "se_pick4",
+   "path": "atelier/sfx/se_pick4.wav",
+   "looping": false,
+   "seconds": 0.26
+  },
+  {
+   "name": "se_pick5",
+   "path": "atelier/sfx/se_pick5.wav",
+   "looping": false,
+   "seconds": 0.26
+  },
+  {
+   "name": "se_pick6",
+   "path": "atelier/sfx/se_pick6.wav",
+   "looping": false,
+   "seconds": 0.26
+  },
+  {
+   "name": "se_pick7",
+   "path": "atelier/sfx/se_pick7.wav",
+   "looping": false,
+   "seconds": 0.26
+  },
+  {
+   "name": "se_pick8",
+   "path": "atelier/sfx/se_pick8.wav",
+   "looping": false,
+   "seconds": 0.26
+  },
+  {
+   "name": "se_pick9",
+   "path": "atelier/sfx/se_pick9.wav",
+   "looping": false,
+   "seconds": 0.26
+  },
+  {
+   "name": "se_pick10",
+   "path": "atelier/sfx/se_pick10.wav",
+   "looping": false,
+   "seconds": 0.26
+  },
+  {
+   "name": "se_go",
+   "path": "atelier/sfx/se_go.wav",
+   "looping": false,
+   "seconds": 2.27496875
+  },
+  {
+   "name": "se_boost",
+   "path": "atelier/sfx/se_boost.wav",
+   "looping": false,
+   "seconds": 0.865
+  },
+  {
+   "name": "se_full",
+   "path": "atelier/sfx/se_full.wav",
+   "looping": false,
+   "seconds": 2.22496875
+  },
+  {
+   "name": "se_bump",
+   "path": "atelier/sfx/se_bump.wav",
+   "looping": false,
+   "seconds": 0.72246875
+  },
+  {
+   "name": "se_crash",
+   "path": "atelier/sfx/se_crash.wav",
+   "looping": false,
+   "seconds": 1.6025
+  },
+  {
+   "name": "se_snow",
+   "path": "atelier/sfx/se_snow.wav",
+   "looping": false,
+   "seconds": 0.675
+  },
+  {
+   "name": "se_break",
+   "path": "atelier/sfx/se_break.wav",
+   "looping": false,
+   "seconds": 0.77
+  },
+  {
+   "name": "se_land",
+   "path": "atelier/sfx/se_land.wav",
+   "looping": false,
+   "seconds": 0.96
+  },
+  {
+   "name": "se_bigland",
+   "path": "atelier/sfx/se_bigland.wav",
+   "looping": false,
+   "seconds": 2.22
+  },
+  {
+   "name": "se_spin",
+   "path": "atelier/sfx/se_spin.wav",
+   "looping": false,
+   "seconds": 0.42
+  },
+  {
+   "name": "se_scream",
+   "path": "atelier/sfx/se_scream.wav",
+   "looping": false,
+   "seconds": 2.15
+  },
+  {
+   "name": "se_stuck",
+   "path": "atelier/sfx/se_stuck.wav",
+   "looping": false,
+   "seconds": 0.675
+  },
+  {
+   "name": "se_back",
+   "path": "atelier/sfx/se_back.wav",
+   "looping": false,
+   "seconds": 1.75996875
+  },
+  {
+   "name": "se_bow",
+   "path": "atelier/sfx/se_bow.wav",
+   "looping": false,
+   "seconds": 2.18
+  },
+  {
+   "name": "se_paper",
+   "path": "atelier/sfx/se_paper.wav",
+   "looping": false,
+   "seconds": 1.365
+  },
+  {
+   "name": "se_sunrise",
+   "path": "atelier/sfx/se_sunrise.wav",
+   "looping": false,
+   "seconds": 4.8
+  },
+  {
+   "name": "se_avalanche",
+   "path": "atelier/sfx/se_avalanche.wav",
+   "looping": false,
+   "seconds": 2.88084375
+  },
+  {
+   "name": "se_goal",
+   "path": "atelier/sfx/se_goal.wav",
+   "looping": false,
+   "seconds": 2.22
+  },
+  {
+   "name": "se_bell",
+   "path": "atelier/sfx/se_bell.wav",
+   "looping": false,
+   "seconds": 2.04
+  },
+  {
+   "name": "se_coin",
+   "path": "atelier/sfx/se_coin.wav",
+   "looping": false,
+   "seconds": 0.72046875
+  },
+  {
+   "name": "se_fanfare",
+   "path": "atelier/sfx/se_fanfare.wav",
+   "looping": false,
+   "seconds": 4.61
+  },
+  {
+   "name": "se_tap",
+   "path": "atelier/sfx/se_tap.wav",
+   "looping": false,
+   "seconds": 0.09
+  },
+  {
+   "name": "loop_slide",
+   "path": "atelier/sfx/loop_slide.wav",
+   "looping": true,
+   "seconds": 2.4
+  },
+  {
+   "name": "loop_wind",
+   "path": "atelier/sfx/loop_wind.wav",
+   "looping": true,
+   "seconds": 3
+  },
+  {
+   "name": "loop_rumble",
+   "path": "atelier/sfx/loop_rumble.wav",
+   "looping": true,
+   "seconds": 2.6
+  },
+  {
+   "name": "bgm_title",
+   "path": "atelier/bgm/bgm_title.wav",
+   "looping": true,
+   "seconds": 45.71428125
+  },
+  {
+   "name": "bgm_dash",
+   "path": "atelier/bgm/bgm_dash.wav",
+   "looping": true,
+   "seconds": 44.65115625
+  },
+  {
+   "name": "bgm_dawn",
+   "path": "atelier/bgm/bgm_dawn.wav",
+   "looping": true,
+   "seconds": 44.65115625
+  }
+ ],
+ "design": {
+  "w": 540,
+  "h": 960
+ },
+ "transcoded": {
+  "atelier/bgm/bgm_dash.wav": "atelier/bgm/bgm_dash.webm",
+  "atelier/bgm/bgm_dawn.wav": "atelier/bgm/bgm_dawn.webm",
+  "atelier/bgm/bgm_title.wav": "atelier/bgm/bgm_title.webm",
+  "atelier/sfx/loop_rumble.wav": "atelier/sfx/loop_rumble.webm",
+  "atelier/sfx/loop_slide.wav": "atelier/sfx/loop_slide.webm",
+  "atelier/sfx/loop_wind.wav": "atelier/sfx/loop_wind.webm",
+  "atelier/sfx/se_avalanche.wav": "atelier/sfx/se_avalanche.webm",
+  "atelier/sfx/se_back.wav": "atelier/sfx/se_back.webm",
+  "atelier/sfx/se_bell.wav": "atelier/sfx/se_bell.webm",
+  "atelier/sfx/se_bigland.wav": "atelier/sfx/se_bigland.webm",
+  "atelier/sfx/se_boost.wav": "atelier/sfx/se_boost.webm",
+  "atelier/sfx/se_bow.wav": "atelier/sfx/se_bow.webm",
+  "atelier/sfx/se_break.wav": "atelier/sfx/se_break.webm",
+  "atelier/sfx/se_bump.wav": "atelier/sfx/se_bump.webm",
+  "atelier/sfx/se_coin.wav": "atelier/sfx/se_coin.webm",
+  "atelier/sfx/se_crash.wav": "atelier/sfx/se_crash.webm",
+  "atelier/sfx/se_fanfare.wav": "atelier/sfx/se_fanfare.webm",
+  "atelier/sfx/se_full.wav": "atelier/sfx/se_full.webm",
+  "atelier/sfx/se_go.wav": "atelier/sfx/se_go.webm",
+  "atelier/sfx/se_goal.wav": "atelier/sfx/se_goal.webm",
+  "atelier/sfx/se_land.wav": "atelier/sfx/se_land.webm",
+  "atelier/sfx/se_paper.wav": "atelier/sfx/se_paper.webm",
+  "atelier/sfx/se_pick1.wav": "atelier/sfx/se_pick1.webm",
+  "atelier/sfx/se_pick10.wav": "atelier/sfx/se_pick10.webm",
+  "atelier/sfx/se_pick2.wav": "atelier/sfx/se_pick2.webm",
+  "atelier/sfx/se_pick3.wav": "atelier/sfx/se_pick3.webm",
+  "atelier/sfx/se_pick4.wav": "atelier/sfx/se_pick4.webm",
+  "atelier/sfx/se_pick5.wav": "atelier/sfx/se_pick5.webm",
+  "atelier/sfx/se_pick6.wav": "atelier/sfx/se_pick6.webm",
+  "atelier/sfx/se_pick7.wav": "atelier/sfx/se_pick7.webm",
+  "atelier/sfx/se_pick8.wav": "atelier/sfx/se_pick8.webm",
+  "atelier/sfx/se_pick9.wav": "atelier/sfx/se_pick9.webm",
+  "atelier/sfx/se_scream.wav": "atelier/sfx/se_scream.webm",
+  "atelier/sfx/se_snow.wav": "atelier/sfx/se_snow.webm",
+  "atelier/sfx/se_spin.wav": "atelier/sfx/se_spin.webm",
+  "atelier/sfx/se_stuck.wav": "atelier/sfx/se_stuck.webm",
+  "atelier/sfx/se_sunrise.wav": "atelier/sfx/se_sunrise.webm",
+  "atelier/sfx/se_tap.wav": "atelier/sfx/se_tap.webm",
+  "font-atlas/default.fontatlas": "font-atlas/default.fontatlas-webp",
+  "font-atlas/default.fontmetrics": "font-atlas/default.fontmetrics.gz"
+ },
+ "deferred": [
+  {
+   "path": "atelier/bgm/bgm_dash.wav",
+   "bytes": 629993,
+   "names": [
+    "bgm_dash"
+   ],
+   "arrivalSeconds": 3.225
+  },
+  {
+   "path": "atelier/bgm/bgm_dawn.wav",
+   "bytes": 579529,
+   "names": [
+    "bgm_dawn"
+   ],
+   "arrivalSeconds": 6.198
+  }
+ ],
+ "splash": {
+  "startPrompt": "たて向きで タップ！",
+  "logo": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAFOUlEQVR42uRbXWgcVRQ+M/m12TR04yotSIuhvgmmaH2qYmPbrZQWDPjgQ6tRURBSqD8Y8KVQqLQqGBAsajQ+FBR8EIr5aeqDebNgC9IXS0UpWDRki+6mJmmSlTPlTO/M3pm5P2c22cmBIUsyzM73feee890zmWbQiFzXvVVgjurKMvclYa5801E9180aeIyOzk3K9+qsBvA0wetmg1Nv4PUEr0KEux7Axy0Ldz2Ap2jf0FmNJSDL4JeXl6QkuPX48rUCPnYJNHq11wEvZoG7XpUPENBIJocLPGWBsxbBO26T1XVUlE9tCXCAb+7MewcRkRZ4dgK4wFOIn9MAz0oA15rf1NMLL05c9n6KyyEN8GwEcIAPq5978KFUlWcjgLPao+pbXv7I+7z9yBupg7cmgBM8qb9zx0bv59ZCq78M0gJvRQAneFrn9Up7awK4TQ6qj2o//eZQXcEbEcANPkn9cCvkBK/tBOPA37djL+zvLmrfQGtbB5RaAbrfPlDzt9lT5yC/CLC4MBf4/djsONy4+D1P9tmAP7Lnw1Xx+R7Rxbtkj4wPpktAGLwPvAowOnXMKv0Lj/RB7/Ez0A0Af8wsetWf4pL7C1yf/hpu/zMTmfoD+4ZhoDhsTIRrCn70/DFr8LS+CXTui0nt64xMDPrAiQg2AuLAcwUWP1SeFDcNUxJcVfAtXQVW8NT6yPFNvX8ysVOoktCe32xHgKzgPb9zCL668FZqra/y268156naYTFQILxXYwLiWh2XBwir/9f1eSkJKnaYdR4QBZCz3cnS+c/PjsLNa5dYW6VqLXBV1eUsfKgqtj5ZUEG0CZ126Jqm9isHzljt+ijtr45+UKN+mATZZAgL3WuHPvcP471AEvi4CkydQTf9ac+PJMiKn0q8sOsEfPLdS94RSXZLm70ROtx3usbz44Fx8NGj/med4icGqr9ULmkvBQRO6pf+m5FUbIDDu0/z7AbP/nS3Rx/a0u8dGPl7Ct5nlSIpa31Y/OICSaDzm5qapSTggfcRXgpnL57k2wugF6f49Nyrfg34cvrdwN9U1N+4+/XA71F9m/a6+bFnAhlBMV+6kf5ITJa6qnXk3x8+9oufzR6ftsWmhbDZ9IspE3RaHxU/0fRwmKu4QphqBuju+mQZlKQ+uUWTp0SpZoBuiOr3TP0IPdv6ISdMkGgyVInInpnLFxqTAFnrm/79W2/9i4UKjc3BvhOeN7j/gfa6TZfctNPfa5dPnqopfrICisSILrHhCUD1UVUxOItf3QjQcXvU1uKKlkrxC2eB7pNi8gfWBIzNjmuNuxEYuTZU/8rWx+8Yk6sL/rZXVX2bpbA/X4Sx0rg9AX//PGk0jHj2qePxrbGlLXDExa5t/VYmiaUGJPl9Ao/q9+O67yr46stqQ/jATiF7OkRZgBsv2X5AOgzZpz4YdVT/szpuIiwqP1Achkpnh1fRxeof2Mtvb9NSEjtH78rDkCvPJQ47CPzIxCAvATqjMdw99gycjz1HhwSsH9dG9twZdircrSp4bQKiyKis3IJvJt/xUrSlq+Clc5T6pllwZeiJwBOi5/a+BzlngxFoFicYl4oqz/lRVV0SxEDCWcyaSQZE9XDKAPLvuiEjjoxT2DqzuVVdApIMDLU0XeOiMntYur3ATwBovGOjOrhQbVec32kS87fKjv8aSRIJad7IagSCVzZCWQMvdYJRLxVlETypn5gBWVZeSoCYBVkFL6oPUe8Nyt6uyiL4yCUgOzGL4EHl1dlGz4YkMZWVbjQiVLPY5b5gI4HH+D8AAP//U6SdWb893dIAAAAASUVORK5CYII=",
+  "font": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAAEWUlEQVR42uyc6a6jOhAGScT7vzJXR7qMkOXu/toLW6r+ZCZKANvl7YOc7wI/TUqAbdu24+ssrOOfdX4ECBpCaZTj/7f/aTn+8bOfz+fz9++/16slaClf+bmtIDq+9f3s55p7Yq2xrfeOJ/UKqIrhVVBGxtEC1OrCahy1fN531TJF19c0BagnOfbU/XX/d0tjHI+5UxsF9vfKz85o/PIcVh0cr005nnX9Viey5FDrYM0UvNaw+8lUY2vftc7TMyTXrsk6bk2kFiHKMiryKB2i/HzZDl7Z1OtqWgNEc44yzCvzU7QobHlv1ALVEz8zFZX1Ea0r1OmlawqIjClNtL57NLV2Ecp5agWrDcN3WCC2TBvHstZ6+OUrXXUdENkbLSBbet7ssikjkbqwU1foynwf7R66dwEzK3fUovPM6yN/gN9OAgEB4I0CjFgkKFscawuZXeyo3422qNHWy9vOKteTSU+9bVsmbcwERtI+cdaKuqWSRr/XkydkdghLIpqt5SM1CXvqQJ4C1O1JmVTVTMzsz3tHo9lR8MgsQP3crHxjzVakFUsqlV+Lf5U4WImWW0as2jmssObMUEaJdYcJ0HNQq0FVYaJ83kvElBy8VWyv0hURPKln36zKdozVK5QXt1qFUhpUqfS3rrpnS5A97upZEzW+WijvFmdNJqUw1t1Fq6dao9SI4fa44NqzfLUnquX1rk+Zdt/esWDiohpeIgEiwJLKAZ5gdLQa73kg9ak9JlXeKD604lLl3r6VXmW/650vkzQqqeAZkqjHzcbrzUFQuaf2tmzlA4xnhiIjzld7vDzaCZy9ej7znOuThrVsyqjsk1seAF2EFDHafmaDm+wWV0k5pSnAu5CeKWBJPCLW+/Dn2b8L6H1PuQuZnQ6tOlit4b0navV6Z22aKQMUNS6+YsjOypTp2VdMO+sb5rErpqFRo8rVdbSq843X4xbhLuGoXqc+Qj6jYq14WImlvV8yRWXriaXDMj25N1oVV/t9gHJf4S69csbI+sYR+adojXKJgMGFp4In9tAhv9E/cy590tBxp2vr+fHq1X/15HvX7cmvjBpXxc1VAdQ7a9EPQbPPqysJYfS5K29M9WYAl3a21h8ptNwNVCu4ZXg9QwDvXL1Tw6WLwDvtEa3n4WdW2vEcSnTrPcf4tP34d7nJX92KGqjnGq1bwOVrdI43hilrabL6JHDUm5bglqTaoFaaV57Hi2lbGi2KfVkoD9yy3T2pan2C5xE5AALkGhXgVRAFIwAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAAgACAAIAD8478AAAD//2csZ5Vpg7EOAAAAAElFTkSuQmCC",
+  "glyphs": "0020000000050500210050000505002200a0000505002300f00005050024014000050500250190000505002601e00005050027023000050500280280000505002902d0000505002a0320000505002b0370000505002c03c0000505002d0410000505002e0460000505002f04b00005050030050000050500310550000505003205a0000505003305f00005050034064000050500350690000505003606e00005050037073000050500380780000505003900000b0505003a00500b0505003b00a00b0505003c00f00b0505003d01400b0505003e01900b0505003f01e00b0505004002300b0505004102800b0505004202d00b0505004303200b0505004403700b0505004503c00b0505004604100b0505004704600b0505004804b00b0505004905000b0505004a05500b0505004b05a00b0505004c05f00b0505004d06400b0505004e06900b0505004f06e00b0505005007300b0505005107800b05050052000016050500530050160505005400a0160505005500f01605050056014016050500570190160505005801e016050500590230160505005a0280160505005b02d0160505005c0320160505005d0370160505005e03c0160505005f041016050500600460160505006104b01605050062050016050500630550160505006405a0160505006505f01605050066064016050500670690160505006806e016050500690730160505006a0780160505006b0000210505006c0050210505006d00a0210505006e00f0210505006f014021050500700190210505007101e02105050072023021050500730280210505007402d02105050075032021050500760370210505007703c02105050078041021050500790460210505007a04b0210505007b0500210505007c0550210505007d05a0210505007e05f0210505",
+  "fontSize": 10,
+  "ascent": 9,
+  "descent": 2,
+  "cellH": 11,
+  "portraitDesign": {
+   "width": 540,
+   "minHeight": 960,
+   "maxHeight": 1296
+  },
+  "afterTap": {
+   "mode": "none",
+   "minSeconds": 1.2,
+   "maxSeconds": 3
+  }
+ },
+ "wasmBrotli": "classes.wasm.br",
+ "boot": {
+  "assets": 28547129,
+  "assetsWire": 19630047,
+  "wasm": 2159269,
+  "wasmWire": 2227540
+ },
+ "serviceWorker": true,
+ "startupBudget": {
+  "seconds": 120,
+  "why": "写真に近い 3D の人と家と雪を、始まる前に全部読む"
+ },
+ "engineVersion": "0.154.1",
+ "checks": {
+  "title4g": "skipped",
+  "skippedWhy": "--no-browser-check"
+ }
+}

@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "title": "操作（キーの割り当て）",
+  "note": "キー割り当て。名前は GameEngine.Key の綴り。左右は指かマウスでも動かせる。",
+  "left": [
+    "Left",
+    "A"
+  ],
+  "right": [
+    "Right",
+    "D"
+  ],
+  "spin": [
+    "Space"
+  ],
+  "full": [
+    "Up",
+    "W"
+  ]
+}

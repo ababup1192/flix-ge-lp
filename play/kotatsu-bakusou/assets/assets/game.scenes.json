@@ -1,0 +1,151 @@
+{
+  "version": 1,
+  "title": "場面の説明",
+  "note": "描き出しの場面の説明。name は Shots.names() とそろえる。",
+  "rows": [
+    {
+      "name": "title",
+      "title": "表紙",
+      "desc": "表紙。",
+      "tags": []
+    },
+    {
+      "name": "opening",
+      "title": "始まりのカメラ",
+      "desc": "始まりのカメラ。",
+      "tags": []
+    },
+    {
+      "name": "start",
+      "title": "滑り出し",
+      "desc": "滑り出し。",
+      "tags": []
+    },
+    {
+      "name": "bowl",
+      "title": "大きな斜面",
+      "desc": "大きな斜面。",
+      "tags": []
+    },
+    {
+      "name": "forest",
+      "title": "森",
+      "desc": "森。",
+      "tags": []
+    },
+    {
+      "name": "fly",
+      "title": "飛ばされた家族",
+      "desc": "飛ばされた家族。",
+      "tags": []
+    },
+    {
+      "name": "stuck",
+      "title": "雪に刺さった家族",
+      "desc": "雪に刺さった家族。",
+      "tags": []
+    },
+    {
+      "name": "sunrise",
+      "title": "初日の出の大ジャンプ",
+      "desc": "初日の出の大ジャンプ。",
+      "tags": []
+    },
+    {
+      "name": "landing",
+      "title": "着地",
+      "desc": "着地。",
+      "tags": []
+    },
+    {
+      "name": "terrace",
+      "title": "段々畑",
+      "desc": "段々畑。",
+      "tags": []
+    },
+    {
+      "name": "village",
+      "title": "合掌造りの村",
+      "desc": "合掌造りの村。",
+      "tags": []
+    },
+    {
+      "name": "folks",
+      "title": "あいさつ",
+      "desc": "あいさつ。",
+      "tags": []
+    },
+    {
+      "name": "house",
+      "title": "座敷の家の手前",
+      "desc": "座敷の家の手前。",
+      "tags": []
+    },
+    {
+      "name": "parlor",
+      "title": "座敷を通り抜ける",
+      "desc": "座敷を通り抜ける。",
+      "tags": []
+    },
+    {
+      "name": "avalanche",
+      "title": "大なだれ",
+      "desc": "大なだれ。",
+      "tags": []
+    },
+    {
+      "name": "torii",
+      "title": "鳥居の石段",
+      "desc": "鳥居の石段。",
+      "tags": []
+    },
+    {
+      "name": "full",
+      "title": "全力こたつ",
+      "desc": "全力こたつ。",
+      "tags": []
+    },
+    {
+      "name": "sando",
+      "title": "参道",
+      "desc": "参道。",
+      "tags": []
+    },
+    {
+      "name": "plaza",
+      "title": "氷の境内",
+      "desc": "氷の境内。",
+      "tags": []
+    },
+    {
+      "name": "goal",
+      "title": "賽銭箱へ飛びこむ",
+      "desc": "賽銭箱へ飛びこむ。",
+      "tags": []
+    },
+    {
+      "name": "result",
+      "title": "おみくじ",
+      "desc": "おみくじ。",
+      "tags": []
+    },
+    {
+      "name": "cats",
+      "title": "ねこだけ",
+      "desc": "ねこだけ。",
+      "tags": []
+    },
+    {
+      "name": "paused",
+      "title": "一時停止",
+      "desc": "一時停止。",
+      "tags": []
+    },
+    {
+      "name": "quit",
+      "title": "終了の確認",
+      "desc": "終了の確認。",
+      "tags": []
+    }
+  ]
+}
