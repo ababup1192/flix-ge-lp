@@ -16,15 +16,123 @@
       "tags": []
     },
     {
+      "name": "howto",
+      "title": "あそびかた",
+      "desc": "あそびかた。",
+      "tags": []
+    },
+    {
       "name": "house1",
       "title": "1 軒目の始まり",
       "desc": "1 軒目の始まり。",
       "tags": []
     },
     {
-      "name": "cutting",
-      "title": "雪を切っている途中",
-      "desc": "雪を切っている途中。",
+      "name": "push",
+      "title": "枠を差しこむ",
+      "desc": "枠を差しこむ。",
+      "tags": []
+    },
+    {
+      "name": "block",
+      "title": "四角い雪が滑る",
+      "desc": "四角い雪が滑る。",
+      "tags": []
+    },
+    {
+      "name": "blocks",
+      "title": "続けて切り出す",
+      "desc": "続けて切り出す。",
+      "tags": []
+    },
+    {
+      "name": "house2",
+      "title": "屋根 2",
+      "desc": "屋根 2。",
+      "tags": []
+    },
+    {
+      "name": "feet",
+      "title": "支えを外す",
+      "desc": "支えを外す。",
+      "tags": []
+    },
+    {
+      "name": "danger",
+      "title": "雪が落ちる前",
+      "desc": "雪が落ちる前。",
+      "tags": []
+    },
+    {
+      "name": "buried",
+      "title": "雪に埋まる",
+      "desc": "雪に埋まる。",
+      "tags": []
+    },
+    {
+      "name": "escape",
+      "title": "よけて落とす",
+      "desc": "よけて落とす。",
+      "tags": []
+    },
+    {
+      "name": "house3",
+      "title": "屋根 3",
+      "desc": "屋根 3。",
+      "tags": []
+    },
+    {
+      "name": "house4",
+      "title": "屋根 4",
+      "desc": "屋根 4。",
+      "tags": []
+    },
+    {
+      "name": "creep",
+      "title": "こな雪のくずれ",
+      "desc": "こな雪のくずれ。",
+      "tags": []
+    },
+    {
+      "name": "house6",
+      "title": "屋根 6",
+      "desc": "屋根 6。",
+      "tags": []
+    },
+    {
+      "name": "house7",
+      "title": "屋根 7",
+      "desc": "屋根 7。",
+      "tags": []
+    },
+    {
+      "name": "house8",
+      "title": "屋根 8",
+      "desc": "屋根 8。",
+      "tags": []
+    },
+    {
+      "name": "house9",
+      "title": "屋根 9",
+      "desc": "屋根 9。",
+      "tags": []
+    },
+    {
+      "name": "house10",
+      "title": "屋根 10",
+      "desc": "屋根 10。",
+      "tags": []
+    },
+    {
+      "name": "house11",
+      "title": "屋根 11",
+      "desc": "屋根 11。",
+      "tags": []
+    },
+    {
+      "name": "lesson3",
+      "title": "練習の 3 手目",
+      "desc": "練習の 3 手目。",
       "tags": []
     },
     {
@@ -34,101 +142,9 @@
       "tags": []
     },
     {
-      "name": "thud",
-      "title": "軒の下へ落ちた所",
-      "desc": "軒の下へ落ちた所。",
-      "tags": [
-        "顔"
-      ]
-    },
-    {
-      "name": "stuck",
-      "title": "頭から刺さった所",
-      "desc": "頭から刺さった所。",
-      "tags": []
-    },
-    {
-      "name": "sneeze",
-      "title": "くしゃみ",
-      "desc": "くしゃみ。",
-      "tags": []
-    },
-    {
-      "name": "ice",
-      "title": "氷のある屋根",
-      "desc": "氷のある屋根。",
-      "tags": []
-    },
-    {
-      "name": "castle",
-      "title": "最後の屋根",
-      "desc": "最後の屋根。",
-      "tags": []
-    },
-    {
-      "name": "rush",
-      "title": "ふぶきタイム",
-      "desc": "ふぶきタイム。",
-      "tags": []
-    },
-    {
-      "name": "result",
-      "title": "結果",
-      "desc": "結果。",
-      "tags": []
-    },
-    {
-      "name": "paused",
-      "title": "一時停止",
-      "desc": "一時停止。",
-      "tags": []
-    },
-    {
-      "name": "quit",
-      "title": "終了の確認",
-      "desc": "終了の確認。",
-      "tags": []
-    },
-    {
       "name": "talk",
       "title": "talk",
       "desc": "終了の確認。",
-      "tags": []
-    },
-    {
-      "name": "flat",
-      "title": "flat",
-      "desc": "終了の確認。",
-      "tags": []
-    },
-    {
-      "name": "ready",
-      "title": "切り分けた雪",
-      "desc": "切り分けた雪。",
-      "tags": []
-    },
-    {
-      "name": "lesson",
-      "title": "2 軒目の手本",
-      "desc": "2 軒目の手本。",
-      "tags": []
-    },
-    {
-      "name": "stomp",
-      "title": "ドスン",
-      "desc": "ドスン。",
-      "tags": []
-    },
-    {
-      "name": "hang",
-      "title": "命綱",
-      "desc": "命綱。",
-      "tags": []
-    },
-    {
-      "name": "old",
-      "title": "古い家の傾き",
-      "desc": "古い家の傾き。",
       "tags": []
     },
     {
@@ -141,12 +157,6 @@
       "name": "low",
       "title": "見上げ",
       "desc": "見上げ。",
-      "tags": []
-    },
-    {
-      "name": "folk",
-      "title": "ばあちゃんへ寄り",
-      "desc": "ばあちゃんへ寄り。",
       "tags": []
     },
     {
@@ -165,6 +175,66 @@
       "name": "officer",
       "title": "おまわりさん",
       "desc": "おまわりさん。",
+      "tags": []
+    },
+    {
+      "name": "ready",
+      "title": "切り分けた雪",
+      "desc": "切り分けた雪。",
+      "tags": []
+    },
+    {
+      "name": "stomp",
+      "title": "ドスン",
+      "desc": "ドスン。",
+      "tags": []
+    },
+    {
+      "name": "hang",
+      "title": "命綱",
+      "desc": "命綱。",
+      "tags": []
+    },
+    {
+      "name": "sneeze",
+      "title": "くしゃみ",
+      "desc": "くしゃみ。",
+      "tags": []
+    },
+    {
+      "name": "castle",
+      "title": "最後の屋根",
+      "desc": "最後の屋根。",
+      "tags": []
+    },
+    {
+      "name": "rush",
+      "title": "ふぶきタイム",
+      "desc": "ふぶきタイム。",
+      "tags": []
+    },
+    {
+      "name": "out",
+      "title": "失格の窓",
+      "desc": "失格の窓。",
+      "tags": []
+    },
+    {
+      "name": "result",
+      "title": "結果",
+      "desc": "結果。",
+      "tags": []
+    },
+    {
+      "name": "paused",
+      "title": "一時停止",
+      "desc": "一時停止。",
+      "tags": []
+    },
+    {
+      "name": "quit",
+      "title": "終了の確認",
+      "desc": "終了の確認。",
       "tags": []
     }
   ]
