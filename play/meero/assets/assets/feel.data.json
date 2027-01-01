@@ -1,0 +1,15 @@
+{
+  "breath": 0.34,
+  "crash": 0.55,
+  "dog": 9,
+  "hitStop": 0.08,
+  "hop": 0.62,
+  "leap": 1.05,
+  "shake": 1,
+  "slow": 0.42,
+  "speed": 7.2,
+  "spin": 0.3,
+  "startle": 0.3,
+  "version": 1,
+  "voice": 17
+}

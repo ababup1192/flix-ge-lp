@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "title": "操作（キーの割り当て）",
+  "note": "キー割り当て。1 つの操作に複数キーを並べられる。名前は GameEngine.Key の綴り。",
+  "bark": [
+    "Space",
+    "Enter"
+  ],
+  "left": [
+    "Left",
+    "A"
+  ],
+  "right": [
+    "Right",
+    "D"
+  ],
+  "up": [
+    "Up",
+    "W"
+  ],
+  "down": [
+    "Down",
+    "S"
+  ],
+  "undo": [
+    "Z"
+  ],
+  "reset": [
+    "R"
+  ]
+}

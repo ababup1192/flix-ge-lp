@@ -1,0 +1,306 @@
+{
+  "version": 1,
+  "agentDocs": {
+    "topics": [
+      "3d",
+      "3d-perf",
+      "web"
+    ]
+  },
+  "plugins": [
+    "grid-ray",
+    "action-history",
+    "scatter",
+    "save"
+  ],
+  "title": "メェ〜路",
+  "designWidth": 540,
+  "designHeight": 960,
+  "windowWidth": 450,
+  "windowHeight": 800,
+  "clearColor": {
+    "r": 0.62,
+    "g": 0.84,
+    "b": 0.97
+  },
+  "maxDeltaTime": 0.05,
+  "textures": [],
+  "// glyphs": "起動時に焼く字。auto=出た字から順に焼く / used=ソースとアセットにある字を先に焼く / all=フォントの全字",
+  "glyphs": "auto",
+  "fonts": [
+    {
+      "name": "default",
+      "path": "assets/fonts/zenmarugothic-bold/ZenMaruGothic-Bold.ttf",
+      "fontSize": 48.0,
+      "antialias": true,
+      "license": "assets/fonts/zenmarugothic-bold/OFL.txt",
+      "licenseSha256": "2a20cf7ce1909d8ee1e949095d340f7d7656705f7c810a2d6faf56800ad0cb3d",
+      "source": "file",
+      "sha256": "fe24426b9c8b5523a0146a8235c8674eccf0493af354a53ec895c3596d9eb745",
+      "reason": "丸く太い字で、小学生にも読みやすく、吠え声の大きな字にも合う",
+      "effectRange": 0.3
+    }
+  ],
+  "sounds": [
+    {
+      "name": "se_breath",
+      "path": "atelier/sfx/se_breath.wav",
+      "looping": false
+    },
+    {
+      "name": "se_bark1",
+      "path": "atelier/sfx/se_bark1.wav",
+      "looping": false
+    },
+    {
+      "name": "se_bark2",
+      "path": "atelier/sfx/se_bark2.wav",
+      "looping": false
+    },
+    {
+      "name": "se_bark3",
+      "path": "atelier/sfx/se_bark3.wav",
+      "looping": false
+    },
+    {
+      "name": "se_startle",
+      "path": "atelier/sfx/se_startle.wav",
+      "looping": false
+    },
+    {
+      "name": "se_baa1",
+      "path": "atelier/sfx/se_baa1.wav",
+      "looping": false
+    },
+    {
+      "name": "se_baa2",
+      "path": "atelier/sfx/se_baa2.wav",
+      "looping": false
+    },
+    {
+      "name": "se_baa3",
+      "path": "atelier/sfx/se_baa3.wav",
+      "looping": false
+    },
+    {
+      "name": "se_flee1",
+      "path": "atelier/sfx/se_flee1.wav",
+      "looping": false
+    },
+    {
+      "name": "se_flee2",
+      "path": "atelier/sfx/se_flee2.wav",
+      "looping": false
+    },
+    {
+      "name": "se_flee3",
+      "path": "atelier/sfx/se_flee3.wav",
+      "looping": false
+    },
+    {
+      "name": "se_gallop",
+      "path": "atelier/sfx/se_gallop.wav",
+      "looping": false
+    },
+    {
+      "name": "se_crash",
+      "path": "atelier/sfx/se_crash.wav",
+      "looping": false
+    },
+    {
+      "name": "se_leap",
+      "path": "atelier/sfx/se_leap.wav",
+      "looping": false
+    },
+    {
+      "name": "se_home1",
+      "path": "atelier/sfx/se_home1.wav",
+      "looping": false
+    },
+    {
+      "name": "se_home2",
+      "path": "atelier/sfx/se_home2.wav",
+      "looping": false
+    },
+    {
+      "name": "se_home3",
+      "path": "atelier/sfx/se_home3.wav",
+      "looping": false
+    },
+    {
+      "name": "se_home4",
+      "path": "atelier/sfx/se_home4.wav",
+      "looping": false
+    },
+    {
+      "name": "se_clear",
+      "path": "atelier/sfx/se_clear.wav",
+      "looping": false
+    },
+    {
+      "name": "se_paws",
+      "path": "atelier/sfx/se_paws.wav",
+      "looping": false
+    },
+    {
+      "name": "se_hop",
+      "path": "atelier/sfx/se_hop.wav",
+      "looping": false
+    },
+    {
+      "name": "se_undo",
+      "path": "atelier/sfx/se_undo.wav",
+      "looping": false
+    },
+    {
+      "name": "se_no",
+      "path": "atelier/sfx/se_no.wav",
+      "looping": false
+    },
+    {
+      "name": "se_tap",
+      "path": "atelier/sfx/se_tap.wav",
+      "looping": false
+    },
+    {
+      "name": "bgm_title",
+      "path": "atelier/bgm/bgm_title.wav",
+      "looping": true
+    },
+    {
+      "name": "bgm_play",
+      "path": "atelier/bgm/bgm_play.wav",
+      "looping": true
+    }
+  ],
+  "// shots": "render の場面の名前（source of truth は Shots.names。ここは bin/fge render の使い方に出す写し）。場面を足したら Shots.names と一緒にここも足す",
+  "shots": [
+    "title",
+    "select",
+    "howto",
+    "plan",
+    "stage1",
+    "aim",
+    "breath",
+    "bark",
+    "startle",
+    "chase",
+    "leap",
+    "stage2",
+    "bark2",
+    "spin",
+    "gallop",
+    "bump",
+    "pant",
+    "stage3",
+    "stage4",
+    "stage5",
+    "stage6",
+    "hint",
+    "finish",
+    "result",
+    "paused",
+    "quit"
+  ],
+  "// tasks": "ゲーム固有の作業（bin/fge task <名前> [K=V…]・Makefile に別名があれば make <名前> も）。entry はヘッドレスの入口・cmd はコマンドの並び・env は K=V の既定",
+  "tasks": {
+    "doc-schema": {
+      "entry": "DocSchemas.write",
+      "about": "欄の宣言（DocSpec）で読む Doc の schema（assets/*.schema.json）を spec の出力で書き直す"
+    },
+    "catalog": {
+      "entry": "CatalogBook.write",
+      "about": "ゲームのカタログ（部品・ルール・敵・道具の名前と絵）を書く。流すのは bin/fge catalog build"
+    }
+  },
+  "// precommit": "pre-commit で流す物の名前（tasks の名前か engine の検査の名前）",
+  "precommit": [
+    "lint-flixlint"
+  ],
+  "editor": {
+    "live": {
+      "gameKeys": [],
+      "events": {},
+      "objects": {}
+    },
+    "resources": [
+      {
+        "id": "words",
+        "pattern": "assets/words.data.json",
+        "title": "画面の言葉",
+        "role": "tuning"
+      },
+      {
+        "id": "look",
+        "pattern": "assets/look.data.json",
+        "title": "見た目（太陽と影・空と霞・仕上げ）",
+        "role": "material",
+        "schema": "assets/look.schema.json"
+      },
+      {
+        "id": "dusk",
+        "pattern": "assets/dusk.data.json",
+        "title": "夕方の光（6 面）",
+        "role": "material",
+        "schema": "assets/look.schema.json"
+      },
+      {
+        "id": "feel",
+        "pattern": "assets/feel.data.json",
+        "title": "吠え声と羊の走りの手触り",
+        "role": "tuning",
+        "schema": "assets/feel.schema.json"
+      },
+      {
+        "id": "stages",
+        "pattern": "assets/stages.data.json",
+        "title": "面の表",
+        "role": "tuning"
+      },
+      {
+        "id": "keys",
+        "pattern": "assets/player.keys.json",
+        "title": "キー割り当て",
+        "role": "tuning",
+        "schema": "assets/keys.schema.json"
+      },
+      {
+        "id": "scenes",
+        "pattern": "assets/*.scenes.json",
+        "title": "場面の説明",
+        "role": "tuning",
+        "schema": "assets/scenes.schema.json"
+      },
+      {
+        "id": "project",
+        "pattern": "project.json",
+        "title": "ゲームの題・画面",
+        "role": "tuning",
+        "schema": "project.schema.json"
+      }
+    ]
+  },
+  "web": {
+    "keysDoc": "assets/player.keys.json",
+    "portraitDesign": {
+      "width": 540,
+      "minHeight": 960
+    },
+    "orientation": "any",
+    "appIcon": "art/app_icon.png",
+    "startPrompt": "たて向きで タップ！",
+    "startupBudget": {
+      "seconds": 60,
+      "why": "3D の犬と羊と牧場の形を、始まる前に全部作る"
+    },
+    "splash": {
+      "afterTap": "none"
+    },
+    "deferred": [
+      "atelier/bgm/bgm_play.wav"
+    ]
+  },
+  "gltf": {
+    "vertexColors": true
+  }
+}

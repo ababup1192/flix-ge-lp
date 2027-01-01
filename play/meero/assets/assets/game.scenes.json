@@ -1,0 +1,163 @@
+{
+ "version": 1,
+ "title": "場面の説明",
+ "note": "描き出しの場面の説明。name は Shots.names() の名前とそろえる。",
+ "rows": [
+  {
+   "name": "title",
+   "title": "表紙",
+   "desc": "表紙。",
+   "tags": []
+  },
+  {
+   "name": "select",
+   "title": "面えらび",
+   "desc": "面えらび。",
+   "tags": []
+  },
+  {
+   "name": "howto",
+   "title": "あそびかた",
+   "desc": "あそびかた。",
+   "tags": []
+  },
+  {
+   "name": "plan",
+   "title": "走る先の矢印",
+   "desc": "走る先の矢印。",
+   "tags": []
+  },
+  {
+   "name": "stage1",
+   "title": "1 面の始まり",
+   "desc": "1 面の始まり。",
+   "tags": []
+  },
+  {
+   "name": "aim",
+   "title": "羊の間に立った所",
+   "desc": "羊の間に立った所。",
+   "tags": []
+  },
+  {
+   "name": "breath",
+   "title": "息を吸う",
+   "desc": "息を吸う。",
+   "tags": []
+  },
+  {
+   "name": "bark",
+   "title": "ワン！の瞬間",
+   "desc": "ワン！の瞬間。",
+   "tags": []
+  },
+  {
+   "name": "startle",
+   "title": "羊が跳び上がる",
+   "desc": "羊が跳び上がる。",
+   "tags": []
+  },
+  {
+   "name": "chase",
+   "title": "逃げる羊と追う犬",
+   "desc": "逃げる羊と追う犬。",
+   "tags": []
+  },
+  {
+   "name": "leap",
+   "title": "囲いへ跳ぶ羊",
+   "desc": "囲いへ跳ぶ羊。",
+   "tags": []
+  },
+  {
+   "name": "stage2",
+   "title": "2 面の始まり",
+   "desc": "2 面の始まり。",
+   "tags": []
+  },
+  {
+   "name": "bark2",
+   "title": "2 面で吠えた所",
+   "desc": "2 面で吠えた所。",
+   "tags": []
+  },
+  {
+   "name": "spin",
+   "title": "足が空回りする羊",
+   "desc": "足が空回りする羊。",
+   "tags": []
+  },
+  {
+   "name": "gallop",
+   "title": "走る羊",
+   "desc": "走る羊。",
+   "tags": []
+  },
+  {
+   "name": "bump",
+   "title": "柵にぶつかった羊",
+   "desc": "柵にぶつかった羊。",
+   "tags": []
+  },
+  {
+   "name": "pant",
+   "title": "息を切らす羊",
+   "desc": "息を切らす羊。",
+   "tags": []
+  },
+  {
+   "name": "stage3",
+   "title": "3 面の始まり",
+   "desc": "3 面の始まり。",
+   "tags": []
+  },
+  {
+   "name": "stage4",
+   "title": "4 面の始まり",
+   "desc": "4 面の始まり。",
+   "tags": []
+  },
+  {
+   "name": "stage5",
+   "title": "5 面の始まり",
+   "desc": "5 面の始まり。",
+   "tags": []
+  },
+  {
+   "name": "stage6",
+   "title": "6 面の始まり",
+   "desc": "6 面の始まり。",
+   "tags": []
+  },
+  {
+   "name": "hint",
+   "title": "次の一手",
+   "desc": "次の一手。",
+   "tags": []
+  },
+  {
+   "name": "finish",
+   "title": "全部帰った所",
+   "desc": "全部帰った所。",
+   "tags": []
+  },
+  {
+   "name": "result",
+   "title": "クリアの窓",
+   "desc": "クリアの窓。",
+   "tags": []
+  },
+  {
+   "name": "paused",
+   "title": "メニュー",
+   "desc": "メニュー。",
+   "tags": []
+  },
+  {
+   "name": "quit",
+   "title": "終了の確認",
+   "desc": "終了の確認。",
+   "tags": []
+  }
+ ]
+}
