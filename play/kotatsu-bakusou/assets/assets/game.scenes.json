@@ -46,6 +46,18 @@
       "tags": []
     },
     {
+      "name": "field",
+      "title": "雪だるまの雪原",
+      "desc": "雪だるまの雪原。",
+      "tags": []
+    },
+    {
+      "name": "cave",
+      "title": "氷のトンネル",
+      "desc": "氷のトンネル。",
+      "tags": []
+    },
+    {
       "name": "sunrise",
       "title": "初日の出の大ジャンプ",
       "desc": "初日の出の大ジャンプ。",
@@ -61,6 +73,12 @@
       "name": "terrace",
       "title": "段々畑",
       "desc": "段々畑。",
+      "tags": []
+    },
+    {
+      "name": "alley",
+      "title": "だるまボウリング",
+      "desc": "だるまボウリング。",
       "tags": []
     },
     {
@@ -106,6 +124,12 @@
       "tags": []
     },
     {
+      "name": "leap",
+      "title": "最後の大ジャンプ",
+      "desc": "最後の大ジャンプ。",
+      "tags": []
+    },
+    {
       "name": "sando",
       "title": "参道",
       "desc": "参道。",
@@ -133,6 +157,12 @@
       "name": "cats",
       "title": "ねこだけ",
       "desc": "ねこだけ。",
+      "tags": []
+    },
+    {
+      "name": "light",
+      "title": "弱い端末の軽い組",
+      "desc": "弱い端末の軽い組。",
       "tags": []
     },
     {

@@ -8,17 +8,25 @@
   "assets/game.scenes.json",
   "assets/look.data.json",
   "assets/models/boss.glb",
+  "assets/models/boss_far.glb",
   "assets/models/course.glb",
   "assets/models/extras.glb",
+  "assets/models/far.glb",
   "assets/models/granny.glb",
+  "assets/models/granny_far.glb",
   "assets/models/hero.glb",
+  "assets/models/hero_far.glb",
   "assets/models/kid.glb",
+  "assets/models/kid_far.glb",
   "assets/models/kotatsu.glb",
   "assets/models/kotatsu_parts.glb",
   "assets/models/mama.glb",
+  "assets/models/mama_far.glb",
   "assets/models/newyear.glb",
   "assets/models/officer.glb",
+  "assets/models/officer_far.glb",
   "assets/models/papa.glb",
+  "assets/models/papa_far.glb",
   "assets/player.keys.json",
   "assets/textures/boss_beard.png",
   "assets/textures/boss_brow.png",
@@ -161,12 +169,6 @@
    "path": "atelier/sfx/se_full.wav",
    "looping": false,
    "seconds": 2.22496875
-  },
-  {
-   "name": "se_bump",
-   "path": "atelier/sfx/se_bump.wav",
-   "looping": false,
-   "seconds": 0.72246875
   },
   {
    "name": "se_crash",
@@ -331,7 +333,6 @@
   "atelier/sfx/se_boost.wav": "atelier/sfx/se_boost.webm",
   "atelier/sfx/se_bow.wav": "atelier/sfx/se_bow.webm",
   "atelier/sfx/se_break.wav": "atelier/sfx/se_break.webm",
-  "atelier/sfx/se_bump.wav": "atelier/sfx/se_bump.webm",
   "atelier/sfx/se_coin.wav": "atelier/sfx/se_coin.webm",
   "atelier/sfx/se_crash.wav": "atelier/sfx/se_crash.webm",
   "atelier/sfx/se_fanfare.wav": "atelier/sfx/se_fanfare.webm",
@@ -399,10 +400,10 @@
  },
  "wasmBrotli": "classes.wasm.br",
  "boot": {
-  "assets": 28547129,
-  "assetsWire": 19630047,
-  "wasm": 2159269,
-  "wasmWire": 2227540
+  "assets": 30718771,
+  "assetsWire": 21368202,
+  "wasm": 2165395,
+  "wasmWire": 2233666
  },
  "serviceWorker": true,
  "startupBudget": {

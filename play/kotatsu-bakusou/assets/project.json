@@ -105,11 +105,6 @@
       "looping": false
     },
     {
-      "name": "se_bump",
-      "path": "atelier/sfx/se_bump.wav",
-      "looping": false
-    },
-    {
       "name": "se_crash",
       "path": "atelier/sfx/se_crash.wav",
       "looping": false
@@ -239,9 +234,12 @@
     "forest",
     "fly",
     "stuck",
+    "field",
+    "cave",
     "sunrise",
     "landing",
     "terrace",
+    "alley",
     "village",
     "folks",
     "house",
@@ -249,11 +247,13 @@
     "avalanche",
     "torii",
     "full",
+    "leap",
     "sando",
     "plaza",
     "goal",
     "result",
     "cats",
+    "light",
     "paused",
     "quit"
   ],
